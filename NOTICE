@@ -1,0 +1,20 @@
+typml
+
+This project contains code ported from Typst (https://github.com/typst/typst),
+version 0.15.1, which is licensed under the Apache License, Version 2.0.
+
+The ported code was changed to work without the Typst compiler: it operates on
+this project's own content and style types instead of Typst's, and it writes
+strings instead of HTML elements.
+
+| File in this project | Ported from |
+| --- | --- |
+| src/ir.rs | crates/typst-library/src/math/ir/item.rs |
+| src/resolve.rs | crates/typst-library/src/math/ir/resolve.rs, crates/typst-realize/src/spaces.rs |
+| src/process.rs | crates/typst-library/src/math/ir/process.rs, crates/typst-library/src/math/ir/multiline.rs |
+| src/mathml.rs | crates/typst-html/src/mathml.rs |
+| src/ops.rs | crates/typst-eval/src/ops.rs (behavior) |
+| src/tables.rs | crates/typst-library/src/math/accent.rs, lr.rs, op.rs (tables) |
+| src/style.css | the stylesheet of crates/typst-html/src/mathml.rs |
+
+The files under tests/oracle are output of the Typst compiler.
