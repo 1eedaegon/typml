@@ -1,5 +1,7 @@
 //! No input may make the conversion panic: an error is the only way to fail.
 
+use typml::MathDisplay::{Block, Inline};
+
 const CASES: &str = include_str!("oracle/cases.txt");
 
 /// A small deterministic generator, so that failures can be reproduced.
@@ -54,7 +56,8 @@ fn mutated_equations_do_not_panic() {
                 }
             }
             let source: String = mutated.into_iter().collect();
-            let _ = typml::to_mathml(&source, random.next(2) == 0);
+            let display = if random.next(2) == 0 { Block } else { Inline };
+            let _ = typml::to_mathml(&source, display);
         }
     }
 }
@@ -81,7 +84,7 @@ fn deep_nesting_does_not_overflow_the_stack() {
         ];
         for input in &inputs {
             if input.len() <= 256 * 1024 {
-                let _ = typml::to_mathml(input, true);
+                let _ = typml::to_mathml(input, Block);
             }
         }
     }
@@ -90,14 +93,14 @@ fn deep_nesting_does_not_overflow_the_stack() {
 #[test]
 fn nesting_within_the_limit_is_converted() {
     let continued_fraction = format!("{}x{}", "1/(1+".repeat(60), ")".repeat(60));
-    let mathml = typml::to_mathml(&continued_fraction, true).unwrap();
+    let mathml = typml::to_mathml(&continued_fraction, Block).unwrap();
     assert_eq!(mathml.matches("<mfrac>").count(), 60);
 }
 
 #[test]
 fn nesting_beyond_the_limit_is_an_error() {
     let fractions = format!("{}x", "1/".repeat(1000));
-    let error = typml::to_mathml(&fractions, true).unwrap_err();
+    let error = typml::to_mathml(&fractions, Block).unwrap_err();
     assert!(
         error.to_string().contains("nested more than 512 levels"),
         "{error}"
@@ -107,14 +110,14 @@ fn nesting_beyond_the_limit_is_an_error() {
 #[test]
 fn a_source_beyond_the_limit_is_an_error() {
     let long = "x + ".repeat(70_000);
-    let error = typml::to_mathml(&long, true).unwrap_err();
+    let error = typml::to_mathml(&long, Block).unwrap_err();
     assert!(error.to_string().contains("longer than"), "{error}");
 }
 
 #[test]
 fn a_long_flat_equation_is_converted() {
     let long = format!("{}x", "x + ".repeat(20_000));
-    let mathml = typml::to_mathml(&long, true).unwrap();
+    let mathml = typml::to_mathml(&long, Block).unwrap();
     assert_eq!(mathml.matches("<mo>+</mo>").count(), 20_000);
 }
 
@@ -147,14 +150,14 @@ fn runaway_code_is_an_error() {
         ("#range(100000).map(i => range(100000)).len()", ""),
     ];
     for (source, expected) in cases {
-        let error = typml::to_mathml(source, false).unwrap_err().to_string();
+        let error = typml::to_mathml(source, Inline).unwrap_err().to_string();
         assert!(error.contains(expected), "{source}: {error}");
     }
 }
 
 #[test]
 fn warnings_name_what_was_left_out() {
-    let warnings = |source| typml::convert(source, false).unwrap().warnings;
+    let warnings = |source| typml::convert(source, Inline).unwrap().warnings;
     assert_eq!(warnings("x + y"), Vec::<String>::new());
     assert_eq!(
         warnings("overline(x)"),

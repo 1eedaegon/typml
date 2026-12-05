@@ -6,16 +6,19 @@ Converts Typst math to MathML Core without the Typst compiler. Give it the sourc
 
 ## Convert an equation
 
-Pass the source without its dollar signs. The second argument selects display style, which Typst uses for `$ x $` as opposed to `$x$`.
+Pass the source without its dollar signs. Typst tells a block equation (`$ x $`) from an inline one (`$x$`) by the spaces inside the dollar signs, so say which one it is.
 
 ```rust
-let mathml = typml::to_mathml("x = (-b plus.minus sqrt(b^2 - 4 a c)) / (2 a)", true)?;
+use typml::MathDisplay;
+
+let mathml = typml::to_mathml("x = (-b plus.minus sqrt(b^2 - 4 a c)) / (2 a)", MathDisplay::Block)?;
+let inline = typml::to_mathml("a^2 + b^2", MathDisplay::Inline)?;
 ```
 
 `convert` also returns warnings, in the words of the Typst compiler:
 
 ```rust
-let output = typml::convert("overline(x)", false)?;
+let output = typml::convert("overline(x)", MathDisplay::Inline)?;
 assert_eq!(output.warnings, ["overline was ignored during MathML export"]);
 ```
 

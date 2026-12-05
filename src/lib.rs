@@ -1,7 +1,9 @@
 //! Typst math to MathML Core, without the Typst compiler.
 //!
 //! ```
-//! let mathml = typml::to_mathml("a^2 + b^2 = c^2", true).unwrap();
+//! use typml::MathDisplay;
+//!
+//! let mathml = typml::to_mathml("a^2 + b^2 = c^2", MathDisplay::Block).unwrap();
 //! assert!(mathml.starts_with("<math display=\"block\">"));
 //! ```
 
@@ -75,6 +77,15 @@ impl std::error::Error for Error {}
 /// It is the stylesheet Typst writes into its own HTML export.
 pub const CSS: &str = include_str!("style.css");
 
+/// How an equation is set.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]
+pub enum MathDisplay {
+    /// Within a line of text, like `$x$` in Typst.
+    Inline,
+    /// On a line of its own and in display style, like `$ x $` in Typst.
+    Block,
+}
+
 /// A converted equation.
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct Output {
@@ -88,10 +99,10 @@ pub struct Output {
 /// Converts the source of a Typst equation, without its dollar signs, to a
 /// MathML `<math>` element.
 ///
-/// `block` selects display style, which Typst uses for `$ x $` as opposed to
-/// `$x$`.
-pub fn to_mathml(source: &str, block: bool) -> Result<String, Error> {
-    convert(source, block).map(|output| output.mathml)
+/// Typst tells a block equation from an inline one by the spaces inside the
+/// dollar signs. Here the dollar signs are gone, so `display` says which.
+pub fn to_mathml(source: &str, display: MathDisplay) -> Result<String, Error> {
+    convert(source, display).map(|output| output.mathml)
 }
 
 /// Converts an equation like [`to_mathml`] and also returns the warnings.
@@ -100,7 +111,8 @@ pub fn to_mathml(source: &str, block: bool) -> Result<String, Error> {
 /// contains code is converted on a thread of its own with a stack that is
 /// large enough. One beyond 256 KiB or 512 levels of nesting is an error, and
 /// so is code that runs for too long or builds values that are too large.
-pub fn convert(source: &str, block: bool) -> Result<Output, Error> {
+pub fn convert(source: &str, display: MathDisplay) -> Result<Output, Error> {
+    let block = display == MathDisplay::Block;
     let source = source.trim();
     if source.len() > MAX_LEN {
         return Err(Error::new(format!(

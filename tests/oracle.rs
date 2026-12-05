@@ -1,6 +1,8 @@
 //! Compares the output with what the Typst compiler writes for the same
 //! equations. `scripts/oracle.sh` regenerates the expected output.
 
+use typml::MathDisplay;
+
 const CASES: &str = include_str!("oracle/cases.txt");
 const EXPECTED: &str = include_str!("oracle/expected.txt");
 const REJECTED: &str = include_str!("oracle/rejected.txt");
@@ -8,13 +10,18 @@ const UNSUPPORTED: &str = include_str!("oracle/unsupported.txt");
 const GAPS: &str = include_str!("oracle/gaps.txt");
 
 /// Splits `$x$` or `$ x $` into the source and whether it is a block.
-fn parse_case(case: &str) -> (&str, bool) {
+fn parse_case(case: &str) -> (&str, MathDisplay) {
     let inner = case
         .strip_prefix('$')
         .and_then(|rest| rest.strip_suffix('$'))
         .unwrap_or_else(|| panic!("case without dollar signs: {case}"));
     let block = inner.starts_with(' ') && inner.ends_with(' ');
-    (inner, block)
+    let display = if block {
+        MathDisplay::Block
+    } else {
+        MathDisplay::Inline
+    };
+    (inner, display)
 }
 
 #[test]
@@ -28,8 +35,8 @@ fn rejects_what_the_typst_compiler_rejects() {
     let accepted: Vec<&str> = REJECTED
         .lines()
         .filter(|case| {
-            let (source, block) = parse_case(case);
-            typml::to_mathml(source, block).is_ok()
+            let (source, display) = parse_case(case);
+            typml::to_mathml(source, display).is_ok()
         })
         .collect();
     assert!(
@@ -46,8 +53,8 @@ fn rejects_what_needs_html() {
     let accepted: Vec<&str> = UNSUPPORTED
         .lines()
         .filter(|case| {
-            let (source, block) = parse_case(case);
-            typml::to_mathml(source, block).is_ok()
+            let (source, display) = parse_case(case);
+            typml::to_mathml(source, display).is_ok()
         })
         .collect();
     assert!(
@@ -63,8 +70,8 @@ fn rejects_what_is_not_implemented() {
     let accepted: Vec<&str> = GAPS
         .lines()
         .filter(|case| {
-            let (source, block) = parse_case(case);
-            typml::to_mathml(source, block).is_ok()
+            let (source, display) = parse_case(case);
+            typml::to_mathml(source, display).is_ok()
         })
         .collect();
     assert!(accepted.is_empty(), "accepted:\n{}", accepted.join("\n"));
@@ -78,8 +85,8 @@ fn output_matches_the_typst_compiler() {
 
     let mut failures = Vec::new();
     for (case, expected) in cases.iter().zip(&expected) {
-        let (source, block) = parse_case(case);
-        let actual = match typml::to_mathml(source, block) {
+        let (source, display) = parse_case(case);
+        let actual = match typml::to_mathml(source, display) {
             Ok(mathml) => mathml,
             Err(error) => format!("error: {error}"),
         };
