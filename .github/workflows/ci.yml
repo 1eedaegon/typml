@@ -18,7 +18,7 @@ concurrency:
 env:
   TOOLCHAIN: 1.99.1
   MSRV: "1.92"
-  TYPST: 0.15.1
+  TYPST_VERSION: 0.15.1
   TYPST_SHA256: a6d077d0a95eed5a2eba715b2dae06be954f624ccbf85758a03f389ded33118c
 
 jobs:
@@ -67,7 +67,7 @@ jobs:
         run: |
           set -eu
           curl -sSfL -o "$RUNNER_TEMP/typst.tar.xz" \
-            "https://github.com/typst/typst/releases/download/v$TYPST/typst-x86_64-unknown-linux-musl.tar.xz"
+            "https://github.com/typst/typst/releases/download/v$TYPST_VERSION/typst-x86_64-unknown-linux-musl.tar.xz"
           echo "$TYPST_SHA256  $RUNNER_TEMP/typst.tar.xz" | sha256sum --check
           tar -xJf "$RUNNER_TEMP/typst.tar.xz" -C "$RUNNER_TEMP"
           echo "$RUNNER_TEMP/typst-x86_64-unknown-linux-musl" >> "$GITHUB_PATH"
