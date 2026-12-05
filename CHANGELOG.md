@@ -2,6 +2,12 @@
 
 ## Unreleased
 
+## 0.1.1 - 2026-12-05
+
+- ci: publish with a token from the repository's secrets until Trusted Publishing is set up (`9ecc9a3`)
+- ci: publish through Trusted Publishing only, now that crates.io has the crate (`38609af`)
+- docs: the crate documentation names the entry points, the stylesheet and the limits (`7a8229d`)
+
 ## 0.1.0 - 2026-12-06
 
 - Converts Typst math to MathML Core, with the output of Typst 0.15.1.
