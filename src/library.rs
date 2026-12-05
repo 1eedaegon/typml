@@ -1,0 +1,770 @@
+//! The names that are in scope in math and in code, and the functions
+//! behind them.
+
+use codex::styling::MathVariant;
+use typst_utils::default_math_class;
+use unicode_math_class::MathClass;
+
+use crate::Error;
+use crate::calc::{self, Calc};
+use crate::content::{Attach, Content, Delimiters, FracStyle, StyleChange};
+use crate::ir::{Align, MathSize, Rel, THIN};
+use crate::tables::{ABSENT, ACCENTS, COLORS, DELIMITERS, OPERATORS, SPACINGS};
+use crate::value::{Args, Func, Module, Result, Symbol, Value, format_float, format_int};
+
+/// The longest array `range` may produce.
+const MAX_RANGE: i64 = 100_000;
+
+/// A function that is built in.
+#[derive(Clone, Copy)]
+pub enum Native {
+    Sqrt,
+    Root,
+    Frac,
+    Binom,
+    Vector,
+    Matrix,
+    Cases,
+    Style(StyleChange),
+    /// A size and whether it is cramped by default.
+    Size(MathSize, bool),
+    Lr,
+    Mid,
+    Attach,
+    Scripts,
+    Limits,
+    Op,
+    Class,
+    Stretch,
+    Cancel,
+    Line {
+        below: bool,
+    },
+    Spreader(char, bool),
+    Primes,
+    Text,
+    /// `accent(base, accent)`.
+    AnyAccent,
+    /// A symbol called as an accent: `hat(x)`.
+    Accent(char),
+    /// A function or symbol that wraps its argument in delimiters: `abs(x)`.
+    Delimited(char, char),
+    H,
+    Str,
+    Int,
+    Float,
+    Range,
+    Linebreak,
+    Upper,
+    Lower,
+    Assert,
+    Repr,
+    /// `math.equation`, which is its body when it is inside an equation.
+    Equation,
+    /// An element that leaves nothing in MathML, and whether spaces next to
+    /// it stay.
+    Absent(&'static str, bool),
+    Metadata,
+    /// A type whose methods can be called as `array.len(value)`.
+    Type(&'static str),
+    /// A constructor of a value without effect on MathML.
+    Opaque(&'static str),
+    Calc(Calc),
+}
+
+fn native(native: Native) -> Value {
+    Value::Func(Func::Native(native))
+}
+
+fn from_def(def: codex::Def) -> Value {
+    match def {
+        codex::Def::Symbol(symbol) => Value::Symbol(Symbol::new(symbol)),
+        codex::Def::Module(module) => Value::Module(Module::Sym(module)),
+    }
+}
+
+/// Looks a name up in the scope of the `math` module.
+pub fn math(name: &str) -> Option<Value> {
+    use MathVariant::*;
+    let variant = |variant| Native::Style(StyleChange::Variant(variant));
+    let function = match name {
+        "sqrt" => Native::Sqrt,
+        "root" => Native::Root,
+        "frac" => Native::Frac,
+        "binom" => Native::Binom,
+        "vec" => Native::Vector,
+        "mat" => Native::Matrix,
+        "cases" => Native::Cases,
+        "upright" => Native::Style(StyleChange::Italic(false)),
+        "italic" => Native::Style(StyleChange::Italic(true)),
+        "bold" => Native::Style(StyleChange::Bold(true)),
+        "serif" => variant(Plain),
+        "sans" => variant(SansSerif),
+        "cal" => variant(Chancery),
+        "scr" => variant(Roundhand),
+        "frak" => variant(Fraktur),
+        "mono" => variant(Monospace),
+        "bb" => variant(DoubleStruck),
+        "display" => Native::Size(MathSize::Display, false),
+        "inline" => Native::Size(MathSize::Text, false),
+        "script" => Native::Size(MathSize::Script, true),
+        "sscript" => Native::Size(MathSize::ScriptScript, true),
+        "lr" => Native::Lr,
+        "mid" => Native::Mid,
+        "attach" => Native::Attach,
+        "scripts" => Native::Scripts,
+        "limits" => Native::Limits,
+        "op" => Native::Op,
+        "class" => Native::Class,
+        "stretch" => Native::Stretch,
+        "cancel" => Native::Cancel,
+        "underline" => Native::Line { below: true },
+        "overline" => Native::Line { below: false },
+        "underbrace" => Native::Spreader('⏟', true),
+        "overbrace" => Native::Spreader('⏞', false),
+        "underbracket" => Native::Spreader('⎵', true),
+        "overbracket" => Native::Spreader('⎴', false),
+        "underparen" => Native::Spreader('⏝', true),
+        "overparen" => Native::Spreader('⏜', false),
+        "undershell" => Native::Spreader('⏡', true),
+        "overshell" => Native::Spreader('⏠', false),
+        "primes" => Native::Primes,
+        "text" => Native::Text,
+        "equation" => Native::Equation,
+        "accent" => Native::AnyAccent,
+        "abs" => Native::Delimited('|', '|'),
+        "norm" => Native::Delimited('‖', '‖'),
+        "round" => Native::Delimited('⌊', '⌉'),
+        _ => return math_content(name),
+    };
+    Some(native(function))
+}
+
+/// The names in math that are content or symbols rather than functions.
+fn math_content(name: &str) -> Option<Value> {
+    if let Some(&(_, text, limits)) = OPERATORS.iter().find(|(n, ..)| *n == name) {
+        let text = Box::new(Content::Text(text.into()));
+        return Some(Value::Content(Content::Op { text, limits }));
+    }
+    if let Some(&(_, width)) = SPACINGS.iter().find(|(n, _)| *n == name) {
+        return Some(Value::Content(Content::H {
+            amount: Rel::em(width),
+            weak: false,
+        }));
+    }
+    if let "dif" | "Dif" = name {
+        let d = if name == "dif" { 'd' } else { 'D' };
+        let upright = Content::symbol(d).styled(StyleChange::Italic(false));
+        let differential = Content::Class(MathClass::Unary, Box::new(upright));
+        let space = Content::H {
+            amount: Rel::em(THIN),
+            weak: true,
+        };
+        return Some(Value::Content(space.join(differential)));
+    }
+    if name == "std" {
+        return Some(Value::Module(Module::Std));
+    }
+    codex::SYM.get(name).map(|binding| from_def(binding.def))
+}
+
+/// Looks a name up in the scope code starts with.
+pub fn std(name: &str) -> Option<Value> {
+    Some(match name {
+        "math" => Value::Module(Module::Math),
+        "sym" => Value::Module(Module::Sym(codex::SYM)),
+        "calc" => Value::Module(Module::Calc),
+        "std" => Value::Module(Module::Std),
+        "h" => native(Native::H),
+        "text" => native(Native::Text),
+        "str" => native(Native::Str),
+        "int" => native(Native::Int),
+        "float" => native(Native::Float),
+        "range" => native(Native::Range),
+        "array" => native(Native::Type("array")),
+        "dictionary" => native(Native::Type("dictionary")),
+        "linebreak" => native(Native::Linebreak),
+        "upper" => native(Native::Upper),
+        "lower" => native(Native::Lower),
+        "assert" => native(Native::Assert),
+        "repr" => native(Native::Repr),
+        "place" => native(Native::Absent("place", false)),
+        "metadata" => native(Native::Metadata),
+        "left" | "start" => Value::Align(Align::Start),
+        "center" => Value::Align(Align::Center),
+        "right" | "end" => Value::Align(Align::End),
+        "top" | "horizon" | "bottom" => Value::Opaque("alignment"),
+        "rgb" | "luma" | "cmyk" | "oklab" | "oklch" | "color" => native(Native::Opaque("color")),
+        "stroke" => native(Native::Opaque("stroke")),
+        name if COLORS.contains(&name) => Value::Opaque("color"),
+        name => {
+            let absent = ABSENT.iter().find(|absent| **absent == name)?;
+            native(Native::Absent(absent, true))
+        }
+    })
+}
+
+/// A member of a module.
+pub fn member(module: Module, name: &str) -> Result<Value> {
+    let found = match module {
+        Module::Math => math(name),
+        Module::Sym(symbols) => symbols.get(name).map(|binding| from_def(binding.def)),
+        Module::Calc => calc::member(name),
+        Module::Std => std(name),
+    };
+    found.ok_or_else(|| Error::new(format!("module does not contain `{name}`")))
+}
+
+/// The combining accent for a string, or its only character.
+fn normalize_accent(text: &str) -> Option<char> {
+    let c = text.parse::<char>().ok();
+    ACCENTS
+        .iter()
+        .find(|&&(accent, names)| Some(accent) == c || names.contains(&text))
+        .map(|&(accent, _)| accent)
+        .or(c)
+}
+
+impl Native {
+    /// The type whose methods this constructor gives access to.
+    pub fn type_name(self) -> Option<&'static str> {
+        match self {
+            Self::Str => Some("string"),
+            Self::Int => Some("integer"),
+            Self::Float => Some("float"),
+            Self::Type(kind) => Some(kind),
+            _ => None,
+        }
+    }
+
+    /// The function a symbol turns into when it is called, if any.
+    pub fn of_symbol(value: &str) -> Option<Self> {
+        let c = value.parse::<char>().ok();
+        ACCENTS
+            .iter()
+            .find(|&&(accent, names)| Some(accent) == c || names.contains(&value))
+            .map(|&(accent, _)| Self::Accent(accent))
+            .or_else(|| {
+                DELIMITERS
+                    .iter()
+                    .find(|&&(left, _)| Some(left) == c)
+                    .map(|&(left, right)| Self::Delimited(left, right))
+            })
+    }
+
+    pub fn call(self, mut args: Args) -> Result<Value> {
+        let value = match self {
+            Self::H => {
+                let weak = args.named_bool("weak", false)?;
+                Value::Content(match args.expect_value("amount")? {
+                    // Only a length makes a space in math.
+                    Value::Rel(amount) if amount.ratio == 0.0 => Content::H { amount, weak },
+                    Value::Rel(_) | Value::Fraction(_) => Content::empty(),
+                    other => {
+                        return Err(Error::new(format!(
+                            "expected relative length or fraction, found {}",
+                            other.kind()
+                        )));
+                    }
+                })
+            }
+            Self::Str => Value::Str(match args.expect_value("value")? {
+                Value::Int(value) => format_int(value),
+                Value::Float(value) => format_float(value),
+                Value::Str(text) => text,
+                Value::Symbol(symbol) => symbol.get().into(),
+                other => {
+                    return Err(Error::new(format!(
+                        "expected integer, float, string or symbol, found {}",
+                        other.kind()
+                    )));
+                }
+            }),
+            Self::Int => Value::Int(match args.expect_value("value")? {
+                Value::Int(value) => value,
+                Value::Bool(value) => i64::from(value),
+                Value::Float(value) => value as i64,
+                Value::Str(text) => text
+                    .replace('−', "-")
+                    .parse()
+                    .map_err(|_| Error::new("invalid integer"))?,
+                other => {
+                    return Err(Error::new(format!(
+                        "expected integer, boolean, float or string, found {}",
+                        other.kind()
+                    )));
+                }
+            }),
+            Self::Float => Value::Float(match args.expect_value("value")? {
+                Value::Int(value) => value as f64,
+                Value::Bool(value) => f64::from(u8::from(value)),
+                Value::Float(value) => value,
+                Value::Rel(size) if size.em == 0.0 && size.pt == 0.0 => size.ratio,
+                Value::Str(text) => text
+                    .replace('−', "-")
+                    .parse()
+                    .map_err(|_| Error::new("invalid float"))?,
+                other => {
+                    return Err(Error::new(format!(
+                        "expected float, boolean, integer, ratio or string, found {}",
+                        other.kind()
+                    )));
+                }
+            }),
+            Self::Range => range(&mut args)?,
+            Self::Type(kind) => {
+                return Err(Error::unsupported(format!("converting a value to {kind}")));
+            }
+            Self::Linebreak => {
+                args.ignore(&["justify"]);
+                Value::Content(Content::Linebreak)
+            }
+            Self::Upper | Self::Lower => match args.expect_value("text")? {
+                Value::Str(text) if matches!(self, Self::Upper) => Value::Str(text.to_uppercase()),
+                Value::Str(text) => Value::Str(text.to_lowercase()),
+                other => {
+                    return Err(Error::unsupported(format!(
+                        "changing the case of {}",
+                        other.kind()
+                    )));
+                }
+            },
+            Self::Assert => {
+                let message = args.named("message");
+                if !args.expect_value("condition")?.bool()? {
+                    return Err(Error::new(match message {
+                        Some(Value::Str(message)) => format!("assertion failed: {message}"),
+                        _ => "assertion failed".into(),
+                    }));
+                }
+                Value::None
+            }
+            Self::Repr => Value::Str(repr(&args.expect_value("value")?)?),
+            Self::Absent(name, spaced) => {
+                args.positional.clear();
+                args.named.clear();
+                Value::Content(Content::Absent { name, spaced })
+            }
+            Self::Metadata => {
+                args.positional.clear();
+                Value::Content(Content::empty())
+            }
+            Self::Opaque(kind) => {
+                args.positional.clear();
+                args.named.clear();
+                Value::Opaque(kind)
+            }
+            Self::Calc(function) => function.call(&mut args)?,
+            math => Value::Content(math.call_math(&mut args)?),
+        };
+        args.finish()?;
+        Ok(value)
+    }
+
+    fn call_math(self, args: &mut Args) -> Result<Content> {
+        let boxed = |content: Content| Box::new(content);
+        Ok(match self {
+            Self::Sqrt => Content::Root {
+                index: None,
+                radicand: boxed(args.expect("radicand")?),
+            },
+            Self::Root => {
+                let index = args.expect("index")?;
+                Content::Root {
+                    index: Some(boxed(index)),
+                    radicand: boxed(args.expect("radicand")?),
+                }
+            }
+            Self::Frac => {
+                let style = match args.named("style").map(Value::text).transpose()? {
+                    None => FracStyle::Vertical,
+                    Some(style) => match style.as_str() {
+                        "vertical" => FracStyle::Vertical,
+                        "skewed" => FracStyle::Skewed,
+                        "horizontal" => FracStyle::Horizontal,
+                        other => {
+                            return Err(Error::new(format!("unknown fraction style: {other}")));
+                        }
+                    },
+                };
+                Content::Frac {
+                    num: boxed(args.expect("num")?),
+                    denom: boxed(args.expect("denom")?),
+                    style,
+                }
+            }
+            Self::Binom => {
+                let upper = boxed(args.expect("upper")?);
+                let lower = args.all()?;
+                if lower.is_empty() {
+                    return Err(args.missing("lower"));
+                }
+                Content::Binom { upper, lower }
+            }
+            Self::Vector => {
+                args.ignore(&["gap"]);
+                Content::Vector {
+                    delim: delimiters(args.named("delim"), ('(', ')'))?,
+                    align: alignment(args.named("align"))?,
+                    children: args.all()?,
+                }
+            }
+            Self::Matrix => {
+                args.ignore(&["gap", "row-gap", "column-gap"]);
+                let augment = args.named("augment");
+                let delim = delimiters(args.named("delim"), ('(', ')'))?;
+                let align = alignment(args.named("align"))?;
+                let rows = matrix_rows(args.positional.drain(..).collect())?;
+                if let Some(augment) = augment {
+                    check_augment(augment, &rows)?;
+                }
+                Content::Matrix { rows, delim, align }
+            }
+            Self::Cases => {
+                args.ignore(&["gap"]);
+                Content::Cases {
+                    delim: delimiters(args.named("delim"), ('{', '}'))?,
+                    reverse: args.named_bool("reverse", false)?,
+                    children: args.all()?,
+                }
+            }
+            Self::Style(change) => args.expect("body")?.styled(change),
+            Self::Size(size, cramped) => {
+                let cramped = args.named_bool("cramped", cramped)?;
+                args.expect("body")?
+                    .styled(StyleChange::Size(size))
+                    .styled(StyleChange::Cramped(cramped))
+            }
+            Self::Lr => {
+                let size = args.named_size()?;
+                // Several arguments are the body with its commas.
+                let mut parts = args.all()?.into_iter();
+                let mut body = parts.next().unwrap_or_else(Content::empty);
+                for part in parts {
+                    body = body.join(Content::symbol(',')).join(part);
+                }
+                Content::Lr {
+                    body: boxed(body),
+                    size,
+                }
+            }
+            Self::Mid => Content::Mid(boxed(args.expect("body")?)),
+            Self::Attach => {
+                let mut attach = Attach::new(args.expect("base")?);
+                attach.t = args.named_content("t")?;
+                attach.b = args.named_content("b")?;
+                attach.tl = args.named_content("tl")?;
+                attach.bl = args.named_content("bl")?;
+                attach.tr = args.named_content("tr")?;
+                attach.br = args.named_content("br")?;
+                Content::Attach(Box::new(attach))
+            }
+            Self::Scripts => Content::Scripts(boxed(args.expect("body")?)),
+            Self::Limits => Content::Limits {
+                inline: args.named_bool("inline", true)?,
+                body: boxed(args.expect("body")?),
+            },
+            Self::Op => Content::Op {
+                limits: args.named_bool("limits", false)?,
+                text: boxed(args.expect("text")?),
+            },
+            Self::Class => {
+                let class = math_class(&args.expect_value("class")?.text()?)?;
+                Content::Class(class, boxed(args.expect("body")?))
+            }
+            Self::Stretch => Content::Stretch {
+                size: args.named_size()?,
+                body: boxed(args.expect("body")?),
+            },
+            Self::Cancel => {
+                args.ignore(&["length", "inverted", "cross", "angle", "stroke"]);
+                Content::Cancel(boxed(args.expect("body")?))
+            }
+            Self::Line { below } => Content::Line {
+                body: boxed(args.expect("body")?),
+                below,
+            },
+            Self::Spreader(c, below) => Content::Spreader {
+                body: boxed(args.expect("body")?),
+                annotation: args.eat()?.map(boxed),
+                c,
+                below,
+            },
+            Self::Primes => {
+                let count = args.expect_value("count")?.int()?;
+                let count = usize::try_from(count)
+                    .map_err(|_| Error::new("number must be at least zero"))?;
+                Content::Primes(count)
+            }
+            Self::Equation => {
+                args.named.clear();
+                args.expect("body")?
+            }
+            // The styles of text, such as its color, do not reach MathML.
+            Self::Text => {
+                args.named.clear();
+                args.expect("body")?
+            }
+            Self::AnyAccent => {
+                args.ignore(&["size"]);
+                let base = boxed(args.expect("base")?);
+                let accent = normalize_accent(&args.expect_value("accent")?.text()?)
+                    .ok_or_else(|| Error::new("expected exactly one character"))?;
+                Content::Accent {
+                    base,
+                    accent,
+                    dotless: args.named_bool("dotless", true)?,
+                }
+            }
+            Self::Accent(accent) => {
+                args.ignore(&["size"]);
+                Content::Accent {
+                    base: boxed(args.expect("base")?),
+                    accent,
+                    dotless: args.named_bool("dotless", true)?,
+                }
+            }
+            Self::Delimited(left, right) => {
+                let size = args.named_size()?;
+                Content::delimited(args.expect("body")?, left, right, size)
+            }
+            Self::H
+            | Self::Str
+            | Self::Int
+            | Self::Float
+            | Self::Range
+            | Self::Type(_)
+            | Self::Linebreak
+            | Self::Upper
+            | Self::Lower
+            | Self::Assert
+            | Self::Repr
+            | Self::Absent(..)
+            | Self::Metadata
+            | Self::Opaque(_)
+            | Self::Calc(_) => unreachable!("handled by `call`"),
+        })
+    }
+}
+
+/// The representation of a value as code.
+fn repr(value: &Value) -> Result<String> {
+    Ok(match value {
+        Value::None => "none".into(),
+        Value::Auto => "auto".into(),
+        Value::Bool(value) => value.to_string(),
+        Value::Int(value) => value.to_string(),
+        Value::Float(value) if value.fract() == 0.0 && value.is_finite() => format!("{value:.1}"),
+        Value::Float(value) => value.to_string(),
+        Value::Str(text) => format!("{text:?}"),
+        Value::Array(values) => {
+            let parts = values.iter().map(repr).collect::<Result<Vec<_>>>()?;
+            match parts.as_slice() {
+                [one] => format!("({one},)"),
+                parts => format!("({})", parts.join(", ")),
+            }
+        }
+        Value::Dict(pairs) if pairs.is_empty() => "(:)".into(),
+        Value::Dict(pairs) => {
+            let parts = pairs
+                .iter()
+                .map(|(key, value)| repr(value).map(|value| format!("{key}: {value}")))
+                .collect::<Result<Vec<_>>>()?;
+            format!("({})", parts.join(", "))
+        }
+        other => {
+            return Err(Error::unsupported(format!(
+                "the representation of {}",
+                other.kind()
+            )));
+        }
+    })
+}
+
+/// `range(end)` or `range(start, end, step: 1)`.
+fn range(args: &mut Args) -> Result<Value> {
+    let step = args.named("step").map_or(Ok(1), Value::int)?;
+    if step == 0 {
+        return Err(Error::new("step must not be zero"));
+    }
+    let first = args.expect_value("end")?.int()?;
+    let (start, end) = match args.next() {
+        Some(end) => (first, end.int()?),
+        None => (0, first),
+    };
+
+    let mut values = Vec::new();
+    let mut current = start;
+    while (step > 0 && current < end) || (step < 0 && current > end) {
+        if values.len() as i64 >= MAX_RANGE {
+            return Err(Error::new("value is too large"));
+        }
+        values.push(Value::Int(current));
+        current += step;
+    }
+    Ok(Value::Array(values))
+}
+
+fn math_class(name: &str) -> Result<MathClass> {
+    Ok(match name {
+        "normal" => MathClass::Normal,
+        "punctuation" => MathClass::Punctuation,
+        "opening" => MathClass::Opening,
+        "closing" => MathClass::Closing,
+        "fence" => MathClass::Fence,
+        "large" => MathClass::Large,
+        "relation" => MathClass::Relation,
+        "unary" => MathClass::Unary,
+        "binary" => MathClass::Binary,
+        "vary" => MathClass::Vary,
+        other => return Err(Error::new(format!("unknown math class: {other}"))),
+    })
+}
+
+fn alignment(value: Option<Value>) -> Result<Align> {
+    match value {
+        None => Ok(Align::Center),
+        Some(Value::Align(align)) => Ok(align),
+        Some(other) => Err(Error::new(format!(
+            "expected alignment, found {}",
+            other.kind()
+        ))),
+    }
+}
+
+/// A single delimiter: `none` or a character that opens, closes or fences.
+fn delimiter(value: Value) -> Result<Option<char>> {
+    if let Value::None = value {
+        return Ok(None);
+    }
+    let text = value.text()?;
+    let c = text
+        .parse::<char>()
+        .map_err(|_| Error::new("expected a single-codepoint delimiter"))?;
+    let class = default_math_class(c);
+    if !matches!(
+        class,
+        Some(MathClass::Opening | MathClass::Closing | MathClass::Fence)
+    ) {
+        return Err(Error::new(format!("invalid delimiter: \"{c}\"")));
+    }
+    Ok(Some(c))
+}
+
+/// The counterpart of a delimiter: the next or previous code point for most
+/// opening and closing characters.
+fn matching_delimiter(delim: Option<char>) -> Option<char> {
+    let c = delim?;
+    match c {
+        '[' => Some(']'),
+        ']' => Some('['),
+        '{' => Some('}'),
+        '}' => Some('{'),
+        c => match default_math_class(c) {
+            Some(MathClass::Opening) => char::from_u32(c as u32 + 1),
+            Some(MathClass::Closing) => char::from_u32(c as u32 - 1),
+            _ => Some(c),
+        },
+    }
+}
+
+fn delimiters(value: Option<Value>, default: (char, char)) -> Result<Delimiters> {
+    match value {
+        None => Ok((Some(default.0), Some(default.1))),
+        Some(Value::Array(pair)) => {
+            let mut pair = pair.into_iter();
+            match (pair.next(), pair.next(), pair.next()) {
+                (Some(open), Some(close), None) => Ok((delimiter(open)?, delimiter(close)?)),
+                _ => Err(Error::new("expected 2 delimiters")),
+            }
+        }
+        Some(value) => {
+            let open = delimiter(value)?;
+            Ok((open, matching_delimiter(open)))
+        }
+    }
+}
+
+/// The rows of a matrix: arrays made by semicolons, or one row of all
+/// arguments. Short rows are filled with empty cells.
+fn matrix_rows(values: Vec<Value>) -> Result<Vec<Vec<Content>>> {
+    if !values.iter().any(|value| matches!(value, Value::Array(_))) {
+        return Ok(vec![
+            values
+                .into_iter()
+                .map(Value::display)
+                .collect::<Result<_>>()?,
+        ]);
+    }
+
+    let mut rows = Vec::new();
+    for value in values {
+        let cells = value.array()?;
+        rows.push(
+            cells
+                .into_iter()
+                .map(Value::display)
+                .collect::<Result<Vec<_>>>()?,
+        );
+    }
+    let width = rows.iter().map(Vec::len).max().unwrap_or_default();
+    for row in &mut rows {
+        row.resize_with(width, Content::empty);
+    }
+    Ok(rows)
+}
+
+/// Checks that the lines an `augment` asks for are inside the matrix. The
+/// lines themselves cannot be drawn in MathML Core.
+fn check_augment(augment: Value, rows: &[Vec<Content>]) -> Result<()> {
+    fn offsets(value: Value) -> Result<Vec<i64>> {
+        match value {
+            Value::Int(offset) => Ok(vec![offset]),
+            Value::Array(values) => values.into_iter().map(Value::int).collect(),
+            other => Err(Error::new(format!(
+                "expected integer or array, found {}",
+                other.kind()
+            ))),
+        }
+    }
+
+    let (mut hline, mut vline) = (Vec::new(), Vec::new());
+    match augment {
+        Value::None => {}
+        Value::Int(offset) => vline.push(offset),
+        Value::Dict(pairs) => {
+            for (key, value) in pairs {
+                match key.as_str() {
+                    "hline" => hline = offsets(value)?,
+                    "vline" => vline = offsets(value)?,
+                    "stroke" => {}
+                    other => return Err(Error::new(format!("unexpected key \"{other}\""))),
+                }
+            }
+        }
+        other => {
+            return Err(Error::new(format!(
+                "expected integer, dictionary or none, found {}",
+                other.kind()
+            )));
+        }
+    }
+
+    let row_count = rows.len() as i64;
+    let column_count = rows.first().map_or(0, Vec::len) as i64;
+    let outside = |offset: i64, count: i64| offset > count || offset.abs() > count;
+    if let Some(offset) = hline.into_iter().find(|&offset| outside(offset, row_count)) {
+        return Err(Error::new(format!(
+            "cannot draw a horizontal line at offset {offset} in a matrix with {row_count} rows"
+        )));
+    }
+    if let Some(offset) = vline
+        .into_iter()
+        .find(|&offset| outside(offset, column_count))
+    {
+        return Err(Error::new(format!(
+            "cannot draw a vertical line at offset {offset} in a matrix with {column_count} columns"
+        )));
+    }
+    Ok(())
+}

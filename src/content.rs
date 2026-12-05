@@ -8,7 +8,7 @@ use unicode_math_class::MathClass;
 
 use crate::ir::{Align, MathSize, Rel};
 
-#[derive(Debug, Clone)]
+#[derive(Debug, Clone, PartialEq)]
 pub enum Content {
     Seq(Vec<Content>),
     /// Symbols: every grapheme cluster becomes one glyph.
@@ -18,9 +18,15 @@ pub enum Content {
     Space,
     Linebreak,
     Align,
-    /// Horizontal spacing in em.
+    /// An element that leaves nothing in MathML, such as `rect`. Whether a
+    /// space next to it stays is part of how Typst treats each of them.
+    Absent {
+        name: &'static str,
+        spaced: bool,
+    },
+    /// Horizontal spacing.
     H {
-        em: f64,
+        amount: Rel,
         weak: bool,
     },
     Attach(Box<Attach>),
@@ -105,7 +111,7 @@ pub enum FracStyle {
     Horizontal,
 }
 
-#[derive(Debug, Clone)]
+#[derive(Debug, Clone, PartialEq)]
 pub struct Attach {
     pub base: Content,
     pub t: Option<Content>,
@@ -130,7 +136,7 @@ impl Attach {
     }
 }
 
-#[derive(Debug, Clone, Copy)]
+#[derive(Debug, Clone, Copy, PartialEq)]
 pub enum StyleChange {
     Italic(bool),
     Bold(bool),
@@ -140,6 +146,76 @@ pub enum StyleChange {
 }
 
 impl Content {
+    /// Appends the direct children to `out`.
+    fn push_children<'a>(&'a self, out: &mut Vec<&'a Content>) {
+        match self {
+            Self::Symbol(_)
+            | Self::Text(_)
+            | Self::Space
+            | Self::Linebreak
+            | Self::Align
+            | Self::H { .. }
+            | Self::Absent { .. }
+            | Self::Primes(_) => {}
+            Self::Seq(children) | Self::Vector { children, .. } | Self::Cases { children, .. } => {
+                out.extend(children)
+            }
+            Self::Matrix { rows, .. } => out.extend(rows.iter().flatten()),
+            Self::Attach(attach) => {
+                out.push(&attach.base);
+                let scripts = [
+                    &attach.t, &attach.b, &attach.tl, &attach.bl, &attach.tr, &attach.br,
+                ];
+                out.extend(scripts.into_iter().flatten());
+            }
+            Self::Frac { num, denom, .. } => out.extend([num.as_ref(), denom.as_ref()]),
+            Self::Binom { upper, lower } => {
+                out.push(upper);
+                out.extend(lower);
+            }
+            Self::Root { index, radicand } => {
+                out.extend(index.as_deref());
+                out.push(radicand);
+            }
+            Self::Spreader {
+                body, annotation, ..
+            } => {
+                out.push(body);
+                out.extend(annotation.as_deref());
+            }
+            Self::Lr { body, .. }
+            | Self::Mid(body)
+            | Self::Accent { base: body, .. }
+            | Self::Line { body, .. }
+            | Self::Cancel(body)
+            | Self::Op { text: body, .. }
+            | Self::Class(_, body)
+            | Self::Scripts(body)
+            | Self::Limits { body, .. }
+            | Self::Stretch { body, .. }
+            | Self::Styled(_, body) => out.push(body),
+        }
+    }
+
+    /// Visits every node without recursion and returns the number of nodes
+    /// and the depth of the tree.
+    pub fn measure(&self) -> (usize, usize) {
+        let (mut count, mut deepest) = (0, 0);
+        let mut pending = vec![(self, 1)];
+        let mut children = Vec::new();
+        while let Some((node, level)) = pending.pop() {
+            count += 1;
+            deepest = deepest.max(level);
+            node.push_children(&mut children);
+            pending.extend(children.drain(..).map(|child| (child, level + 1)));
+        }
+        (count, deepest)
+    }
+
+    pub fn depth(&self) -> usize {
+        self.measure().1
+    }
+
     pub fn empty() -> Self {
         Self::Seq(Vec::new())
     }

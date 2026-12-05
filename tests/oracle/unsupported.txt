@@ -1,0 +1,50 @@
+$#[a *b* c]$
+$#range(3)$
+$#(1, 2)$
+$#true$
+$#(a: 1)$
+$#auto$
+$#left$
+$#1em$
+$#50%$
+$#(1em + 2pt)$
+$#for x in (1, 2) { for y in (3, 4) { str(x * y) + " " } }$
+$#(1, 2, 3).contains(2)$
+$#"a\tb"$
+$#(1,)$
+$#[*bold*]$
+$#[_emph_]$
+$#[`raw`]$
+$#[https://example.com]$
+$#[= heading]$
+$#[- item]$
+$#{(1,); (2,)}$
+$#(1em + 1em)$
+$#type(1)$
+$#box[a]$
+$#link("x")[y]$
+$#emph[x]$
+$#strong[x]$
+$#sub[x]$
+$#super[x]$
+$#smallcaps[x]$
+$#raw("x")$
+$#datetime.today()$
+$#[it's]$
+$#["quoted"]$
+$#['single']$
+$#[don't "stop" now]$
+$#[a "b" c]$
+$a #block[x] b$
+$a #highlight[x] b$
+$a #strike[x] b$
+$a #underline[x] b$
+$a #footnote[x] b$
+$a #state("s") b$
+$a #counter("c") b$
+$#calc.atan(1)$
+$#90deg$
+$#(1 == 1)$
+$#let f(x) = x; #f (1)$
+$#1.5em$
+$#(90deg / 2 == 45deg)$

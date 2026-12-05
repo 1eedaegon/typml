@@ -4,6 +4,8 @@
 const CASES: &str = include_str!("oracle/cases.txt");
 const EXPECTED: &str = include_str!("oracle/expected.txt");
 const REJECTED: &str = include_str!("oracle/rejected.txt");
+const UNSUPPORTED: &str = include_str!("oracle/unsupported.txt");
+const GAPS: &str = include_str!("oracle/gaps.txt");
 
 /// Splits `$x$` or `$ x $` into the source and whether it is a block.
 fn parse_case(case: &str) -> (&str, bool) {
@@ -35,6 +37,37 @@ fn rejects_what_the_typst_compiler_rejects() {
         "accepted but invalid in Typst:\n{}",
         accepted.join("\n")
     );
+}
+
+/// Where the Typst compiler writes HTML into an equation, such as bold text
+/// or a highlighted value, the result here is an error and not other output.
+#[test]
+fn rejects_what_needs_html() {
+    let accepted: Vec<&str> = UNSUPPORTED
+        .lines()
+        .filter(|case| {
+            let (source, block) = parse_case(case);
+            typml::to_mathml(source, block).is_ok()
+        })
+        .collect();
+    assert!(
+        accepted.is_empty(),
+        "accepted but HTML in Typst:\n{}",
+        accepted.join("\n")
+    );
+}
+
+/// What is valid in Typst but not implemented here is an error as well.
+#[test]
+fn rejects_what_is_not_implemented() {
+    let accepted: Vec<&str> = GAPS
+        .lines()
+        .filter(|case| {
+            let (source, block) = parse_case(case);
+            typml::to_mathml(source, block).is_ok()
+        })
+        .collect();
+    assert!(accepted.is_empty(), "accepted:\n{}", accepted.join("\n"));
 }
 
 #[test]

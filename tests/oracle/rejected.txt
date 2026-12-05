@@ -31,3 +31,88 @@ $bracket.l(a, b)$
 $sscript(a, b)$
 $中文$
 $vec(#1, #2)$
+$#math.frac(1, 2)$
+$diff x$
+$mat(augment: #5, 1, 2; 3, 4)$
+$mat(augment: #(hline: 3), 1, 2; 3, 4)$
+$#x$
+$#{1; 2}$
+$#let ket(x) = $lr(| #x angle.r)$; ket(psi)$
+$text(size: #20pt)[a]$
+$text(#red)[a]$
+$#math.vec(1, 2)$
+$#math.root(3, $x$)$
+$#import "x.typ"$
+$#set text(red)$
+$#show: x => x$
+$#include "x.typ"$
+$#[a // comment]$
+$#(1 + "a")$
+$#("a" - "b")$
+$#("a" * "b")$
+$#(1 / 0)$
+$#(1.0 / 0)$
+$#(1 < "a")$
+$#(not 1)$
+$#(1 and true)$
+$#(-"a")$
+$#(1, 2, 3).at(5)$
+$#(a: 1).b$
+$#(a: 1).at("b")$
+$#().first()$
+$#().sum()$
+$#"abc".foo()$
+$#(1).len()$
+$#let f(x) = x; #f()$
+$#let f(x) = x; #f(1, 2)$
+$#let f(x) = x; #f(1, y: 2)$
+$#let x = 1; #x()$
+$#y$
+$#{y = 1}$
+$#{break}$
+$#for i in 5 [a]$
+$#if 1 [a]$
+$#while 1 {}$
+$#str((1, 2))$
+$#int("x")$
+$#float("x")$
+$#calc.sqrt(-1)$
+$#calc.rem(1, 0)$
+$#calc.even(1.5)$
+$#range()$
+$#range(1, 2, 3, 4)$
+$#range(3, step: 0)$
+$#h()$
+$#h("a")$
+$#h(1em, 2em)$
+$#math.foo$
+$#sym.foo$
+$#calc.foo$
+$#std.foo$
+$#foo.bar$
+$#(1, 2).map(1)$
+$#(1, 2).join(1)$
+$#let c = 0; #let inc() = { c += 1 }; #inc() #c$
+$#{let (a, b) = (1, 2, 3); a}$
+$#{let (a, b, c) = (1, 2); a}$
+$#panic("x")$
+$#image("x.png")$
+$#(1, 2).len$
+$#[@ref]$
+$a #here() b$
+$#assert(1 == 2)$
+$#assert(1 == 2, message: "no")$
+$#x_1$
+$#f(x)$
+$#let f(x) = x; #f(1)(2)$
+$#let f(x) = x; #f(1).len$
+$#sym.alpha.alt$
+$#math.sin(x)$
+$#(math.sin)(x)$
+$#1.x$
+$#(1).x$
+$#x.y.z$
+$#"a".b$
+$#[a].b$
+$#str.len(1)$
+$#float.inf == calc.inf$

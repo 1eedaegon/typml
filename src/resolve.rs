@@ -18,13 +18,19 @@ use crate::ir::{
 use crate::process::{GroupResult, pad_to, process_group, process_table_cell};
 
 /// Resolves the body of an equation.
-pub fn resolve_equation(body: &Content, style: Style) -> Item {
-    Resolver { items: Vec::new() }.resolve_into_item(body, style)
+pub fn resolve_equation(body: &Content, style: Style) -> (Item, Vec<String>) {
+    let mut resolver = Resolver {
+        items: Vec::new(),
+        warnings: Vec::new(),
+    };
+    let item = resolver.resolve_into_item(body, style);
+    (item, resolver.warnings)
 }
 
 struct Resolver {
     /// The working buffer of resolved items.
     items: Vec<Raw>,
+    warnings: Vec<String>,
 }
 
 impl Resolver {
@@ -59,16 +65,13 @@ impl Resolver {
         self.resolve_into_item(&Content::symbol(c), style)
     }
 
-    /// Flattens sequences and styles, then resolves the leaves.
+    /// Flattens sequences and styles, collapses spaces, then resolves the
+    /// leaves.
     fn resolve_into_self(&mut self, content: &Content, style: Style) {
-        match content {
-            Content::Seq(children) => {
-                for child in children {
-                    self.resolve_into_self(child, style);
-                }
-            }
-            Content::Styled(change, body) => self.resolve_into_self(body, style.with(*change)),
-            leaf => self.resolve_leaf(leaf, style),
+        let mut leaves = Vec::new();
+        flatten(content, style, &mut leaves);
+        for (leaf, style) in collapse_spaces(leaves) {
+            self.resolve_leaf(leaf, style);
         }
     }
 
@@ -78,9 +81,14 @@ impl Resolver {
             Content::Symbol(text) => self.resolve_symbol(text, style),
             Content::Text(text) => self.resolve_text(text, style),
             Content::Space => self.push(Item::Space),
+            Content::Absent { name, spaced } => {
+                let mut props = Props::new(style, None);
+                props.spaced = *spaced;
+                self.push(Item::component(Kind::Absent(name), props));
+            }
             Content::Linebreak => self.push(Raw::Linebreak),
             Content::Align => self.push(Raw::Align),
-            Content::H { em, weak } => self.push(Item::Spacing(*em, *weak)),
+            Content::H { amount, weak } => self.push(Item::Spacing(*amount, *weak)),
             Content::Attach(attach) => {
                 let outer = [const { AttachmentList::End }; 6];
                 let item = self.resolve_inner_attach(attach, &outer, false, style);
@@ -102,7 +110,7 @@ impl Resolver {
                     // numerator alone.
                     let numerator = self.resolve_into_item(num, style.for_numerator());
                     self.push(Item::component(
-                        Kind::Ignored(Box::new(numerator)),
+                        Kind::Ignored(Box::new(numerator), "skewed fraction"),
                         Props::new(style, None),
                     ));
                 }
@@ -138,11 +146,12 @@ impl Resolver {
                 // A line over the body cramps it.
                 let body_style = if *below { style } else { style.cramped() };
                 let base = self.resolve_into_item(body, body_style);
-                self.push_ignored(base, style);
+                let name = if *below { "underline" } else { "overline" };
+                self.push_ignored(base, name, style);
             }
             Content::Cancel(body) => {
                 let base = self.resolve_into_item(body, style);
-                self.push_ignored(base, style);
+                self.push_ignored(base, "cancel", style);
             }
             Content::Vector {
                 children,
@@ -150,12 +159,12 @@ impl Resolver {
                 align,
             } => {
                 let rows = children.iter().map(std::slice::from_ref);
-                let cells = self.resolve_cells(rows, *align, true, style);
+                let cells = self.resolve_cells(rows, *align, true, "elements", style);
                 self.resolve_delimiters(cells, *delim, style);
             }
             Content::Matrix { rows, delim, align } => {
                 let rows = rows.iter().map(Vec::as_slice);
-                let cells = self.resolve_cells(rows, *align, true, style);
+                let cells = self.resolve_cells(rows, *align, true, "cells", style);
                 self.resolve_delimiters(cells, *delim, style);
             }
             Content::Cases {
@@ -164,7 +173,7 @@ impl Resolver {
                 reverse,
             } => {
                 let rows = children.iter().map(std::slice::from_ref);
-                let cells = self.resolve_cells(rows, Align::Start, false, style);
+                let cells = self.resolve_cells(rows, Align::Start, false, "branches", style);
                 let delim = if *reverse {
                     (None, delim.1)
                 } else {
@@ -211,9 +220,9 @@ impl Resolver {
     }
 
     /// Pushes an item that is written as its base, with the base's class.
-    fn push_ignored(&mut self, base: Item, style: Style) {
+    fn push_ignored(&mut self, base: Item, name: &'static str, style: Style) {
         let props = Props::new(style, base.raw_class());
-        self.push(Item::component(Kind::Ignored(Box::new(base)), props));
+        self.push(Item::component(Kind::Ignored(Box::new(base), name), props));
     }
 
     /// Each grapheme cluster of a symbol becomes one glyph.
@@ -434,6 +443,7 @@ impl Resolver {
         rows: impl Iterator<Item = &'c [Content]>,
         align: Align,
         alternating: bool,
+        children: &str,
         style: Style,
     ) -> Item {
         let cell_style = style.for_denominator();
@@ -443,6 +453,14 @@ impl Resolver {
             let mut resolved_row = Vec::with_capacity(row.len());
             for cell in row {
                 let start = self.resolve_into_items(cell, cell_style);
+                // A cell cannot have lines of its own.
+                if self.items[start..]
+                    .iter()
+                    .any(|raw| matches!(raw, Raw::Linebreak))
+                {
+                    self.warnings
+                        .push(format!("linebreaks are ignored in {children}"));
+                }
                 resolved_row.push(process_table_cell(self.items.drain(start..), cell_style));
             }
             cells.push(resolved_row);
@@ -708,6 +726,63 @@ impl Resolver {
         let props = Props::new(style, scripts.base.raw_class());
         Item::component(Kind::Scripts(Box::new(scripts)), props)
     }
+}
+
+/// Collects the leaves of content with the styles that apply to them.
+fn flatten<'a>(content: &'a Content, style: Style, leaves: &mut Vec<(&'a Content, Style)>) {
+    match content {
+        Content::Seq(children) => {
+            for child in children {
+                flatten(child, style, leaves);
+            }
+        }
+        Content::Styled(change, body) => flatten(body, style.with(*change), leaves),
+        leaf => leaves.push((leaf, style)),
+    }
+}
+
+/// Removes spaces at the start and at the end, next to a line break or weak
+/// spacing, and after another space.
+///
+/// Ported from `typst-realize/src/spaces.rs`.
+fn collapse_spaces(leaves: Vec<(&Content, Style)>) -> Vec<(&Content, Style)> {
+    #[derive(PartialEq)]
+    enum State {
+        /// Removes a space on either side.
+        Destructive,
+        /// Lets a space after it stay.
+        Supportive,
+        Space,
+    }
+
+    let mut kept = Vec::with_capacity(leaves.len());
+    let mut state = State::Destructive;
+    let mut previous_space = 0;
+    for (leaf, style) in leaves {
+        match leaf {
+            // Spacing that is not weak is invisible to spaces.
+            Content::H { weak: false, .. } => {}
+            Content::H { weak: true, .. } | Content::Linebreak => {
+                if state == State::Space {
+                    kept.remove(previous_space);
+                }
+                state = State::Destructive;
+            }
+            Content::Space => {
+                if state != State::Supportive {
+                    continue;
+                }
+                previous_space = kept.len();
+                state = State::Space;
+            }
+            _ => state = State::Supportive,
+        }
+        kept.push((leaf, style));
+    }
+    if state == State::Space {
+        kept.remove(previous_space);
+    }
+    kept
 }
 
 fn fenced(open: Option<Item>, close: Option<Item>, body: Item, style: Style) -> Item {

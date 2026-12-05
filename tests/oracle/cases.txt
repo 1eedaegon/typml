@@ -868,10 +868,8 @@ $a tack.r b$
 $a tack.r.double b$
 $a models b$
 $a forces b$
-$top bot$
 $emptyset$
 $nothing.rev$
-$a perp b$
 $angle A B C$
 $angle.spheric$
 $triangle A B C$
@@ -994,7 +992,6 @@ $a -> b -> c$
 $a => b => c$
 $a <-> b$
 $a ~ b ~ c$
-$a | b$
 $a |b|$
 $a mid(|) b mid(|) c$
 $lr(a mid(|) b)$
@@ -1224,7 +1221,6 @@ $ sum_a $
 $ sum^b $
 $ product_a^b $
 $ union.big_a^b $
-$ integral_a^b $
 $ lim_a^b $
 $ max_a^b $
 $ sin_a^b $
@@ -1310,7 +1306,6 @@ $a' b$
 $a ' b '$
 $2'$
 $"a"'$
-$sum'$
 $alpha'$
 $alpha'_i$
 $hat(x)'$
@@ -1655,3 +1650,582 @@ $accent(x, "\u{0334}")$
 $class("binary", \u{E000})$
 $a class("relation", \u{FFFD}) b$
 $class("large", \u{F8FF})_i$
+$a #h(1em) b$
+$a #h(1em, weak: true) b$
+$a #h(10pt) b$
+$a #h(1em + 2pt) b$
+$a #h(1fr) b$
+$a #h(50%) b$
+$text("abc")$
+$text(x + y)$
+$text(fill: #red, "a")$
+$text(size: #2em, x)$
+$text(weight: "bold", "a")$
+$primes(#2)$
+$primes(#5)$
+$x^primes(#3)$
+$#[hello world]$
+$#[$x$]$
+$#[a] b$
+$#{1 + 2}$
+$#(1 + 2)$
+$#(1/2)$
+$#(2*3.5)$
+$#(1/3)$
+$#3.0$
+$#1e10$
+$#0.000001$
+$#calc.pow(2, 3)$
+$#str(12)$
+$#let x = 5; #x$
+$#let xx = $a^2$; xx + xx$
+$#{let y = 3; y}$
+$#for i in range(3) [#i]$
+$#for i in range(3) { $x_#i$ }$
+$#if true [a] else [b]$
+$#if 1 < 2 { $a$ } else { $b$ }$
+$#math.alpha$
+$#sym.alpha$
+$#math.mat((1, 2), (3, 4))$
+$mat(..#((1, 2), (3, 4)))$
+$vec(..#(1, 2).map(str))$
+$#1 + #2$
+$#"a b"$
+$#[a b] c$
+$a #[b c]$
+$#[1.5]$
+$#[a, b]$
+$#[α]$
+$mat(a \ b)$
+$#(1 + 2 * 3)$
+$#(10 - 4 - 3)$
+$#(7 / 2)$
+$#(6 / 3)$
+$#(2 * 0.5)$
+$#(0.1 + 0.2)$
+$#(1.5 * 2)$
+$#(-3)$
+$#(-3.5)$
+$#(- -3)$
+$#(+3)$
+$#(1e3)$
+$#(1e-3)$
+$#(1e21)$
+$#(1e20)$
+$#(123456789012345678)$
+$#(0.1 * 3)$
+$#(100.0)$
+$#(2.50)$
+$#(1 / 0.3)$
+$#(5 - 10)$
+$#(2.0 - 4)$
+$#("a" + "b")$
+$#("ab" * 3)$
+$#(3 * "ab")$
+$#("a" + "b" * 2)$
+$#str(1.5)$
+$#str(-2)$
+$#str(-2.5)$
+$#str("x")$
+$#str(10) x$
+$#int(3.9)$
+$#int(-3.9)$
+$#int("42")$
+$#int(true)$
+$#float(3)$
+$#float("1.5")$
+$#float(50%)$
+$#calc.abs(-3)$
+$#calc.abs(-3.5)$
+$#calc.pow(2, 10)$
+$#calc.pow(2.0, 3)$
+$#calc.pow(2, 0.5)$
+$#calc.pow(4, -1)$
+$#calc.sqrt(16)$
+$#calc.sqrt(2)$
+$#calc.floor(2.7)$
+$#calc.floor(-2.7)$
+$#calc.ceil(2.1)$
+$#calc.ceil(-2.1)$
+$#calc.round(2.5)$
+$#calc.round(-2.5)$
+$#calc.round(3.4)$
+$#calc.trunc(-2.7)$
+$#calc.floor(3)$
+$#calc.min(3, 1, 2)$
+$#calc.max(3, 1, 2)$
+$#calc.min(1.5, 2)$
+$#calc.max(1, 2.5)$
+$#calc.rem(7, 3)$
+$#calc.rem(-7, 3)$
+$#calc.rem(7.5, 2)$
+$#calc.quo(7, 2)$
+$#calc.quo(-7, 2)$
+$#calc.quo(7, -2)$
+$#calc.pi$
+$#calc.e$
+$#calc.tau$
+$#calc.inf$
+$#(-calc.inf)$
+$#calc.pow(2, 3) + #calc.sqrt(9)$
+$x^#calc.pow(2, 2)$
+$#if calc.even(4) [even] else [odd]$
+$#if calc.odd(4) [odd] else [even]$
+$#if 1 == 1.0 [a] else [b]$
+$#if 1 != 2 [a]$
+$#if 1 > 2 [a]$
+$#if "a" < "b" [a] else [b]$
+$#if 1 <= 1 and 2 >= 3 [a] else [b]$
+$#if true or false [a]$
+$#if not true [a] else [b]$
+$#if "b" in "abc" [a] else [b]$
+$#if 2 in (1, 2, 3) [a] else [b]$
+$#if 5 not in (1, 2, 3) [a] else [b]$
+$#if "k" in (k: 1) [a] else [b]$
+$#if (1, 2) == (1, 2) [a] else [b]$
+$#if (a: 1) == (a: 1) [a] else [b]$
+$#if none == none [a] else [b]$
+$#if 1em == 1em [a] else [b]$
+$#if 1em < 2em [a] else [b]$
+$#if 50% > 20% [a] else [b]$
+$#if "a" == "a" { $alpha$ } else { $beta$ }$
+$#if false { $alpha$ } else if true { $beta$ } else { $gamma$ }$
+$#if false { $alpha$ }$
+$a #if true [+] b$
+$#let x = 3; #x + #x$
+$#let x = 3; #(x * 2)$
+$#let x = 3; #let y = x + 1; #y$
+$#let x = $a + b$; #x^2$
+$#let x = $a + b$; (#x)^2$
+$#let foo = $a + b$; foo^2$
+$#let foo = $a + b$; (foo)^2$
+$#let foo = $alpha$; foo + foo_1$
+$#let foo = "text"; foo$
+$#let foo = 5; foo + 1$
+$#let foo = 1.5; foo x$
+$#let foo = sym.alpha; foo$
+$#let foo = math.sin; foo x$
+$#let foo = math.bold; foo(x)$
+$#let foo = math.frac; foo(a, b)$
+$#let pi = 3; pi$
+$#let ab = $x$; ab + a b$
+$#let x = 1; #{x = 2; x}$
+$#let x = 1; #{x += 2; x}$
+$#let x = 10; #{x -= 2; x *= 3; x}$
+$#let x = 8; #{x /= 2; x}$
+$#let x = 1; #{let x = 2; x} #x$
+$#{let a = 1; let b = 2; a + b}$
+$#{"a"; "b"}$
+$#{[a]; [b]}$
+$#{$a$; $b$}$
+$#{"a"; $b$}$
+$#{$a$; "b"}$
+$#{let x = 1}$
+$#{}$
+$#[]$
+$#[ ]$
+$#[a b c]$
+$#[a  b]$
+$#[ a ]$
+$#[a] #[b]$
+$#[a]#[b]$
+$#[a\ b]$
+$#[x #[y] z]$
+$#[one $x^2$ two]$
+$#[#1 + #2]$
+$#[#(1 + 2) apples]$
+$#[a#"b"c]$
+$#[\#]$
+$#[a \$ b]$
+$#[a -- b]$
+$#[a --- b]$
+$#[a ... b]$
+$#[a~b]$
+$#[x-y]$
+$#[3.5 kg]$
+$#[100%]$
+$#for i in range(1, 4) [#i]$
+$#for i in range(0, 10, step: 3) [#i,]$
+$#for i in range(3, 0, step: -1) [#i]$
+$#for i in range(0) [#i]$
+$#for c in "abc" [#c!]$
+$#for (k, v) in (a: 1, b: 2) [#k#v]$
+$#for (i, x) in ("a", "b").enumerate() [#i#x]$
+$#for x in (1, 2, 3) { if x == 2 { continue }; [#x] }$
+$#for x in (1, 2, 3) { if x == 2 { break }; [#x] }$
+$#for x in (1, 2, 3) { str(x) }$
+$#for i in range(3) { $a_#i +$ } dots.c$
+$sum_(#for i in range(3) [#i])$
+$#{let s = 0; for i in range(5) { s += i }; s}$
+$#{let i = 0; while i < 3 { i += 1 }; i}$
+$#{let i = 0; while i < 3 { i += 1; str(i) }}$
+$#{let i = 0; while true { i += 1; if i > 4 { break } }; i}$
+$#let f(x) = x + 1; #f(2)$
+$#let f(x) = $#x^2$; #f($a$) + #f($b$)$
+$#let f(x, y) = $#x / #y$; #f($a$, $b$)$
+$#let sq(x) = $#x^2$; sq(a) + sq(b + c)$
+$#let half(x) = $#x / 2$; half(alpha)$
+$#let f(x, y: 2) = x * y; #f(3) #f(3, y: 4)$
+$#let f = x => x * 2; #f(4)$
+$#let f = (x, y) => x + y; #f(1, 2)$
+$#let f = () => 7; #f()$
+$#let f(n) = if n <= 1 { 1 } else { n * f(n - 1) }; #f(5)$
+$#let fib(n) = if n < 2 { n } else { fib(n - 1) + fib(n - 2) }; #fib(10)$
+$#let f(x) = { return x * 2; 5 }; #f(4)$
+$#let f(x) = { [a]; return; [b] }; #f(1)$
+$#let f(x) = { if x > 0 { return "pos" }; "neg" }; #f(1) #f(-1)$
+$#let a = 2; #let f(x) = x * a; #let a = 3; #f(1)$
+$#let v(x) = $bold(#x)$; v(a) dot v(b)$
+$#let dd(x) = $dif #x$; integral f dd(x)$
+$#(1, 2, 3).len()$
+$#(1, 2, 3).at(0)$
+$#(1, 2, 3).at(-1)$
+$#(1, 2, 3).at(5, default: 0)$
+$#(1, 2, 3).first()$
+$#(1, 2, 3).last()$
+$#(1, 2, 3).sum()$
+$#(1, 2, 3).product()$
+$#().sum(default: 0)$
+$#(1.5, 2).sum()$
+$#("a", "b").join()$
+$#("a", "b", "c").join(", ")$
+$#("a", "b", "c").join(", ", last: " and ")$
+$#(1, 2, 3).map(str).join("+")$
+$#(1, 2, 3).map(x => x * 2).sum()$
+$#(1, 2, 3, 4).filter(x => calc.even(x)).len()$
+$#(1, 2, 3).rev().map(str).join()$
+$#if (1, 2, 3).contains(2) [yes]$
+$#(1, 2, 3).slice(1).map(str).join()$
+$#(1, 2, 3, 4).slice(1, 3).map(str).join()$
+$#(1, 2, 3).fold(0, (a, b) => a + b)$
+$#if (1, 2).any(x => x > 1) [yes]$
+$#if (1, 2).all(x => x > 1) [yes] else [no]$
+$#(1, 2).zip((3, 4)).map(p => p.at(0) * p.at(1)).sum()$
+$#((1, 2), (3, (4, 5))).flatten().len()$
+$#(1, 2, 3).map(x => $#x^2$).join($+$)$
+$#range(4).map(i => $x_#i$).join($,$)$
+$#range(1, 4).map(str).join()$
+$#(a: 1, b: 2).len()$
+$#(a: 1, b: 2).at("b")$
+$#(a: 1, b: 2).a$
+$#(a: 1, b: 2).keys().join()$
+$#(a: 1, b: 2).values().sum()$
+$#(a: 1, b: 2).pairs().len()$
+$#(a: 1, b: 2).at("c", default: 9)$
+$#"hello".len()$
+$#"héllo".len()$
+$#"hello".rev()$
+$#"hello".first()$
+$#"hello".last()$
+$#"a b c".split(" ").len()$
+$#"a,b".split(",").join("+")$
+$#"  x  ".trim()$
+$#"hello".replace("l", "L")$
+$#if "hello".contains("ell") [yes]$
+$#if "hello".starts-with("he") [yes]$
+$#if "hello".ends-with("lo") [yes]$
+$#"abc".clusters().join("-")$
+$#h(1em)$
+$a #h(2em) b #h(3pt) c$
+$a #h(0pt) b$
+$a #h(-1em) b$
+$a #h(1em) #h(2em) b$
+$a #h(1em, weak: true) #h(2em, weak: true) b$
+$#h(1em, weak: true) a$
+$a #h(1em, weak: true)$
+$(#h(1em, weak: true) a)$
+$a #h(1cm) b$
+$a #h(1in) b$
+$a #h(1mm) b$
+$a #h(0.5em + 1pt) b$
+$a #h(1.23456em) b$
+$a + #h(1em) b$
+$text("a b")$
+$text(alpha)$
+$text(fill: #blue, x) + y$
+$text(fill: #rgb("#ff0000"), "x")$
+$text(fill: #rgb(255, 0, 0), "x")$
+$text(fill: #luma(50), "x")$
+$#text(fill: red)[abc]$
+$#text(fill: red, $x^2$)$
+$#text("plain")$
+$primes(#1)$
+$primes(#4)$
+$primes(#0)$
+$f^primes(#2)(x)$
+$mat(..#range(3).map(i => (i, i * i)))$
+$mat(delim: "[", ..#((1,), (2,)))$
+$vec(..#("a", "b"))$
+$vec(..#range(3).map(str))$
+$vec(..#range(3).map(i => $x_#i$))$
+$cases(..#("a", "b"))$
+$binom(..#("n", "k"))$
+$frac(..#("a", "b"))$
+$mat(..#(delim: "["), 1, 2)$
+$mat(#none, 1)$
+$#math.vec("a", "b")$
+$#math.sqrt($x$)$
+$#math.frac($a$, $b$)$
+$#math.bb("R")$
+$#math.bold($x$)$
+$#math.hat($x$)$
+$#math.abs($x$)$
+$#math.attach($a$, t: $b$)$
+$#math.cases($a$, $b$)$
+$#math.binom("n", "k")$
+$#math.op("lim")$
+$#math.sin$
+$#math.thin$
+$#math.dif x$
+$#math.RR$
+$#math.plus.minus$
+$#sym.arrow.r$
+$#sym.plus.minus$
+$#sym.RR$
+$#math.mat((1, 2), (3, 4), delim: "[")$
+$#math.lr($(a/b)$)$
+$#math.underbrace($a$, $b$)$
+$#math.root("3", $x$)$
+$#math.primes(3)$
+$#math.class("relation", $x$)$
+$#math.accent($a$, "~")$
+$#math.stretch($->$, size: 200%)$
+$#math.limits($a$)_b$
+$#math.display($sum_i$)$
+$#std.str(5)$
+$#std.math.alpha$
+$std.str(#5)$
+$#"quote\"d"$
+$#"\u{03b1}"$
+$#(1,).len()$
+$#().len()$
+$#(:).len()$
+$#("a": 1).a$
+$#(a: (b: 2)).a.b$
+$#((1, 2),).at(0).at(1)$
+$#none x$
+$x #none y$
+$#(none)$
+$#{none}$
+$#[#none]$
+$#let _ = 5; x$
+$#let (a, b) = (1, 2); #a #b$
+$#let (a, (b, c)) = (1, (2, 3)); #c$
+$#let x; #x$
+$#calc.pow(0, -1)$
+$#context 1$
+$#[<label>]$
+$#[a /* comment */ b]$
+$#[#let q = 2; #q]$
+$#[#if true [yes]]$
+$#[#for i in (1, 2) [#i]]$
+$#{[a] + [b]}$
+$#([a] + "b")$
+$#("a" + [b])$
+$#([a] * 3)$
+$#($a$ + $b$)$
+$#($a$ * 2)$
+$#(sym.alpha + sym.beta)$
+$#(sym.alpha + "x")$
+$#("x" + sym.alpha)$
+$#($x$ + sym.alpha)$
+$#(sym.alpha + $x$)$
+$#{sym.alpha; sym.beta}$
+$#{"a"; sym.alpha}$
+$#{$a$; sym.alpha}$
+$#{sym.alpha; $a$}$
+$#{(1,); (2,)}.len()$
+$#((1,) + (2,)).len()$
+$#((a: 1) + (b: 2)).len()$
+$#((a: 1) + (a: 2)).a$
+$#(none + 1)$
+$#(1 + none)$
+$#{none; 1}$
+$#{1; none}$
+$#h(1em + 1em)$
+$a #h(2 * 1em) b$
+$a #h(1em * 2) b$
+$a #h(1em / 2) b$
+$a #h(1em - 0.5em) b$
+$a #h(-1 * 1em) b$
+$a #h(2pt * 3.5) b$
+$a #h(10pt + 1em * 2) b$
+$lr((a), size: #(2 * 100%))$
+$lr((a), size: #(100% / 2))$
+$lr((a), size: #(1em * 3))$
+$#let s = 150%; lr((a), size: #s)$
+$#let d = "["; mat(delim: #d, 1, 2)$
+$#let n = 3; mat(..#range(n).map(i => range(n).map(j => if i == j { 1 } else { 0 })))$
+$#let n = 2; vec(..#range(n).map(i => $x_#(i + 1)$))$
+$#let xs = ("a", "b", "c"); #xs.join(", ")$
+$#let xs = ($a$, $b$, $c$); #xs.join($+$)$
+$#let xs = ($a$, $b$, $c$); #xs.at(1)$
+$#let d = (x: $alpha$, y: $beta$); #d.x + #d.y$
+$#let f = math.sqrt; #f($x$)$
+$#let f = calc.pow; #f(2, 5)$
+$#let apply(f, x) = f(x); #apply(math.bold, $v$)$
+$#let twice(f) = x => f(f(x)); #twice(x => x * 3)(2)$
+$#let add(x) = y => x + y; #add(1)(2)$
+$#let compose(f, g) = x => f(g(x)); #compose(str, calc.abs)(-5)$
+$#let x = 1; #let f() = x; #{x = 2; f()}$
+$#let f() = { let y = 1; y + 1 }; #f()$
+$#let f(x) = { x = x + 1; x }; #f(1)$
+$#{let a = 1; { let a = 2 }; a}$
+$#{let a = 1; { a = 2 }; a}$
+$#{let a = 1; if true { a = 5 }; a}$
+$#{let a = 0; for i in range(3) { a += i }; a}$
+$#{let f(x) = x * 2; f(f(2))}$
+$#{let (a, b) = (1, 2); a + b}$
+$#{let (a, _) = (1, 2); a}$
+$#{let x = (1, 2); let (a, b) = x; b}$
+$#for (a, b) in ((1, 2), (3, 4)) [#(a + b)]$
+$#for _ in range(3) [x]$
+$#(x => x + 1)(2)$
+$#((x) => x + 1)(2)$
+$#((x, y: 10) => x + y)(1)$
+$#((x, y: 10) => x + y)(1, y: 2)$
+$#(() => "k")()$
+$#repr(1)$
+$#assert(true)$
+$#upper("a")$
+$#lower("A")$
+$#rect()$
+$#v(1em)$
+$#linebreak()$
+$#pagebreak()$
+$#math.pi$
+$#math.equation($x$)$
+$#math.text("x")$
+$#math.primes(2)$
+$#calc.sin(0)$
+$#calc.cos(0)$
+$#calc.exp(0)$
+$#calc.ln(1)$
+$#calc.log(100)$
+$#calc.fact(5)$
+$#calc.binom(5, 2)$
+$#calc.gcd(12, 18)$
+$#calc.lcm(4, 6)$
+$#calc.clamp(5, 0, 3)$
+$#calc.norm(3, 4)$
+$#float.inf$
+$#float.nan$
+$a #v(1em) b$
+$a #pagebreak() b$
+$a #rect() b$
+$a #rect[x] b$
+$a #square() b$
+$a #circle() b$
+$a #ellipse() b$
+$a #line() b$
+$a #pad[x] b$
+$a #align(center)[x] b$
+$a #move[x] b$
+$a #scale[x] b$
+$a #rotate[x] b$
+$a #hide[x] b$
+$a #place[x] b$
+$a #stack[x] b$
+$a #grid[x] b$
+$a #parbreak() b$
+$a #colbreak() b$
+$a #linebreak() b$
+$a #metadata(1) b$
+$a #sym.space b$
+$a #sym.space.nobreak b$
+$a #" " b$
+$a #calc.sin(90deg) b$
+$a #calc.sin(calc.pi) b$
+$#calc.log(8, base: 2)$
+$#calc.fact(20)$
+$#repr("a")$
+$#repr(1.5)$
+$#repr((1, 2))$
+$#upper("straße")$
+$#(-float.inf)$
+$#math.equation(block: true, $sum_i$)$
+$#math.equation($sum_i$)$
+$x^#[$ sum_i $]$
+$#[$ sum_i $]$
+$ #[$sum_i$] $
+$#[a] _1$
+$#[a]_1$
+$#"a"_1$
+$#let x = "a"; #x _1$
+$#let f(x) = x; #f[1]$
+$#let f(x, y) = x + y; #f[a][b]$
+$#let f(x, y) = x + y; #f($a$)[b]$
+$#math.sin (x)$
+$#repr(-1)$
+$#repr(1.0)$
+$#repr("a\"b")$
+$#repr(none)$
+$#repr(true)$
+$#repr((1,))$
+$#repr(())$
+$#repr((a: 1))$
+$#repr((:))$
+$#repr(-1.5)$
+$#calc.tan(45deg)$
+$#calc.cos(calc.pi)$
+$#calc.sin(1)$
+$#calc.exp(1)$
+$#calc.ln(calc.e)$
+$#calc.log(1000)$
+$#calc.log(9, base: 3)$
+$#calc.fact(0)$
+$#calc.binom(10, 3)$
+$#calc.binom(3, 5)$
+$#calc.gcd(-12, 18)$
+$#calc.clamp(-1, 0, 3)$
+$#calc.clamp(1.5, 0, 3)$
+$#calc.sin(30deg)$
+$#calc.cos(60deg)$
+$#calc.sin(1rad)$
+$#if 90deg / 2 == 45deg [yes]$
+$#lower("ABC") + #upper("def")$
+$#assert(1 == 1) x$
+$#assert(1 == 1, message: "m") x$
+$a #context [b] c$
+$#context { 1 + 2 }$
+$a #[b <lab>] c$
+$a #linebreak() b #linebreak() c$
+$ a #v(1em) b $
+$a#rect()b$
+$#calc.norm(1, 2, 2)$
+$#calc.norm(p: 3, 1, 2)$
+$#calc.pow(2.5, 2)$
+$#calc.pow(calc.e, 2)$
+$#calc.pow(2.0, 0.5)$
+$#calc.pow(10, -2)$
+$#calc.pow(1.1, 10)$
+$#calc.sin(0.5)$
+$#calc.cos(0.5)$
+$#calc.tan(0.5)$
+$#calc.sin(45deg)$
+$#calc.cos(45deg)$
+$#calc.tan(30deg)$
+$#calc.ln(10)$
+$#calc.log(7)$
+$#calc.log(7, base: 2)$
+$#calc.log(7, base: 5)$
+$#calc.exp(2.5)$
+$#calc.sqrt(10)$
+$#(0.1 + 0.2 + 0.3)$
+$#(1 / 7)$
+$#(2 / 3 * 3)$
+$#calc.sin(calc.asin(0.5))$
+$#calc.cos(calc.acos(0.5))$
+$#calc.tan(calc.atan(2))$
+$#array.range(3).len()$
+$#str.len("abc")$
+$#int.max$
+$#int.min$
+$#array.len((1, 2))$
+$#array.map((1, 2), str).join()$
+$#str.rev("abc")$
+$#dictionary.len((a: 1))$
+$#array.at((1, 2), 0)$
+$#array.range(1, 4).sum()$
+$#str.split("a b").len()$
+$#if float.inf == calc.inf [same]$

@@ -145,6 +145,20 @@ impl Rel {
         pt: 0.0,
     };
 
+    pub fn em(em: f64) -> Self {
+        Self {
+            ratio: 0.0,
+            em,
+            pt: 0.0,
+        }
+    }
+
+    /// The length in points at the default font size, for comparisons.
+    pub fn absolute(self) -> f64 {
+        const FONT_SIZE: f64 = 11.0;
+        self.em * FONT_SIZE + self.pt
+    }
+
     pub fn is_one(self) -> bool {
         self == Self::ONE
     }
@@ -351,8 +365,10 @@ pub enum Kind {
         align: Align,
         alternating: bool,
     },
+    /// An element that is not written at all.
+    Absent(&'static str),
     /// A decoration MathML Core cannot express, written as its base alone.
-    Ignored(Box<Item>),
+    Ignored(Box<Item>, &'static str),
     Primes(usize),
     Text(String),
     Number(String),
@@ -369,7 +385,7 @@ pub struct Component {
 pub enum Item {
     Component(Component),
     /// Explicit spacing in em and whether it is weak.
-    Spacing(f64, bool),
+    Spacing(Rel, bool),
     Space,
 }
 

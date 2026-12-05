@@ -8,6 +8,7 @@ use typst_assets::mathml::{
 };
 use unicode_math_class::MathClass;
 
+use crate::Error;
 use crate::ir::{
     Accent, Align, Component, Glyph, Item, Kind, MathSize, Props, Rel, Scripts, Stretch,
 };
@@ -16,11 +17,12 @@ const SPACE_WIDTH: f64 = 4.0 / 18.0;
 const PRIME_CHAR: char = '′';
 
 /// Writes the `<math>` element for a resolved equation.
-pub fn write_equation(item: &Item, block: bool) -> String {
+pub fn write_equation(item: &Item, block: bool) -> Result<(String, Vec<String>), Error> {
     let mut ctx = Context {
         nodes: Vec::new(),
         embellishment: None,
         css: CssContext::new(block),
+        warnings: Vec::new(),
     };
     let mut math = Element::new("math");
     if block {
@@ -28,9 +30,28 @@ pub fn write_equation(item: &Item, block: bool) -> String {
     }
     math.children = ctx.handle_into_nodes(item);
 
+    let math = math.pack();
+    check_whitespace(&math)?;
     let mut out = String::new();
     math.write(&mut out);
-    out
+    Ok((out, ctx.warnings))
+}
+
+/// Rejects text with whitespace that HTML would collapse. Typst protects it
+/// with a `span`, which is HTML and not MathML.
+fn check_whitespace(node: &Node) -> Result<(), Error> {
+    match node {
+        Node::Text(text) => {
+            let trailing = text.len() > 1 && text.ends_with(' ');
+            if text.contains('\t') || text.contains("  ") || trailing {
+                return Err(Error::unsupported(
+                    "text with a tab, two spaces in a row or a space at its end",
+                ));
+            }
+            Ok(())
+        }
+        Node::Element(element) => element.children.iter().try_for_each(check_whitespace),
+    }
 }
 
 /// A MathML element or a run of text.
@@ -309,6 +330,7 @@ struct Context {
     nodes: Vec<Node>,
     embellishment: Option<Embellishment>,
     css: CssContext,
+    warnings: Vec<String>,
 }
 
 impl Context {
@@ -375,7 +397,7 @@ fn handle_item(item: &Item, ctx: &mut Context, position: NodePosition) {
     let comp = match item {
         Item::Component(comp) => comp,
         Item::Spacing(amount, _) => {
-            ctx.push(mspace(css_em(*amount)).pack());
+            ctx.push(mspace(css_rel(*amount)).pack());
             return;
         }
         Item::Space => {
@@ -383,6 +405,12 @@ fn handle_item(item: &Item, ctx: &mut Context, position: NodePosition) {
             return;
         }
     };
+
+    if let Kind::Absent(name) = comp.kind {
+        ctx.warnings
+            .push(format!("{name} was ignored during HTML export"));
+        return;
+    }
 
     let props = &comp.props;
     let embellished = is_embellished_operator(item);
@@ -441,7 +469,11 @@ fn handle_item(item: &Item, ctx: &mut Context, position: NodePosition) {
             align,
             alternating,
         } => handle_table(cells, *align, *alternating, ctx),
-        Kind::Ignored(base) => ctx.handle_into_node(base),
+        Kind::Ignored(base, name) => {
+            ctx.warnings
+                .push(format!("{name} was ignored during MathML export"));
+            ctx.handle_into_node(base)
+        }
         Kind::Primes(count) => {
             let text: String = std::iter::repeat_n(PRIME_CHAR, *count).collect();
             make_mo(
@@ -474,6 +506,7 @@ fn handle_item(item: &Item, ctx: &mut Context, position: NodePosition) {
             handle_fenced(open.as_deref(), close.as_deref(), body, ctx)
         }
         Kind::Group(_) => ctx.handle_into_node(item),
+        Kind::Absent(_) => unreachable!("returned above"),
     });
 
     // The node can be the element of an inner item, when this item has no

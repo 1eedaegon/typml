@@ -348,6 +348,7 @@ name = "typml"
 version = "0.0.0"
 dependencies = [
  "codex",
+ "libm",
  "typst-assets",
  "typst-syntax",
  "typst-utils",

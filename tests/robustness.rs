@@ -117,3 +117,68 @@ fn a_long_flat_equation_is_converted() {
     let mathml = typml::to_mathml(&long, true).unwrap();
     assert_eq!(mathml.matches("<mo>+</mo>").count(), 20_000);
 }
+
+/// Code can loop and recurse, so it runs within limits on time, memory and
+/// nesting. Beyond them the result is an error.
+#[test]
+fn runaway_code_is_an_error() {
+    let cases = [
+        ("#while true {}", "too long"),
+        ("#let f(n) = f(n + 1); #f(0)", "call depth"),
+        (
+            "#let x = $a$; #for i in range(100) { x = x + x }; #x",
+            "too large",
+        ),
+        (
+            "#let x = $a$; #for i in range(100) { x = $(#x #x)$ }; #x",
+            "too large",
+        ),
+        (
+            "#let x = $a$; #for i in range(5000) { x = $sqrt(#x)$ }; #x",
+            "nested",
+        ),
+        (
+            "#let x = (); #for i in range(5000) { x = (x,) }; #x.len()",
+            "nested",
+        ),
+        ("#(\"ab\" * 100000000)", "too large"),
+        ("#((1, 2) * 100000000).len()", "too large"),
+        ("#range(100000000).len()", "too large"),
+        ("#range(100000).map(i => range(100000)).len()", ""),
+    ];
+    for (source, expected) in cases {
+        let error = typml::to_mathml(source, false).unwrap_err().to_string();
+        assert!(error.contains(expected), "{source}: {error}");
+    }
+}
+
+#[test]
+fn warnings_name_what_was_left_out() {
+    let warnings = |source| typml::convert(source, false).unwrap().warnings;
+    assert_eq!(warnings("x + y"), Vec::<String>::new());
+    assert_eq!(
+        warnings("overline(x)"),
+        ["overline was ignored during MathML export"]
+    );
+    assert_eq!(
+        warnings("underline(x)"),
+        ["underline was ignored during MathML export"]
+    );
+    assert_eq!(
+        warnings("cancel(x)"),
+        ["cancel was ignored during MathML export"]
+    );
+    assert_eq!(
+        warnings("frac(a, b, style: \"skewed\")"),
+        ["skewed fraction was ignored during MathML export"]
+    );
+    assert_eq!(warnings("mat(a \\ b)"), ["linebreaks are ignored in cells"]);
+    assert_eq!(
+        warnings("vec(a \\ b)"),
+        ["linebreaks are ignored in elements"]
+    );
+    assert_eq!(
+        warnings("cases(a \\ b)"),
+        ["linebreaks are ignored in branches"]
+    );
+}

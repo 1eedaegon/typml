@@ -150,7 +150,7 @@ fn preprocess(
                         continue;
                     };
                     if let Raw::Item(Item::Spacing(previous_width, true)) = previous {
-                        if *previous_width < width {
+                        if previous_width.absolute() < width.absolute() {
                             *previous_width = width;
                         }
                         continue;
