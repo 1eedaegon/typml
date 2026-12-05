@@ -1,6 +1,6 @@
 # typml
 
-[![crates.io](https://img.shields.io/crates/v/typml.svg)](https://crates.io/crates/typml)
+[![crates.io](https://img.shields.io/crates/v/typml)](https://crates.io/crates/typml)
 [![docs.rs](https://docs.rs/typml/badge.svg)](https://docs.rs/typml)
 [![CI](https://github.com/1eedaegon/typml/actions/workflows/ci.yml/badge.svg)](https://github.com/1eedaegon/typml/actions/workflows/ci.yml)
 
