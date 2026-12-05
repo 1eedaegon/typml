@@ -118,3 +118,1540 @@
 <math><mo>−</mo><mrow><mo>(</mo><mrow><mi>𝑎</mi><mo>+</mo><mi>𝑏</mi></mrow><mo>)</mo></mrow></math>
 <math><msup><mi>𝑥</mi><mrow><mo>−</mo><mn>1</mn></mrow></msup></math>
 <math><mfrac><mrow><mi>𝑛</mi><mo>!</mo></mrow><mrow><mi>𝑘</mi><mo form="postfix">!</mo><mrow><mo>(</mo><mrow><mi>𝑛</mi><mo lspace="0em" rspace="0em">−</mo><mi>𝑘</mi></mrow><mo>)</mo></mrow><mo>!</mo></mrow></mfrac></math>
+<math display="block"><mtable class="multiline-equation aligned"><mtr><mtd><mi>𝑎</mi></mtd><mtd><mo form="infix">=</mo><mi>𝑏</mi></mtd></mtr><mtr><mtd><mi>𝑐</mi></mtd><mtd><mo form="infix">=</mo><mi>𝑑</mi></mtd></mtr></mtable></math>
+<math display="block"><mtable class="multiline-equation"><mtr><mtd><mi>𝑎</mi><mo>=</mo><mi>𝑏</mi></mtd></mtr><mtr><mtd><mi>𝑐</mi><mo>=</mo><mi>𝑑</mi></mtd></mtr></mtable></math>
+<math display="block"><mtable class="multiline-equation aligned"><mtr><mtd><mi>𝑥</mi></mtd><mtd><mo form="infix">=</mo><mn>1</mn><mo>+</mo><mn>2</mn></mtd></mtr><mtr><mtd></mtd><mtd><mo form="infix">=</mo><mn>3</mn></mtd></mtr></mtable></math>
+<math display="block"><mtable class="multiline-equation aligned"><mtr><mtd><mi>𝑎</mi></mtd><mtd><mo form="infix">=</mo><mi>𝑏</mi></mtd><mtd><mi>𝑐</mi></mtd><mtd><mo form="infix">=</mo><mi>𝑑</mi></mtd></mtr><mtr><mtd><mi>𝑒</mi></mtd><mtd><mo form="infix">=</mo><mi>𝑓</mi></mtd><mtd><mi>𝑔</mi></mtd><mtd><mo form="infix">=</mo><mi>ℎ</mi></mtd></mtr></mtable></math>
+<math display="block"><mtable class="multiline-equation aligned"><mtr><mtd><mi>𝑎</mi><mo>+</mo><mi>𝑏</mi></mtd><mtd><mo form="infix">=</mo><mi>𝑐</mi></mtd></mtr><mtr><mtd><mi>𝑑</mi></mtd><mtd><mo form="infix">=</mo><mi>𝑒</mi><mo>+</mo><mi>𝑓</mi></mtd></mtr></mtable></math>
+<math><mtable class="multiline-equation"><mtr><mtd><mi>𝑎</mi></mtd></mtr><mtr><mtd><mi>𝑏</mi></mtd></mtr></mtable></math>
+<math display="block"><mtable class="multiline-equation aligned"><mtr><mtd><mi>𝑓</mi><mrow><mo>(</mo><mi>𝑥</mi><mo>)</mo></mrow></mtd><mtd><mo form="infix">=</mo><msup><mrow><mo>(</mo><mrow><mi>𝑥</mi><mo>+</mo><mn>1</mn></mrow><mo>)</mo></mrow><mn>2</mn></msup></mtd></mtr><mtr><mtd></mtd><mtd><mo form="infix">=</mo><msup><mi>𝑥</mi><mn>2</mn></msup><mo>+</mo><mn>2</mn><mi>𝑥</mi><mo>+</mo><mn>1</mn></mtd></mtr></mtable></math>
+<math display="block"><mtable class="multiline-equation aligned"><mtr><mtd><mi>𝑎</mi></mtd><mtd><mi>𝑏</mi></mtd><mtd><mi>𝑐</mi></mtd></mtr><mtr><mtd><mi>𝑑</mi></mtd><mtd><mi>𝑒</mi></mtd><mtd><mi>𝑓</mi></mtd></mtr></mtable></math>
+<math display="block"><mtable class="multiline-equation aligned"><mtr><mtd><mi>𝑥</mi></mtd><mtd><mo form="infix">=</mo><mi>𝑦</mi></mtd></mtr><mtr><mtd><mi>𝑧</mi></mtd><mtd></mtd></mtr></mtable></math>
+<math display="block"><mtable class="multiline-equation"><mtr><mtd><mrow><mo>(</mo><mi>𝑎</mi></mrow></mtd></mtr><mtr><mtd><mrow><mi>𝑏</mi><mo>)</mo></mrow></mtd></mtr></mtable></math>
+<math display="block"><mtable class="multiline-equation aligned"><mtr><mtd><mrow><mo>(</mo><mi>𝑎</mi></mrow></mtd><mtd><mrow><mrow><mo form="infix">=</mo><mi>𝑏</mi></mrow></mrow></mtd></mtr><mtr><mtd><mrow><mi>𝑐</mi></mrow></mtd><mtd><mrow><mrow><mo form="infix">=</mo><mi>𝑑</mi></mrow><mo>)</mo></mrow></mtd></mtr></mtable></math>
+<math display="block"><mi>𝑎</mi><mo>=</mo><mi>𝑏</mi></math>
+<math display="block"><mtable class="multiline-equation aligned"><mtr><mtd><munder><mo lspace="0em">∑</mo><mi>𝑖</mi></munder><msub><mi>𝑥</mi><mi>𝑖</mi></msub></mtd><mtd><mo form="infix">=</mo><mn>1</mn></mtd></mtr><mtr><mtd><munder><mo lspace="0em">∏</mo><mi>𝑖</mi></munder><msub><mi>𝑦</mi><mi>𝑖</mi></msub></mtd><mtd><mo form="infix">=</mo><mn>2</mn></mtd></mtr></mtable></math>
+<math display="block"><mtable class="multiline-equation"><mtr><mtd><mi>𝑎</mi></mtd></mtr><mtr><mtd><mi>𝑏</mi></mtd></mtr><mtr><mtd><mi>𝑐</mi></mtd></mtr></mtable></math>
+<math display="block"><mtable class="multiline-equation"><mtr><mtd><mi>𝑎</mi><mo form="infix" rspace="0em">+</mo></mtd></mtr><mtr><mtd><mi>𝑏</mi></mtd></mtr></mtable></math>
+<math display="block"><mtable class="multiline-equation aligned"><mtr><mtd><mi>𝑎</mi></mtd><mtd><mo form="infix">+</mo><mi>𝑏</mi></mtd></mtr><mtr><mtd><mi>𝑐</mi></mtd><mtd><mo form="infix">−</mo><mi>𝑑</mi></mtd></mtr></mtable></math>
+<math display="block"><mtable class="multiline-equation aligned"><mtr><mtd><mi>𝑎</mi></mtd><mtd><mo form="infix">&lt;</mo><mi>𝑏</mi></mtd></mtr><mtr><mtd></mtd><mtd><mo form="infix">≤</mo><mi>𝑐</mi></mtd></mtr></mtable></math>
+<math display="block"><mi>𝑥</mi></math>
+<math display="block"><mtable class="multiline-equation"><mtr><mtd><mrow><mo>[</mo><mi>𝑎</mi></mrow></mtd></mtr><mtr><mtd><mrow><mi>𝑏</mi><mo>]</mo></mrow><mo>+</mo><mi>𝑐</mi></mtd></mtr></mtable></math>
+<math><mrow><mo>(</mo><mtable><mtr><mtd><mn>1</mn></mtd><mtd><mn>2</mn></mtd></mtr><mtr><mtd><mn>3</mn></mtd><mtd><mn>4</mn></mtd></mtr></mtable><mo>)</mo></mrow></math>
+<math display="block"><mrow><mo>(</mo><mtable><mtr><mtd><mn>1</mn></mtd><mtd><mn>2</mn></mtd></mtr><mtr><mtd><mn>3</mn></mtd><mtd><mn>4</mn></mtd></mtr></mtable><mo>)</mo></mrow></math>
+<math display="block"><mrow><mo>(</mo><mtable><mtr><mtd><mi>𝑎</mi></mtd><mtd><mi>𝑏</mi></mtd><mtd><mi>𝑐</mi></mtd></mtr></mtable><mo>)</mo></mrow></math>
+<math display="block"><mrow><mo>(</mo><mtable><mtr><mtd><mn>1</mn></mtd></mtr><mtr><mtd><mn>2</mn></mtd></mtr><mtr><mtd><mn>3</mn></mtd></mtr></mtable><mo>)</mo></mrow></math>
+<math display="block"><mrow><mo>[</mo><mtable><mtr><mtd><mn>1</mn></mtd><mtd><mn>2</mn></mtd></mtr><mtr><mtd><mn>3</mn></mtd><mtd><mn>4</mn></mtd></mtr></mtable><mo>]</mo></mrow></math>
+<math display="block"><mrow><mo>|</mo><mtable><mtr><mtd><mi>𝑎</mi></mtd><mtd><mi>𝑏</mi></mtd></mtr><mtr><mtd><mi>𝑐</mi></mtd><mtd><mi>𝑑</mi></mtd></mtr></mtable><mo>|</mo></mrow></math>
+<math display="block"><mrow><mtable><mtr><mtd><mn>1</mn></mtd><mtd><mn>2</mn></mtd></mtr><mtr><mtd><mn>3</mn></mtd><mtd><mn>4</mn></mtd></mtr></mtable></mrow></math>
+<math display="block"><mrow><mo>{</mo><mtable><mtr><mtd><mn>1</mn></mtd></mtr><mtr><mtd><mn>2</mn></mtd></mtr></mtable><mo>}</mo></mrow></math>
+<math display="block"><mrow><mo>‖</mo><mtable><mtr><mtd><mn>1</mn></mtd><mtd><mn>2</mn></mtd></mtr><mtr><mtd><mn>3</mn></mtd><mtd><mn>4</mn></mtd></mtr></mtable><mo>‖</mo></mrow></math>
+<math display="block"><mrow><mo>[</mo><mtable><mtr><mtd><mn>1</mn></mtd></mtr><mtr><mtd><mn>2</mn></mtd></mtr></mtable><mo>|</mo></mrow></math>
+<math display="block"><mrow><mtable><mtr><mtd><mn>1</mn></mtd></mtr><mtr><mtd><mn>2</mn></mtd></mtr></mtable><mo>]</mo></mrow></math>
+<math display="block"><mrow><mo>(</mo><mtable><mtr><mtd><mn>1</mn></mtd><mtd><mn>2</mn></mtd></mtr><mtr><mtd><mn>3</mn></mtd><mtd></mtd></mtr></mtable><mo>)</mo></mrow></math>
+<math display="block"><mrow><mo>(</mo><mtable><mtr><mtd><mn>1</mn></mtd><mtd><mn>2</mn></mtd><mtd><mn>3</mn></mtd></mtr><mtr><mtd><mn>4</mn></mtd><mtd><mn>5</mn></mtd><mtd><mn>6</mn></mtd></mtr><mtr><mtd><mn>7</mn></mtd><mtd><mn>8</mn></mtd><mtd><mn>9</mn></mtd></mtr></mtable><mo>)</mo></mrow></math>
+<math display="block"><mrow><mo>(</mo><mtable class="left-align"><mtr><mtd><mn>1</mn></mtd><mtd><mn>22</mn></mtd></mtr><mtr><mtd><mn>333</mn></mtd><mtd><mn>4</mn></mtd></mtr></mtable><mo>)</mo></mrow></math>
+<math display="block"><mrow><mo>(</mo><mtable class="right-align"><mtr><mtd><mn>1</mn></mtd><mtd><mn>22</mn></mtd></mtr><mtr><mtd><mn>333</mn></mtd><mtd><mn>4</mn></mtd></mtr></mtable><mo>)</mo></mrow></math>
+<math display="block"><mrow><mo>(</mo><mtable><mtr><mtd class="right-align right-flush"><mi>𝑎</mi></mtd><mtd class="left-align left-flush"><mo form="infix">=</mo><mi>𝑏</mi></mtd><mtd class="right-align right-flush"><mi>𝑐</mi></mtd><mtd class="left-align left-flush"></mtd></mtr><mtr><mtd class="right-align right-flush"><mi>𝑑</mi></mtd><mtd class="left-align left-flush"></mtd><mtd class="right-align right-flush"><mi>𝑒</mi></mtd><mtd class="left-align left-flush"><mo form="infix">=</mo><mi>𝑓</mi></mtd></mtr></mtable><mo>)</mo></mrow></math>
+<math display="block"><mrow><mo>(</mo><mtable><mtr><mtd><mn>1</mn></mtd><mtd><mn>2</mn></mtd></mtr><mtr><mtd><mn>3</mn></mtd><mtd><mn>4</mn></mtd></mtr></mtable><mo>)</mo></mrow></math>
+<math display="block"><mrow><mo>(</mo><mtable><mtr><mtd><mn>1</mn></mtd><mtd><mn>2</mn></mtd></mtr><mtr><mtd><mn>3</mn></mtd><mtd><mn>4</mn></mtd></mtr></mtable><mo>)</mo></mrow></math>
+<math display="block"><mrow><mo>(</mo><mtable><mtr><mtd><mn>1</mn></mtd><mtd><mn>2</mn></mtd></mtr><mtr><mtd><mn>3</mn></mtd><mtd><mn>4</mn></mtd></mtr></mtable><mo>)</mo></mrow></math>
+<math display="block"><mrow><mo>(</mo><mtable><mtr><mtd><msup><mi>𝑥</mi><mn>2</mn></msup></mtd><mtd><mfrac><mn>1</mn><mn>2</mn></mfrac></mtd></mtr><mtr><mtd><msqrt><mi>𝑦</mi></msqrt></mtd><mtd><mi>𝛼</mi></mtd></mtr></mtable><mo>)</mo></mrow></math>
+<math display="block"><msup><mrow><mo>(</mo><mtable><mtr><mtd><mn>1</mn></mtd><mtd><mn>2</mn></mtd></mtr><mtr><mtd><mn>3</mn></mtd><mtd><mn>4</mn></mtd></mtr></mtable><mo>)</mo></mrow><mi>𝑇</mi></msup></math>
+<math display="block"><mrow><mo>(</mo><mtable><mtr><mtd><mn>1</mn></mtd><mtd></mtd><mtd><mn>3</mn></mtd></mtr><mtr><mtd></mtd><mtd><mn>5</mn></mtd><mtd></mtd></mtr></mtable><mo>)</mo></mrow></math>
+<math display="block"><mrow><mo>(</mo><mtable><mtr><mtd><mn>1</mn></mtd><mtd><mn>2</mn><mn>3</mn></mtd><mtd><mn>4</mn></mtd></mtr></mtable><mo>)</mo></mrow></math>
+<math display="block"><mrow><mo>(</mo><mtable><mtr><mtd><mi>𝑎</mi><mo>+</mo><mi>𝑏</mi></mtd><mtd><mi>𝑐</mi><mo>−</mo><mi>𝑑</mi></mtd></mtr><mtr><mtd><mo>−</mo><mi>𝑒</mi></mtd><mtd><mi>𝑓</mi></mtd></mtr></mtable><mo>)</mo></mrow></math>
+<math display="block"><mrow><mo>(</mo><mtable><mtr><mtd><mn>1</mn></mtd></mtr><mtr><mtd><mn>2</mn></mtd></mtr><mtr><mtd><mn>3</mn></mtd></mtr></mtable><mo>)</mo></mrow></math>
+<math><mrow><mo>(</mo><mtable><mtr><mtd><mi>𝑎</mi></mtd></mtr><mtr><mtd><mi>𝑏</mi></mtd></mtr></mtable><mo>)</mo></mrow></math>
+<math display="block"><mrow><mo>[</mo><mtable><mtr><mtd><mi>𝑥</mi></mtd></mtr><mtr><mtd><mi>𝑦</mi></mtd></mtr></mtable><mo>]</mo></mrow></math>
+<math display="block"><mrow><mo>(</mo><mtable class="left-align"><mtr><mtd><mn>1</mn></mtd></mtr><mtr><mtd><mn>22</mn></mtd></mtr></mtable><mo>)</mo></mrow></math>
+<math display="block"><mrow><mo>(</mo><mtable class="aligned"><mtr><mtd><mi>𝑎</mi></mtd><mtd><mo form="infix">=</mo><mi>𝑏</mi></mtd></mtr><mtr><mtd><mi>𝑐</mi></mtd><mtd><mo form="infix">=</mo><mi>𝑑</mi></mtd></mtr></mtable><mo>)</mo></mrow></math>
+<math display="block"><mrow><mo>(</mo><mtable><mtr><mtd><mn>1</mn></mtd></mtr><mtr><mtd><mn>2</mn></mtd></mtr></mtable><mo>)</mo></mrow></math>
+<math display="block"><mrow><mo>(</mo><mtable><mtr><mtd><mi>𝑥</mi></mtd></mtr></mtable><mo>)</mo></mrow></math>
+<math display="block"><mrow><mo>{</mo><mtable class="cases"><mtr><mtd><mn>1</mn><mspace width="0.2222em"/><mtext>if</mtext><mspace width="0.2222em"/><mi>𝑥</mi><mo>></mo><mn>0</mn></mtd></mtr><mtr><mtd><mn>0</mn><mspace width="0.2222em"/><mtext>otherwise</mtext></mtd></mtr></mtable></mrow></math>
+<math display="block"><mi>𝑓</mi><mrow><mo>(</mo><mi>𝑥</mi><mo>)</mo></mrow><mo>=</mo><mrow><mo>{</mo><mtable class="cases"><mtr><mtd><mi>𝑥</mi><mspace width="0.2222em"/><mtext>if</mtext><mspace width="0.2222em"/><mi>𝑥</mi><mo>≥</mo><mn>0</mn></mtd></mtr><mtr><mtd><mo>−</mo><mi>𝑥</mi><mspace width="0.2222em"/><mtext>if</mtext><mspace width="0.2222em"/><mi>𝑥</mi><mo>&lt;</mo><mn>0</mn></mtd></mtr></mtable></mrow></math>
+<math display="block"><mrow><mo>{</mo><mtable class="cases"><mtr><mtd><mi>𝑎</mi></mtd><mtd><mo form="infix">=</mo><mi>𝑏</mi></mtd></mtr><mtr><mtd><mi>𝑐</mi></mtd><mtd><mo form="infix">=</mo><mi>𝑑</mi></mtd></mtr></mtable></mrow></math>
+<math display="block"><mrow><mo>{</mo><mtable class="cases"><mtr><mtd><mi>𝑎</mi><mspace width="0.2222em"/></mtd><mtd><mtext>if</mtext><mspace width="0.2222em"/><mi>𝑏</mi></mtd></mtr><mtr><mtd><mi>𝑐</mi><mspace width="0.2222em"/></mtd><mtd><mtext>else</mtext></mtd></mtr></mtable></mrow></math>
+<math display="block"><mrow><mo>[</mo><mtable class="cases"><mtr><mtd><mi>𝑎</mi></mtd></mtr><mtr><mtd><mi>𝑏</mi></mtd></mtr></mtable></mrow></math>
+<math display="block"><mrow><mtable class="cases"><mtr><mtd><mi>𝑎</mi></mtd></mtr><mtr><mtd><mi>𝑏</mi></mtd></mtr></mtable><mo>}</mo></mrow></math>
+<math><mrow><mo>{</mo><mtable class="cases"><mtr><mtd><mi>𝑎</mi></mtd></mtr><mtr><mtd><mi>𝑏</mi></mtd></mtr></mtable></mrow></math>
+<math display="block"><mrow><mo>(</mo><mfrac linethickness="0"><mi>𝑛</mi><mi>𝑘</mi></mfrac><mo>)</mo></mrow></math>
+<math><mrow><mo>(</mo><mfrac linethickness="0"><mi>𝑛</mi><mi>𝑘</mi></mfrac><mo>)</mo></mrow></math>
+<math display="block"><mrow><mo>(</mo><mfrac linethickness="0"><mi>𝑛</mi><mrow><msub><mi>𝑘</mi><mn>1</mn></msub><mo>,</mo><msub><mi>𝑘</mi><mn>2</mn></msub></mrow></mfrac><mo>)</mo></mrow></math>
+<math display="block"><mi>𝐴</mi><mo>=</mo><mrow><mo>(</mo><mtable><mtr><mtd><msub><mi>𝑎</mi><mrow><mn>1</mn><mn>1</mn></mrow></msub></mtd><mtd><mi>…</mi></mtd><mtd><msub><mi>𝑎</mi><mrow><mn>1</mn><mi>𝑛</mi></mrow></msub></mtd></mtr><mtr><mtd><mi>⋮</mi></mtd><mtd><mi>⋱</mi></mtd><mtd><mi>⋮</mi></mtd></mtr><mtr><mtd><msub><mi>𝑎</mi><mrow><mi>𝑚</mi><mn>1</mn></mrow></msub></mtd><mtd><mi>…</mi></mtd><mtd><msub><mi>𝑎</mi><mrow><mi>𝑚</mi><mi>𝑛</mi></mrow></msub></mtd></mtr></mtable><mo>)</mo></mrow></math>
+<math display="block"><mo lspace="0em" rspace="0em">det</mo><mrow><mo>|</mo><mtable><mtr><mtd><mi>𝑎</mi></mtd><mtd><mi>𝑏</mi></mtd></mtr><mtr><mtd><mi>𝑐</mi></mtd><mtd><mi>𝑑</mi></mtd></mtr></mtable><mo>|</mo></mrow><mo>=</mo><mi>𝑎</mi><mi>𝑑</mi><mo>−</mo><mi>𝑏</mi><mi>𝑐</mi></math>
+<math display="block"><mrow><mo>(</mo><mtable><mtr><mtd><mn>1</mn></mtd><mtd><mn>2</mn></mtd></mtr><mtr><mtd><mn>3</mn></mtd><mtd><mn>4</mn></mtd></mtr></mtable><mo>)</mo></mrow><mrow><mo>(</mo><mtable><mtr><mtd><mi>𝑥</mi></mtd></mtr><mtr><mtd><mi>𝑦</mi></mtd></mtr></mtable><mo>)</mo></mrow><mo>=</mo><mrow><mo>(</mo><mtable><mtr><mtd><mn>5</mn></mtd></mtr><mtr><mtd><mn>6</mn></mtd></mtr></mtable><mo>)</mo></mrow></math>
+<math><mi>ℝ</mi></math>
+<math><mi>ℕ</mi><mo>⊂</mo><mi>ℤ</mi></math>
+<math><mi>𝒜︀</mi></math>
+<math><mi>𝔤</mi></math>
+<math><mi>𝚡</mi></math>
+<math><mi>𝘈</mi></math>
+<math><mi>𝐴</mi></math>
+<math><mi>ℒ︁</mi></math>
+<math><mi>𝑨</mi><mi>𝒙</mi></math>
+<math><mi>𝜶</mi></math>
+<math><mn>𝟏</mn></math>
+<math><mi mathvariant="normal">A</mi></math>
+<math><mi>𝐴</mi></math>
+<math><mi>𝐱</mi></math>
+<math><mi>𝒙</mi></math>
+<math><mi>𝚪</mi></math>
+<math><mi>𝛤</mi></math>
+<math><mn>𝟙</mn></math>
+<math><mi>ℒ︀</mi><mrow><mo>(</mo><mi>𝑓</mi><mo>)</mo></mrow></math>
+<math><mi>𝙭</mi></math>
+<math><mi>𝕬</mi></math>
+<math><mi>𝕒</mi><mi>𝕓</mi><mi>𝕔</mi></math>
+<math><mi mathvariant="normal">d</mi><mi>𝑥</mi></math>
+<math><mtext>d</mtext><mspace width="0.2222em"/><mi>𝑥</mi></math>
+<math><mtext>𝐭𝐞𝐱𝐭</mtext></math>
+<math><mtext>𝑡𝑒𝑥𝑡</mtext></math>
+<math><mtext>𝚌𝚘𝚍𝚎</mtext></math>
+<math><mi>𝘹</mi><mo>+</mo><mn>𝟣</mn></math>
+<math><mi>𝒙</mi><mo>+</mo><mi>𝒚</mi></math>
+<math><mo form="prefix" lspace="0em" rspace="0em">∑</mo></math>
+<math><mi>𝒪︀</mi><mrow><mo>(</mo><mi>𝑛</mi><mo>)</mo></mrow></math>
+<math><mi>ℙ</mi><mrow><mo>(</mo><mrow><mi>𝑋</mi><mo>=</mo><mi>𝑥</mi></mrow><mo>)</mo></mrow></math>
+<math><munder displaystyle="true"><mo lspace="0em">∑</mo><mi>𝑖</mi></munder><msub displaystyle="true"><mi>𝑥</mi><mi>𝑖</mi></msub></math>
+<math><msub><mo lspace="0em">∑</mo><mi>𝑖</mi></msub><msub><mi>𝑥</mi><mi>𝑖</mi></msub></math>
+<math display="block"><msub displaystyle="false"><mo lspace="0em">∑</mo><mi>𝑖</mi></msub><msub displaystyle="false"><mi>𝑥</mi><mi>𝑖</mi></msub></math>
+<math><mi scriptlevel="1" style="math-shift: compact">𝑥</mi></math>
+<math><mi scriptlevel="2" style="math-shift: compact">𝑥</mi></math>
+<math display="block"><mfrac scriptlevel="1" displaystyle="false" style="math-shift: compact"><mi>𝑎</mi><mi>𝑏</mi></mfrac></math>
+<math><mfrac displaystyle="true"><mi>𝑎</mi><mi>𝑏</mi></mfrac></math>
+<math><msup><mi>𝑥</mi><mi scriptlevel="0" displaystyle="true">𝑦</mi></msup></math>
+<math><mi displaystyle="true" style="math-shift: compact">𝑥</mi></math>
+<math><mi scriptlevel="1">𝑥</mi></math>
+<math display="block"><mi>𝑎</mi><mo>+</mo><mi scriptlevel="1" displaystyle="false" style="math-shift: compact">𝑏</mi><mo>+</mo><mi>𝑐</mi></math>
+<math display="block"><mfrac displaystyle="false"><mi>𝑎</mi><mi>𝑏</mi></mfrac><mo>+</mo><mfrac><mi>𝑎</mi><mi>𝑏</mi></mfrac></math>
+<math><mrow><mo>(</mo><mfrac><mi>𝑎</mi><mi>𝑏</mi></mfrac><mo>)</mo></mrow></math>
+<math display="block"><mrow><mo>(</mo><mfrac><mi>𝑎</mi><mi>𝑏</mi></mfrac><mo>)</mo></mrow></math>
+<math><mrow><mo>[</mo><mrow><mi>𝑎</mi><mo>,</mo><mi>𝑏</mi></mrow><mo>)</mo></mrow></math>
+<math><mrow><mo>|</mo><mi>𝑥</mi><mo>|</mo></mrow></math>
+<math display="block"><mrow><mo>|</mo><mfrac><mi>𝑥</mi><mi>𝑦</mi></mfrac><mo>|</mo></mrow></math>
+<math><mrow><mo minsize="150%">(</mo><mi>𝑎</mi><mo minsize="150%">)</mo></mrow></math>
+<math><mrow><mo minsize="2em">(</mo><mi>𝑎</mi><mo minsize="2em">)</mo></mrow></math>
+<math><mrow><mo>(</mo><mi>𝑎</mi><mo>)</mo></mrow></math>
+<math><mrow><mfrac><mi>𝑎</mi><mi>𝑏</mi></mfrac><mo>|</mo></mrow></math>
+<math><mrow><mo>(</mo><mrow><mi>𝑎</mi><mo fence="false" stretchy="true" symmetric="true">|</mo><mi>𝑏</mi></mrow><mo>)</mo></mrow></math>
+<math display="block"><mrow><mo>{</mo><mrow><mi>𝑥</mi><mo fence="false" stretchy="true" symmetric="true">|</mo><mi>𝑥</mi><mo>></mo><mn>0</mn></mrow><mo>}</mo></mrow></math>
+<math><mrow><mo minsize="200%">|</mo><mi>𝑥</mi><mo minsize="200%">|</mo></mrow></math>
+<math><mi>𝑎</mi></math>
+<math><mrow><mrow><mi>𝑎</mi><mi>𝑏</mi></mrow></mrow></math>
+<math><mo form="postfix">]</mo></math>
+<math><mi>𝑎</mi><mo fence="false">|</mo><mi>𝑏</mi></math>
+<math><mrow><mo>⌊</mo><mfrac><mi>𝑥</mi><mn>2</mn></mfrac><mo>⌋</mo></mrow></math>
+<math><mrow><mo>⌈</mo><mi>𝑥</mi><mo>⌉</mo></mrow><mo>+</mo><mrow><mo>⌊</mo><mi>𝑦</mi><mo>⌋</mo></mrow></math>
+<math><msub><mrow><mo>‖</mo><mi>𝑣</mi><mo>‖</mo></mrow><mn>2</mn></msub></math>
+<math><mrow><mo>|</mo><mrow><mi>𝑎</mi><mo>+</mo><mi>𝑏</mi></mrow><mo>|</mo></mrow><mo>≤</mo><mrow><mo>|</mo><mi>𝑎</mi><mo>|</mo></mrow><mo>+</mo><mrow><mo>|</mo><mi>𝑏</mi><mo>|</mo></mrow></math>
+<math><mrow><mo>[</mo><mi>𝑥</mi><mo>]</mo></mrow></math>
+<math><mrow><mo>|</mo><mi>𝑥</mi><mo>|</mo></mrow></math>
+<math><mrow><mo>(</mo><mrow><mi>𝑎</mi><mo>+</mo><mi>𝑏</mi></mrow><mo>)</mo></mrow></math>
+<math><mo lspace="0em" rspace="0em">→</mo></math>
+<math><mo lspace="0em" rspace="0em" minsize="200%">⇒</mo></math>
+<math><mi>𝑎</mi><mo minsize="150%">→</mo><mi>𝑏</mi></math>
+<math><mover><mo lspace="0em" rspace="0em">→</mo><mtext>text</mtext></mover></math>
+<math display="block"><mi>𝑥</mi><mover><mo stretchy="true">=</mo><mtext>def</mtext></mover><mi>𝑦</mi></math>
+<math><mo lspace="0em" rspace="0em" stretchy="true" symmetric="true" minsize="200%">|</mo></math>
+<math><mo minsize="150%">[</mo><mi>𝑥</mi></math>
+<math><msup><mi>𝑎</mi><mi>𝑏</mi></msup></math>
+<math><msub><mi>𝑎</mi><mi>𝑐</mi></msub></math>
+<math><mmultiscripts><mi>𝑎</mi><mrow></mrow><mrow></mrow><mprescripts/><mn>2</mn><mn>1</mn></mmultiscripts></math>
+<math><mmultiscripts><mi>𝑎</mi><mn>4</mn><mn>2</mn><mprescripts/><mn>3</mn><mn>1</mn></mmultiscripts></math>
+<math><munderover><mmultiscripts><mi>𝑎</mi><mn>6</mn><mn>4</mn><mprescripts/><mn>5</mn><mn>3</mn></mmultiscripts><mn>2</mn><mn>1</mn></munderover></math>
+<math><msubsup><mo form="prefix" lspace="0em" rspace="0em">∑</mo><mi>𝑖</mi><mi>𝑛</mi></msubsup></math>
+<math display="block"><munderover><mo form="prefix" lspace="0em" rspace="0em">∑</mo><mi>𝑖</mi><mi>𝑛</mi></munderover></math>
+<math><msubsup><mi mathvariant="normal">Π</mi><mi>𝛽</mi><mi>𝛼</mi></msubsup></math>
+<math><munderover><mi>𝑎</mi><mi>𝑏</mi><mi>𝑐</mi></munderover></math>
+<math><munder><mo form="prefix" lspace="0em" rspace="0em" movablelimits="false">∑</mo><mi>𝑖</mi></munder></math>
+<math><msubsup><mo form="prefix" lspace="0em" rspace="0em">∑</mo><mi>𝑖</mi><mi>𝑛</mi></msubsup></math>
+<math display="block"><msubsup><mo form="prefix" lspace="0em" rspace="0em">∑</mo><mi>𝑖</mi><mi>𝑛</mi></msubsup></math>
+<math><msub><mi>𝑥</mi><mi>𝑖</mi></msub></math>
+<math display="block"><munder><mi>𝑥</mi><mi>𝑖</mi></munder></math>
+<math><msubsup><mi>𝑎</mi><mn>2</mn><mn>1</mn></msubsup></math>
+<math><msubsup><mi>𝑎</mi><mn>2</mn><mn>1</mn></msubsup></math>
+<math><msup><mi>𝑥</mi><mrow><mo form="postfix">′</mo><mn>2</mn></mrow></msup></math>
+<math><mi>𝑎</mi></math>
+<math><msubsup><mi>𝑥</mi><mn>1</mn><mo>′</mo></msubsup></math>
+<math><msubsup><mi>𝑥</mi><mn>1</mn><mrow><mo form="postfix">″</mo><mn>2</mn></mrow></msubsup></math>
+<math><msup><mi>𝑥</mi><mo>′′′′′</mo></msup></math>
+<math><msup><mi>𝑓</mi><mo>‴</mo></msup><mrow><mo>(</mo><mi>𝑥</mi><mo>)</mo></mrow></math>
+<math><msup><mi>𝑓</mi><mo>⁗</mo></msup></math>
+<math><msub><mi>𝑎</mi><msup><mi>𝑏</mi><mo>′</mo></msup></msub></math>
+<math><mo lspace="0em" rspace="0.16666666666666666em">foo</mo><mi>𝑥</mi></math>
+<math><msub><mo form="prefix" lspace="0em" rspace="0em">lim</mo><mrow><mi>𝑥</mi><mo lspace="0em" rspace="0em" stretchy="false">→</mo><mn>0</mn></mrow></msub></math>
+<math display="block"><munder><mo form="prefix" lspace="0em" rspace="0em">lim</mo><mrow><mi>𝑥</mi><mo lspace="0em" rspace="0em" stretchy="false">→</mo><mn>0</mn></mrow></munder></math>
+<math><mo form="prefix" lspace="0em" rspace="0em">a b</mo></math>
+<math><mi>𝑎</mi><mo form="prefix" lspace="0.16666666666666666em" rspace="0.16666666666666666em">mod</mo><mi>𝑏</mi></math>
+<math><mo lspace="0em" rspace="0em">𝑎</mo></math>
+<math><mi>𝑎</mi><mo lspace="0.2222222222222222em" rspace="0.2222222222222222em">∗</mo><mi>𝑏</mi></math>
+<math><mo fence="true" lspace="0em" rspace="0em">𝑥</mo><mi>𝑦</mi></math>
+<math><msub><mo form="prefix" lspace="0em" rspace="0em" largeop="true">𝐴</mo><mi>𝑖</mi></msub></math>
+<math display="block"><munderover><mo form="prefix" lspace="0em" rspace="0em" largeop="true">𝐴</mo><mi>𝑖</mi><mi>𝑛</mi></munderover></math>
+<math><mi>+</mi></math>
+<math><mi>𝑎</mi><mo separator="true" lspace="0em">.</mo><mi>𝑏</mi></math>
+<math><mi>𝑎</mi><mspace width="0.2222em"/><mo lspace="0em" rspace="0em">|</mo><mspace width="0.2222em"/><mi>𝑏</mi></math>
+<math><mi>𝑎</mi><mo form="postfix" stretchy="false">]</mo><mi>𝑏</mi></math>
+<math><mi>𝑎</mi><mo form="prefix">−</mo><mi>𝑏</mi></math>
+<math><mi>𝑎</mi><mo>+</mo><mi>𝑏</mi></math>
+<math><mover accent="true"><mi>𝑥</mi><mo>̂</mo></mover></math>
+<math><mover accent="true"><mi>𝑥</mi><mo>̂</mo></mover></math>
+<math><mover accent="true"><mi>𝑎</mi><mo stretchy="true">⃗</mo></mover></math>
+<math><mover accent="true"><mi>𝑎</mi><mo stretchy="true">⃗</mo></mover></math>
+<math><msup><mover accent="true"><mi>𝑥</mi><mo>̂</mo></mover><mn>2</mn></msup></math>
+<math><msub><mover accent="true"><mi>𝑥</mi><mo>̂</mo></mover><mi>𝑖</mi></msub></math>
+<math><mover accent="true"><mrow><mi>𝑥</mi><mi>𝑦</mi></mrow><mo>̃</mo></mover></math>
+<math><mi>𝑥</mi></math>
+<math><mi>𝑥</mi></math>
+<math><mrow><mi style="math-shift: compact">𝑎</mi><mo style="math-shift: compact">+</mo><mi style="math-shift: compact">𝑏</mi></mrow></math>
+<math><msup><mi>𝑥</mi><mn>2</mn></msup></math>
+<math><mover accent="true"><mrow><mi>𝐴</mi><mi>𝐵</mi></mrow><mo stretchy="true">⃗</mo></mover></math>
+<math><mover accent="true"><mi>𝑥</mi><mo>̇</mo></mover><mo>+</mo><mover accent="true"><mi>𝑦</mi><mo>̈</mo></mover></math>
+<math><mover accent="true"><mi>𝑥</mi><mo>⃛</mo></mover></math>
+<math><mover accent="true"><mi>𝑎</mi><mo>̀</mo></mover></math>
+<math><mover accent="true"><mi>𝑎</mi><mo>́</mo></mover></math>
+<math><mover accent="true"><mi>𝑎</mi><mo>̆</mo></mover></math>
+<math><mover accent="true"><mi>𝑎</mi><mo>̌</mo></mover></math>
+<math><mover accent="true"><mi>𝑖</mi><mo>̂</mo></mover><mo>+</mo><mover accent="true"><mi>𝑗</mi><mo>̂</mo></mover></math>
+<math><mover accent="true" class="dotted"><mi>𝑖</mi><mo>̂</mo></mover></math>
+<math><mover accent="true"><mi>𝛼</mi><mo>̃</mo></mover></math>
+<math><mover accent="true"><mi>𝑥</mi><mo stretchy="true">⃖</mo></mover></math>
+<math><mover accent="true"><mi>𝑥</mi><mo stretchy="true">⃡</mo></mover></math>
+<math><mover accent="true"><mi>𝑥</mi><mo stretchy="true">⃑</mo></mover></math>
+<math><mover accent="true"><mi>𝑥</mi><mo>̈</mo></mover></math>
+<math><mover accent="true"><mi>𝑥</mi><mo>̋</mo></mover></math>
+<math><mover accent="true"><mi>𝑥</mi><mo>̂</mo></mover></math>
+<math><mover accent="true"><mo form="prefix">+</mo><mo>̂</mo></mover></math>
+<math display="block"><msub><mover accent="true"><mo form="prefix" lspace="0em" rspace="0em">∑</mo><mo>̂</mo></mover><mi>𝑖</mi></msub></math>
+<math><munder accentunder="true"><mrow><mi>𝑎</mi><mo>+</mo><mi>𝑏</mi></mrow><mo>⏟</mo></munder></math>
+<math><munder><munder accentunder="true"><mrow><mi>𝑎</mi><mo>+</mo><mi>𝑏</mi></mrow><mo>⏟</mo></munder><mtext>sum</mtext></munder></math>
+<math display="block"><munder><munder accentunder="true"><mrow><mn>1</mn><mo>+</mo><mn>2</mn><mo>+</mo><mi>⋯</mi><mo>+</mo><mi>𝑛</mi></mrow><mo>⏟</mo></munder><mrow><mi>𝑛</mi><mspace width="0.2222em"/><mtext>terms</mtext></mrow></munder></math>
+<math><mover accent="true"><mrow><mi style="math-shift: normal">𝑎</mi><mo style="math-shift: normal">+</mo><mi style="math-shift: normal">𝑏</mi></mrow><mo>⏞</mo></mover></math>
+<math><mover><mover accent="true"><mrow><mi style="math-shift: normal">𝑎</mi><mo style="math-shift: normal">+</mo><mi style="math-shift: normal">𝑏</mi></mrow><mo>⏞</mo></mover><mi>𝑐</mi></mover></math>
+<math><munder accentunder="true"><mi>𝑥</mi><mo>⎵</mo></munder></math>
+<math><mover><mover accent="true"><mi style="math-shift: normal">𝑥</mi><mo>⎴</mo></mover><mi>𝑦</mi></mover></math>
+<math><munder accentunder="true"><mi>𝑥</mi><mo>⏝</mo></munder></math>
+<math><mover><mover accent="true"><mi style="math-shift: normal">𝑥</mi><mo>⏜</mo></mover><mn>1</mn></mover></math>
+<math><munder accentunder="true"><mi>𝑥</mi><mo>⏡</mo></munder></math>
+<math><mover><mover accent="true"><mi style="math-shift: normal">𝑥</mi><mo>⏠</mo></mover><mn>2</mn></mover></math>
+<math><mi>𝑥</mi></math>
+<math><mi>𝑎</mi><mi>𝑏</mi><mi>𝑐</mi></math>
+<math><mfrac><mrow><mi>𝑥</mi><mo lspace="0em" rspace="0em">+</mo><mi>𝑦</mi></mrow><mi>𝑧</mi></mfrac></math>
+<math><mi>𝑥</mi></math>
+<math><mfrac><mi>𝑎</mi><mi>𝑏</mi></mfrac></math>
+<math><mi>𝑎</mi><mo lspace="0em" rspace="0em">/</mo><mi>𝑏</mi></math>
+<math><mi scriptlevel="1">𝑎</mi></math>
+<math><mrow><mi>𝑎</mi><mo>+</mo><mi>𝑏</mi></mrow><mo lspace="0em" rspace="0em">/</mo><mi>𝑐</mi></math>
+<math><msup><mfrac><mn>1</mn><mn>2</mn></mfrac><mn>2</mn></msup></math>
+<math><mfrac><mfrac><mn>1</mn><mn>2</mn></mfrac><mn>3</mn></mfrac></math>
+<math><mfrac><mfrac><mi>𝑎</mi><mi>𝑏</mi></mfrac><mi>𝑐</mi></mfrac></math>
+<math><mfrac><mfrac><mi>𝑎</mi><mi>𝑏</mi></mfrac><mi>𝑐</mi></mfrac></math>
+<math><mfrac><mi>𝑎</mi><mfrac><mi>𝑏</mi><mi>𝑐</mi></mfrac></mfrac></math>
+<math><mfrac><mn>1</mn><msup><mi>𝑥</mi><mn>2</mn></msup></mfrac></math>
+<math><mfrac><msup><mi>𝑥</mi><mn>1</mn></msup><mn>2</mn></mfrac></math>
+<math><mfrac><msub><mi>𝑎</mi><mn>1</mn></msub><msub><mi>𝑏</mi><mn>2</mn></msub></mfrac></math>
+<math><mo lspace="0em" rspace="0.16666666666666666em">sin</mo><mfrac><mi>𝑥</mi><mi>𝑦</mi></mfrac></math>
+<math><mfrac><mi>𝑎</mi><mi>𝑏</mi></mfrac></math>
+<math><mfrac><mrow><mo>(</mo><mi>𝑎</mi><mo>)</mo></mrow><mi>𝑏</mi></mfrac></math>
+<math><mfrac><mrow><mo>[</mo><mi>𝑎</mi><mo>]</mo></mrow><mi>𝑏</mi></mfrac></math>
+<math><mfrac><mi>𝑎</mi><mn>2</mn></mfrac><mi>𝑏</mi></math>
+<math><mfrac><mn>1</mn><mn>2</mn></mfrac><mi>𝑥</mi></math>
+<math><mi>𝑎</mi><mfrac><mi>𝑏</mi><mi>𝑐</mi></mfrac><mi>𝑑</mi></math>
+<math><mo>−</mo><mfrac><mn>1</mn><mn>2</mn></mfrac></math>
+<math><mfrac><mrow><mo>−</mo><mn>1</mn></mrow><mn>2</mn></mfrac></math>
+<math><mfrac><mi>𝑎</mi><mi>𝑏</mi></mfrac><mo>+</mo><mfrac><mi>𝑐</mi><mi>𝑑</mi></mfrac></math>
+<math display="block"><mfrac><mi>𝑎</mi><mi>𝑏</mi></mfrac><mo>+</mo><mfrac><mi>𝑐</mi><mi>𝑑</mi></mfrac><mo>=</mo><mfrac><mrow><mi>𝑎</mi><mi>𝑑</mi><mo>+</mo><mi>𝑏</mi><mi>𝑐</mi></mrow><mrow><mi>𝑏</mi><mi>𝑑</mi></mrow></mfrac></math>
+<math display="block"><mfrac><mn>1</mn><mrow><mn>1</mn><mo>+</mo><mfrac><mn>1</mn><mrow><mn>1</mn><mo lspace="0em" rspace="0em">+</mo><mfrac><mn>1</mn><mi>𝑥</mi></mfrac></mrow></mfrac></mrow></mfrac></math>
+<math><msup><mi>𝑥</mi><mfrac><mn>1</mn><mn>2</mn></mfrac></msup></math>
+<math><msub><mi>𝑥</mi><mfrac><mn>1</mn><mn>2</mn></mfrac></msub></math>
+<math><msup><mi>𝑒</mi><mrow><mo>−</mo><mfrac><msup><mi>𝑥</mi><mn>2</mn></msup><mn>2</mn></mfrac></mrow></msup></math>
+<math><msqrt><mi>𝑥</mi></msqrt></math>
+<math><mroot><mi>𝑥</mi><mn>3</mn></mroot></math>
+<math><mroot><mi>𝑥</mi><mn>4</mn></mroot></math>
+<math><msqrt><mi>𝑥</mi><mo>+</mo><mn>1</mn></msqrt></math>
+<math><mroot><mrow><mi>𝑥</mi><mo>+</mo><mi>𝑦</mi></mrow><mn>3</mn></mroot></math>
+<math><msqrt><msqrt><mi>𝑥</mi></msqrt></msqrt></math>
+<math><msqrt><mfrac><mi>𝑎</mi><mi>𝑏</mi></mfrac></msqrt></math>
+<math display="block"><msqrt><mfrac><mi>𝑎</mi><mi>𝑏</mi></mfrac></msqrt></math>
+<math><msup><mroot><mi>𝑥</mi><mi>𝑛</mi></mroot><mn>2</mn></msup></math>
+<math><msub><msqrt><mi>𝑥</mi></msqrt><mi>𝑖</mi></msub></math>
+<math><msqrt><mi>𝑥</mi></msqrt><msqrt><mi>𝑦</mi></msqrt></math>
+<math><mi>𝑎</mi><mo>+</mo><mo form="prefix">−</mo><mi>𝑏</mi></math>
+<math><mi>𝑎</mi><mo>−</mo><mo form="prefix">−</mo><mi>𝑏</mi></math>
+<math><mo>+</mo><mi>𝑎</mi></math>
+<math><mi>𝑎</mi><mo>=</mo><mo form="prefix">+</mo><mi>𝑏</mi></math>
+<math><mi>𝑎</mi><mrow><mo>(</mo><mrow><mo>−</mo><mi>𝑏</mi></mrow><mo>)</mo></mrow></math>
+<math><mi>𝑎</mi><mo lspace="0.2222222222222222em" rspace="0.2222222222222222em">×</mo><mo form="prefix">−</mo><mi>𝑏</mi></math>
+<math><mo>−</mo><mi>𝑎</mi></math>
+<math><mi>𝑎</mi><mo form="infix" rspace="0em">−</mo></math>
+<math><mi>𝑎</mi><mo form="infix" rspace="0em">+</mo></math>
+<math><mo form="prefix">−</mo></math>
+<math><mo form="prefix">+</mo></math>
+<math><mo lspace="0em" rspace="0em">=</mo></math>
+<math><mi>𝑎</mi><mo rspace="0em">=</mo><mo lspace="0em">=</mo><mi>𝑏</mi></math>
+<math><mi>𝑎</mi><mo rspace="0em">≤</mo><mo lspace="0em">≥</mo><mi>𝑏</mi></math>
+<math><mi>𝑎</mi><mo>,</mo><mi>𝑏</mi></math>
+<math><mi>𝑎</mi><mo>;</mo><mi>𝑏</mi></math>
+<math><mi>𝑎</mi><mo>;</mo><mi>𝑏</mi></math>
+<math><mi>𝑎</mi><mi>.</mi><mi>𝑏</mi></math>
+<math><mi>𝑎</mi><mi>.</mi><mi>𝑏</mi></math>
+<math><mi>𝑎</mi><mo lspace="0.2777777777777778em" rspace="0.2777777777777778em">:</mo><mi>𝑏</mi></math>
+<math><mi>𝑎</mi><mspace width="0.2222em"/><mo lspace="0em" rspace="0em">|</mo><mspace width="0.2222em"/><mi>𝑏</mi></math>
+<math><mi>𝑎</mi><mspace width="0.2222em"/><mo stretchy="false">‖</mo><mspace width="0.2222em"/><mi>𝑏</mi></math>
+<math><mi>𝑎</mi><mo>∣</mo><mi>𝑏</mi></math>
+<math><mi>𝑎</mi><mspace width="0.2222em"/><mo lspace="0em" rspace="0em">|</mo><mspace width="0.2222em"/><mi>𝑏</mi><mspace width="0.2222em"/><mo lspace="0em" rspace="0em">|</mo><mspace width="0.2222em"/><mi>𝑐</mi></math>
+<math><mrow><mo>(</mo><mrow><mi>𝑎</mi><mspace width="0.2222em"/><mo lspace="0em" rspace="0em">|</mo><mspace width="0.2222em"/><mi>𝑏</mi></mrow><mo>)</mo></mrow></math>
+<math><mrow><mo>[</mo><mrow><mi>𝑎</mi><mo lspace="0em" rspace="0em">|</mo><mi>𝑏</mi></mrow><mo>]</mo></mrow></math>
+<math><mi>𝑎</mi><mo>!</mo></math>
+<math><mi>𝑎</mi><mo form="postfix">!</mo><mi>𝑏</mi></math>
+<math><mi>𝑛</mi><mo form="postfix">!</mo><mi>𝑘</mi><mo>!</mo></math>
+<math><mi>𝑎</mi><mo form="postfix">!</mo><mi>𝑏</mi></math>
+<math><mn>3</mn><mo>!</mo></math>
+<math><mrow><mo>(</mo><mi>𝑛</mi><mo>)</mo></mrow><mo>!</mo></math>
+<math><msup><mi>𝑎</mi><mo>′</mo></msup><msup><mi>𝑏</mi><mo>′</mo></msup></math>
+<math><mi>𝑎</mi><mi>.</mi></math>
+<math><mi>𝑎</mi><mo rspace="0em">,</mo></math>
+<math><mo>,</mo><mi>𝑎</mi></math>
+<math><mi>𝑎</mi><mi>…</mi></math>
+<math><mn>1</mn><mo>,</mo><mn>2</mn><mo>,</mo><mi>…</mi><mo>,</mo><mi>𝑛</mi></math>
+<math><mn>1</mn><mo>+</mo><mn>2</mn><mo>+</mo><mi>…</mi><mo>+</mo><mi>𝑛</mi></math>
+<math><mi>𝑎</mi><mi>…</mi><mi>𝑏</mi></math>
+<math><mi>𝑎</mi><mi>⋯</mi><mi>𝑏</mi></math>
+<math><mi>𝑥</mi><mspace width="0.2222em"/><mi>𝑦</mi></math>
+<math><mi>𝑥</mi><mspace width="0.2778em"/><mi>𝑦</mi></math>
+<math><mi>𝑥</mi><mspace width="2em"/><mi>𝑦</mi></math>
+<math><mi>𝑥</mi><mspace width="0.1667em"/><mspace width="0.1667em"/><mi>𝑦</mi></math>
+<math><mi>𝑎</mi><mspace width="1em"/></math>
+<math><mspace width="1em"/><mi>𝑎</mi></math>
+<math><mtext>a</mtext><mspace width="0.2222em"/><mtext>b</mtext></math>
+<math><mtext>a</mtext><mspace width="0.2222em"/><mi>𝑥</mi></math>
+<math><mi>𝑥</mi><mspace width="0.2222em"/><mtext>a</mtext></math>
+<math><mtext>a b</mtext></math>
+<math><mn>1</mn></math>
+<math><mn>1.5</mn></math>
+<math><mtext>a</mtext><mo>+</mo><mtext>b</mtext></math>
+<math><mtext>if</mtext><mspace width="0.2222em"/><mi>𝑥</mi><mspace width="0.2222em"/><mtext>then</mtext><mspace width="0.2222em"/><mi>𝑦</mi></math>
+<math><mi>𝑎</mi><mspace width="0.2222em"/><mtext>is</mtext><mspace width="0.2222em"/><mtext>not</mtext><mspace width="0.2222em"/><mi>𝑏</mi></math>
+<math><mtable class="multiline-equation"></mtable></math>
+<math><mn>1.5</mn></math>
+<math><mn>1</mn><mi>.</mi></math>
+<math><mi>.</mi><mn>5</mn></math>
+<math><mn>1</mn><mo>,</mo><mn>000</mn></math>
+<math><mn>1</mn><mn>000</mn></math>
+<math><mn>1.2</mn><mi>.</mi><mn>3</mn></math>
+<math><mn>3</mn><mi>𝑥</mi></math>
+<math><mi>𝑥</mi><mn>3</mn></math>
+<math><msup><mn>2</mn><mn>10</mn></msup></math>
+<math><msup><mn>10</mn><mrow><mo>−</mo><mn>3</mn></mrow></msup></math>
+<math><mi>𝛼</mi><mi>𝛽</mi><mi>𝛾</mi><mi>𝛿</mi><mi>𝜀</mi><mi>𝜁</mi><mi>𝜂</mi><mi>𝜃</mi><mi>𝜄</mi><mi>𝜅</mi><mi>𝜆</mi><mi>𝜇</mi><mi>𝜈</mi><mi>𝜉</mi><mi>𝜊</mi><mi>𝜋</mi><mi>𝜌</mi><mi>𝜎</mi><mi>𝜏</mi><mi>𝜐</mi><mi>𝜑</mi><mi>𝜒</mi><mi>𝜓</mi><mi>𝜔</mi></math>
+<math><mi mathvariant="normal">Α</mi><mi mathvariant="normal">Β</mi><mi mathvariant="normal">Γ</mi><mi mathvariant="normal">Δ</mi><mi mathvariant="normal">Θ</mi><mi mathvariant="normal">Λ</mi><mi mathvariant="normal">Ξ</mi><mi mathvariant="normal">Π</mi><mi mathvariant="normal">Σ</mi><mi mathvariant="normal">Φ</mi><mi mathvariant="normal">Ψ</mi><mi mathvariant="normal">Ω</mi></math>
+<math><mi>ℕ</mi><mi>ℤ</mi><mi>ℚ</mi><mi>ℝ</mi><mi>ℂ</mi></math>
+<math><mo>∇</mo><mi>𝜕</mi><mi>∞</mi><mi>∅</mi></math>
+<math><mo>∀</mo><mo form="prefix">∃</mo><mo form="prefix">∄</mo></math>
+<math><mo form="infix" lspace="0em" rspace="0em">∈</mo><mo lspace="0em" rspace="0em">∉</mo><mo lspace="0em" rspace="0em">⊂</mo><mo lspace="0em" rspace="0em">⊃</mo><mo lspace="0em" rspace="0em">⊆</mo><mo lspace="0em">⊇</mo><mo lspace="0em">∪</mo><mo form="infix" lspace="0em" rspace="0em">∩</mo></math>
+<math display="block"><munder><mo lspace="0em">⋃</mo><mi>𝑖</mi></munder><msub><mi>𝐴</mi><mi>𝑖</mi></msub></math>
+<math><msub><mo lspace="0em">⋃</mo><mi>𝑖</mi></msub><msub><mi>𝐴</mi><mi>𝑖</mi></msub></math>
+<math><mo form="infix" lspace="0em">∧</mo><mo lspace="0em">∨</mo><mo form="prefix">¬</mo></math>
+<math><mo>¬</mo><mi>𝑎</mi></math>
+<math><mi>𝑎</mi><mo>∧</mo><mi>𝑏</mi><mo>∨</mo><mi>𝑐</mi></math>
+<math><mo form="infix" lspace="0em" rspace="0em" stretchy="false">→</mo><mo lspace="0em" rspace="0em" stretchy="false">←</mo><mo lspace="0em" rspace="0em" stretchy="false">↑</mo><mo lspace="0em" rspace="0em" stretchy="false">↓</mo><mo form="infix" lspace="0em" rspace="0em">↔︎</mo></math>
+<math><mo form="infix" lspace="0em" rspace="0em" stretchy="false">⇒</mo><mo lspace="0em" rspace="0em" stretchy="false">⇐</mo><mo form="infix" lspace="0em" rspace="0em" stretchy="false">⇔</mo></math>
+<math><mi>𝑎</mi><mo stretchy="false">↦</mo><mi>𝑏</mi><mo stretchy="false">⇝</mo><mi>𝑐</mi><mo stretchy="false">↔</mo><mi>𝑑</mi><mo stretchy="false">⇔</mo><mi>𝑒</mi><mo stretchy="false">⟹</mo><mi>𝑓</mi><mo stretchy="false">⟸</mo><mi>𝑔</mi><mo stretchy="false">⟶</mo><mi>ℎ</mi><mo stretchy="false">⟵</mo><mi>𝑖</mi></math>
+<math><mo form="infix" lspace="0em" rspace="0em">≈</mo><mo lspace="0em" rspace="0em">≃</mo><mo lspace="0em" rspace="0em">≠</mo><mo lspace="0em" rspace="0em">≤</mo><mo lspace="0em" rspace="0em">≥</mo><mo lspace="0em" rspace="0em">≡</mo><mo form="infix" lspace="0em" rspace="0em">∝</mo></math>
+<math><mi>𝑎</mi><mo>∼</mo><mi>𝑏</mi></math>
+<math><mi>𝑎</mi><mo>≈</mo><mi>𝑏</mi></math>
+<math><mo>+</mo><mo form="prefix">−</mo><mo lspace="0.2222222222222222em" rspace="0.2222222222222222em">×</mo><mo lspace="0em">÷</mo><mo lspace="0em" rspace="0.2222222222222222em">⋅</mo><mo lspace="0em" rspace="0.2222222222222222em">∗</mo><mo form="infix" lspace="0em" rspace="0em">⋆</mo></math>
+<math><mi>𝑎</mi><mo>÷</mo><mi>𝑏</mi></math>
+<math><mo>±</mo><mo form="prefix">∓</mo></math>
+<math><mi>𝑓</mi><mo lspace="0.2222222222222222em" rspace="0.2222222222222222em">∘</mo><mi>𝑔</mi></math>
+<math><mi>𝑎</mi><mo lspace="0.2222222222222222em" rspace="0.2222222222222222em">∗</mo><mi>𝑏</mi></math>
+<math><mi>𝑎</mi><mo lspace="0.2222222222222222em" rspace="0.2222222222222222em">∗</mo><mi>𝑏</mi></math>
+<math><mo lspace="0em">∫</mo><mo form="prefix" lspace="0em">∬</mo><mo form="prefix" lspace="0em">∭</mo><mo form="prefix" lspace="0em" rspace="0em">∮</mo></math>
+<math display="block"><msub><mo lspace="0em">∬</mo><mi>𝐷</mi></msub><mi>𝑓</mi><mspace width="0.1667em"/><mo form="prefix" lspace="0em" rspace="0em">d</mo><mi>𝐴</mi></math>
+<math display="block"><msub><mo lspace="0em">∮</mo><mi>𝐶</mi></msub><mi>𝐹</mi><mo lspace="0.2222222222222222em" rspace="0em">⋅</mo><mspace width="0.1667em"/><mo form="prefix" lspace="0em" rspace="0em">d</mo><mi>𝑟</mi></math>
+<math><mo lspace="0em">∑</mo><mo form="prefix" lspace="0em">∏</mo><mo form="prefix" lspace="0em" rspace="0em">∐</mo></math>
+<math display="block"><munderover><mo lspace="0em">∏</mo><mrow><mi>𝑖</mi><mo lspace="0em" rspace="0em">=</mo><mn>1</mn></mrow><mi>𝑛</mi></munderover><msub><mi>𝑎</mi><mi>𝑖</mi></msub></math>
+<math><mi>𝑎</mi><mo>⟂</mo><mi>𝑏</mi></math>
+<math><mi>𝑎</mi><mo>∥</mo><mi>𝑏</mi></math>
+<math><mo form="infix" lspace="0em" rspace="0em">⊢</mo><mo lspace="0em" rspace="0em">⊣</mo><mo form="infix" lspace="0em" rspace="0em">⊧</mo></math>
+<math><mi>⊤</mi><mi>⊥</mi></math>
+<math><mo form="infix" lspace="0em" rspace="0em">∴</mo><mo form="infix" lspace="0em" rspace="0em">∵</mo></math>
+<math><msup><mi>𝑎</mi><mo>†</mo></msup></math>
+<math><msup><mi>𝑎</mi><mo>∗</mo></msup></math>
+<math><msup><mi>𝑎</mi><mo>∗</mo></msup></math>
+<math><msub><mi>𝑎</mi><mo>∗</mo></msub></math>
+<math><mi>ℵ</mi><mi>ℶ</mi></math>
+<math><mi>ℜ</mi><mi>ℑ</mi></math>
+<math><mi>𝜗</mi><mi>𝜙</mi><mi>𝜖</mi><mi>𝜚</mi><mi>𝜍</mi><mi>𝜛</mi><mi>𝜘</mi></math>
+<math><mi>∠</mi><mi>°</mi></math>
+<math><mo form="postfix">′</mo></math>
+<math><msubsup><mo form="prefix" lspace="0em" rspace="0em">∑</mo><mrow><mi>𝑖</mi><mo lspace="0em" rspace="0em">=</mo><mn>1</mn></mrow><mi>𝑛</mi></msubsup></math>
+<math display="block"><munder><mo form="prefix" lspace="0em" rspace="0em">∑</mo><mi>𝑖</mi></munder></math>
+<math display="block"><mover><mo form="prefix" lspace="0em" rspace="0em">∑</mo><mi>𝑛</mi></mover></math>
+<math display="block"><munder><mo lspace="0em">∑</mo><mrow><mi>𝑖</mi><mo lspace="0em" rspace="0em">∈</mo><mi>𝐼</mi></mrow></munder><msub><mi>𝑥</mi><mi>𝑖</mi></msub></math>
+<math display="block"><msubsup><mo lspace="0em">∫</mo><mi>𝑎</mi><mi>𝑏</mi></msubsup><mi>𝑓</mi><mrow><mo>(</mo><mi>𝑥</mi><mo>)</mo></mrow><mspace width="0.1667em"/><mo form="prefix" lspace="0em" rspace="0em">d</mo><mi>𝑥</mi></math>
+<math><msubsup><mo lspace="0em">∫</mo><mi>𝑎</mi><mi>𝑏</mi></msubsup><mi>𝑓</mi></math>
+<math display="block"><munder><mo lspace="0em" rspace="0.16666666666666666em">lim</mo><mrow><mi>𝑥</mi><mo lspace="0em" rspace="0em" stretchy="false">→</mo><mi>∞</mi></mrow></munder><mfrac><mn>1</mn><mi>𝑥</mi></mfrac><mo>=</mo><mn>0</mn></math>
+<math display="block"><munder><mo lspace="0em" rspace="0.16666666666666666em">max</mo><mi>𝑥</mi></munder><mi>𝑓</mi><mrow><mo>(</mo><mi>𝑥</mi><mo>)</mo></mrow></math>
+<math><msub><mo lspace="0em" rspace="0.16666666666666666em">max</mo><mi>𝑥</mi></msub><mi>𝑓</mi></math>
+<math display="block"><munder><mo lspace="0em" rspace="0.16666666666666666em">min</mo><mrow><mi>𝑥</mi><mo rspace="0em">,</mo><mi>𝑦</mi></mrow></munder><mi>𝑔</mi></math>
+<math display="block"><munder><mo lspace="0em" rspace="0.16666666666666666em">sup</mo><mi>𝑛</mi></munder><msub><mi>𝑎</mi><mi>𝑛</mi></msub></math>
+<math display="block"><munder><mo lspace="0em" rspace="0.16666666666666666em">lim sup</mo><mrow><mi>𝑛</mi><mo lspace="0em" rspace="0em" stretchy="false">→</mo><mi>∞</mi></mrow></munder><msub><mi>𝑎</mi><mi>𝑛</mi></msub></math>
+<math><msub><mo lspace="0em" rspace="0.16666666666666666em">lim inf</mo><mi>𝑛</mi></msub><msub><mi>𝑎</mi><mi>𝑛</mi></msub></math>
+<math display="block"><mo lspace="0em" rspace="0em">det</mo><mrow><mo>(</mo><mi>𝐴</mi><mo>)</mo></mrow></math>
+<math><mo lspace="0em" rspace="0em">gcd</mo><mrow><mo>(</mo><mrow><mi>𝑎</mi><mo>,</mo><mi>𝑏</mi></mrow><mo>)</mo></mrow><mo>=</mo><mn>1</mn></math>
+<math display="block"><mo lspace="0em" rspace="0em">Pr</mo><mrow><mo>(</mo><mi>𝐴</mi><mo>)</mo></mrow></math>
+<math display="block"><munder><mo lspace="0em">∑</mo><mi>𝑖</mi></munder><munder><mo form="prefix" lspace="0em">∑</mo><mi>𝑗</mi></munder><msub><mi>𝑎</mi><mrow><mi>𝑖</mi><mi>𝑗</mi></mrow></msub></math>
+<math display="block"><munderover><mo lspace="0em">∑</mo><mrow><mi>𝑖</mi><mo lspace="0em" rspace="0em">=</mo><mn>1</mn></mrow><mi>𝑛</mi></munderover><munderover><mo form="prefix" lspace="0em">∑</mo><mrow><mi>𝑗</mi><mo lspace="0em" rspace="0em">=</mo><mn>1</mn></mrow><mi>𝑚</mi></munderover><msub><mi>𝑎</mi><mrow><mi>𝑖</mi><mi>𝑗</mi></mrow></msub></math>
+<math display="block"><munderover><mo lspace="0em">∑</mo><mi>𝑖</mi><mi>𝑛</mi></munderover><msubsup><mi>𝑥</mi><mi>𝑖</mi><mn>2</mn></msubsup></math>
+<math display="block"><mo lspace="0em">∫</mo><mi>𝑥</mi><mspace width="0.1667em"/><mo form="prefix" lspace="0em" rspace="0em">d</mo><mi>𝑥</mi></math>
+<math display="block"><mo lspace="0em">∑</mo><mi>𝑥</mi></math>
+<math><mi>𝑎</mi><mo form="prefix">∑</mo><mi>𝑏</mi></math>
+<math display="block"><mi>𝑎</mi><mo form="prefix">∑</mo><mi>𝑏</mi></math>
+<math display="block"><mn>2</mn><munder><mo form="prefix">∑</mo><mi>𝑖</mi></munder><msub><mi>𝑥</mi><mi>𝑖</mi></msub></math>
+<math display="block"><munder><mo lspace="0em">∑</mo><mi>𝑖</mi></munder><msub><mi>𝑥</mi><mi>𝑖</mi></msub><mo>+</mo><mn>1</mn></math>
+<math display="block"><msup><mrow><mo>(</mo><mrow><munder><mo lspace="0em">∑</mo><mi>𝑖</mi></munder><msub><mi>𝑥</mi><mi>𝑖</mi></msub></mrow><mo>)</mo></mrow><mn>2</mn></msup></math>
+<math display="block"><msup><mo lspace="0em" rspace="0.16666666666666666em">sin</mo><mn>2</mn></msup><mi>𝑥</mi><mo>+</mo><msup><mo form="prefix" lspace="0em" rspace="0.16666666666666666em">cos</mo><mn>2</mn></msup><mi>𝑥</mi><mo>=</mo><mn>1</mn></math>
+<math><msup><mo lspace="0em" rspace="0.16666666666666666em">sin</mo><mn>2</mn></msup><mi>𝑥</mi></math>
+<math><mo lspace="0em" rspace="0.16666666666666666em">ln</mo><mi>𝑥</mi></math>
+<math><mo lspace="0em" rspace="0em">exp</mo><mrow><mo>(</mo><mi>𝑥</mi><mo>)</mo></mrow></math>
+<math><mo lspace="0em" rspace="0em">sin</mo><mrow><mo>(</mo><mi>𝑥</mi><mo>)</mo></mrow><mo form="prefix" lspace="0.16666666666666666em" rspace="0em">cos</mo><mrow><mo>(</mo><mi>𝑦</mi><mo>)</mo></mrow></math>
+<math><mo lspace="0em" rspace="0.16666666666666666em">sin</mo><mi>𝑥</mi><mo form="prefix" lspace="0.16666666666666666em" rspace="0.16666666666666666em">cos</mo><mi>𝑦</mi></math>
+<math><mi>𝑎</mi><mo form="prefix" lspace="0.16666666666666666em" rspace="0.16666666666666666em">sin</mo><mi>𝑥</mi></math>
+<math><mn>2</mn><mo form="prefix" lspace="0.16666666666666666em" rspace="0.16666666666666666em">sin</mo><mi>𝑥</mi></math>
+<math><mo lspace="0em" rspace="0.16666666666666666em">sin</mo><mn>2</mn><mi>𝑥</mi></math>
+<math><mo lspace="0em" rspace="0.16666666666666666em">tan</mo><mi>𝜃</mi><mo>=</mo><mo form="prefix" lspace="0em" rspace="0.16666666666666666em">sin</mo><mfrac><mi>𝜃</mi><mo form="prefix" lspace="0em" rspace="0em">cos</mo></mfrac><mi>𝜃</mi></math>
+<math><mo lspace="0em" rspace="0.16666666666666666em">lim</mo><mi>𝑥</mi></math>
+<math><mo form="prefix" lspace="0em" rspace="0em">lim</mo></math>
+<math><mo form="prefix" lspace="0em" rspace="0em">sin</mo></math>
+<math><mi>𝑓</mi><mo form="prefix" lspace="0.16666666666666666em" rspace="0em">sin</mo></math>
+<math><msup><mo lspace="0em" rspace="0.16666666666666666em">sin</mo><mrow><mo>−</mo><mn>1</mn></mrow></msup><mi>𝑥</mi></math>
+<math display="block"><munder><mo lspace="0em" rspace="0.16666666666666666em">lim</mo><mrow><mi>ℎ</mi><mo lspace="0em" rspace="0em" stretchy="false">→</mo><mn>0</mn></mrow></munder><mfrac><mrow><mi>𝑓</mi><mrow><mo>(</mo><mrow><mi>𝑥</mi><mo>+</mo><mi>ℎ</mi></mrow><mo>)</mo></mrow><mo>−</mo><mi>𝑓</mi><mrow><mo>(</mo><mi>𝑥</mi><mo>)</mo></mrow></mrow><mi>ℎ</mi></mfrac></math>
+<math><mfrac><mrow><mo lspace="0em" rspace="0em">d</mo><mi>𝑦</mi></mrow><mrow><mo lspace="0em" rspace="0em">d</mo><mi>𝑥</mi></mrow></mfrac></math>
+<math><mo lspace="0em" rspace="0em">d</mo><mi>𝑥</mi></math>
+<math><mi>𝑥</mi><mspace width="0.1667em"/><mo form="prefix" lspace="0em" rspace="0em">d</mo><mi>𝑥</mi></math>
+<math><mo lspace="0em" rspace="0em">d</mo><mi>𝑥</mi><mspace width="0.1667em"/><mo form="prefix" lspace="0em" rspace="0em">d</mo><mi>𝑦</mi></math>
+<math><mo lspace="0em" rspace="0em">D</mo><mi>𝑥</mi></math>
+<math><mi>𝑎</mi><mspace width="0.1667em"/><mo form="prefix" lspace="0em" rspace="0em">d</mo></math>
+<math><mrow><mo>(</mo><mo form="prefix" lspace="0em" rspace="0em">d</mo><mo>)</mo></mrow></math>
+<math><mrow><mo>(</mo><mrow></mrow><mo>)</mo></mrow></math>
+<math><mrow><mo>(</mo><mrow><mi>𝑎</mi><mo>,</mo><mi>𝑏</mi></mrow><mo>)</mo></mrow></math>
+<math><mrow><mo>(</mo><mrow><mi>𝑎</mi><mo>;</mo><mi>𝑏</mi></mrow><mo>)</mo></mrow></math>
+<math><mrow><mo>[</mo><mi>𝑎</mi><mo>]</mo></mrow></math>
+<math><mrow><mo>{</mo><mi>𝑎</mi><mo>}</mo></mrow></math>
+<math><mrow><mo>{</mo><mrow><mi>𝑎</mi><mo>,</mo><mi>𝑏</mi></mrow><mo>}</mo></mrow></math>
+<math><mrow><mo>(</mo><mi>𝑎</mi><mo>]</mo></mrow><mrow><mo>[</mo><mi>𝑏</mi><mo>)</mo></mrow></math>
+<math><mo form="postfix" stretchy="false">]</mo><mi>𝑎</mi><mo>,</mo><mi>𝑏</mi><mo form="prefix" stretchy="false">[</mo></math>
+<math><mrow><mo>(</mo><mfrac><mi>𝑎</mi><mi>𝑏</mi></mfrac><mo>)</mo></mrow></math>
+<math display="block"><mrow><mo>(</mo><mfrac><mi>𝑎</mi><mi>𝑏</mi></mfrac><mo>)</mo></mrow></math>
+<math display="block"><mrow><mo>[</mo><mfrac><mi>𝑎</mi><mi>𝑏</mi></mfrac><mo>]</mo></mrow></math>
+<math display="block"><mrow><mo>{</mo><mfrac><mi>𝑎</mi><mi>𝑏</mi></mfrac><mo>}</mo></mrow></math>
+<math><mrow><mo>(</mo><mi>𝑎</mi><mo>)</mo></mrow><mrow><mo>(</mo><mi>𝑏</mi><mo>)</mo></mrow></math>
+<math><mrow><mo>(</mo><mi>𝑎</mi><mo>)</mo></mrow><mi>𝑏</mi></math>
+<math><mi>𝑎</mi><mrow><mo>(</mo><mi>𝑏</mi><mo>)</mo></mrow></math>
+<math><mi>𝑎</mi><mrow><mo>(</mo><mi>𝑏</mi><mo>)</mo></mrow></math>
+<math><mn>2</mn><mrow><mo>(</mo><mrow><mi>𝑎</mi><mo>+</mo><mi>𝑏</mi></mrow><mo>)</mo></mrow></math>
+<math><mrow><mo>(</mo><mrow><mi>𝑎</mi><mo>+</mo><mi>𝑏</mi></mrow><mo>)</mo></mrow><mrow><mo>(</mo><mrow><mi>𝑐</mi><mo>+</mo><mi>𝑑</mi></mrow><mo>)</mo></mrow></math>
+<math><mrow><mo>(</mo><mrow><mrow><mo>(</mo><mrow><mi>𝑎</mi><mo>+</mo><mi>𝑏</mi></mrow><mo>)</mo></mrow><mi>𝑐</mi></mrow><mo>)</mo></mrow></math>
+<math><mrow><mo>(</mo><mrow><mi>𝑎</mi><mrow><mo>(</mo><mrow><mi>𝑏</mi><mi>𝑐</mi></mrow><mo>)</mo></mrow></mrow><mo>)</mo></mrow></math>
+<math><mrow><mo>[</mo><mrow><mo>(</mo><mi>𝑎</mi><mo>)</mo></mrow><mo>]</mo></mrow></math>
+<math><mi>𝑓</mi><mrow><mo>(</mo><mrow><mi>𝑔</mi><mrow><mo>(</mo><mi>𝑥</mi><mo>)</mo></mrow></mrow><mo>)</mo></mrow></math>
+<math><mi>𝑓</mi><mrow><mo>(</mo><mi>𝑥</mi><mo>)</mo></mrow><mrow><mo>(</mo><mi>𝑦</mi><mo>)</mo></mrow></math>
+<math><mi>𝑓</mi><mrow><mo>(</mo><mi>𝑥</mi><mo>)</mo></mrow></math>
+<math><mi>𝑓</mi><mrow><mo>(</mo><mi>𝑥</mi><mo>)</mo></mrow><mi>𝑔</mi><mrow><mo>(</mo><mi>𝑦</mi><mo>)</mo></mrow></math>
+<math><mrow><mo>(</mo><mrow><mi>𝑥</mi><mo>,</mo><mi>𝑦</mi></mrow><mo>)</mo></mrow><mo>∈</mo><msup><mi>ℝ</mi><mn>2</mn></msup></math>
+<math><mrow><mo>[</mo><mrow><mn>0</mn><mo>,</mo><mn>1</mn></mrow><mo>]</mo></mrow></math>
+<math><mrow><mo>(</mo><mrow><mn>0</mn><mo>,</mo><mn>1</mn></mrow><mo>]</mo></mrow></math>
+<math><mi>𝑥</mi><mo>∈</mo><mrow><mo>[</mo><mrow><mi>𝑎</mi><mo>,</mo><mi>𝑏</mi></mrow><mo>]</mo></mrow></math>
+<math><mo stretchy="false">|</mo><mi>𝑎</mi><mo lspace="0em" rspace="0em">|</mo><mspace width="0.2222em"/><mo lspace="0em" rspace="0em">|</mo><mi>𝑏</mi><mo stretchy="false">|</mo></math>
+<math><mo stretchy="false">|</mo><mi>𝑎</mi><mo>+</mo><mi>𝑏</mi><mo stretchy="false">|</mo></math>
+<math><mo stretchy="false">‖</mo><mi>𝑎</mi><mo stretchy="false">‖</mo></math>
+<math><mo stretchy="false">|</mo><mi>𝑥</mi><msup><mo stretchy="false">|</mo><mn>2</mn></msup></math>
+<math><mo stretchy="false">⌊</mo><mi>𝑥</mi><mo stretchy="false">⌋</mo></math>
+<math><mo stretchy="false">⌈</mo><mi>𝑥</mi><mo stretchy="false">⌉</mo></math>
+<math><mrow><mo>⟦</mo><mi>𝑥</mi><mo>⟧</mo></mrow></math>
+<math><mrow><mo>(</mo><mrow><mi>𝑎</mi><mo>,</mo></mrow><mo>)</mo></mrow></math>
+<math><mrow><mo>(</mo><mrow><mo>,</mo><mi>𝑎</mi></mrow><mo>)</mo></mrow></math>
+<math><mrow><mo>(</mo><mi>𝑎</mi><mo>)</mo></mrow></math>
+<math><mrow><mo>(</mo><mrow><mi>𝑎</mi><mi>𝑏</mi></mrow><mo>)</mo></mrow></math>
+<math><mi>𝑓</mi><mrow><mo>(</mo><mrow><mi>𝑎</mi><mi>𝑏</mi></mrow><mo>)</mo></mrow></math>
+<math><mi>𝑓</mi><mrow><mo>(</mo><mrow><mi>𝑎</mi><mo>,</mo><mi>𝑏</mi><mo>;</mo><mi>𝑐</mi></mrow><mo>)</mo></mrow></math>
+<math><mi>𝑓</mi><mrow><mo>(</mo><mrow><mi>𝑎</mi><mi>𝑏</mi><mo>,</mo><mi>𝑐</mi></mrow><mo>)</mo></mrow></math>
+<math><mi>𝑓</mi><mrow><mo>(</mo><mrow></mrow><mo>)</mo></mrow></math>
+<math><mi>𝑓</mi><mrow><mo>(</mo><mrow></mrow><mo>)</mo></mrow></math>
+<math><mi>𝛼</mi><mrow><mo>(</mo><mi>𝑥</mi><mo>)</mo></mrow></math>
+<math><mi>𝜋</mi><mrow><mo>(</mo><mi>𝑛</mi><mo>)</mo></mrow></math>
+<math><mi mathvariant="normal">Γ</mi><mrow><mo>(</mo><mrow><mi>𝑛</mi><mo>+</mo><mn>1</mn></mrow><mo>)</mo></mrow><mo>=</mo><mi>𝑛</mi><mo>!</mo></math>
+<math><mo lspace="0em" rspace="0em">sin</mo><mrow><mo>(</mo><mrow><mi>𝑎</mi><mo>+</mo><mi>𝑏</mi></mrow><mo>)</mo></mrow></math>
+<math><mfrac><mrow><mo lspace="0em" rspace="0em">ln</mo><mrow><mo>(</mo><mi>𝑥</mi><mo>)</mo></mrow></mrow><mi>𝑥</mi></mfrac></math>
+<math><msup><mrow><mi>𝑓</mi><mrow><mo>(</mo><mi>𝑥</mi><mo>)</mo></mrow></mrow><mn>2</mn></msup></math>
+<math><msup><mi>𝑓</mi><mn>2</mn></msup><mrow><mo>(</mo><mi>𝑥</mi><mo>)</mo></mrow></math>
+<math><msub><mi>𝑓</mi><mn>1</mn></msub><mrow><mo>(</mo><mi>𝑥</mi><mo>)</mo></mrow></math>
+<math><msubsup><mi>𝑓</mi><mi>𝑖</mi><mrow><mi>𝑗</mi><mrow><mo>(</mo><mi>𝑥</mi><mo>)</mo></mrow></mrow></msubsup></math>
+<math><mi>𝑃</mi><mrow><mo>(</mo><mrow><mi>𝐴</mi><mspace width="0.2222em"/><mo lspace="0em" rspace="0em">|</mo><mspace width="0.2222em"/><mi>𝐵</mi></mrow><mo>)</mo></mrow></math>
+<math display="block"><mi>𝑃</mi><mrow><mo>(</mo><mrow><mi>𝐴</mi><mspace width="0.2222em"/><mo lspace="0em" rspace="0em">|</mo><mspace width="0.2222em"/><mi>𝐵</mi></mrow><mo>)</mo></mrow><mo>=</mo><mfrac><mrow><mi>𝑃</mi><mrow><mo>(</mo><mrow><mi>𝐴</mi><mo>∩</mo><mi>𝐵</mi></mrow><mo>)</mo></mrow></mrow><mrow><mi>𝑃</mi><mrow><mo>(</mo><mi>𝐵</mi><mo>)</mo></mrow></mrow></mfrac></math>
+<math><mi>𝐸</mi><mrow><mo>[</mo><mi>𝑋</mi><mo>]</mo></mrow></math>
+<math><mi>𝑂</mi><mrow><mo>(</mo><mrow><mi>𝑛</mi><mo form="prefix" lspace="0.16666666666666666em" rspace="0.16666666666666666em">log</mo><mi>𝑛</mi></mrow><mo>)</mo></mrow></math>
+<math><mi>𝑎</mi><mo>+</mo><mi>𝑏</mi></math>
+<math><mi>#</mi></math>
+<math><mi>𝑎</mi><mi>/</mi><mi>𝑏</mi></math>
+<math><mo stretchy="false">(</mo><mi>𝑎</mi><mo stretchy="false">)</mo></math>
+<math><mi>&amp;</mi></math>
+<math><mi>𝑎</mi><mi>𝑏</mi></math>
+<math></math>
+<math><msup><mi>𝑎</mi><msup><mi>𝑏</mi><mi>𝑐</mi></msup></msup></math>
+<math><msub><mi>𝑎</mi><msub><mi>𝑏</mi><mi>𝑐</mi></msub></msub></math>
+<math><msubsup><mi>𝑎</mi><mi>𝑐</mi><mi>𝑏</mi></msubsup></math>
+<math><msubsup><mi>𝑎</mi><mi>𝑏</mi><mi>𝑐</mi></msubsup></math>
+<math><msubsup><mi>𝑎</mi><mi>𝑐</mi><mi>𝑏</mi></msubsup></math>
+<math><msup><mi>𝑎</mi><mrow><mi>𝑏</mi><mi>𝑐</mi></mrow></msup></math>
+<math><msub><mi>𝑎</mi><mrow><mi>𝑏</mi><mo rspace="0em">,</mo><mi>𝑐</mi></mrow></msub></math>
+<math><msup><mi>𝑎</mi><mrow><mo>−</mo><mn>1</mn></mrow></msup></math>
+<math><msup><mi>𝑎</mi><mo>+</mo></msup></math>
+<math><msup><mi>𝑥</mi><mn>2</mn></msup><mi>𝑦</mi></math>
+<math><msup><mi>𝑥</mi><mn>2</mn></msup><mi>𝑦</mi></math>
+<math><msup><mi>𝑒</mi><msup><mi>𝑥</mi><mn>2</mn></msup></msup></math>
+<math><msup><mi>𝑎</mi><mrow><mo form="postfix">′</mo><mi>𝑏</mi></mrow></msup></math>
+<math><msubsup><mi>𝑎</mi><mi>𝑏</mi><mo>′</mo></msubsup></math>
+<math><msub><mi>𝑥</mi><mn>1</mn></msub><mo>,</mo><msub><mi>𝑥</mi><mn>2</mn></msub><mo>,</mo><mi>…</mi><mo>,</mo><msub><mi>𝑥</mi><mi>𝑛</mi></msub></math>
+<math><msub><mi>𝑥</mi><mn>1</mn></msub><mo>+</mo><msub><mi>𝑥</mi><mn>2</mn></msub><mo>+</mo><mi>⋯</mi><mo>+</mo><msub><mi>𝑥</mi><mi>𝑛</mi></msub></math>
+<math><msub><mi>𝑎</mi><mrow><mi>𝑖</mi><mo rspace="0em">,</mo><mi>𝑗</mi></mrow></msub></math>
+<math><msub><mi>𝑎</mi><mrow><mi>𝑖</mi><mo lspace="0em" rspace="0em">+</mo><mn>1</mn></mrow></msub></math>
+<math><msub><mi>𝑎</mi><mi>𝑖</mi></msub><mo>+</mo><mn>1</mn></math>
+<math><msup><mi>𝑇</mi><mrow><mi>𝜇</mi><mi>𝜈</mi></mrow></msup></math>
+<math><msubsup><mi>𝑅</mi><mrow><mi>𝜈</mi><mi>𝜌</mi><mi>𝜎</mi></mrow><mi>𝜇</mi></msubsup></math>
+<math><msubsup><mi mathvariant="normal">Γ</mi><mrow><mi>𝑗</mi><mi>𝑘</mi></mrow><mi>𝑖</mi></msubsup></math>
+<math><mmultiscripts><mi>𝐹</mi><mrow></mrow><mrow></mrow><mprescripts/><mn>1</mn><mn>2</mn></mmultiscripts></math>
+<math display="block"><msubsup><mo lspace="0em">∫</mo><mrow><mo>−</mo><mi>∞</mi></mrow><mi>∞</mi></msubsup><msup><mi>𝑒</mi><mrow><mo>−</mo><msup><mi>𝑥</mi><mn>2</mn></msup></mrow></msup><mspace width="0.1667em"/><mo form="prefix" lspace="0em" rspace="0em">d</mo><mi>𝑥</mi><mo>=</mo><msqrt><mi>𝜋</mi></msqrt></math>
+<math display="block"><mo>∇</mo><mo lspace="0.2222222222222222em" rspace="0.2222222222222222em">×</mo><mi>𝑬</mi><mo>=</mo><mo form="prefix">−</mo><mfrac><mrow><mi>𝜕</mi><mi>𝑩</mi></mrow><mrow><mi>𝜕</mi><mi>𝑡</mi></mrow></mfrac></math>
+<math display="block"><mo>∇</mo><mo lspace="0.2222222222222222em" rspace="0.2222222222222222em">⋅</mo><mi>𝑩</mi><mo>=</mo><mn>0</mn></math>
+<math display="block"><mi>𝑓</mi><mrow><mo>(</mo><mi>𝑥</mi><mo>)</mo></mrow><mo>=</mo><mfrac><mn>1</mn><mrow><mi>𝜎</mi><msqrt><mn>2</mn><mi>𝜋</mi></msqrt></mrow></mfrac><msup><mi>𝑒</mi><mrow><mo>−</mo><mfrac><mn>1</mn><mn>2</mn></mfrac><msup><mrow><mo>(</mo><mfrac><mrow><mi>𝑥</mi><mo lspace="0em" rspace="0em">−</mo><mi>𝜇</mi></mrow><mi>𝜎</mi></mfrac><mo>)</mo></mrow><mn>2</mn></msup></mrow></msup></math>
+<math display="block"><mi>𝜁</mi><mrow><mo>(</mo><mi>𝑠</mi><mo>)</mo></mrow><mo>=</mo><munderover><mo form="prefix" lspace="0em">∑</mo><mrow><mi>𝑛</mi><mo lspace="0em" rspace="0em">=</mo><mn>1</mn></mrow><mi>∞</mi></munderover><mfrac><mn>1</mn><msup><mi>𝑛</mi><mi>𝑠</mi></msup></mfrac><mo>=</mo><munder><mo form="prefix" lspace="0em">∏</mo><mi>𝑝</mi></munder><mfrac><mn>1</mn><mrow><mn>1</mn><mo>−</mo><msup><mi>𝑝</mi><mrow><mo>−</mo><mi>𝑠</mi></mrow></msup></mrow></mfrac></math>
+<math display="block"><mfrac><mrow><mi>𝜕</mi><mi>𝑢</mi></mrow><mrow><mi>𝜕</mi><mi>𝑡</mi></mrow></mfrac><mo>=</mo><mi>𝛼</mi><msup><mo form="prefix">∇</mo><mn>2</mn></msup><mi>𝑢</mi></math>
+<math display="block"><mi>𝐹</mi><mo>=</mo><mi>𝐺</mi><mfrac><mrow><msub><mi>𝑚</mi><mn>1</mn></msub><msub><mi>𝑚</mi><mn>2</mn></msub></mrow><msup><mi>𝑟</mi><mn>2</mn></msup></mfrac></math>
+<math display="block"><mrow><mo>(</mo><mfrac linethickness="0"><mi>𝑛</mi><mi>𝑘</mi></mfrac><mo>)</mo></mrow><mo>=</mo><mfrac><mrow><mi>𝑛</mi><mo>!</mo></mrow><mrow><mi>𝑘</mi><mo form="postfix">!</mo><mrow><mo>(</mo><mrow><mi>𝑛</mi><mo>−</mo><mi>𝑘</mi></mrow><mo>)</mo></mrow><mo>!</mo></mrow></mfrac></math>
+<math display="block"><munderover><mo lspace="0em">∑</mo><mrow><mi>𝑘</mi><mo lspace="0em" rspace="0em">=</mo><mn>0</mn></mrow><mi>∞</mi></munderover><mfrac><msup><mi>𝑥</mi><mi>𝑘</mi></msup><mrow><mi>𝑘</mi><mo>!</mo></mrow></mfrac><mo>=</mo><msup><mi>𝑒</mi><mi>𝑥</mi></msup></math>
+<math display="block"><mo lspace="0em" rspace="0em">cos</mo><mrow><mo>(</mo><mrow><mi>𝑎</mi><mo>+</mo><mi>𝑏</mi></mrow><mo>)</mo></mrow><mo>=</mo><mo form="prefix" lspace="0em" rspace="0.16666666666666666em">cos</mo><mi>𝑎</mi><mo form="prefix" lspace="0.16666666666666666em" rspace="0.16666666666666666em">cos</mo><mi>𝑏</mi><mo>−</mo><mo form="prefix" lspace="0em" rspace="0.16666666666666666em">sin</mo><mi>𝑎</mi><mo form="prefix" lspace="0.16666666666666666em" rspace="0.16666666666666666em">sin</mo><mi>𝑏</mi></math>
+<math display="block"><mi>𝐴</mi><mo>=</mo><mrow><mo>(</mo><mtable><mtr><mtd><mn>1</mn></mtd><mtd><mn>2</mn></mtd></mtr><mtr><mtd><mn>3</mn></mtd><mtd><mn>4</mn></mtd></mtr></mtable><mo>)</mo></mrow><mo rspace="0em">,</mo><mspace width="1em"/><mo form="prefix" lspace="0em" rspace="0.16666666666666666em">det</mo><mi>𝐴</mi><mo>=</mo><mo form="prefix">−</mo><mn>2</mn></math>
+<math display="block"><mi>𝒗</mi><mo>=</mo><mrow><mo>(</mo><mtable><mtr><mtd><msub><mi>𝑣</mi><mn>1</mn></msub></mtd></mtr><mtr><mtd><msub><mi>𝑣</mi><mn>2</mn></msub></mtd></mtr><mtr><mtd><msub><mi>𝑣</mi><mn>3</mn></msub></mtd></mtr></mtable><mo>)</mo></mrow></math>
+<math display="block"><mo stretchy="false">|</mo><mi>𝑥</mi><mo lspace="0em" rspace="0em">|</mo><mo>=</mo><mrow><mo>{</mo><mtable class="cases"><mtr><mtd><mi>𝑥</mi><mspace width="0.2222em"/><mtext>if</mtext><mspace width="0.2222em"/><mi>𝑥</mi><mo>≥</mo><mn>0</mn></mtd></mtr><mtr><mtd><mo>−</mo><mi>𝑥</mi><mspace width="0.2222em"/><mtext>otherwise</mtext></mtd></mtr></mtable></mrow></math>
+<math display="block"><mo>∀</mo><mi>𝜀</mi><mo>></mo><mn>0</mn><mo>,</mo><mo form="prefix">∃</mo><mi>𝛿</mi><mo>></mo><mn>0</mn><mo lspace="0.2777777777777778em" rspace="0.2777777777777778em">:</mo><mo lspace="0em" rspace="0em">|</mo><mi>𝑥</mi><mo>−</mo><mi>𝑎</mi><mo lspace="0em" rspace="0em">|</mo><mo>&lt;</mo><mi>𝛿</mi><mo stretchy="false">⇒</mo><mo lspace="0em" rspace="0em">|</mo><mi>𝑓</mi><mrow><mo>(</mo><mi>𝑥</mi><mo>)</mo></mrow><mo>−</mo><mi>𝑓</mi><mrow><mo>(</mo><mi>𝑎</mi><mo>)</mo></mrow><mo lspace="0em" rspace="0em">|</mo><mo>&lt;</mo><mi>𝜀</mi></math>
+<math display="block"><mi>𝑃</mi><mrow><mo>(</mo><mrow><mi>𝐴</mi><mspace width="0.2222em"/><mo lspace="0em" rspace="0em">|</mo><mspace width="0.2222em"/><mi>𝐵</mi></mrow><mo>)</mo></mrow><mo>=</mo><mfrac><mrow><mi>𝑃</mi><mrow><mo>(</mo><mrow><mi>𝐵</mi><mspace width="0.2222em"/><mo lspace="0em" rspace="0em">|</mo><mspace width="0.2222em"/><mi>𝐴</mi></mrow><mo>)</mo></mrow><mi>𝑃</mi><mrow><mo>(</mo><mi>𝐴</mi><mo>)</mo></mrow></mrow><mrow><mi>𝑃</mi><mrow><mo>(</mo><mi>𝐵</mi><mo>)</mo></mrow></mrow></mfrac></math>
+<math display="block"><mi>𝐻</mi><mrow><mo>(</mo><mi>𝑋</mi><mo>)</mo></mrow><mo>=</mo><mo form="prefix">−</mo><munder><mo form="prefix">∑</mo><mi>𝑥</mi></munder><mi>𝑝</mi><mrow><mo>(</mo><mi>𝑥</mi><mo>)</mo></mrow><mo form="prefix" lspace="0.16666666666666666em" rspace="0.16666666666666666em">log</mo><mi>𝑝</mi><mrow><mo>(</mo><mi>𝑥</mi><mo>)</mo></mrow></math>
+<math display="block"><mover accent="true"><mi>𝜃</mi><mo>̂</mo></mover><mo>=</mo><mo form="prefix" lspace="0em" rspace="0.16666666666666666em">arg</mo><munder><mo form="prefix" lspace="0em" rspace="0.16666666666666666em">max</mo><mi>𝜃</mi></munder><mi>𝐿</mi><mrow><mo>(</mo><mi>𝜃</mi><mo>)</mo></mrow></math>
+<math display="block"><msub><mrow><mo>‖</mo><mi>𝑥</mi><mo>‖</mo></mrow><mn>2</mn></msub><mo>=</mo><msqrt><munder><mo lspace="0em">∑</mo><mi>𝑖</mi></munder><msubsup><mi>𝑥</mi><mi>𝑖</mi><mn>2</mn></msubsup></msqrt></math>
+<math display="block"><mfrac><mo lspace="0em" rspace="0em">d</mo><mrow><mo lspace="0em" rspace="0em">d</mo><mi>𝑥</mi></mrow></mfrac><msup><mi>𝑥</mi><mi>𝑛</mi></msup><mo>=</mo><mi>𝑛</mi><msup><mi>𝑥</mi><mrow><mi>𝑛</mi><mo lspace="0em" rspace="0em">−</mo><mn>1</mn></mrow></msup></math>
+<math display="block"><mo lspace="0em">∫</mo><mi>𝑢</mi><mspace width="0.1667em"/><mo form="prefix" lspace="0em" rspace="0em">d</mo><mi>𝑣</mi><mo>=</mo><mi>𝑢</mi><mi>𝑣</mi><mo>−</mo><mo form="prefix" lspace="0em">∫</mo><mi>𝑣</mi><mspace width="0.1667em"/><mo form="prefix" lspace="0em" rspace="0em">d</mo><mi>𝑢</mi></math>
+<math display="block"><msub><mi>𝑎</mi><mi>𝑛</mi></msub><mo>=</mo><msub><mi>𝑎</mi><mrow><mi>𝑛</mi><mo lspace="0em" rspace="0em">−</mo><mn>1</mn></mrow></msub><mo>+</mo><msub><mi>𝑎</mi><mrow><mi>𝑛</mi><mo lspace="0em" rspace="0em">−</mo><mn>2</mn></mrow></msub></math>
+<math display="block"><mi>𝜑</mi><mo>=</mo><mfrac><mrow><mn>1</mn><mo>+</mo><msqrt><mn>5</mn></msqrt></mrow><mn>2</mn></mfrac></math>
+<math display="block"><msub><mi>𝑥</mi><mrow><mi>𝑛</mi><mo lspace="0em" rspace="0em">+</mo><mn>1</mn></mrow></msub><mo>=</mo><msub><mi>𝑥</mi><mi>𝑛</mi></msub><mo>−</mo><mfrac><mrow><mi>𝑓</mi><mrow><mo>(</mo><msub><mi>𝑥</mi><mi>𝑛</mi></msub><mo>)</mo></mrow></mrow><mrow><msup><mi>𝑓</mi><mo>′</mo></msup><mrow><mo>(</mo><msub><mi>𝑥</mi><mi>𝑛</mi></msub><mo>)</mo></mrow></mrow></mfrac></math>
+<math display="block"><msup><mi>𝜎</mi><mn>2</mn></msup><mo>=</mo><mfrac><mn>1</mn><mi>𝑛</mi></mfrac><munderover><mo form="prefix">∑</mo><mrow><mi>𝑖</mi><mo lspace="0em" rspace="0em">=</mo><mn>1</mn></mrow><mi>𝑛</mi></munderover><msup><mrow><mo>(</mo><mrow><msub><mi>𝑥</mi><mi>𝑖</mi></msub><mo>−</mo><mi>𝜇</mi></mrow><mo>)</mo></mrow><mn>2</mn></msup></math>
+<math display="block"><mi>𝑨</mi><mi>𝒙</mi><mo>=</mo><mi>𝜆</mi><mi>𝒙</mi></math>
+<math display="block"><mo lspace="0em" rspace="0em">det</mo><mrow><mo>(</mo><mrow><mi>𝐴</mi><mo>−</mo><mi>𝜆</mi><mi>𝐼</mi></mrow><mo>)</mo></mrow><mo>=</mo><mn>0</mn></math>
+<math display="block"><mi>𝑇</mi><mrow><mo>(</mo><mi>𝑛</mi><mo>)</mo></mrow><mo>=</mo><mn>2</mn><mi>𝑇</mi><mrow><mo>(</mo><mfrac><mi>𝑛</mi><mn>2</mn></mfrac><mo>)</mo></mrow><mo>+</mo><mi>𝑂</mi><mrow><mo>(</mo><mi>𝑛</mi><mo>)</mo></mrow></math>
+<math display="block"><mi>𝑎</mi><mo>≡</mo><mi>𝑏</mi><mrow><mo>(</mo><mrow><mo lspace="0em" rspace="0.16666666666666666em">mod</mo><mi>𝑛</mi></mrow><mo>)</mo></mrow></math>
+<math display="block"><mi>𝑥</mi><mo>∈</mo><msup><mi>ℝ</mi><mi>𝑛</mi></msup><mo>,</mo><mi>𝑦</mi><mo>∈</mo><msup><mi>ℝ</mi><mi>𝑚</mi></msup></math>
+<math display="block"><mi>𝑓</mi><mo lspace="0.2777777777777778em" rspace="0.2777777777777778em">:</mo><msup><mi>ℝ</mi><mi>𝑛</mi></msup><mo stretchy="false">→</mo><msup><mi>ℝ</mi><mi>𝑚</mi></msup></math>
+<math display="block"><mi>𝐴</mi><mo>⊆</mo><mi>𝐵</mi><mo stretchy="false">⇔</mo><mo form="prefix">∀</mo><mi>𝑥</mi><mrow><mo>(</mo><mrow><mi>𝑥</mi><mo>∈</mo><mi>𝐴</mi><mo stretchy="false">⇒</mo><mi>𝑥</mi><mo>∈</mo><mi>𝐵</mi></mrow><mo>)</mo></mrow></math>
+<math display="block"><mrow><mo>{</mo><mrow><mi>𝑥</mi><mo>∈</mo><mi>ℝ</mi><mspace width="0.2222em"/><mo lspace="0em" rspace="0em">|</mo><mspace width="0.2222em"/><mi>𝑥</mi><mo>></mo><mn>0</mn></mrow><mo>}</mo></mrow></math>
+<math display="block"><mrow><mo>[</mo><mrow><mi>𝑎</mi><mo>,</mo><mi>𝑏</mi></mrow><mo>)</mo></mrow><mo>=</mo><mrow><mo>{</mo><mrow><mi>𝑥</mi><mspace width="0.2222em"/><mo lspace="0em" rspace="0em">|</mo><mspace width="0.2222em"/><mi>𝑎</mi><mo>≤</mo><mi>𝑥</mi><mo>&lt;</mo><mi>𝑏</mi></mrow><mo>}</mo></mrow></math>
+<math display="block"><munderover><mo lspace="0em">∑</mo><mrow><mi>𝑖</mi><mo lspace="0em" rspace="0em">=</mo><mn>1</mn></mrow><mi>𝑛</mi></munderover><msup><mi>𝑖</mi><mn>2</mn></msup><mo>=</mo><mfrac><mrow><mi>𝑛</mi><mrow><mo>(</mo><mrow><mi>𝑛</mi><mo>+</mo><mn>1</mn></mrow><mo>)</mo></mrow><mrow><mo>(</mo><mrow><mn>2</mn><mi>𝑛</mi><mo>+</mo><mn>1</mn></mrow><mo>)</mo></mrow></mrow><mn>6</mn></mfrac></math>
+<math display="block"><msup><mrow><mo>(</mo><mrow><mi>𝑎</mi><mo>+</mo><mi>𝑏</mi></mrow><mo>)</mo></mrow><mn>2</mn></msup><mo>=</mo><msup><mi>𝑎</mi><mn>2</mn></msup><mo>+</mo><mn>2</mn><mi>𝑎</mi><mi>𝑏</mi><mo>+</mo><msup><mi>𝑏</mi><mn>2</mn></msup></math>
+<math display="block"><msup><mi>𝑥</mi><mn>2</mn></msup><mo>−</mo><msup><mi>𝑦</mi><mn>2</mn></msup><mo>=</mo><mrow><mo>(</mo><mrow><mi>𝑥</mi><mo>+</mo><mi>𝑦</mi></mrow><mo>)</mo></mrow><mrow><mo>(</mo><mrow><mi>𝑥</mi><mo>−</mo><mi>𝑦</mi></mrow><mo>)</mo></mrow></math>
+<math display="block"><msup><mi>𝑒</mi><mrow><mi>𝑖</mi><mi>𝜃</mi></mrow></msup><mo>=</mo><mo form="prefix" lspace="0em" rspace="0.16666666666666666em">cos</mo><mi>𝜃</mi><mo>+</mo><mi>𝑖</mi><mo form="prefix" lspace="0.16666666666666666em" rspace="0.16666666666666666em">sin</mo><mi>𝜃</mi></math>
+<math display="block"><mn>1</mn><mo>+</mo><mfrac><mn>1</mn><mn>2</mn></mfrac><mo>+</mo><mfrac><mn>1</mn><mn>4</mn></mfrac><mo>+</mo><mi>⋯</mi><mo>=</mo><mn>2</mn></math>
+<math display="block"><mn>0.999</mn><mi>…</mi><mo>=</mo><mn>1</mn></math>
+<math display="block"><msqrt><mn>2</mn></msqrt><mo>≈</mo><mn>1.414</mn></math>
+<math display="block"><mn>6.022</mn><mo lspace="0.2222222222222222em" rspace="0.2222222222222222em">×</mo><msup><mn>10</mn><mn>23</mn></msup></math>
+<math display="block"><msup><mrow><mo>(</mo><mrow><mi>𝑎</mi><mo>+</mo><mi>𝑏</mi></mrow><mo>)</mo></mrow><mi>𝑛</mi></msup><mo>=</mo><munderover><mo form="prefix" lspace="0em" rspace="0em">∑</mo><mrow><mi>𝑘</mi><mo lspace="0em" rspace="0em">=</mo><mn>0</mn></mrow><mi>𝑛</mi></munderover><mrow><mo>(</mo><mfrac linethickness="0"><mi>𝑛</mi><mi>𝑘</mi></mfrac><mo>)</mo></mrow><msup><mi>𝑎</mi><mi>𝑘</mi></msup><msup><mi>𝑏</mi><mrow><mi>𝑛</mi><mo lspace="0em" rspace="0em">−</mo><mi>𝑘</mi></mrow></msup></math>
+<math display="block"><mi>ℒ︀</mi><mrow><mo>{</mo><mi>𝑓</mi><mo>}</mo></mrow><mrow><mo>(</mo><mi>𝑠</mi><mo>)</mo></mrow><mo>=</mo><msubsup><mo form="prefix" lspace="0em">∫</mo><mn>0</mn><mi>∞</mi></msubsup><mi>𝑓</mi><mrow><mo>(</mo><mi>𝑡</mi><mo>)</mo></mrow><msup><mi>𝑒</mi><mrow><mo>−</mo><mi>𝑠</mi><mi>𝑡</mi></mrow></msup><mspace width="0.1667em"/><mo form="prefix" lspace="0em" rspace="0em">d</mo><mi>𝑡</mi></math>
+<math display="block"><mover accent="true"><mi>𝑓</mi><mo>̂</mo></mover><mrow><mo>(</mo><mi>𝜉</mi><mo>)</mo></mrow><mo>=</mo><msubsup><mo form="prefix" lspace="0em">∫</mo><mrow><mo>−</mo><mi>∞</mi></mrow><mi>∞</mi></msubsup><mi>𝑓</mi><mrow><mo>(</mo><mi>𝑥</mi><mo>)</mo></mrow><msup><mi>𝑒</mi><mrow><mo>−</mo><mn>2</mn><mi>𝜋</mi><mi>𝑖</mi><mi>𝑥</mi><mi>𝜉</mi></mrow></msup><mspace width="0.1667em"/><mo form="prefix" lspace="0em" rspace="0em">d</mo><mi>𝑥</mi></math>
+<math display="block"><msup><mi>𝒙</mi><mo>∗</mo></msup><mo>=</mo><mo form="prefix" lspace="0em" rspace="0.16666666666666666em">arg</mo><munder><mo form="prefix" lspace="0em" rspace="0.16666666666666666em">min</mo><mi>𝒙</mi></munder><msubsup><mrow><mo>‖</mo><mrow><mi>𝑨</mi><mi>𝒙</mi><mo>−</mo><mi>𝒃</mi></mrow><mo>‖</mo></mrow><mn>2</mn><mn>2</mn></msubsup></math>
+<math display="block"><mi>𝑝</mi><mrow><mo>(</mo><mrow><mi>𝑥</mi><mspace width="0.2222em"/><mo lspace="0em" rspace="0em">|</mo><mspace width="0.2222em"/><mi>𝑦</mi></mrow><mo>)</mo></mrow><mo>∝</mo><mi>𝑝</mi><mrow><mo>(</mo><mrow><mi>𝑦</mi><mspace width="0.2222em"/><mo lspace="0em" rspace="0em">|</mo><mspace width="0.2222em"/><mi>𝑥</mi></mrow><mo>)</mo></mrow><mi>𝑝</mi><mrow><mo>(</mo><mi>𝑥</mi><mo>)</mo></mrow></math>
+<math display="block"><mi>𝔼</mi><mrow><mo>[</mo><mi>𝑋</mi><mo>]</mo></mrow><mo>=</mo><munder><mo form="prefix" lspace="0em">∑</mo><mi>𝑥</mi></munder><mi>𝑥</mi><mi>𝑃</mi><mrow><mo>(</mo><mrow><mi>𝑋</mi><mo>=</mo><mi>𝑥</mi></mrow><mo>)</mo></mrow></math>
+<math display="block"><mtext>Var</mtext><mrow><mo>(</mo><mi>𝑋</mi><mo>)</mo></mrow><mo>=</mo><mi>𝔼</mi><mrow><mo>[</mo><msup><mi>𝑋</mi><mn>2</mn></msup><mo>]</mo></mrow><mo>−</mo><msup><mrow><mi>𝔼</mi><mrow><mo>[</mo><mi>𝑋</mi><mo>]</mo></mrow></mrow><mn>2</mn></msup></math>
+<math display="block"><mtable class="multiline-equation aligned"><mtr><mtd><msub><mi>𝑥</mi><mn>1</mn></msub></mtd><mtd><mo form="infix">=</mo><mn>1</mn></mtd></mtr><mtr><mtd><msub><mi>𝑥</mi><mn>2</mn></msub></mtd><mtd><mo form="infix">=</mo><mn>2</mn></mtd></mtr><mtr><mtd><msub><mi>𝑥</mi><mn>3</mn></msub></mtd><mtd><mo form="infix">=</mo><mn>3</mn></mtd></mtr></mtable></math>
+<math display="block"><mtable class="multiline-equation aligned"><mtr><mtd><msup><mrow><mo>(</mo><mrow><mi>𝑎</mi><mo>+</mo><mi>𝑏</mi></mrow><mo>)</mo></mrow><mn>2</mn></msup></mtd><mtd><mo form="infix">=</mo><mrow><mo>(</mo><mrow><mi>𝑎</mi><mo>+</mo><mi>𝑏</mi></mrow><mo>)</mo></mrow><mrow><mo>(</mo><mrow><mi>𝑎</mi><mo>+</mo><mi>𝑏</mi></mrow><mo>)</mo></mrow></mtd></mtr><mtr><mtd></mtd><mtd><mo form="infix">=</mo><msup><mi>𝑎</mi><mn>2</mn></msup><mo>+</mo><mn>2</mn><mi>𝑎</mi><mi>𝑏</mi><mo>+</mo><msup><mi>𝑏</mi><mn>2</mn></msup></mtd></mtr></mtable></math>
+<math><mo stretchy="false">(</mo><mi>𝑎</mi></math>
+<math><mi>𝑎</mi><mo stretchy="false">)</mo></math>
+<math><mrow><mo>(</mo><mtable><mtr><mtd><mn>1</mn></mtd><mtd><mn>2</mn></mtd></mtr><mtr><mtd><mn>3</mn></mtd><mtd><mn>4</mn></mtd></mtr></mtable><mo>)</mo></mrow></math>
+<math><mrow><mo>(</mo><mtable><mtr><mtd></mtd></mtr></mtable><mo>)</mo></mrow></math>
+<math><mrow><mo>(</mo><mtable><mtr></mtr></mtable><mo>)</mo></mrow></math>
+<math><mrow><mo>(</mo><mtable></mtable><mo>)</mo></mrow></math>
+<math><mrow><mo>{</mo><mtable class="left-align"></mtable></mrow></math>
+<math><mrow><mrow></mrow></mrow></math>
+<math><mrow><mo>(</mo><mtable><mtr><mtd><mn>1</mn></mtd><mtd><mn>2</mn></mtd></mtr><mtr><mtd><mn>3</mn></mtd><mtd><mn>4</mn></mtd></mtr></mtable><mo>)</mo></mrow></math>
+<math><mrow><mo>(</mo><mtable><mtr><mtd><mn>1</mn></mtd><mtd><mn>2</mn></mtd></mtr><mtr><mtd><mn>3</mn></mtd><mtd><mn>4</mn></mtd></mtr></mtable><mo>)</mo></mrow></math>
+<math><mrow><mo minsize="20pt">(</mo><mi>𝑎</mi><mo minsize="20pt">)</mo></mrow></math>
+<math><mrow><mo minsize="calc(50% + 1em)">(</mo><mi>𝑎</mi><mo minsize="calc(50% + 1em)">)</mo></mrow></math>
+<math><mrow><mo minsize="28.3465pt">(</mo><mi>𝑎</mi><mo minsize="28.3465pt">)</mo></mrow></math>
+<math><mrow><mo minsize="0.5em">(</mo><mi>𝑎</mi><mo minsize="0.5em">)</mo></mrow></math>
+<math><mrow><mo minsize="133.33%">(</mo><mi>𝑎</mi><mo minsize="133.33%">)</mo></mrow></math>
+<math><mo lspace="0em" rspace="0em" minsize="300%">→</mo></math>
+<math><mi>𝑎</mi></math>
+<math><mi>𝑎</mi><mo>+</mo><mi>𝑏</mi></math>
+<math><mrow><mo>(</mo><mi>𝑎</mi><mo>)</mo></mrow></math>
+<math><munder accentunder="true"><mi>𝑥</mi><mo>̣</mo></munder></math>
+<math><mover accent="true"><mi>𝑥</mi><mo>̇</mo></mover></math>
+<math><mover accent="true"><mi>𝑥</mi><mo>̃</mo></mover></math>
+<math><mover accent="true"><mi>𝑥</mi><mo>̄</mo></mover></math>
+<math><mover accent="true"><mi>𝑥</mi><mo>̃</mo></mover></math>
+<math><mover accent="true"><mi>𝑥</mi><mo stretchy="true">⃖</mo></mover></math>
+<math><mover accent="true"><mi>𝑥</mi><mo stretchy="true">⃐</mo></mover></math>
+<math><mover accent="true"><mrow><mi>𝑎</mi><mo>+</mo><mi>𝑏</mi></mrow><mo>̂</mo></mover></math>
+<math><mover accent="true"><mi>𝑥</mi><mo>𝑥</mo></mover></math>
+<math><msup><mi>𝑥</mi><msup><mi>𝑦</mi><msup><mi>𝑧</mi><mi>𝑤</mi></msup></msup></msup></math>
+<math><msub><mi>𝑥</mi><msub><mi>𝑦</mi><msub><mi>𝑧</mi><mi>𝑤</mi></msub></msub></msub></math>
+<math display="block"><msup><mi>𝑥</mi><msup><mi>𝑦</mi><msup><mi>𝑧</mi><mi>𝑤</mi></msup></msup></msup></math>
+<math display="block"><msup><mi>𝑥</mi><mfrac><mi>𝑎</mi><mi>𝑏</mi></mfrac></msup></math>
+<math display="block"><msup><mi>𝑥</mi><mfrac><mi>𝑎</mi><mfrac><mi>𝑏</mi><mi>𝑐</mi></mfrac></mfrac></msup></math>
+<math display="block"><mfrac><mi>𝑎</mi><msup><mi>𝑏</mi><mfrac><mi>𝑐</mi><mi>𝑑</mi></mfrac></msup></mfrac></math>
+<math display="block"><mfrac><mfrac><mi>𝑎</mi><mi>𝑏</mi></mfrac><mfrac><mi>𝑐</mi><mi>𝑑</mi></mfrac></mfrac></math>
+<math display="block"><munderover><mo lspace="0em">∑</mo><mrow><mi>𝑖</mi><mo lspace="0em" rspace="0em">=</mo><mn>1</mn></mrow><mfrac><mi>𝑛</mi><mn>2</mn></mfrac></munderover><mi>𝑥</mi></math>
+<math display="block"><munder><mo lspace="0em">∑</mo><msub><mo form="prefix" lspace="0em" rspace="0em">∑</mo><mi>𝑖</mi></msub></munder><mi>𝑥</mi></math>
+<math display="block"><msqrt><msup><mi>𝑥</mi><mfrac><mi>𝑎</mi><mi>𝑏</mi></mfrac></msup></msqrt></math>
+<math display="block"><mroot><mi>𝑥</mi><mfrac><mi>𝑎</mi><mi>𝑏</mi></mfrac></mroot></math>
+<math><mroot><mi>𝑥</mi><msup><mi>𝑎</mi><mi>𝑏</mi></msup></mroot></math>
+<math display="block"><mrow><mo>(</mo><mtable><mtr><mtd><mfrac><mi>𝑎</mi><mi>𝑏</mi></mfrac></mtd><mtd><mi>𝑐</mi></mtd></mtr><mtr><mtd><mi>𝑑</mi></mtd><mtd><msup><mi>𝑒</mi><mi>𝑓</mi></msup></mtd></mtr></mtable><mo>)</mo></mrow></math>
+<math display="block"><mrow><mo>(</mo><mtable><mtr><mtd><mrow><mo>(</mo><mtable><mtr><mtd><mn>1</mn></mtd><mtd><mn>2</mn></mtd></mtr><mtr><mtd><mn>3</mn></mtd><mtd><mn>4</mn></mtd></mtr></mtable><mo>)</mo></mrow></mtd><mtd><mn>0</mn></mtd></mtr><mtr><mtd><mn>0</mn></mtd><mtd><mn>1</mn></mtd></mtr></mtable><mo>)</mo></mrow></math>
+<math display="block"><mrow><mo>(</mo><mtable><mtr><mtd><mrow><mo>{</mo><mtable class="cases"><mtr><mtd><mi>𝑎</mi></mtd></mtr><mtr><mtd><mi>𝑏</mi></mtd></mtr></mtable></mrow></mtd><mtd><mi>𝑐</mi></mtd></mtr></mtable><mo>)</mo></mrow></math>
+<math display="block"><mrow><mo>{</mo><mtable class="cases"><mtr><mtd><mrow><mo>(</mo><mtable><mtr><mtd><mn>1</mn></mtd><mtd><mn>2</mn></mtd></mtr></mtable><mo>)</mo></mrow></mtd></mtr><mtr><mtd><mn>3</mn></mtd></mtr></mtable></mrow></math>
+<math display="block"><mrow><mo>(</mo><mtable><mtr><mtd><mfrac><mi>𝑎</mi><mi>𝑏</mi></mfrac></mtd></mtr><mtr><mtd><msub><mo lspace="0em">∑</mo><mi>𝑖</mi></msub><msub><mi>𝑥</mi><mi>𝑖</mi></msub></mtd></mtr></mtable><mo>)</mo></mrow></math>
+<math display="block"><mrow><mo>(</mo><mtable><mtr><mtd><msub><mo lspace="0em">∑</mo><mi>𝑖</mi></msub><msub><mi>𝑥</mi><mi>𝑖</mi></msub></mtd></mtr></mtable><mo>)</mo></mrow></math>
+<math><msup><mrow><mo>(</mo><mtable><mtr><mtd><mn>1</mn></mtd><mtd><mn>2</mn></mtd></mtr></mtable><mo>)</mo></mrow><mrow><mo>(</mo><mtable><mtr><mtd><mn>3</mn></mtd></mtr><mtr><mtd><mn>4</mn></mtd></mtr></mtable><mo>)</mo></mrow></msup></math>
+<math><msub><mi>𝑥</mi><mrow><mo>(</mo><mtable><mtr><mtd><mn>1</mn></mtd></mtr><mtr><mtd><mn>2</mn></mtd></mtr></mtable><mo>)</mo></mrow></msub></math>
+<math display="block"><msup><mi>𝑥</mi><mtable class="multiline-equation"><mtr><mtd><mi>𝑎</mi></mtd></mtr><mtr><mtd><mi>𝑏</mi></mtd></mtr></mtable></msup></math>
+<math display="block"><msqrt><mtable class="multiline-equation"><mtr><mtd><mi>𝑎</mi></mtd></mtr><mtr><mtd><mi>𝑏</mi></mtd></mtr></mtable></msqrt></math>
+<math display="block"><mfrac><mtable class="multiline-equation"><mtr><mtd><mi>𝑎</mi></mtd></mtr><mtr><mtd><mi>𝑏</mi></mtd></mtr></mtable><mi>𝑐</mi></mfrac></math>
+<math display="block"><msub><mi>𝑎</mi><mtable class="multiline-equation"><mtr><mtd><mi>𝑏</mi></mtd></mtr><mtr><mtd><mi>𝑐</mi></mtd></mtr></mtable></msub></math>
+<math display="block"><mrow><mo>(</mo><mtable><mtr><mtd><mi>𝑎</mi><mi>𝑏</mi></mtd><mtd><mi>𝑐</mi></mtd></mtr></mtable><mo>)</mo></mrow></math>
+<math display="block"><mrow><mo>{</mo><mtable class="cases"><mtr><mtd><mi>𝑎</mi><mi>𝑏</mi></mtd></mtr><mtr><mtd><mi>𝑐</mi></mtd></mtr></mtable></mrow></math>
+<math display="block"><mrow><mo>(</mo><mtable><mtr><mtd><mi>𝑎</mi><mi>𝑏</mi></mtd></mtr></mtable><mo>)</mo></mrow></math>
+<math display="block"><mi>𝑎</mi><mi>𝑏</mi></math>
+<math display="block"><mi>𝑎</mi><mi>𝑏</mi></math>
+<math display="block"><mi>𝑎</mi><mi>𝑏</mi><mi>𝑐</mi></math>
+<math display="block"><mtable class="multiline-equation aligned"><mtr><mtd><mi>𝑎</mi></mtd><mtd><mo form="infix">=</mo><mi>𝑏</mi></mtd><mtd><mo form="infix">=</mo><mi>𝑐</mi></mtd></mtr><mtr><mtd><mi>𝑑</mi></mtd><mtd></mtd><mtd></mtd></mtr></mtable></math>
+<math display="block"><mtable class="multiline-equation aligned"><mtr><mtd></mtd><mtd><mo form="infix">=</mo><mi>𝑎</mi></mtd></mtr><mtr><mtd></mtd><mtd><mo form="infix">=</mo><mi>𝑏</mi></mtd></mtr></mtable></math>
+<math display="block"><mtable class="multiline-equation aligned"><mtr><mtd><mi>𝑎</mi></mtd><mtd></mtd></mtr><mtr><mtd></mtd><mtd><mo form="infix">=</mo><mi>𝑏</mi></mtd></mtr></mtable></math>
+<math display="block"><mtable class="multiline-equation aligned"><mtr><mtd><mi>𝑎</mi><mo>=</mo><mi>𝑏</mi><mspace width="0.2222em"/></mtd><mtd><mtext>text</mtext></mtd></mtr><mtr><mtd><mi>𝑐</mi><mo>=</mo><mi>𝑑</mi><mspace width="0.2222em"/></mtd><mtd><mtext>more</mtext></mtd></mtr></mtable></math>
+<math display="block"><mtable class="multiline-equation aligned"><mtr><mtd><munder><mo form="prefix" lspace="0em">∑</mo><mi>𝑖</mi></munder></mtd><mtd><mi>𝑥</mi></mtd></mtr><mtr><mtd><mi>𝑦</mi></mtd><mtd><mi>𝑧</mi></mtd></mtr></mtable></math>
+<math display="block"><mtable class="multiline-equation"><mtr><mtd><mi>𝑓</mi><mrow><mo>(</mo><mi>𝑎</mi></mrow></mtd></mtr><mtr><mtd><mrow><mi>𝑏</mi><mo>)</mo></mrow></mtd></mtr></mtable></math>
+<math display="block"><mtable class="multiline-equation"><mtr><mtd><mrow><mo>|</mo><mi>𝑎</mi></mrow></mtd></mtr><mtr><mtd><mrow><mi>𝑏</mi><mo>|</mo></mrow></mtd></mtr></mtable></math>
+<math display="block"><mtable class="multiline-equation"><mtr><mtd><mrow><mo>(</mo><mi>𝑎</mi></mrow></mtd></mtr><mtr><mtd><mrow><mi>𝑏</mi></mrow></mtd></mtr><mtr><mtd><mrow><mi>𝑐</mi><mo>)</mo></mrow></mtd></mtr></mtable></math>
+<math display="block"><mtable class="multiline-equation aligned"><mtr><mtd><mrow><mo>(</mo><mi>𝑎</mi></mrow></mtd><mtd><mrow><mi>𝑏</mi></mrow></mtd></mtr><mtr><mtd><mrow><mi>𝑐</mi></mrow></mtd><mtd><mrow><mi>𝑑</mi><mo>)</mo></mrow></mtd></mtr></mtable></math>
+<math display="block"><mtable class="multiline-equation aligned"><mtr><mtd><mrow><mo>[</mo><mi>𝑎</mi></mrow></mtd><mtd><mrow><mrow><mo form="infix">=</mo><mi>𝑏</mi></mrow></mrow></mtd></mtr><mtr><mtd><mrow><mi>𝑐</mi></mrow></mtd><mtd><mrow><mrow><mo form="infix">=</mo><mi>𝑑</mi></mrow><mo>]</mo></mrow><mo>+</mo><mi>𝑒</mi></mtd></mtr></mtable></math>
+<math display="block"><mtable class="multiline-equation"><mtr><mtd><mrow><mo>{</mo><mi>𝑎</mi></mrow></mtd></mtr><mtr><mtd><mrow><mi>𝑏</mi><mo>}</mo></mrow></mtd></mtr></mtable></math>
+<math display="block"><mtable class="multiline-equation"><mtr><mtd><mi>𝑎</mi><mo>+</mo><mrow><mo>(</mo><mi>𝑏</mi></mrow></mtd></mtr><mtr><mtd><mrow><mi>𝑐</mi><mo>)</mo></mrow><mo>+</mo><mi>𝑑</mi></mtd></mtr></mtable></math>
+<math><mtable class="multiline-equation"><mtr><mtd><mtext>a</mtext></mtd></mtr><mtr><mtd><mtext>b</mtext></mtd></mtr></mtable></math>
+<math display="block"><mtable class="multiline-equation"><mtr><mtd><mtext>line one</mtext></mtd></mtr><mtr><mtd><mtext>line two</mtext></mtd></mtr></mtable></math>
+<math><mtext>a</mtext></math>
+<math><mtext></mtext></math>
+<math><mtext>multi word text</mtext><mspace width="0.2222em"/><mi>𝑥</mi></math>
+<math><mtext>x = 1</mtext><mspace width="0.2222em"/><mi>𝑦</mi></math>
+<math><mn>3</mn><mo>+</mo><mn>4</mn></math>
+<math><mn>3.14</mn><mi>𝑟</mi></math>
+<math><msup><mtext>a</mtext><mn>2</mn></msup></math>
+<math><msub><mtext>a</mtext><mtext>b</mtext></msub></math>
+<math><msup><mi>𝑥</mi><mtext>a</mtext></msup></math>
+<math><msub><mo lspace="0em">∑</mo><mtext>all</mtext></msub><mi>𝑥</mi></math>
+<math display="block"><munder><mo lspace="0em">∑</mo><mtext>all</mtext></munder><mi>𝑥</mi></math>
+<math><mtext>über</mtext></math>
+<math><mtext>한글</mtext></math>
+<math><mtext>a$b</mtext></math>
+<math><mtext>&lt;tag> &amp; "quotes"</mtext></math>
+<math><mi>𝑎</mi><mo>&lt;</mo><mi>𝑏</mi><mo>></mo><mi>𝑐</mi><mi>𝑑</mi></math>
+<math><mi>𝑎</mi><mspace width="0.2222em"/><mtext>&amp;</mtext><mspace width="0.2222em"/><mi>𝑏</mi></math>
+<math><mi>$</mi></math>
+<math><mo>\</mo></math>
+<math><mi>𝑎</mi><mo lspace="0.2222222222222222em" rspace="0.2222222222222222em">\</mo><mi>𝑏</mi></math>
+<math><mi>"</mi></math>
+<math><mi>'</mi></math>
+<math><mi>𝑎</mi><mi>'</mi></math>
+<math><mi>∞</mi></math>
+<math><mi>𝓐</mi></math>
+<math><mtable class="multiline-equation"><mtr><mtd><mi>𝑎</mi></mtd></mtr><mtr><mtd><mi>𝑏</mi></mtd></mtr></mtable></math>
+<math><mi>𝑎</mi><mo>∼</mo><mi>𝑏</mi></math>
+<math><mi>𝑎</mi><mo rspace="0em">∼</mo><mo lspace="0em">∼</mo><mi>𝑏</mi></math>
+<math><msup><mi>𝑥</mi><mo>′</mo></msup><msup><mi>𝑦</mi><mo>′</mo></msup></math>
+<math><msup><mi>𝑥</mi><mo>″</mo></msup><mo>+</mo><msup><mi>𝑦</mi><mo>‴</mo></msup></math>
+<math><msup><mrow><mo>(</mo><mi>𝑥</mi><mo>)</mo></mrow><mo>′</mo></msup></math>
+<math><msup><mrow><mi>𝑓</mi><mrow><mo>(</mo><mi>𝑥</mi><mo>)</mo></mrow></mrow><mo>′</mo></msup></math>
+<math><msup><mrow><mo>[</mo><mi>𝑎</mi><mo>]</mo></mrow><mo>′</mo></msup></math>
+<math><msubsup><mi>𝑥</mi><mn>1</mn><mrow><mo form="postfix">′</mo><mn>2</mn></mrow></msubsup></math>
+<math><msubsup><mi>𝑥</mi><msup><mn>1</mn><mo>′</mo></msup><mn>2</mn></msubsup></math>
+<math><msup><mi>𝑥</mi><msup><mn>2</mn><mo>′</mo></msup></msup></math>
+<math><mo form="postfix">′</mo></math>
+<math><mo form="postfix">″</mo></math>
+<math><mi>𝑎</mi><mo form="postfix">′</mo><mi>𝑏</mi></math>
+<math><msub><mi>𝑎</mi><msubsup><mi>𝑏</mi><mi>𝑐</mi><mi>𝑑</mi></msubsup></msub></math>
+<math><msubsup><mi>𝑎</mi><msup><mi>𝑐</mi><mi>𝑑</mi></msup><mi>𝑏</mi></msubsup></math>
+<math><msup><mo form="prefix" lspace="0em" rspace="0em">∑</mo><mo>′</mo></msup></math>
+<math><msubsup><mo form="prefix" lspace="0em" rspace="0em">∑</mo><mi>𝑖</mi><mo>′</mo></msubsup></math>
+<math display="block"><munderover><msup><mo form="prefix" lspace="0em" rspace="0em">∑</mo><mo>′</mo></msup><mi>𝑖</mi><mi>𝑛</mi></munderover></math>
+<math><munder><msup><mo form="prefix" lspace="0em" rspace="0em" movablelimits="false">∑</mo><mo>′</mo></msup><mi>𝑖</mi></munder></math>
+<math display="block"><msubsup><mo form="prefix" lspace="0em" rspace="0em">∫</mo><mi>𝑎</mi><mrow><mo form="postfix">′</mo><mi>𝑏</mi></mrow></msubsup></math>
+<math><msup><mi>𝑎</mi><msup><mn>1</mn><msup><mn>2</mn><mn>3</mn></msup></msup></msup></math>
+<math><msub><mi>𝑎</mi><msub><mn>1</mn><msub><mn>2</mn><mn>3</mn></msub></msub></msub></math>
+<math><msup><mi>𝑥</mi><msup><mrow><mo>(</mo><mi>𝑎</mi><mo>)</mo></mrow><mi>𝑏</mi></msup></msup></math>
+<math><mi>⋯</mi><mi>⋮</mi><mi>⋱</mi><mi>⋰</mi></math>
+<math><mi>𝑎</mi><mi>…</mi><mi>𝑏</mi></math>
+<math><mi>𝑎</mi><mo>,</mo><mi>…</mi><mo>,</mo><mi>𝑏</mi></math>
+<math><mi>𝑎</mi><mo>+</mo><mi>⋯</mi><mo>+</mo><mi>𝑏</mi></math>
+<math><mi>𝑎</mi><mi>⋯</mi><mi>𝑏</mi></math>
+<math><mi>𝑎</mi><mi>…</mi><mi>𝑏</mi></math>
+<math><mi>𝑎</mi><mo>+</mo><mi>…</mi><mo>+</mo><mi>𝑏</mi></math>
+<math><mi>𝑎</mi><mo>,</mo><mi>…</mi><mo>,</mo><mi>𝑏</mi></math>
+<math><mn>1</mn><mo>,</mo><mi>…</mi><mo>,</mo><mi>𝑛</mi></math>
+<math><mo form="infix" lspace="0em" rspace="0em">↔︎</mo><mo lspace="0em" rspace="0em" stretchy="false">⇔</mo><mo form="infix" lspace="0em" rspace="0em" stretchy="false">⟷</mo></math>
+<math><mi>𝑎</mi><mo stretchy="false">⇝</mo><mi>𝑏</mi></math>
+<math><mi>𝑎</mi><mo stretchy="false">↦</mo><mi>𝑏</mi></math>
+<math><mi>𝑎</mi><mo>↪︎</mo><mi>𝑏</mi></math>
+<math><mi>𝑎</mi><mo stretchy="false">↠</mo><mi>𝑏</mi></math>
+<math><mi>𝑎</mi><mo stretchy="false">⇌</mo><mi>𝑏</mi></math>
+<math><mi>𝑎</mi><mo stretchy="false">⇉</mo><mi>𝑏</mi></math>
+<math><mi>𝑎</mi><mo stretchy="false">↑</mo><mi>𝑏</mi><mo stretchy="false">↓</mo><mi>𝑐</mi></math>
+<math><mi>𝑎</mi><mo>↗︎</mo><mi>𝑏</mi></math>
+<math><mo form="infix" lspace="0em" rspace="0em">&lt;</mo><mo lspace="0em" rspace="0em">></mo><mo lspace="0em" rspace="0em">≤</mo><mo lspace="0em" rspace="0em">≥</mo><mo lspace="0em" rspace="0em">≮</mo><mo form="infix" lspace="0em" rspace="0em">≯</mo></math>
+<math><mi>𝑎</mi><mo>&lt;</mo><mi>𝑏</mi></math>
+<math><mi>𝑎</mi><mo>≪</mo><mi>𝑏</mi></math>
+<math><mi>𝑎</mi><mo>≠</mo><mi>𝑏</mi></math>
+<math><mi>𝑎</mi><mo>≡</mo><mi>𝑏</mi></math>
+<math><mi>𝑎</mi><mo>≝</mo><mi>𝑏</mi></math>
+<math><mi>𝑎</mi><mo>≔</mo><mi>𝑏</mi></math>
+<math><mi>𝑎</mi><mo>≔</mo><mi>𝑏</mi></math>
+<math><mi>𝑎</mi><mo>⩴</mo><mi>𝑏</mi></math>
+<math><mi>𝑎</mi><mo>≕</mo><mi>𝑏</mi></math>
+<math><mi>𝑎</mi><mo>≪</mo><mi>𝑏</mi><mo>≫</mo><mi>𝑐</mi></math>
+<math><mi>𝑎</mi><mo>⋘</mo><mi>𝑏</mi><mo>⋙</mo><mi>𝑐</mi></math>
+<math><mi>𝑎</mi><mo>≺</mo><mi>𝑏</mi><mo>≻</mo><mi>𝑐</mi></math>
+<math><mi>𝑎</mi><mo>⪯</mo><mi>𝑏</mi></math>
+<math><mi>𝑎</mi><mo>∼</mo><mi>𝑏</mi></math>
+<math><mi>𝑎</mi><mo>≅</mo><mi>𝑏</mi></math>
+<math><mi>𝑎</mi><mo>≉</mo><mi>𝑏</mi></math>
+<math><mi>𝑎</mi><mo>⊄</mo><mi>𝑏</mi></math>
+<math><mi>𝑎</mi><mo>⊊</mo><mi>𝑏</mi></math>
+<math><mi>𝑎</mi><mo>∋</mo><mi>𝑏</mi></math>
+<math><mi>𝐴</mi><mo>∪</mo><mi>𝐵</mi><mo>∩</mo><mi>𝐶</mi></math>
+<math><mi>𝐴</mi><mo>⊔</mo><mi>𝐵</mi></math>
+<math><mi>𝐴</mi><mo>∖</mo><mi>𝐵</mi></math>
+<math><mi>𝐴</mi><mo lspace="0.2222222222222222em" rspace="0.2222222222222222em">\</mo><mi>𝐵</mi></math>
+<math><mi>𝐴</mi><mo lspace="0.2222222222222222em" rspace="0.2222222222222222em">×</mo><mi>𝐵</mi></math>
+<math><mi>𝐴</mi><mo lspace="0.2222222222222222em" rspace="0.2222222222222222em">⊗</mo><mi>𝐵</mi></math>
+<math><mi>𝑎</mi><mo>⊕</mo><mi>𝑏</mi></math>
+<math><mi>𝑎</mi><mo lspace="0.2222222222222222em" rspace="0.2222222222222222em">⊙</mo><mi>𝑏</mi></math>
+<math><mi>𝑎</mi><mo>⊖</mo><mi>𝑏</mi></math>
+<math><mi>𝑎</mi><mo lspace="0.2222222222222222em" rspace="0.2222222222222222em">∗</mo><mi>𝑏</mi></math>
+<math><mi>𝑎</mi><mo lspace="0.2222222222222222em" rspace="0.2222222222222222em">⋆</mo><mi>𝑏</mi></math>
+<math><mi>𝑎</mi><mo lspace="0.2222222222222222em" rspace="0.2222222222222222em">•</mo><mi>𝑏</mi></math>
+<math><mi>𝑎</mi><mi>⚬</mi><mi>𝑏</mi></math>
+<math><mi>𝑎</mi><mo>⨸</mo><mi>𝑏</mi></math>
+<math><mi>𝑎</mi><mo form="prefix">⋀</mo><mi>𝑏</mi></math>
+<math display="block"><munder><mo lspace="0em">⋀</mo><mi>𝑖</mi></munder><msub><mi>𝑎</mi><mi>𝑖</mi></msub></math>
+<math display="block"><munder><mo lspace="0em">⋁</mo><mi>𝑖</mi></munder><msub><mi>𝑎</mi><mi>𝑖</mi></msub></math>
+<math display="block"><munder><mo lspace="0em">⨁</mo><mi>𝑖</mi></munder><msub><mi>𝑎</mi><mi>𝑖</mi></msub></math>
+<math display="block"><munder><mo lspace="0em">⨂</mo><mi>𝑖</mi></munder><msub><mi>𝑎</mi><mi>𝑖</mi></msub></math>
+<math display="block"><munder><mo lspace="0em">⨆</mo><mi>𝑖</mi></munder><msub><mi>𝑎</mi><mi>𝑖</mi></msub></math>
+<math display="block"><munder><mo lspace="0em">⨀</mo><mi>𝑖</mi></munder><msub><mi>𝑎</mi><mi>𝑖</mi></msub></math>
+<math display="block"><munder><mo lspace="0em">∐</mo><mi>𝑖</mi></munder><msub><mi>𝑎</mi><mi>𝑖</mi></msub></math>
+<math display="block"><msub><mo lspace="0em">∯</mo><mi>𝑆</mi></msub><mi>𝐹</mi></math>
+<math display="block"><msub><mo lspace="0em">∰</mo><mi>𝑉</mi></msub><mi>𝑓</mi></math>
+<math><msub><mo lspace="0em">∮</mo><mi>𝐶</mi></msub><mi>𝑓</mi></math>
+<math><msubsup><mo form="prefix" lspace="0em" rspace="0em">∫</mo><mi>𝑎</mi><mi>𝑏</mi></msubsup></math>
+<math display="block"><msub><mo form="prefix" lspace="0em" rspace="0em">∬</mo><mi>𝐷</mi></msub></math>
+<math><mo>¬</mo><mrow><mo>(</mo><mrow><mi>𝑎</mi><mo>∧</mo><mi>𝑏</mi></mrow><mo>)</mo></mrow></math>
+<math><mi>𝑎</mi><mo stretchy="false">⇒</mo><mi>𝑏</mi><mo stretchy="false">⇔</mo><mo form="prefix">¬</mo><mi>𝑏</mi><mo stretchy="false">⇒</mo><mo form="prefix">¬</mo><mi>𝑎</mi></math>
+<math><mo>∀</mo><mi>𝑥</mi><mi>.</mi><mi>𝑃</mi><mrow><mo>(</mo><mi>𝑥</mi><mo>)</mo></mrow></math>
+<math><mo>∃</mo><mo form="postfix">!</mo><mi>𝑥</mi></math>
+<math><mo>∄</mo><mi>𝑥</mi></math>
+<math><mi>𝑎</mi><mo>⊢</mo><mi>𝑏</mi></math>
+<math><mi>𝑎</mi><mo>⊨</mo><mi>𝑏</mi></math>
+<math><mi>𝑎</mi><mo>⊧</mo><mi>𝑏</mi></math>
+<math><mi>𝑎</mi><mo>⊩</mo><mi>𝑏</mi></math>
+<math><mi>⊤</mi><mi>⊥</mi></math>
+<math><mi>∅</mi></math>
+<math><mi>⦰</mi></math>
+<math><mi>𝑎</mi><mo>⟂</mo><mi>𝑏</mi></math>
+<math><mi>∠</mi><mi>𝐴</mi><mi>𝐵</mi><mi>𝐶</mi></math>
+<math><mi>∢</mi></math>
+<math><mo form="infix" lspace="0em" rspace="0.2222222222222222em">△</mo><mi>𝐴</mi><mi>𝐵</mi><mi>𝐶</mi></math>
+<math><mo lspace="0em" rspace="0em">△</mo></math>
+<math><mi>□</mi></math>
+<math><mi>◇</mi></math>
+<math><mi>𝑎</mi><mo>∦</mo><mi>𝑏</mi></math>
+<math><mi>°</mi></math>
+<math><mn>30</mn><mi>°</mi></math>
+<math><mi>𝑥</mi><mi>%</mi></math>
+<math><mi>𝑎</mi><mi>&amp;</mi><mi>𝑏</mi></math>
+<math><mi>#︎</mi></math>
+<math><mi>$</mi><mn>5</mn></math>
+<math><mi>§</mi><mn>2</mn></math>
+<math><mi>¶</mi></math>
+<math><mo form="infix" lspace="0em" rspace="0em">†</mo><mo form="infix" lspace="0em" rspace="0em">‡</mo></math>
+<math><msup><mi>𝑎</mi><mo>‡</mo></msup></math>
+<math><mi>✓</mi></math>
+<math><mi>☐</mi></math>
+<math><mi>∞</mi></math>
+<math><mi>∞</mi><mo>+</mo><mi>∞</mi></math>
+<math><mo>−</mo><mi>∞</mi></math>
+<math><msub><mi>ℵ</mi><mn>0</mn></msub></math>
+<math><mi>ℏ</mi></math>
+<math><mrow><mo minsize="calc(-50% + 2em)">(</mo><mi>𝑎</mi><mo minsize="calc(-50% + 2em)">)</mo></mrow></math>
+<math><mrow><mo minsize="calc(300% - 1em)">(</mo><mi>𝑎</mi><mo minsize="calc(300% - 1em)">)</mo></mrow></math>
+<math><mrow><mo minsize="calc(50% + 1em + 2pt)">(</mo><mi>𝑎</mi><mo minsize="calc(50% + 1em + 2pt)">)</mo></mrow></math>
+<math><mrow><mo>(</mo><mtable><mtr><mtd><mn>1</mn></mtd><mtd><mn>2</mn></mtd></mtr><mtr><mtd><mn>3</mn></mtd><mtd><mn>4</mn></mtd></mtr></mtable><mo>)</mo></mrow></math>
+<math><mrow><mo>[</mo><mtable><mtr><mtd><mn>1</mn></mtd></mtr><mtr><mtd><mn>2</mn></mtd></mtr></mtable><mo>]</mo></mrow></math>
+<math><mrow><mo>[</mo><mtable><mtr><mtd><mn>1</mn></mtd><mtd><mn>2</mn></mtd></mtr></mtable><mo>]</mo></mrow></math>
+<math><mrow><mo>[</mo><mtable><mtr><mtd><mn>1</mn></mtd><mtd><mn>2</mn></mtd></mtr><mtr><mtd><mn>3</mn></mtd><mtd><mn>4</mn></mtd></mtr></mtable><mo>]</mo></mrow></math>
+<math><mover accent="true"><mi>𝑥</mi><mo>̂</mo></mover></math>
+<math><mo form="prefix" lspace="0em" rspace="0em">∑</mo></math>
+<math><mn>1</mn></math>
+<math><mo form="prefix">+</mo></math>
+<math><mo form="prefix" lspace="0em" rspace="0em" largeop="true">⅀</mo></math>
+<math><mi>ℼ</mi></math>
+<math><mi>ℾ</mi></math>
+<math><mi>𝒶︀</mi></math>
+<math><mn>1</mn></math>
+<math><mi>𝞪</mi></math>
+<math><mn>𝟣</mn></math>
+<math><mn>𝟷</mn><mo>+</mo><mn>𝟸</mn></math>
+<math><mi>𝚪</mi></math>
+<math><mi>𝜞</mi></math>
+<math><mi>𝛼</mi></math>
+<math><mi mathvariant="normal">α</mi></math>
+<math><mi mathvariant="normal">∂</mi></math>
+<math><mi>𝛁</mi></math>
+<math><mi>𝛻</mi></math>
+<math><mi>𝙖</mi></math>
+<math><mi>𝖆</mi></math>
+<math><mi>𝓪︀</mi></math>
+<math><mi>𝓪︁</mi></math>
+<math><mi>𝕒</mi></math>
+<math><mi>ⅆ</mi></math>
+<math><mi>𝔻</mi><mi>ⅅ</mi></math>
+<math><mi>𝘢</mi></math>
+<math><mi mathvariant="normal">a</mi><mi mathvariant="normal">b</mi><mi>𝑐</mi></math>
+<math><mi>𝑎</mi><mi mathvariant="normal">b</mi><mi>𝑐</mi></math>
+<math><msubsup><mi>𝒂</mi><mi>𝒃</mi><mi>𝒄</mi></msubsup></math>
+<math><mfrac><mi>𝒂</mi><mi>𝒃</mi></mfrac></math>
+<math><msqrt><mi>𝒂</mi></msqrt></math>
+<math><mrow><mo>(</mo><mtable><mtr><mtd><mi>𝒂</mi></mtd></mtr><mtr><mtd><mi>𝒃</mi></mtd></mtr></mtable><mo>)</mo></mrow></math>
+<math><mi mathvariant="normal">f</mi><mrow><mo>(</mo><mi>𝑥</mi><mo>)</mo></mrow></math>
+<math><msup><mi mathvariant="normal">e</mi><mi>𝑥</mi></msup></math>
+<math><mi mathvariant="normal">i</mi><mo>+</mo><mi mathvariant="normal">d</mi></math>
+<math><mi>𝚤</mi><mi>𝚥</mi></math>
+<math><mover accent="true"><mi>𝚤</mi><mo>̂</mo></mover></math>
+<math><mi>𝑖</mi><mi>𝑗</mi></math>
+<math><mi>𝒊</mi></math>
+<math><mi>𝐴</mi><mi>𝐵</mi><mi>𝐶</mi><mi>𝐷</mi><mi>𝐸</mi><mi>𝐹</mi><mi>𝐺</mi><mi>𝐻</mi><mi>𝐼</mi><mi>𝐽</mi><mi>𝐾</mi><mi>𝐿</mi><mi>𝑀</mi><mi>𝑁</mi><mi>𝑂</mi><mi>𝑃</mi><mi>𝑄</mi><mi>𝑅</mi><mi>𝑆</mi><mi>𝑇</mi><mi>𝑈</mi><mi>𝑉</mi><mi>𝑊</mi><mi>𝑋</mi><mi>𝑌</mi><mi>𝑍</mi></math>
+<math><mi>𝑎</mi><mi>𝑏</mi><mi>𝑐</mi><mi>𝑑</mi><mi>𝑒</mi><mi>𝑓</mi><mi>𝑔</mi><mi>ℎ</mi><mi>𝑖</mi><mi>𝑗</mi><mi>𝑘</mi><mi>𝑙</mi><mi>𝑚</mi><mi>𝑛</mi><mi>𝑜</mi><mi>𝑝</mi><mi>𝑞</mi><mi>𝑟</mi><mi>𝑠</mi><mi>𝑡</mi><mi>𝑢</mi><mi>𝑣</mi><mi>𝑤</mi><mi>𝑥</mi><mi>𝑦</mi><mi>𝑧</mi></math>
+<math><mi>𝔸</mi><mi>𝔹</mi><mi>ℂ</mi><mi>𝔻</mi><mi>𝔼</mi><mi>𝔽</mi><mi>𝔾</mi><mi>ℍ</mi><mi>𝕀</mi><mi>𝕁</mi><mi>𝕂</mi><mi>𝕃</mi><mi>𝕄</mi><mi>ℕ</mi><mi>𝕆</mi><mi>ℙ</mi><mi>ℚ</mi><mi>ℝ</mi><mi>𝕊</mi><mi>𝕋</mi><mi>𝕌</mi><mi>𝕍</mi><mi>𝕎</mi><mi>𝕏</mi><mi>𝕐</mi><mi>ℤ</mi></math>
+<math><mi>𝒜︀</mi><mi>ℬ︀</mi><mi>𝒞︀</mi><mi>𝒟︀</mi><mi>ℰ︀</mi><mi>ℱ︀</mi><mi>𝒢︀</mi><mi>ℋ︀</mi><mi>ℐ︀</mi><mi>𝒥︀</mi><mi>𝒦︀</mi><mi>ℒ︀</mi><mi>ℳ︀</mi><mi>𝒩︀</mi><mi>𝒪︀</mi><mi>𝒫︀</mi><mi>𝒬︀</mi><mi>ℛ︀</mi><mi>𝒮︀</mi><mi>𝒯︀</mi><mi>𝒰︀</mi><mi>𝒱︀</mi><mi>𝒲︀</mi><mi>𝒳︀</mi><mi>𝒴︀</mi><mi>𝒵︀</mi></math>
+<math><mi>𝔄</mi><mi>𝔅</mi><mi>ℭ</mi><mi>𝔇</mi><mi>𝔈</mi><mi>𝔉</mi><mi>𝔊</mi><mi>ℌ</mi><mi>ℑ</mi><mi>𝔍</mi><mi>𝔎</mi><mi>𝔏</mi><mi>𝔐</mi><mi>𝔑</mi><mi>𝔒</mi><mi>𝔓</mi><mi>𝔔</mi><mi>ℜ</mi><mi>𝔖</mi><mi>𝔗</mi><mi>𝔘</mi><mi>𝔙</mi><mi>𝔚</mi><mi>𝔛</mi><mi>𝔜</mi><mi>ℨ</mi></math>
+<math><mi>𝒜︁</mi><mi>ℬ︁</mi><mi>𝒞︁</mi><mi>𝒟︁</mi><mi>ℰ︁</mi><mi>ℱ︁</mi><mi>𝒢︁</mi><mi>ℋ︁</mi><mi>ℐ︁</mi><mi>𝒥︁</mi><mi>𝒦︁</mi><mi>ℒ︁</mi><mi>ℳ︁</mi><mi>𝒩︁</mi><mi>𝒪︁</mi><mi>𝒫︁</mi><mi>𝒬︁</mi><mi>ℛ︁</mi><mi>𝒮︁</mi><mi>𝒯︁</mi><mi>𝒰︁</mi><mi>𝒱︁</mi><mi>𝒲︁</mi><mi>𝒳︁</mi><mi>𝒴︁</mi><mi>𝒵︁</mi></math>
+<math><mi>𝒂</mi><mi>𝒃</mi><mi>𝒄</mi><mi>𝒅</mi><mi>𝒆</mi><mi>𝒇</mi><mi>𝒈</mi><mi>𝒉</mi><mi>𝒊</mi><mi>𝒋</mi><mi>𝒌</mi><mi>𝒍</mi><mi>𝒎</mi><mi>𝒏</mi><mi>𝒐</mi><mi>𝒑</mi><mi>𝒒</mi><mi>𝒓</mi><mi>𝒔</mi><mi>𝒕</mi><mi>𝒖</mi><mi>𝒗</mi><mi>𝒘</mi><mi>𝒙</mi><mi>𝒚</mi><mi>𝒛</mi></math>
+<math><mn>0</mn><mn>1</mn><mn>2</mn><mn>3</mn><mn>4</mn><mn>5</mn><mn>6</mn><mn>7</mn><mn>8</mn><mn>9</mn></math>
+<math><mn>𝟎</mn><mn>𝟏</mn><mn>𝟐</mn><mn>𝟑</mn><mn>𝟒</mn><mn>𝟓</mn><mn>𝟔</mn><mn>𝟕</mn><mn>𝟖</mn><mn>𝟗</mn></math>
+<math><mn>𝟘</mn><mn>𝟙</mn><mn>𝟚</mn><mn>𝟛</mn><mn>𝟜</mn><mn>𝟝</mn><mn>𝟞</mn><mn>𝟟</mn><mn>𝟠</mn><mn>𝟡</mn></math>
+<math><mn>𝟶</mn><mn>𝟷</mn><mn>𝟸</mn><mn>𝟹</mn><mn>𝟺</mn><mn>𝟻</mn><mn>𝟼</mn><mn>𝟽</mn><mn>𝟾</mn><mn>𝟿</mn></math>
+<math><mn>1</mn><mn>2</mn></math>
+<math><mn>12</mn><mn>345</mn></math>
+<math><mn>1</mn><mo>+</mo><mn>23</mn></math>
+<math><mn>0.5</mn><mi>𝑥</mi></math>
+<math><mi>𝑥</mi><mn>0.5</mn></math>
+<math><mfrac><mn>1</mn><mn>2.5</mn></mfrac></math>
+<math><mn>2</mn><mfrac><mn>3</mn><mn>4</mn></mfrac></math>
+<math><mo>−</mo><mn>1</mn></math>
+<math><mo>−</mo><mn>1</mn></math>
+<math><mn>1</mn><mo>−</mo><mn>1</mn></math>
+<math><mn>1</mn><mo>−</mo><mn>1</mn></math>
+<math><mi>𝑎</mi><mo>−</mo><mn>1</mn></math>
+<math><mi>𝑎</mi><mo>−</mo><mn>1</mn></math>
+<math><mrow><mo>(</mo><mrow><mo>−</mo><mn>1</mn></mrow><mo>)</mo></mrow></math>
+<math><mi>𝑥</mi><mo>=</mo><mo form="prefix">−</mo><mn>1</mn></math>
+<math><mi>𝑥</mi><mo>=</mo><mo form="prefix">−</mo><mn>1</mn></math>
+<math><mi>𝑥</mi><mo lspace="0.2222222222222222em" rspace="0.2222222222222222em">×</mo><mo form="prefix">−</mo><mn>1</mn></math>
+<math><msup><mi>𝑥</mi><mo>−</mo></msup></math>
+<math><msubsup><mi>𝑥</mi><mo>+</mo><mo>−</mo></msubsup></math>
+<math><mi>𝑎</mi><mo>+</mo><mo form="prefix">−</mo><mi>𝑏</mi></math>
+<math><mi>𝑎</mi><mo>−</mo><mo form="prefix">+</mo><mi>𝑏</mi></math>
+<math><mi>𝑎</mi><mo>+</mo><mo form="prefix">+</mo><mi>𝑏</mi></math>
+<math><mo>+</mo><mo form="prefix">+</mo><mi>𝑎</mi></math>
+<math><mi>𝑎</mi><mo>=</mo><mi>𝑏</mi><mo>=</mo><mi>𝑐</mi></math>
+<math><mi>𝑎</mi><mo>&lt;</mo><mi>𝑏</mi><mo>&lt;</mo><mi>𝑐</mi></math>
+<math><mi>𝑎</mi><mo>≤</mo><mi>𝑏</mi><mo>≤</mo><mi>𝑐</mi></math>
+<math><mi>𝑎</mi><mo>∈</mo><mi>𝑏</mi><mo>∈</mo><mi>𝑐</mi></math>
+<math><mi>𝑎</mi><mo>+</mo><mi>𝑏</mi><mo>=</mo><mi>𝑐</mi><mo>+</mo><mi>𝑑</mi></math>
+<math><mi>𝑎</mi><mo>=</mo><mi>𝑏</mi><mo>+</mo><mi>𝑐</mi><mo>=</mo><mi>𝑑</mi></math>
+<math><mi>𝑎</mi><mo>,</mo><mi>𝑏</mi><mo>=</mo><mi>𝑐</mi></math>
+<math><mi>𝑎</mi><mo>=</mo><mi>𝑏</mi><mo>,</mo><mi>𝑐</mi><mo>=</mo><mi>𝑑</mi></math>
+<math><mi>𝑎</mi><mo>;</mo><mi>𝑏</mi><mo>;</mo><mi>𝑐</mi></math>
+<math><mi>𝑎</mi><mo lspace="0.2777777777777778em" rspace="0.2777777777777778em">:</mo><mi>𝑏</mi><mo lspace="0.2777777777777778em" rspace="0.2777777777777778em">:</mo><mi>𝑐</mi></math>
+<math><mi>𝑓</mi><mrow><mo>(</mo><mi>𝑥</mi><mo>)</mo></mrow><mo lspace="0.2777777777777778em" rspace="0.2777777777777778em">:</mo><mi>𝑥</mi><mo>></mo><mn>0</mn></math>
+<math><mi>𝑓</mi><mrow><mo>(</mo><mi>𝑥</mi><mo>)</mo></mrow><mo>≔</mo><msup><mi>𝑥</mi><mn>2</mn></msup></math>
+<math><mi>𝑥</mi><mo stretchy="false">↦</mo><msup><mi>𝑥</mi><mn>2</mn></msup></math>
+<math><mi>𝑎</mi><mo stretchy="false">→</mo><mi>𝑏</mi><mo stretchy="false">→</mo><mi>𝑐</mi></math>
+<math><mi>𝑎</mi><mo stretchy="false">⇒</mo><mi>𝑏</mi><mo stretchy="false">⇒</mo><mi>𝑐</mi></math>
+<math><mi>𝑎</mi><mo stretchy="false">↔</mo><mi>𝑏</mi></math>
+<math><mi>𝑎</mi><mo>∼</mo><mi>𝑏</mi><mo>∼</mo><mi>𝑐</mi></math>
+<math><mi>𝑎</mi><mspace width="0.2222em"/><mo lspace="0em" rspace="0em">|</mo><mspace width="0.2222em"/><mi>𝑏</mi></math>
+<math><mi>𝑎</mi><mspace width="0.2222em"/><mo lspace="0em" rspace="0em">|</mo><mi>𝑏</mi><mo stretchy="false">|</mo></math>
+<math><mi>𝑎</mi><mo fence="false">|</mo><mi>𝑏</mi><mo fence="false">|</mo><mi>𝑐</mi></math>
+<math><mrow><mrow><mi>𝑎</mi><mo fence="false" stretchy="true" symmetric="true">|</mo><mi>𝑏</mi></mrow></mrow></math>
+<math><mrow><mo>(</mo><mrow><mi>𝑎</mi><mo fence="false" stretchy="true" symmetric="true">|</mo><mi>𝑏</mi><mo fence="false" stretchy="true" symmetric="true">|</mo><mi>𝑐</mi></mrow><mo>)</mo></mrow></math>
+<math><mrow><mo>(</mo><mrow><mfrac><mi>𝑎</mi><mi>𝑏</mi></mfrac><mo fence="false" stretchy="true" symmetric="true">|</mo><mfrac><mi>𝑐</mi><mi>𝑑</mi></mfrac></mrow><mo>)</mo></mrow></math>
+<math display="block"><mrow><mo>(</mo><mrow><mfrac><mi>𝑎</mi><mi>𝑏</mi></mfrac><mo fence="false" stretchy="true" symmetric="true">|</mo><mfrac><mi>𝑐</mi><mi>𝑑</mi></mfrac></mrow><mo>)</mo></mrow></math>
+<math><mrow><mo>{</mo><mrow><mi>𝑎</mi><mo lspace="0.2777777777777778em" rspace="0.2777777777777778em" stretchy="true" symmetric="true">:</mo><mi>𝑏</mi></mrow><mo>}</mo></mrow></math>
+<math><mo stretchy="false">⟨</mo><mi>𝑎</mi><mo>,</mo><mi>𝑏</mi><mo stretchy="false">⟩</mo></math>
+<math><mrow><mo>⟨</mo><mi>𝑥</mi><mo>⟩</mo></mrow></math>
+<math><mrow><mo>⟨</mo><mfrac><mi>𝑎</mi><mi>𝑏</mi></mfrac><mo>⟩</mo></mrow></math>
+<math><mo stretchy="false">{</mo><mi>𝑎</mi><mo stretchy="false">}</mo></math>
+<math><mo stretchy="false">[</mo><mi>𝑎</mi><mo stretchy="false">]</mo></math>
+<math><mo stretchy="false">(</mo><mi>𝑎</mi><mo stretchy="false">)</mo></math>
+<math><mo stretchy="false">|</mo><mspace width="0.2222em"/><mi>𝑎</mi><mspace width="0.2222em"/><mo stretchy="false">|</mo></math>
+<math><mo stretchy="false">‖</mo><mspace width="0.2222em"/><mi>𝑎</mi><mspace width="0.2222em"/><mo stretchy="false">‖</mo></math>
+<math><mo stretchy="false">⌊</mo><mi>𝑎</mi><mo stretchy="false">⌋</mo></math>
+<math><mrow><mo>⌊</mo><mfrac><mi>𝑎</mi><mi>𝑏</mi></mfrac><mo>⌋</mo></mrow></math>
+<math><mrow><mo>⌈</mo><mfrac><mi>𝑎</mi><mi>𝑏</mi></mfrac><mo>⌉</mo></mrow></math>
+<math><mrow><mo>|</mo><mfrac><mi>𝑎</mi><mi>𝑏</mi></mfrac><mo>|</mo></mrow></math>
+<math><mrow><mo>|</mo><mfrac><mi>𝑎</mi><mi>𝑏</mi></mfrac><mo>|</mo></mrow></math>
+<math><mrow><mo>‖</mo><mfrac><mi>𝑎</mi><mi>𝑏</mi></mfrac><mo>‖</mo></mrow></math>
+<math><mrow><mo>[</mo><mfrac><mi>𝑎</mi><mi>𝑏</mi></mfrac><mo>]</mo></mrow></math>
+<math><mrow><mo>{</mo><mfrac><mi>𝑎</mi><mi>𝑏</mi></mfrac><mo>}</mo></mrow></math>
+<math><mrow><mo>(</mo><mfrac><mi>𝑎</mi><mi>𝑏</mi></mfrac><mo>]</mo></mrow></math>
+<math><mfrac><mi>𝑎</mi><mi>𝑏</mi></mfrac></math>
+<math><mfrac><mi>𝑎</mi><mi>𝑏</mi></mfrac><mo stretchy="false">)</mo></math>
+<math><mrow><mrow><mi>𝑎</mi><mo>+</mo><mi>𝑏</mi></mrow></mrow></math>
+<math><mi>𝑥</mi></math>
+<math><mrow><mo>(</mo><mrow></mrow><mo>)</mo></mrow></math>
+<math><mrow><mo>(</mo><mrow><mspace width="0.1667em"/><mi>𝑎</mi><mspace width="0.1667em"/></mrow><mo>)</mo></mrow></math>
+<math><mrow><mo>(</mo><mrow><mspace width="0.1667em"/><mi>𝑎</mi><mspace width="0.1667em"/></mrow><mo>)</mo></mrow></math>
+<math><mrow><mo minsize="150%">(</mo><mrow><mi>𝑎</mi><mo>,</mo><mi>𝑏</mi></mrow><mo minsize="150%">)</mo></mrow><mo>+</mo><mrow><mo minsize="200%">[</mo><mi>𝑐</mi><mo minsize="200%">]</mo></mrow></math>
+<math><mrow><mrow><mn>1</mn><mo>,</mo><mn>2</mn></mrow></mrow></math>
+<math><mrow><mrow><mi>𝑎</mi><mo>,</mo><mi>𝑏</mi><mo>,</mo><mi>𝑐</mi></mrow></mrow></math>
+<math><mrow><mrow><mrow><mo>(</mo><mrow><mi>𝑎</mi><mo>,</mo><mi>𝑏</mi></mrow><mo>)</mo></mrow><mo>,</mo><mrow><mo>[</mo><mrow><mi>𝑐</mi><mo>,</mo><mi>𝑑</mi></mrow><mo>]</mo></mrow></mrow></mrow></math>
+<math><mrow><mo>|</mo><mi>𝑥</mi><mo>|</mo></mrow><mrow><mo>|</mo><mi>𝑦</mi><mo>|</mo></mrow></math>
+<math><mrow><mo>|</mo><mrow><mo>|</mo><mi>𝑥</mi><mo>|</mo></mrow><mo>|</mo></mrow></math>
+<math><mrow><mo>‖</mo><mrow><mo>‖</mo><mi>𝑥</mi><mo>‖</mo></mrow><mo>‖</mo></mrow></math>
+<math><msup><mrow><mo>|</mo><mi>𝑥</mi><mo>|</mo></mrow><mn>2</mn></msup></math>
+<math><msub><mrow><mo>|</mo><mi>𝑥</mi><mo>|</mo></mrow><mn>1</mn></msub></math>
+<math><mrow><mo>|</mo><mfrac><mi>𝑎</mi><mi>𝑏</mi></mfrac><mo>|</mo></mrow></math>
+<math display="block"><mrow><mo>|</mo><mrow><munder><mo lspace="0em">∑</mo><mi>𝑖</mi></munder><msub><mi>𝑥</mi><mi>𝑖</mi></msub></mrow><mo>|</mo></mrow></math>
+<math><mrow><mo>⌊</mo><mi>𝑎</mi><mo>⌋</mo></mrow><mrow><mo>⌈</mo><mi>𝑏</mi><mo>⌉</mo></mrow><mrow><mo>⌊</mo><mi>𝑐</mi><mo>⌉</mo></mrow></math>
+<math><mrow><mo minsize="150%">⌊</mo><mi>𝑥</mi><mo minsize="150%">⌋</mo></mrow></math>
+<math><mrow><mo minsize="150%">⌈</mo><mi>𝑥</mi><mo minsize="150%">⌉</mo></mrow></math>
+<math><mrow><mo minsize="150%">⌊</mo><mi>𝑥</mi><mo minsize="150%">⌉</mo></mrow></math>
+<math><mrow><mo minsize="150%">‖</mo><mi>𝑥</mi><mo minsize="150%">‖</mo></mrow></math>
+<math><mrow><mo>{</mo><mi>𝑥</mi><mo>}</mo></mrow></math>
+<math><mrow><mo>(</mo><mi>𝑥</mi><mo>)</mo></mrow></math>
+<math><mrow><mo>‖</mo><mi>𝑥</mi><mo>‖</mo></mrow></math>
+<math><mrow><mo>⌊</mo><mi>𝑥</mi><mo>⌋</mo></mrow></math>
+<math><mrow><mo>⌈</mo><mi>𝑥</mi><mo>⌉</mo></mrow></math>
+<math><mrow><mo>⟦</mo><mi>𝑥</mi><mo>⟧</mo></mrow></math>
+<math><mo stretchy="false">⟦</mo><mi>𝑥</mi><mo stretchy="false">⟧</mo></math>
+<math><msubsup><mover accent="true"><mi>𝑥</mi><mo>̃</mo></mover><mi>𝑖</mi><mn>2</mn></msubsup></math>
+<math><mover accent="true"><mrow><mi>𝑎</mi><mi>𝑏</mi><mi>𝑐</mi></mrow><mo>̂</mo></mover></math>
+<math><mover accent="true"><mrow><mi>𝑎</mi><mo>+</mo><mi>𝑏</mi></mrow><mo>̂</mo></mover></math>
+<math><mover accent="true"><mover accent="true"><mi>𝑥</mi><mo>̂</mo></mover><mo>̂</mo></mover></math>
+<math><mover accent="true"><mover accent="true"><mi>𝑥</mi><mo>̂</mo></mover><mo>̃</mo></mover></math>
+<math><mover accent="true"><msub><mi>𝑥</mi><mi>𝑖</mi></msub><mo>̂</mo></mover></math>
+<math><msubsup><mover accent="true"><mi>𝑥</mi><mo>̂</mo></mover><mi>𝑖</mi><mn>2</mn></msubsup></math>
+<math><mover accent="true"><mi>𝐴</mi><mo>̂</mo></mover></math>
+<math><mover accent="true"><mi>𝛼</mi><mo>̂</mo></mover></math>
+<math><mover accent="true"><mn>1</mn><mo>̂</mo></mover></math>
+<math><mover accent="true"><mo form="prefix" lspace="0em" rspace="0em">∑</mo><mo>̂</mo></mover></math>
+<math><mover accent="true"><mtext>text</mtext><mo>̂</mo></mover></math>
+<math><mover accent="true"><mfrac><mi>𝑎</mi><mi>𝑏</mi></mfrac><mo>̂</mo></mover></math>
+<math><mover accent="true"><msqrt><mi>𝑥</mi></msqrt><mo>̂</mo></mover></math>
+<math><msub><mover accent="true"><mi>𝑥</mi><mo stretchy="true">⃗</mo></mover><mi>𝑖</mi></msub></math>
+<math><mover accent="true"><mi>𝑎</mi><mo stretchy="true">⃗</mo></mover><mo lspace="0.2222222222222222em" rspace="0.2222222222222222em">⋅</mo><mover accent="true"><mi>𝑏</mi><mo stretchy="true">⃗</mo></mover></math>
+<math><mover accent="true"><mi>𝑎</mi><mo stretchy="true">⃗</mo></mover><mo lspace="0.2222222222222222em" rspace="0.2222222222222222em">×</mo><mover accent="true"><mi>𝑏</mi><mo stretchy="true">⃗</mo></mover></math>
+<math><mover accent="true"><mi>𝑥</mi><mo>̄</mo></mover><mo>=</mo><mfrac><mn>1</mn><mi>𝑛</mi></mfrac><mo form="prefix">∑</mo><msub><mi>𝑥</mi><mi>𝑖</mi></msub></math>
+<math><mover accent="true"><mi>𝑥</mi><mo>̇</mo></mover><mo>=</mo><mi>𝑓</mi><mrow><mo>(</mo><mi>𝑥</mi><mo>)</mo></mrow></math>
+<math><mover accent="true"><mi>𝑥</mi><mo>̈</mo></mover><mo>+</mo><msup><mi>𝜔</mi><mn>2</mn></msup><mi>𝑥</mi><mo>=</mo><mn>0</mn></math>
+<math><mover accent="true"><mi>𝑥</mi><mo>⃜</mo></mover></math>
+<math><mover accent="true"><mi>𝑥</mi><mo>̊</mo></mover></math>
+<math><mover accent="true"><mi>𝑥</mi><mo>̃</mo></mover></math>
+<math><mover accent="true"><mi>𝑥</mi><mo>̅</mo></mover></math>
+<math><mover accent="true"><mi>𝑒</mi><mo>́</mo></mover><mover accent="true"><mi>𝑒</mi><mo>̀</mo></mover><mover accent="true"><mi>𝑒</mi><mo>̆</mo></mover><mover accent="true"><mi>𝑒</mi><mo>̌</mo></mover><mover accent="true"><mi>𝑒</mi><mo>̄</mo></mover><mover accent="true"><mi>𝑒</mi><mo>̈</mo></mover></math>
+<math><mover accent="true"><mi>𝑥</mi><mo stretchy="true">⃗</mo></mover><mover accent="true"><mi>𝑥</mi><mo stretchy="true">⃖</mo></mover><mover accent="true"><mi>𝑥</mi><mo stretchy="true">⃡</mo></mover></math>
+<math><mover accent="true"><mi>𝑥</mi><mo stretchy="true">⃑</mo></mover></math>
+<math><mover accent="true"><mi>𝑥</mi><mo stretchy="true">⃐</mo></mover></math>
+<math><mover accent="true"><mi>𝑥</mi><mo>̈</mo></mover></math>
+<math><mover accent="true"><mi>𝑥</mi><mo>̊</mo></mover></math>
+<math><mover accent="true"><mi>𝑥</mi><mo>̆</mo></mover></math>
+<math><mover accent="true"><mi>𝑥</mi><mo>̌</mo></mover></math>
+<math><mover accent="true"><mi>𝑥</mi><mo>̀</mo></mover></math>
+<math><mover accent="true"><mi>𝑥</mi><mo>́</mo></mover></math>
+<math><mover accent="true"><mi>𝑥</mi><mo>̅</mo></mover></math>
+<math><mover accent="true"><mi>𝑥</mi><mo stretchy="true">⃡</mo></mover></math>
+<math><mover accent="true"><mi>𝑥</mi><mo stretchy="true">⃖</mo></mover></math>
+<math><mover accent="true"><mi>𝑥</mi><mo stretchy="true">⃗</mo></mover></math>
+<math><mover accent="true"><mi>𝑥</mi><mo>̇</mo></mover></math>
+<math><mover accent="true"><mi>𝑥</mi><mo>̅</mo></mover></math>
+<math><mover accent="true"><mi>𝑥</mi><mo>̈</mo></mover></math>
+<math><mover accent="true"><mi>𝑥</mi><mo>̂</mo></mover></math>
+<math><mover accent="true" class="dotted"><mi>𝑥</mi><mo>̂</mo></mover></math>
+<math><mover accent="true"><mi>𝑖</mi><mo>̂</mo></mover></math>
+<math><mover accent="true" class="dotted"><mi>𝑖</mi><mo>̂</mo></mover></math>
+<math><mover accent="true"><mi>𝑥</mi><mo>̂</mo></mover></math>
+<math><msub><munder accentunder="true"><mi>𝑥</mi><mo>⏟</mo></munder><mi>𝑦</mi></msub></math>
+<math><msub><munder><munder accentunder="true"><mi>𝑥</mi><mo>⏟</mo></munder><mi>𝑦</mi></munder><mi>𝑧</mi></msub></math>
+<math><msup><mover accent="true"><mi style="math-shift: normal">𝑥</mi><mo>⏞</mo></mover><mi>𝑦</mi></msup></math>
+<math><msup><mover><mover accent="true"><mi style="math-shift: normal">𝑥</mi><mo>⏞</mo></mover><mi>𝑦</mi></mover><mi>𝑧</mi></msup></math>
+<math><munder><munder accentunder="true"><mover><mover accent="true"><mi style="math-shift: normal">𝑥</mi><mo>⏞</mo></mover><mi>𝑎</mi></mover><mo>⏟</mo></munder><mi>𝑏</mi></munder></math>
+<math><mover><mover accent="true"><munder style="math-shift: normal"><munder accentunder="true"><mi>𝑥</mi><mo>⏟</mo></munder><mi>𝑎</mi></munder><mo>⏞</mo></mover><mi>𝑏</mi></mover></math>
+<math display="block"><munder><munder accentunder="true"><mrow><mi>𝑎</mi><mo>+</mo><mi>𝑏</mi></mrow><mo>⏟</mo></munder><mtext>first</mtext></munder><mo>+</mo><mover><mover accent="true"><mrow><mi style="math-shift: normal">𝑐</mi><mo style="math-shift: normal">+</mo><mi style="math-shift: normal">𝑑</mi></mrow><mo>⏞</mo></mover><mtext>second</mtext></mover></math>
+<math display="block"><mover><mover accent="true"><mrow><mi style="math-shift: normal">𝑎</mi><mo style="math-shift: normal">+</mo><munder style="math-shift: normal"><munder accentunder="true"><mrow><mi>𝑏</mi><mo>+</mo><mi>𝑐</mi></mrow><mo>⏟</mo></munder><mn>2</mn></munder><mo style="math-shift: normal">+</mo><mi style="math-shift: normal">𝑑</mi></mrow><mo>⏞</mo></mover><mn>1</mn></mover></math>
+<math><munder><munder accentunder="true"><mi>𝑎</mi><mo>⏟</mo></munder><mrow><mi>𝑏</mi><mi>𝑐</mi></mrow></munder></math>
+<math><munder><munder accentunder="true"><mrow><msub><mo lspace="0em">∑</mo><mi>𝑖</mi></msub><msub><mi>𝑥</mi><mi>𝑖</mi></msub></mrow><mo>⏟</mo></munder><mi>𝑛</mi></munder></math>
+<math display="block"><munder><munder accentunder="true"><mrow><munder><mo lspace="0em">∑</mo><mi>𝑖</mi></munder><msub><mi>𝑥</mi><mi>𝑖</mi></msub></mrow><mo>⏟</mo></munder><mi>𝑛</mi></munder></math>
+<math><munder><munder accentunder="true"><mrow><mi>𝑎</mi><mo>+</mo><mi>𝑏</mi></mrow><mo>⎵</mo></munder><mi>𝑐</mi></munder></math>
+<math><mover accent="true"><mrow><mi style="math-shift: normal">𝑎</mi><mo style="math-shift: normal">+</mo><mi style="math-shift: normal">𝑏</mi></mrow><mo>⎴</mo></mover></math>
+<math><munder><munder accentunder="true"><mrow><mi>𝑎</mi><mo>+</mo><mi>𝑏</mi></mrow><mo>⏝</mo></munder><mi>𝑐</mi></munder></math>
+<math><mover accent="true"><mrow><mi style="math-shift: normal">𝑎</mi><mo style="math-shift: normal">+</mo><mi style="math-shift: normal">𝑏</mi></mrow><mo>⏜</mo></mover></math>
+<math><munder><munder accentunder="true"><mrow><mi>𝑎</mi><mo>+</mo><mi>𝑏</mi></mrow><mo>⏡</mo></munder><mi>𝑐</mi></munder></math>
+<math><mover accent="true"><mrow><mi style="math-shift: normal">𝑎</mi><mo style="math-shift: normal">+</mo><mi style="math-shift: normal">𝑏</mi></mrow><mo>⏠</mo></mover></math>
+<math><mrow><mi>𝑎</mi><mo>+</mo><mi>𝑏</mi></mrow></math>
+<math><msub><mi>𝑥</mi><mi>𝑖</mi></msub></math>
+<math><msub><mi>𝑥</mi><mi>𝑖</mi></msub></math>
+<math><mi>𝑥</mi></math>
+<math><mfrac><mi>𝑎</mi><mi>𝑏</mi></mfrac></math>
+<math><mo form="prefix" lspace="0em" rspace="0em">∑</mo></math>
+<math><msub><mo form="prefix" lspace="0em" rspace="0em">∑</mo><mi>𝑖</mi></msub></math>
+<math display="block"><msub><mo form="prefix" lspace="0em" rspace="0em">∑</mo><mi>𝑖</mi></msub></math>
+<math><mo form="prefix">+</mo></math>
+<math><mi>𝑎</mi><mspace width="0.2222222222222222em"/><mo form="prefix">+</mo><mspace width="0.2222222222222222em"/><mi>𝑏</mi></math>
+<math><mi>𝑎</mi><mspace width="0.2777777777777778em"/><mo lspace="0em" rspace="0em">=</mo><mspace width="0.2777777777777778em"/><mi>𝑏</mi></math>
+<math><msub><mo form="prefix" lspace="0em" rspace="0em">∑</mo><mi>𝑖</mi></msub></math>
+<math><mo form="prefix">+</mo></math>
+<math><mi>𝑎</mi><mspace width="0.2222222222222222em"/><mo form="prefix">+</mo><mspace width="0.2222222222222222em"/><mi>𝑏</mi></math>
+<math><mfrac><mi>𝑎</mi><mi>𝑏</mi></mfrac></math>
+<math><mi>𝑥</mi></math>
+<math><mi>𝑥</mi></math>
+<math><mi>𝑥</mi></math>
+<math><msup><mi>𝑥</mi><mn>2</mn></msup></math>
+<math><mrow><mo>(</mo><mrow><mi>𝑎</mi><mo>+</mo><mi>𝑏</mi></mrow><mo>)</mo></mrow><mfrac><mrow><mo>(</mo><mrow><mi>𝑐</mi><mo lspace="0em" rspace="0em">+</mo><mi>𝑑</mi></mrow><mo>)</mo></mrow><mrow><mo>(</mo><mrow><mi>𝑐</mi><mo lspace="0em" rspace="0em">+</mo><mi>𝑑</mi></mrow><mo>)</mo></mrow></mfrac></math>
+<math><mfrac><mi>𝑎</mi><mi>𝑏</mi></mfrac></math>
+<math><mfrac><mi>𝑎</mi><mi>𝑏</mi></mfrac><mo lspace="0em" rspace="0em">/</mo><mi>𝑐</mi></math>
+<math><mi>𝑎</mi><mo lspace="0em" rspace="0em">/</mo><mfrac><mi>𝑏</mi><mi>𝑐</mi></mfrac></math>
+<math><mo lspace="0em" rspace="0em">∑</mo><mo lspace="0em" rspace="0em">/</mo><mi>𝑏</mi></math>
+<math><mi scriptlevel="1">𝑎</mi><mo>+</mo><mi>𝑐</mi></math>
+<math><msub><mo form="prefix" lspace="0em" rspace="0em" scriptlevel="1">∑</mo><mi>𝑖</mi></msub></math>
+<math><msup><mi>𝑥</mi><mrow><mi>𝑎</mi><mo lspace="0em" rspace="0em">/</mo><mi>𝑏</mi></mrow></msup></math>
+<math><mfrac><mn>1</mn><mn>2</mn></mfrac><mfrac><mn>3</mn><mn>4</mn></mfrac></math>
+<math><mfrac><mfrac><mi>𝑎</mi><mi>𝑏</mi></mfrac><mfrac><mi>𝑐</mi><mi>𝑑</mi></mfrac></mfrac></math>
+<math><mfrac><mi>𝑎</mi><mfrac><mi>𝑏</mi><mfrac><mi>𝑐</mi><mi>𝑑</mi></mfrac></mfrac></mfrac></math>
+<math display="block"><mfrac><mi>𝑎</mi><mfrac><mi>𝑏</mi><mfrac><mi>𝑐</mi><mfrac><mi>𝑑</mi><mi>𝑒</mi></mfrac></mfrac></mfrac></mfrac></math>
+<math><mfrac><mrow><msub><mo lspace="0em">∑</mo><mi>𝑖</mi></msub><msub><mi>𝑥</mi><mi>𝑖</mi></msub></mrow><mi>𝑛</mi></mfrac></math>
+<math display="block"><mfrac><mrow><msub><mo lspace="0em">∑</mo><mi>𝑖</mi></msub><msub><mi>𝑥</mi><mi>𝑖</mi></msub></mrow><mi>𝑛</mi></mfrac></math>
+<math><msubsup><mfrac><mi>𝑎</mi><mi>𝑏</mi></mfrac><mi>𝑑</mi><mi>𝑐</mi></msubsup></math>
+<math><mfrac><mtext>a</mtext><mtext>b</mtext></mfrac></math>
+<math><mfrac><mrow><mi>𝑎</mi><mo lspace="0em" rspace="0em">+</mo><mi>𝑏</mi></mrow><mrow><mi>𝑐</mi><mo lspace="0em" rspace="0em">+</mo><mi>𝑑</mi></mrow></mfrac><mfrac><mi>𝑒</mi><mi>𝑓</mi></mfrac></math>
+<math><mrow><mo>(</mo><mfrac linethickness="0"><mrow><mi>𝑎</mi><mo lspace="0em" rspace="0em">+</mo><mi>𝑏</mi></mrow><mi>𝑐</mi></mfrac><mo>)</mo></mrow></math>
+<math><msup><mrow><mo>(</mo><mfrac linethickness="0"><mi>𝑛</mi><mi>𝑘</mi></mfrac><mo>)</mo></mrow><mn>2</mn></msup></math>
+<math><mrow><mo>(</mo><mfrac linethickness="0"><mrow><mo>(</mo><mfrac linethickness="0"><mi>𝑎</mi><mi>𝑏</mi></mfrac><mo>)</mo></mrow><mi>𝑐</mi></mfrac><mo>)</mo></mrow></math>
+<math display="block"><mrow><mo>(</mo><mfrac linethickness="0"><mi>𝑛</mi><mi>𝑘</mi></mfrac><mo>)</mo></mrow><mrow><mo>(</mo><mfrac linethickness="0"><mi>𝑚</mi><mi>𝑗</mi></mfrac><mo>)</mo></mrow></math>
+<math><mrow><mo>(</mo><mfrac linethickness="0"><mi>𝑛</mi><mrow><mn>1</mn><mo rspace="0em">,</mo><mn>2</mn><mo rspace="0em">,</mo><mn>3</mn></mrow></mfrac><mo>)</mo></mrow></math>
+<math><mrow><mo>(</mo><mfrac linethickness="0"><mfrac><mi>𝑎</mi><mi>𝑏</mi></mfrac><mi>𝑐</mi></mfrac><mo>)</mo></mrow></math>
+<math><mfrac><msqrt><mi>𝑎</mi></msqrt><msqrt><mi>𝑏</mi></msqrt></mfrac></math>
+<math><msup><msqrt><mi>𝑎</mi></msqrt><mn>2</mn></msup></math>
+<math><msup><msqrt><mi>𝑎</mi><mo>+</mo><mi>𝑏</mi></msqrt><mfrac><mn>1</mn><mn>2</mn></mfrac></msup></math>
+<math><msqrt><msup><mi>𝑎</mi><mn>2</mn></msup></msqrt></math>
+<math><msqrt><msub><mi>𝑎</mi><mi>𝑖</mi></msub></msqrt></math>
+<math><msqrt><msub><mo lspace="0em">∑</mo><mi>𝑖</mi></msub><msub><mi>𝑥</mi><mi>𝑖</mi></msub></msqrt></math>
+<math display="block"><msqrt><munder><mo lspace="0em">∑</mo><mi>𝑖</mi></munder><msub><mi>𝑥</mi><mi>𝑖</mi></msub></msqrt></math>
+<math><msqrt><mn>1</mn><mo>+</mo><msqrt><mn>1</mn><mo>+</mo><msqrt><mn>1</mn><mo>+</mo><mi>𝑥</mi></msqrt></msqrt></msqrt></math>
+<math><mroot><mroot><mi>𝑥</mi><mn>3</mn></mroot><mn>3</mn></mroot></math>
+<math><mroot><mrow><mi>𝑐</mi><mo>+</mo><mi>𝑑</mi></mrow><mrow><mi>𝑎</mi><mo lspace="0em" rspace="0em">+</mo><mi>𝑏</mi></mrow></mroot></math>
+<math><mroot><mi>𝑥</mi><mo form="prefix" lspace="0em" rspace="0em">∑</mo></mroot></math>
+<math display="block"><mroot><mrow><munder><mo lspace="0em">∑</mo><mi>𝑖</mi></munder><msub><mi>𝑥</mi><mi>𝑖</mi></msub></mrow><mi>𝑛</mi></mroot></math>
+<math><mroot><mtext>x</mtext><mtext>n</mtext></mroot></math>
+<math><msqrt><mtext>text</mtext></msqrt></math>
+<math><msqrt><mn>2</mn></msqrt></math>
+<math><msqrt><mn>2</mn></msqrt><mi>𝑥</mi></math>
+<math><msqrt><mi>𝑥</mi></msqrt><mi>𝑦</mi></math>
+<math><msqrt><mi>𝑎</mi></msqrt><mi>𝑏</mi></math>
+<math><mn>2</mn><msqrt><mi>𝑥</mi></msqrt></math>
+<math><mroot><msup><mrow><mo>(</mo><mrow><mi>𝑥</mi><mo>+</mo><mi>𝑦</mi></mrow><mo>)</mo></mrow><mn>2</mn></msup><mn>3</mn></mroot></math>
+<math><msubsup><mo form="prefix" lspace="0em" rspace="0em">A</mo><mi>𝑖</mi><mi>𝑛</mi></msubsup></math>
+<math display="block"><msubsup><mo form="prefix" lspace="0em" rspace="0em">A</mo><mi>𝑖</mi><mi>𝑛</mi></msubsup></math>
+<math><msubsup><mo form="prefix" lspace="0em" rspace="0em">A</mo><mi>𝑖</mi><mi>𝑛</mi></msubsup></math>
+<math display="block"><munderover><mo form="prefix" lspace="0em" rspace="0em">A</mo><mi>𝑖</mi><mi>𝑛</mi></munderover></math>
+<math><mo lspace="0em" rspace="0.16666666666666666em">A</mo><mo form="prefix" lspace="0em" rspace="0em">B</mo></math>
+<math><mi>𝑎</mi><mo form="prefix" lspace="0.16666666666666666em" rspace="0.16666666666666666em">A</mo><mi>𝑏</mi></math>
+<math><mo form="prefix" lspace="0em" rspace="0em">𝑎</mo></math>
+<math><mi>𝑎</mi><mo>+</mo><mi>𝑏</mi></math>
+<math><mo form="prefix" lspace="0em" rspace="0em">𝛼</mo></math>
+<math><msub><mo form="prefix" lspace="0em" rspace="0em">∑</mo><mi>𝑖</mi></msub></math>
+<math display="block"><msub><mo form="prefix" lspace="0em" rspace="0em">∑</mo><mi>𝑖</mi></msub></math>
+<math><mo form="prefix" lspace="0em" rspace="0em">lim sup</mo></math>
+<math><msub><mo lspace="0em" rspace="0.16666666666666666em">arg max</mo><mi>𝑥</mi></msub><mi>𝑓</mi></math>
+<math display="block"><munder><mo lspace="0em" rspace="0.16666666666666666em">arg max</mo><mi>𝑥</mi></munder><mi>𝑓</mi></math>
+<math><mo form="prefix" lspace="0em" rspace="0em">text</mo></math>
+<math><munder><mo form="prefix" lspace="0em" rspace="0em">lim</mo><mi>𝑥</mi></munder></math>
+<math><msub><mo form="prefix" lspace="0em" rspace="0em">lim</mo><mi>𝑥</mi></msub></math>
+<math display="block"><msub><mo form="prefix" lspace="0em" rspace="0em">lim</mo><mi>𝑥</mi></msub></math>
+<math><munderover><mo form="prefix" lspace="0em" rspace="0em">∫</mo><mi>𝑎</mi><mi>𝑏</mi></munderover></math>
+<math display="block"><munderover><mo form="prefix" lspace="0em" rspace="0em">∫</mo><mi>𝑎</mi><mi>𝑏</mi></munderover></math>
+<math display="block"><msubsup><mo form="prefix" lspace="0em" rspace="0em">∫</mo><mi>𝑎</mi><mi>𝑏</mi></msubsup></math>
+<math><msub><mo form="prefix" lspace="0em" rspace="0em">max</mo><mi>𝑥</mi></msub></math>
+<math display="block"><msub><mo form="prefix" lspace="0em" rspace="0em">max</mo><mi>𝑥</mi></msub></math>
+<math><munder><mrow><mi>𝑎</mi><mo>+</mo><mi>𝑏</mi></mrow><mi>𝑐</mi></munder></math>
+<math><msub><mrow><mi>𝑎</mi><mo>+</mo><mi>𝑏</mi></mrow><mi>𝑐</mi></msub></math>
+<math><munder><mi>𝑎</mi><mi>𝑏</mi></munder></math>
+<math display="block"><munder><mi>𝑎</mi><mi>𝑏</mi></munder></math>
+<math><munder><mi>𝑎</mi><mi>𝑏</mi></munder></math>
+<math><mover><mo lspace="0em" rspace="0em" stretchy="false">→</mo><mi>𝑎</mi></mover></math>
+<math display="block"><mover><mo lspace="0em" rspace="0em" stretchy="false">→</mo><mi>𝑎</mi></mover></math>
+<math><msup><mo lspace="0em" rspace="0em" stretchy="false">→</mo><mi>𝑎</mi></msup></math>
+<math><mover><mo lspace="0em" rspace="0em" stretchy="false">→</mo><mi>𝑎</mi></mover></math>
+<math display="block"><munderover><mo lspace="0em" rspace="0em" stretchy="false">→</mo><mi>𝑏</mi><mi>𝑎</mi></munderover></math>
+<math><mover><mo lspace="0em" rspace="0em">=</mo><mtext>def</mtext></mover></math>
+<math display="block"><mover><mo lspace="0em" rspace="0em">=</mo><mtext>def</mtext></mover></math>
+<math><mi>𝑎</mi><mover><mo>=</mo><mtext>def</mtext></mover><mi>𝑏</mi></math>
+<math><mi>𝑎</mi><mover><mo stretchy="false">→</mo><mi>𝑓</mi></mover><mi>𝑏</mi></math>
+<math display="block"><mi>𝑎</mi><mover><mo stretchy="false">→</mo><mi>𝑓</mi></mover><mi>𝑏</mi></math>
+<math><mi>𝑎</mi><mover><mo>∼</mo><mn>1</mn></mover><mi>𝑏</mi></math>
+<math><msub><mo form="prefix">+</mo><mi>𝑎</mi></msub></math>
+<math display="block"><msub><mo form="prefix">+</mo><mi>𝑎</mi></msub></math>
+<math><munder><mo lspace="0em" rspace="0em">∈</mo><mi>𝑎</mi></munder></math>
+<math><munder><mo lspace="0em" rspace="0em">&lt;</mo><mn>1</mn></munder></math>
+<math display="block"><munderover><mo lspace="0em" rspace="0em">&lt;</mo><mn>1</mn><mn>2</mn></munderover></math>
+<math><msubsup><mo form="prefix" lspace="0em" rspace="0em">∑</mo><mi>𝑎</mi><mi>𝑏</mi></msubsup></math>
+<math display="block"><munderover><mo form="prefix" lspace="0em" rspace="0em">∑</mo><mi>𝑎</mi><mi>𝑏</mi></munderover></math>
+<math display="block"><munder><mo form="prefix" lspace="0em" rspace="0em">∑</mo><mi>𝑎</mi></munder></math>
+<math display="block"><mover><mo form="prefix" lspace="0em" rspace="0em">∑</mo><mi>𝑏</mi></mover></math>
+<math display="block"><munderover><mo form="prefix" lspace="0em" rspace="0em">∏</mo><mi>𝑎</mi><mi>𝑏</mi></munderover></math>
+<math display="block"><munderover><mo form="prefix" lspace="0em" rspace="0em">⋃</mo><mi>𝑎</mi><mi>𝑏</mi></munderover></math>
+<math display="block"><msubsup><mo form="prefix" lspace="0em" rspace="0em">∫</mo><mi>𝑎</mi><mi>𝑏</mi></msubsup></math>
+<math display="block"><munderover><mo form="prefix" lspace="0em" rspace="0em">lim</mo><mi>𝑎</mi><mi>𝑏</mi></munderover></math>
+<math display="block"><munderover><mo form="prefix" lspace="0em" rspace="0em">max</mo><mi>𝑎</mi><mi>𝑏</mi></munderover></math>
+<math display="block"><msubsup><mo form="prefix" lspace="0em" rspace="0em">sin</mo><mi>𝑎</mi><mi>𝑏</mi></msubsup></math>
+<math display="block"><msubsup><mi>𝑎</mi><mi>𝑏</mi><mi>𝑐</mi></msubsup></math>
+<math display="block"><munderover><mo form="prefix" lspace="0em" rspace="0em" largeop="true">𝑥</mo><mi>𝑎</mi><mi>𝑏</mi></munderover></math>
+<math><msubsup><mo form="prefix" lspace="0em" rspace="0em" largeop="true">𝑥</mo><mi>𝑎</mi><mi>𝑏</mi></msubsup></math>
+<math display="block"><munderover><mo lspace="0em" rspace="0em">𝑥</mo><mi>𝑎</mi><mi>𝑏</mi></munderover></math>
+<math><munderover><mo lspace="0em" rspace="0em">𝑥</mo><mi>𝑎</mi><mi>𝑏</mi></munderover></math>
+<math display="block"><msubsup><mo lspace="0em" rspace="0em">𝑥</mo><mi>𝑎</mi><mi>𝑏</mi></msubsup></math>
+<math><msubsup><mi>∑</mi><mi>𝑎</mi><mi>𝑏</mi></msubsup></math>
+<math display="block"><msubsup><mi>∑</mi><mi>𝑎</mi><mi>𝑏</mi></msubsup></math>
+<math><msup><mi>=</mi><mi>𝑎</mi></msup></math>
+<math><mo form="prefix" lspace="0em" rspace="0em">∑</mo></math>
+<math display="block"><mo form="prefix" lspace="0em" rspace="0em">∑</mo></math>
+<math><mi>𝑎</mi><mo>+</mo><mi>𝑏</mi></math>
+<math display="block"><munder><mrow><mi>𝑎</mi><mo>+</mo><mi>𝑏</mi></mrow><mi>𝑖</mi></munder></math>
+<math><mi>𝑎</mi><mo>+</mo><mi>𝑏</mi></math>
+<math><mi>𝑥</mi><mspace width="0.2777777777777778em"/><mrow><mi>𝑎</mi><mo>+</mo><mi>𝑏</mi></mrow><mspace width="0.2777777777777778em"/><mi>𝑦</mi></math>
+<math><mi>𝑥</mi><mspace width="0.2222222222222222em"/><mfrac><mi>𝑎</mi><mi>𝑏</mi></mfrac><mspace width="0.2222222222222222em"/><mi>𝑦</mi></math>
+<math><mi>𝑥</mi><mo form="prefix" fence="true" lspace="0em" rspace="0em">𝑎</mo><mi>𝑦</mi><mo form="postfix" fence="true" lspace="0em" rspace="0em">𝑏</mo><mi>𝑧</mi></math>
+<math><mi>𝑥</mi><mo separator="true" lspace="0em" rspace="0.16666666666666666em">𝑎</mo><mi>𝑦</mi></math>
+<math><mo lspace="0em" rspace="0em">𝑎</mo><mi>𝑏</mi></math>
+<math><mi>𝑎</mi><mo lspace="0.2222222222222222em" rspace="0.2222222222222222em">𝑏</mo><mi>𝑐</mi></math>
+<math><mo lspace="0em" rspace="0em">𝑏</mo><mi>𝑐</mi></math>
+<math><mi>𝑎</mi><mspace width="0.2222em"/><mo fence="true" lspace="0em" rspace="0em">𝑏</mo><mspace width="0.2222em"/><mi>𝑐</mi></math>
+<math><mrow><mo fence="true" lspace="0em" rspace="0em" stretchy="true" symmetric="true">𝑎</mo><mfrac><mi>𝑥</mi><mi>𝑦</mi></mfrac><mo fence="true" lspace="0em" rspace="0em" stretchy="true" symmetric="true">𝑏</mo></mrow></math>
+<math><mi>∈</mi></math>
+<math><mi>𝑎</mi><mi>∈</mi><mi>𝑏</mi></math>
+<math><mi>𝑎</mi><mrow></mrow><mi>𝑏</mi></math>
+<math><mover><msup><mi>𝑎</mi><mi>𝑐</mi></msup><mi>𝑏</mi></mover></math>
+<math><munder><msub><mi>𝑎</mi><mi>𝑐</mi></msub><mi>𝑏</mi></munder></math>
+<math><msubsup><mi>𝑎</mi><mi>𝑐</mi><mi>𝑏</mi></msubsup></math>
+<math display="block"><msubsup><mi>𝑎</mi><mi>𝑐</mi><mi>𝑏</mi></msubsup></math>
+<math><mmultiscripts><mo form="prefix" lspace="0em" rspace="0em">∑</mo><mrow></mrow><mrow></mrow><mprescripts/><mi>𝑏</mi><mi>𝑎</mi></mmultiscripts></math>
+<math display="block"><msubsup><mo form="prefix" lspace="0em" rspace="0em">∑</mo><mi>𝑏</mi><mi>𝑎</mi></msubsup></math>
+<math display="block"><mover><msup><mo form="prefix" lspace="0em" rspace="0em">∑</mo><mi>𝑏</mi></msup><mi>𝑎</mi></mover></math>
+<math><mmultiscripts><mi>𝑎</mi><mrow></mrow><mrow></mrow><mprescripts/><mrow></mrow><mi>𝑏</mi></mmultiscripts></math>
+<math><mmultiscripts><mi>𝑎</mi><mrow></mrow><mrow></mrow><mprescripts/><mi>𝑏</mi><mrow></mrow></mmultiscripts></math>
+<math><msup><mi>𝑎</mi><mi>𝑏</mi></msup></math>
+<math><msub><mi>𝑎</mi><mi>𝑏</mi></msub></math>
+<math><mmultiscripts><mi>𝑎</mi><mrow></mrow><mi>𝑐</mi><mprescripts/><mrow></mrow><mi>𝑏</mi></mmultiscripts></math>
+<math><mmultiscripts><mi>𝑎</mi><mi>𝑐</mi><mrow></mrow><mprescripts/><mi>𝑏</mi><mrow></mrow></mmultiscripts></math>
+<math><mmultiscripts><mi>𝑎</mi><mi>𝑐</mi><mrow></mrow><mprescripts/><mrow></mrow><mi>𝑏</mi></mmultiscripts></math>
+<math><mmultiscripts><mi>𝑎</mi><mrow></mrow><mi>𝑏</mi><mprescripts/><mi>𝑐</mi><mrow></mrow></mmultiscripts></math>
+<math><mmultiscripts><mi>𝑎</mi><mrow></mrow><mi>𝑏</mi><mprescripts/><mi>𝑐</mi><mrow></mrow></mmultiscripts></math>
+<math><mmultiscripts><mi>𝑎</mi><mi>𝑏</mi><mrow></mrow><mprescripts/><mrow></mrow><mi>𝑐</mi></mmultiscripts></math>
+<math><mmultiscripts><mi>𝑎</mi><mn>2</mn><mn>1</mn><mprescripts/><mn>4</mn><mn>3</mn></mmultiscripts></math>
+<math><mover><mi>𝑎</mi><mi>𝑏</mi></mover></math>
+<math><mover><msup><mi>𝑎</mi><mi>𝑐</mi></msup><mi>𝑏</mi></mover></math>
+<math><mover><mmultiscripts><mi>𝑎</mi><mrow></mrow><mi>𝑑</mi><mprescripts/><mrow></mrow><mi>𝑏</mi></mmultiscripts><mi>𝑐</mi></mover></math>
+<math><msup><mfrac><mi>𝑎</mi><mi>𝑏</mi></mfrac><mi>𝑐</mi></msup></math>
+<math><msup><mrow><mi>𝑎</mi><mo>+</mo><mi>𝑏</mi></mrow><mi>𝑐</mi></msup></math>
+<math><msup><mrow><mo>(</mo><mrow><mi>𝑎</mi><mo>+</mo><mi>𝑏</mi></mrow><mo>)</mo></mrow><mi>𝑐</mi></msup></math>
+<math><msup><msqrt><mi>𝑎</mi></msqrt><mi>𝑐</mi></msup></math>
+<math><msup><mi>𝑎</mi><mfrac><mi>𝑏</mi><mi>𝑐</mi></mfrac></msup></math>
+<math><msup><mi>𝑎</mi><mrow><mi>𝑏</mi><mo lspace="0em" rspace="0em">+</mo><mi>𝑐</mi></mrow></msup></math>
+<math><mi>𝑎</mi></math>
+<math><mi>𝑎</mi></math>
+<math><mmultiscripts><mi>𝑎</mi><mrow></mrow><mi>𝑐</mi><mprescripts/><mrow></mrow><mi>𝑏</mi></mmultiscripts></math>
+<math><msup><msup><mi>𝑎</mi><mi>𝑏</mi></msup><mi>𝑐</mi></msup></math>
+<math><mover><msup><mi>𝑎</mi><mi>𝑐</mi></msup><mi>𝑏</mi></mover></math>
+<math><msubsup><msubsup><mi>𝑎</mi><mn>2</mn><mn>1</mn></msubsup><mn>4</mn><mn>3</mn></msubsup></math>
+<math><msup><mi>𝑎</mi><mrow><mo form="postfix">′</mo><mi>𝑏</mi></mrow></msup></math>
+<math><msup><mi>𝑎</mi><mrow><mo form="postfix">′</mo><mi>𝑏</mi></mrow></msup></math>
+<math><msup><mi>𝑎</mi><mo>′</mo></msup></math>
+<math><msup><mi>𝑎</mi><mo>′</mo></msup></math>
+<math><msup><mi>𝑎</mi><mo>″</mo></msup></math>
+<math><msub><mi>𝑎</mi><mo>′</mo></msub></math>
+<math><msup><mi>𝑎</mi><mo>′</mo></msup></math>
+<math><msup><mi>𝑎</mi><mo>″</mo></msup></math>
+<math><msup><mi>𝑎</mi><msup><mi>𝑏</mi><mo>′</mo></msup></msup></math>
+<math><msup><mi>𝑎</mi><msup><mi>𝑏</mi><mo>″</mo></msup></msup></math>
+<math><msup><mi>𝑥</mi><msup><mn>2</mn><mo>‴</mo></msup></msup></math>
+<math><msup><mi>𝑥</mi><mrow><mo form="postfix">‴</mo><mn>2</mn></mrow></msup></math>
+<math><msubsup><mi>𝑥</mi><mi>𝑖</mi><mrow><mo form="postfix">′</mo><mn>2</mn></mrow></msubsup></math>
+<math><msup><mi>𝑥</mi><mo>′′′′′′</mo></msup></math>
+<math><msubsup><mi>𝑥</mi><mn>1</mn><mrow><mo form="postfix" lspace="0em" rspace="0em">′′′′′′′</mo><mn>2</mn></mrow></msubsup></math>
+<math><msup><mi>𝑓</mi><mo>′</mo></msup><mrow><mo>(</mo><mi>𝑥</mi><mo>)</mo></mrow><mo>+</mo><msup><mi>𝑓</mi><mo>″</mo></msup><mrow><mo>(</mo><mi>𝑥</mi><mo>)</mo></mrow><mo>+</mo><msup><mi>𝑓</mi><mo>‴</mo></msup><mrow><mo>(</mo><mi>𝑥</mi><mo>)</mo></mrow><mo>+</mo><msup><mi>𝑓</mi><mo>⁗</mo></msup><mrow><mo>(</mo><mi>𝑥</mi><mo>)</mo></mrow><mo>+</mo><msup><mi>𝑓</mi><mo>′′′′′</mo></msup><mrow><mo>(</mo><mi>𝑥</mi><mo>)</mo></mrow></math>
+<math><msup><mrow><mo>(</mo><mrow><mi>𝑓</mi><mi>𝑔</mi></mrow><mo>)</mo></mrow><mo>′</mo></msup><mo>=</mo><msup><mi>𝑓</mi><mo>′</mo></msup><mi>𝑔</mi><mo>+</mo><mi>𝑓</mi><msup><mi>𝑔</mi><mo>′</mo></msup></math>
+<math><msup><mrow><mo>(</mo><msup><mi>𝑎</mi><mo>′</mo></msup><mo>)</mo></mrow><mo>′</mo></msup></math>
+<math><msup><mi>𝑎</mi><mo>′</mo></msup><mi>𝑏</mi></math>
+<math><msup><mi>𝑎</mi><mo>′</mo></msup><mi>𝑏</mi></math>
+<math><mi>𝑎</mi><mo form="postfix">′</mo><mi>𝑏</mi><mo>′</mo></math>
+<math><msup><mn>2</mn><mo>′</mo></msup></math>
+<math><msup><mtext>a</mtext><mo>′</mo></msup></math>
+<math><msup><mo form="prefix" lspace="0em" rspace="0em">∑</mo><mo>′</mo></msup></math>
+<math><msup><mi>𝛼</mi><mo>′</mo></msup></math>
+<math><msubsup><mi>𝛼</mi><mi>𝑖</mi><mo>′</mo></msubsup></math>
+<math><msup><mover accent="true"><mi>𝑥</mi><mo>̂</mo></mover><mo>′</mo></msup></math>
+<math><msup><msqrt><mi>𝑥</mi></msqrt><mo>′</mo></msup></math>
+<math><msup><mrow><mo>|</mo><mi>𝑥</mi><mo>|</mo></mrow><mo>′</mo></msup></math>
+<math><mfrac><mi>𝑥</mi><msup><mi>𝑦</mi><mo>′</mo></msup></mfrac></math>
+<math><mfrac><msup><mi>𝑥</mi><mo>′</mo></msup><mi>𝑦</mi></mfrac></math>
+<math><mfrac><msup><mi>𝑥</mi><mo>′</mo></msup><msup><mi>𝑦</mi><mo>′</mo></msup></mfrac></math>
+<math><msup><mrow><mo>(</mo><mtable><mtr><mtd><mn>1</mn></mtd><mtd><mn>2</mn></mtd></mtr></mtable><mo>)</mo></mrow><mo>′</mo></msup></math>
+<math><mi displaystyle="true">𝑎</mi></math>
+<math><mi displaystyle="true">𝑎</mi><mo displaystyle="true">+</mo><mi displaystyle="true">𝑏</mi></math>
+<math><mo form="prefix" lspace="0em" rspace="0em" displaystyle="true">∑</mo></math>
+<math><munder displaystyle="true"><mo form="prefix" lspace="0em" rspace="0em">∑</mo><mi>𝑖</mi></munder></math>
+<math><mfrac displaystyle="true"><mi>𝑎</mi><mi>𝑏</mi></mfrac><mo>+</mo><mfrac><mi>𝑎</mi><mi>𝑏</mi></mfrac></math>
+<math display="block"><mfrac><mi>𝑎</mi><mi>𝑏</mi></mfrac><mo>+</mo><mfrac><mi>𝑎</mi><mi>𝑏</mi></mfrac></math>
+<math><mfrac><mi>𝑎</mi><mi>𝑏</mi></mfrac><mo>+</mo><mfrac><mi>𝑎</mi><mi>𝑏</mi></mfrac></math>
+<math><mfrac scriptlevel="1" style="math-shift: compact"><mi>𝑎</mi><mi>𝑏</mi></mfrac><mo>+</mo><mfrac><mi>𝑎</mi><mi>𝑏</mi></mfrac></math>
+<math><mfrac scriptlevel="2" style="math-shift: compact"><mi>𝑎</mi><mi>𝑏</mi></mfrac><mo>+</mo><mfrac><mi>𝑎</mi><mi>𝑏</mi></mfrac></math>
+<math display="block"><mfrac scriptlevel="2" displaystyle="false" style="math-shift: compact"><mi>𝑎</mi><mi>𝑏</mi></mfrac><mo>+</mo><mfrac><mi>𝑎</mi><mi>𝑏</mi></mfrac></math>
+<math><msup displaystyle="true"><mi>𝑥</mi><mn>2</mn></msup></math>
+<math><msup scriptlevel="1" style="math-shift: compact"><mi>𝑥</mi><mn>2</mn></msup></math>
+<math><msup scriptlevel="2" style="math-shift: compact"><mi>𝑥</mi><mn>2</mn></msup></math>
+<math><msup><mi>𝑥</mi><mi style="math-shift: compact">𝑦</mi></msup></math>
+<math><msup><mi>𝑥</mi><mi scriptlevel="2" style="math-shift: compact">𝑦</mi></msup></math>
+<math><msup><mi>𝑥</mi><mi scriptlevel="0">𝑦</mi></msup></math>
+<math><msub><mi>𝑥</mi><mi scriptlevel="0" displaystyle="true" style="math-shift: normal">𝑦</mi></msub></math>
+<math><msup><mi>𝑥</mi><msup><mi>𝑦</mi><mi scriptlevel="0" displaystyle="true">𝑧</mi></msup></msup></math>
+<math><mfrac><mi>𝑎</mi><mi scriptlevel="0" displaystyle="true" style="math-shift: normal">𝑏</mi></mfrac></math>
+<math><mfrac><mi scriptlevel="0" displaystyle="true">𝑎</mi><mi>𝑏</mi></mfrac></math>
+<math><msqrt><mi displaystyle="true" style="math-shift: normal">𝑎</mi></msqrt></math>
+<math><msqrt><mi scriptlevel="1">𝑎</mi></msqrt></math>
+<math><mroot><mi>𝑎</mi><mi scriptlevel="0" displaystyle="true" style="math-shift: normal">𝑛</mi></mroot></math>
+<math><mi displaystyle="true">𝑎</mi></math>
+<math><mi displaystyle="true">𝑎</mi></math>
+<math><mi scriptlevel="1" style="math-shift: compact">𝑎</mi></math>
+<math><munder displaystyle="true"><mo form="prefix" lspace="0em" rspace="0em">∑</mo><mi>𝑖</mi></munder></math>
+<math><msub><mo form="prefix" lspace="0em" rspace="0em">∑</mo><mi>𝑖</mi></msub></math>
+<math display="block"><msub displaystyle="false"><mo lspace="0em">∑</mo><mi>𝑖</mi></msub><mo form="prefix">+</mo><munder><mo form="prefix" rspace="0em">∑</mo><mi>𝑖</mi></munder></math>
+<math><munder displaystyle="true"><mo lspace="0em">∑</mo><mi>𝑖</mi></munder><mo form="prefix">+</mo><msub><mo form="prefix" rspace="0em">∑</mo><mi>𝑖</mi></msub></math>
+<math><munder displaystyle="true"><mo lspace="0em" rspace="0.16666666666666666em">lim</mo><mi>𝑥</mi></munder><mo form="prefix">+</mo><msub><mo form="prefix" lspace="0.16666666666666666em" rspace="0em">lim</mo><mi>𝑥</mi></msub></math>
+<math><msubsup displaystyle="true"><mo form="prefix" lspace="0em" rspace="0em">∫</mo><mi>𝑎</mi><mi>𝑏</mi></msubsup></math>
+<math><msub scriptlevel="1" style="math-shift: compact"><mo form="prefix" lspace="0em" rspace="0em">∑</mo><mi>𝑖</mi></msub></math>
+<math display="block"><msub scriptlevel="1" displaystyle="false" style="math-shift: compact"><mo form="prefix" lspace="0em" rspace="0em">∑</mo><mi>𝑖</mi></msub></math>
+<math><mi displaystyle="true">𝑎</mi></math>
+<math><mi style="math-shift: compact">𝑎</mi></math>
+<math><msup style="math-shift: compact"><mi>𝑎</mi><mn>2</mn></msup></math>
+<math><msup><mi>𝑎</mi><mn>2</mn></msup></math>
+<math><msup scriptlevel="1"><mi>𝑎</mi><mn>2</mn></msup></math>
+<math><msup scriptlevel="1" style="math-shift: compact"><mi>𝑎</mi><mn>2</mn></msup></math>
+<math display="block"><msup style="math-shift: compact"><mi>𝑎</mi><mn>2</mn></msup></math>
+<math display="block"><msup><mi>𝑎</mi><mn>2</mn></msup><mo>+</mo><msup style="math-shift: compact"><mi>𝑎</mi><mn>2</mn></msup><mo>+</mo><msup displaystyle="false"><mi>𝑎</mi><mn>2</mn></msup></math>
+<math><mrow displaystyle="true"><mo>(</mo><mtable><mtr><mtd><mn>1</mn></mtd><mtd><mn>2</mn></mtd></mtr><mtr><mtd><mn>3</mn></mtd><mtd><mn>4</mn></mtd></mtr></mtable><mo>)</mo></mrow></math>
+<math><mrow scriptlevel="1" style="math-shift: compact"><mo>(</mo><mtable><mtr><mtd><mn>1</mn></mtd><mtd><mn>2</mn></mtd></mtr><mtr><mtd><mn>3</mn></mtd><mtd><mn>4</mn></mtd></mtr></mtable><mo>)</mo></mrow></math>
+<math><mrow><mo>(</mo><mtable><mtr><mtd><mfrac scriptlevel="0" displaystyle="true" style="math-shift: normal"><mi>𝑎</mi><mi>𝑏</mi></mfrac></mtd></mtr></mtable><mo>)</mo></mrow></math>
+<math><mrow displaystyle="true"><mo>{</mo><mtable class="cases"><mtr><mtd><mi>𝑎</mi></mtd></mtr><mtr><mtd><mi>𝑏</mi></mtd></mtr></mtable></mrow></math>
+<math><mrow displaystyle="true"><mo>(</mo><mfrac linethickness="0"><mi>𝑛</mi><mi>𝑘</mi></mfrac><mo>)</mo></mrow></math>
+<math><mover accent="true" displaystyle="true"><mi>𝑥</mi><mo>̂</mo></mover></math>
+<math><msqrt displaystyle="true"><mi>𝑥</mi></msqrt></math>
+<math><mi displaystyle="true">𝑎</mi><mi displaystyle="true">𝑏</mi></math>
+<math><mi displaystyle="true">𝑎</mi><mi>𝑏</mi></math>
+<math><mi>𝑎</mi><mo displaystyle="true">+</mo><mi>𝑏</mi></math>
+<math><mi>𝑎</mi><mo lspace="0em" rspace="0em" scriptlevel="1" style="math-shift: compact">+</mo><mi>𝑏</mi></math>
+<math><mi>𝑎</mi><mo lspace="0em" rspace="0em" scriptlevel="2" style="math-shift: compact">=</mo><mi>𝑏</mi></math>
+<math><mi scriptlevel="1" style="math-shift: compact">𝑎</mi><mo lspace="0em" rspace="0em" scriptlevel="1" style="math-shift: compact">+</mo><mi scriptlevel="1" style="math-shift: compact">𝑏</mi></math>
+<math><mi scriptlevel="1" style="math-shift: compact">𝑎</mi><mo lspace="0em" rspace="0em" scriptlevel="1" style="math-shift: compact">=</mo><mi scriptlevel="1" style="math-shift: compact">𝑏</mi></math>
+<math><mi>𝛼</mi><mo>+</mo><mi>𝛽</mi></math>
+<math><msub><mo lspace="0em">∑</mo><mi>𝑖</mi></msub><msub><mi>𝑥</mi><mi>𝑖</mi></msub></math>
+<math display="block"><munder><mo lspace="0em">∑</mo><mi>𝑖</mi></munder><msub><mi>𝑥</mi><mi>𝑖</mi></msub></math>
+<math><mo lspace="0em">∫</mo><mi>𝑓</mi></math>
+<math display="block"><msubsup><mo lspace="0em">∫</mo><mi>𝑎</mi><mi>𝑏</mi></msubsup><mi>𝑓</mi></math>
+<math><mi>𝑥</mi><mo>∈</mo><mi>ℝ</mi></math>
+<math><mi>𝑎</mi><mo>≤</mo><mi>𝑏</mi><mo>≠</mo><mi>𝑐</mi></math>
+<math><mi>∞</mi></math>
+<math><mi>𝑎</mi><mo stretchy="false">→</mo><mi>𝑏</mi></math>
+<math><mi>𝑥</mi><mtext>²</mtext></math>
+<math><mtext>½</mtext></math>
+<math><mi>é</mi></math>
+<math><mi>가</mi></math>
+<math><mi>𝑎</mi><mi>가</mi><mi>𝑏</mi></math>
+<math><msub><mi>ℵ</mi><mn>0</mn></msub></math>
+<math><mi>𝜕</mi><mfrac><mi>𝑓</mi><mi>𝜕</mi></mfrac><mi>𝑥</mi></math>
+<math><mo>∇</mo><mo lspace="0.2222222222222222em" rspace="0.2222222222222222em">×</mo><mi>𝐹</mi></math>
+<math><mo>∀</mo><mi>𝑥</mi><mo form="prefix">∃</mo><mi>𝑦</mi></math>
+<math><mi>𝐴</mi><mo>∪</mo><mi>𝐵</mi><mo>∩</mo><mi>𝐶</mi></math>
+<math><mi>𝑎</mi><mo>⊕</mo><mi>𝑏</mi><mo lspace="0.2222222222222222em" rspace="0.2222222222222222em">⊗</mo><mi>𝑐</mi></math>
+<math><mrow><mo>⟨</mo><mrow><mi>𝑎</mi><mo>,</mo><mi>𝑏</mi></mrow><mo>⟩</mo></mrow></math>
+<math><mrow><mo>⌊</mo><mi>𝑥</mi><mo>⌋</mo></mrow><mo>+</mo><mrow><mo>⌈</mo><mi>𝑦</mi><mo>⌉</mo></mrow></math>
+<math><mo stretchy="false">‖</mo><mi>𝑥</mi><mo stretchy="false">‖</mo></math>
+<math><mi>𝑎</mi><mo>±</mo><mi>𝑏</mi><mo>∓</mo><mi>𝑐</mi></math>
+<math><mi>𝑎</mi><mo lspace="0.2222222222222222em" rspace="0.2222222222222222em">·</mo><mi>𝑏</mi><mo lspace="0.2222222222222222em" rspace="0.2222222222222222em">×</mo><mi>𝑐</mi><mo>÷</mo><mi>𝑑</mi></math>
+<math><mi>…</mi><mi>⋯</mi><mi>⋮</mi><mi>⋱</mi></math>
+<math><mi>ℏ</mi><mi>ℓ</mi><mi>℘</mi></math>
+<math><msub><mo lspace="0em">∏</mo><mi>𝑖</mi></msub><msub><mo form="prefix" lspace="0em" rspace="0em">∐</mo><mi>𝑖</mi></msub></math>
+<math display="block"><munder><mo lspace="0em">⋃</mo><mi>𝑖</mi></munder><munder><mo form="prefix" lspace="0em" rspace="0em">⋂</mo><mi>𝑖</mi></munder></math>
+<math><mo lspace="0em">∮</mo><mo form="prefix" lspace="0em">∬</mo><mo form="prefix" lspace="0em" rspace="0em">∭</mo></math>
+<math></math>
+<math><mi>𝑎</mi><mi>𝑏</mi></math>
+<math><mi>𝑎</mi><mi> </mi><mi>𝑏</mi></math>
+<math><mn>1</mn></math>
+<math><mn>1.5</mn></math>
+<math><mtext>a</mtext></math>
+<math></math>
+<math><mfrac><mn>1</mn><mn>2</mn></mfrac></math>
+<math><msup><mi>𝑥</mi><mn>2</mn></msup></math>
+<math><mn>2</mn><mi>𝑥</mi></math>
+<math><mrow><mo>(</mo><mtable><mtr><mtd><mn>1</mn></mtd><mtd><mn>2</mn></mtd></mtr><mtr><mtd><mn>3</mn></mtd><mtd><mn>4</mn></mtd></mtr></mtable><mo>)</mo></mrow></math>
+<math><mtext>−1</mtext></math>
+<math><mn>1</mn></math>
+<math><mrow><mo>(</mo><mtable><mtr><mtd><mn>1</mn></mtd><mtd><mn>2</mn></mtd></mtr><mtr><mtd><mn>3</mn></mtd><mtd><mn>4</mn></mtd></mtr></mtable><mo>)</mo></mrow></math>
+<math><mrow><mo>(</mo><mtable><mtr><mtd><mn>1</mn></mtd><mtd><mn>2</mn></mtd></mtr><mtr><mtd><mn>3</mn></mtd><mtd><mn>4</mn></mtd></mtr></mtable><mo>)</mo></mrow></math>
+<math><mrow><mo>(</mo><mtable><mtr><mtd><mi>𝑎</mi><mi>𝑏</mi></mtd><mtd><mi>𝑐</mi><mi>𝑑</mi></mtd></mtr></mtable><mo>)</mo></mrow></math>
+<math><mrow><mo>(</mo><mtable><mtr><mtd><mi>𝑎</mi></mtd><mtd><mi>𝑏</mi></mtd></mtr></mtable><mo>)</mo></mrow></math>
+<math><mrow><mo>(</mo><mtable><mtr><mtd></mtd></mtr></mtable><mo>)</mo></mrow></math>
+<math><mrow><mo>(</mo><mtable><mtr><mtd></mtd></mtr><mtr><mtd></mtd></mtr></mtable><mo>)</mo></mrow></math>
+<math><mrow><mo>(</mo><mtable><mtr><mtd></mtd></mtr></mtable><mo>)</mo></mrow></math>
+<math><mrow><mo>(</mo><mtable><mtr><mtd><mi>𝑎</mi></mtd></mtr><mtr><mtd></mtd></mtr><mtr><mtd><mi>𝑏</mi></mtd></mtr></mtable><mo>)</mo></mrow></math>
+<math><mi>𝑓</mi><mrow><mo>(</mo><mo>,</mo><mo>)</mo></mrow></math>
+<math><mo lspace="0em" rspace="0em">sin</mo><mrow><mo>(</mo><mo>,</mo><mo>)</mo></mrow></math>
+<math><mo lspace="0em" rspace="0em">sin</mo><mrow><mo>(</mo><mrow><mi>𝑎</mi><mo>;</mo><mi>𝑏</mi></mrow><mo>)</mo></mrow></math>
+<math><mi>𝑓</mi><mrow><mo>(</mo><mrow><mi>𝑎</mi><mo>;</mo><mi>𝑏</mi></mrow><mo>)</mo></mrow></math>
+<math><mi>𝑓</mi><mrow><mo>(</mo><mo>;</mo><mo>)</mo></mrow></math>
+<math><msub><mi>𝑥</mi><mrow><mo>{</mo><mi>𝑎</mi><mo>}</mo></mrow></msub></math>
+<math><msup><mi>𝑥</mi><mrow><mo>{</mo><mrow><mi>𝑎</mi><mi>𝑏</mi></mrow><mo>}</mo></mrow></msup></math>
+<math><msup><mi>𝑎</mi><mi>𝑏</mi></msup><mrow><mo>(</mo><mi>𝑐</mi><mo>)</mo></mrow></math>
+<math><mtable class="multiline-equation"><mtr><mtd><mi>𝑎</mi></mtd></mtr><mtr><mtd></mtd></mtr><mtr><mtd><mi>𝑏</mi></mtd></mtr></mtable></math>
+<math><mtable class="multiline-equation"><mtr><mtd></mtd></mtr><mtr><mtd><mi>𝑎</mi></mtd></mtr></mtable></math>
+<math display="block"><mtable class="multiline-equation"><mtr><mtd><mi>𝑎</mi></mtd></mtr><mtr><mtd></mtd></mtr><mtr><mtd><mi>𝑏</mi></mtd></mtr></mtable></math>
+<math display="block"><mtable class="multiline-equation"><mtr><mtd><mi>𝑎</mi></mtd></mtr><mtr><mtd><mi>𝑏</mi></mtd></mtr></mtable></math>
+<math display="block"></math>
+<math display="block"><msqrt><mi>𝑎</mi><mi>𝑏</mi></msqrt></math>
+<math display="block"><msup><mi>𝑥</mi><mrow><mi>𝑎</mi><mi>𝑏</mi></mrow></msup></math>
+<math display="block"><mrow><mo>(</mo><mi>𝑎</mi></mrow><mrow><mi>𝑏</mi><mo>)</mo></mrow></math>
+<math display="block"><mrow><mo>(</mo><mi>𝑎</mi></mrow><mrow><mi>𝑏</mi><mo>)</mo></mrow></math>
+<math display="block"><mrow><mo>(</mo><mtable><mtr><mtd class="right-align right-flush"><mi>𝑎</mi></mtd><mtd class="left-align flushed"><mi>𝑏</mi></mtd><mtd class="right-align left-flush"><mi>𝑐</mi></mtd><mtd><mi>𝑑</mi></mtd></mtr></mtable><mo>)</mo></mrow></math>
+<math display="block"><mrow><mo>{</mo><mtable class="cases"><mtr><mtd><mi>𝑎</mi></mtd><mtd><mi>𝑏</mi></mtd><mtd><mi>𝑐</mi></mtd></mtr><mtr><mtd><mi>𝑑</mi></mtd><mtd><mi>𝑒</mi></mtd><mtd></mtd></mtr></mtable></mrow></math>
+<math display="block"><mrow><mo>(</mo><mtable class="aligned"><mtr><mtd><mi>𝑎</mi></mtd><mtd><mi>𝑏</mi></mtd></mtr><mtr><mtd><mi>𝑐</mi></mtd><mtd></mtd></mtr></mtable><mo>)</mo></mrow></math>
+<math display="block"><mrow><mo>(</mo><mtable><mtr><mtd class="right-align right-flush"><mi>𝑎</mi></mtd><mtd class="left-align left-flush"><mi>𝑏</mi></mtd><mtd class="right-align right-flush"><mi>𝑐</mi></mtd><mtd class="left-align left-flush"><mi>𝑑</mi></mtd></mtr><mtr><mtd class="right-align right-flush"><mi>𝑒</mi></mtd><mtd class="left-align left-flush"><mi>𝑓</mi></mtd><mtd class="right-align right-flush"><mi>𝑔</mi></mtd><mtd class="left-align left-flush"><mi>ℎ</mi></mtd></mtr></mtable><mo>)</mo></mrow></math>
+<math display="block"><mrow><mo>(</mo><mtable><mtr><mtd class="right-align right-flush"><mi>𝑎</mi></mtd><mtd class="left-align left-flush"></mtd><mtd><mi>𝑏</mi></mtd></mtr></mtable><mo>)</mo></mrow></math>
+<math display="block"><mrow><mo>(</mo><mtable><mtr><mtd class="right-align right-flush"></mtd><mtd class="left-align left-flush"><mi>𝑎</mi></mtd><mtd><mi>𝑏</mi></mtd></mtr></mtable><mo>)</mo></mrow></math>
+<math display="block"><mrow><mo>{</mo><mtable class="cases"><mtr><mtd></mtd><mtd><mi>𝑎</mi></mtd></mtr><mtr><mtd><mi>𝑏</mi></mtd><mtd></mtd></mtr></mtable></mrow></math>
+<math><msup><mi>𝑎</mi><msup><mi>𝑏</mi><msup><mi>𝑐</mi><msup><mi>𝑑</mi><mi>𝑒</mi></msup></msup></msup></msup></math>
+<math><msub><mi>𝑎</mi><msub><mi>𝑏</mi><msub><mi>𝑐</mi><msub><mi>𝑑</mi><mi>𝑒</mi></msub></msub></msub></msub></math>
+<math><msup><mi>𝑎</mi><mfrac><mi>𝑏</mi><msup><mi>𝑐</mi><mfrac><mi>𝑑</mi><mi>𝑒</mi></mfrac></msup></mfrac></msup></math>
+<math display="block"><msup><mi>𝑎</mi><mfrac><mi>𝑏</mi><msup><mi>𝑐</mi><mfrac><mi>𝑑</mi><mi>𝑒</mi></mfrac></msup></mfrac></msup></math>
+<math display="block"><msup><mi>𝑎</mi><msup><mi>𝑏</mi><mi>𝑐</mi></msup></msup></math>
+<math><mfrac scriptlevel="1" style="math-shift: compact"><mi>𝑎</mi><msup><mi>𝑏</mi><mi>𝑐</mi></msup></mfrac></math>
+<math><mfrac><mfrac><mfrac><mi>𝑎</mi><mi>𝑏</mi></mfrac><mi>𝑐</mi></mfrac><mi>𝑑</mi></mfrac></math>
+<math display="block"><mfrac><mi>𝑎</mi><mfrac><mi>𝑏</mi><mfrac><mi>𝑐</mi><mfrac><mi>𝑑</mi><mi>𝑒</mi></mfrac></mfrac></mfrac></mfrac></math>
+<math><msup><mi>𝑎</mi><msub><mi>𝑏</mi><msup><mi>𝑐</mi><mi>𝑑</mi></msup></msub></msup></math>
+<math><msub><mo form="prefix" lspace="0em" rspace="0em">∑</mo><msub><mi>𝑖</mi><msub><mi>𝑗</mi><mi>𝑘</mi></msub></msub></msub></math>
+<math display="block"><munderover><mo form="prefix" lspace="0em" rspace="0em">∑</mo><msub><mi>𝑖</mi><msub><mi>𝑗</mi><mi>𝑘</mi></msub></msub><msup><mi>𝑛</mi><msup><mi>𝑚</mi><mi>𝑙</mi></msup></msup></munderover></math>
+<math><mi>𝑎</mi><mspace width="0.1667em"/><mo form="prefix" lspace="0em" rspace="0em">d</mo><mi>𝑏</mi><mspace width="0.1667em"/><mo form="prefix" lspace="0em" rspace="0em">d</mo></math>
+<math><mrow><mo>(</mo><mrow><mo lspace="0em" rspace="0em">d</mo><mi>𝑥</mi></mrow><mo>)</mo></mrow></math>
+<math><mo form="prefix" lspace="0em" rspace="0em">d</mo></math>
+<math><mo lspace="0em" rspace="0em">d</mo><mspace width="0.1667em"/><mo form="prefix" lspace="0em" rspace="0em">d</mo><mi>𝑥</mi></math>
+<math><mfrac><mn>1</mn><mrow><mo lspace="0em" rspace="0em">d</mo><mi>𝑥</mi></mrow></mfrac></math>
+<math><mo lspace="0em" rspace="0em">∫</mo><mspace width="0.1667em"/><mo form="prefix" lspace="0em" rspace="0em">d</mo><mi>𝑥</mi></math>
+<math display="block"><mo lspace="0em" rspace="0em">∫</mo><mspace width="0.1667em"/><mo form="prefix" lspace="0em" rspace="0em">d</mo><mi>𝑥</mi></math>
+<math><mi>𝑎</mi><mspace width="1em"/><mspace width="1em"/><mi>𝑏</mi></math>
+<math><mspace width="1em"/></math>
+<math><mi>𝑎</mi><mspace width="0.1667em"/></math>
+<math><mspace width="0.1667em"/><mi>𝑎</mi></math>
+<math><mi>𝑎</mi><mspace width="0.1667em"/><mspace width="0.1667em"/><mspace width="0.1667em"/><mi>𝑏</mi></math>
+<math><mi>𝑎</mi><mspace width="0.1667em"/><mspace width="0.2222em"/><mspace width="0.2778em"/><mi>𝑏</mi></math>
+<math><mi>𝑎</mi><mo rspace="0em">+</mo><mspace width="0.1667em"/><mi>𝑏</mi></math>
+<math><mi>𝑎</mi><mspace width="0.1667em"/><mo form="prefix">+</mo><mi>𝑏</mi></math>
+<math><mi>𝑎</mi><mo rspace="0em">=</mo><mspace width="1em"/><mi>𝑏</mi></math>
+<math><mrow><mo>(</mo><mrow><mspace width="0.1667em"/><mi>𝑎</mi></mrow><mo>)</mo></mrow></math>
+<math><mrow><mo>(</mo><mrow><mi>𝑎</mi><mspace width="0.1667em"/></mrow><mo>)</mo></mrow></math>
+<math><mo lspace="0em" rspace="0em">d</mo><mi>𝑥</mi><mspace width="0.1667em"/><mspace width="0.1667em"/><mo form="prefix" lspace="0em" rspace="0em">d</mo><mi>𝑦</mi></math>
+<math><mi>𝑎</mi><mspace width="0.1667em"/><mo form="prefix" lspace="0em" rspace="0em">d</mo><mi>𝑥</mi></math>
+<math><mo lspace="0em" rspace="0em">sin</mo><mspace width="0.1667em"/><mo form="prefix" lspace="0em" rspace="0em">d</mo><mi>𝑥</mi></math>
+<math><msup><mi>𝑥</mi><mo>d</mo></msup></math>
+<math><msup><mo lspace="0em" rspace="0em">d</mo><mn>2</mn></msup><mi>𝑥</mi></math>
+<math><mfrac><mo lspace="0em" rspace="0em">d</mo><mo form="prefix" lspace="0em" rspace="0em">d</mo></mfrac><mi>𝑥</mi></math>
+<math><mfrac><mrow><msup><mo lspace="0em" rspace="0em">d</mo><mn>2</mn></msup><mi>𝑦</mi></mrow><mrow><mo lspace="0em" rspace="0em">d</mo><msup><mi>𝑥</mi><mn>2</mn></msup></mrow></mfrac></math>
+<math display="block"><mtable class="multiline-equation"><mtr><mtd><mrow><mo minsize="150%">(</mo><mi>𝑎</mi></mrow></mtd></mtr><mtr><mtd><mrow><mi>𝑏</mi><mo minsize="150%">)</mo></mrow></mtd></mtr></mtable></math>
+<math display="block"><mtable class="multiline-equation aligned"><mtr><mtd><mrow><mo minsize="200%">[</mo><mi>𝑎</mi></mrow></mtd><mtd><mrow><mrow><mo form="infix">=</mo><mi>𝑏</mi></mrow></mrow></mtd></mtr><mtr><mtd><mrow><mi>𝑐</mi></mrow></mtd><mtd><mrow><mrow><mo form="infix">=</mo><mi>𝑑</mi></mrow><mo minsize="200%">]</mo></mrow></mtd></mtr></mtable></math>
+<math display="block"><mtable class="multiline-equation"><mtr><mtd><mrow><mo>|</mo><mi>𝑎</mi></mrow></mtd></mtr><mtr><mtd><mrow><mi>𝑏</mi><mo>|</mo></mrow><mo>+</mo><mi>𝑐</mi></mtd></mtr></mtable></math>
+<math display="block"><mtable class="multiline-equation aligned"><mtr><mtd><mrow><mo>⌊</mo><mi>𝑎</mi></mrow></mtd><mtd><mrow><mi>𝑏</mi></mrow></mtd></mtr><mtr><mtd><mrow><mi>𝑐</mi></mrow></mtd><mtd><mrow><mi>𝑑</mi><mo>⌋</mo></mrow></mtd></mtr></mtable></math>
+<math display="block"><mtable class="multiline-equation"><mtr><mtd><mrow><mo>{</mo><mi>𝑎</mi></mrow></mtd></mtr><mtr><mtd><mrow><mrow><mi>𝑏</mi><mo fence="false" stretchy="true" symmetric="true">|</mo><mi>𝑐</mi></mrow><mo>}</mo></mrow></mtd></mtr></mtable></math>
+<math display="block"><mtable class="multiline-equation"><mtr><mtd><mrow><mo>(</mo><mrow><mi>𝑎</mi><mo fence="false" stretchy="true" symmetric="true">|</mo><mi>𝑏</mi></mrow></mrow></mtd></mtr><mtr><mtd><mrow><mi>𝑐</mi><mo>)</mo></mrow></mtd></mtr></mtable></math>
+<math><msup><mo form="prefix" lspace="0em" rspace="0em">sin</mo><mn>2</mn></msup></math>
+<math><msub><mo form="prefix" lspace="0em" rspace="0em">sin</mo><mn>2</mn></msub></math>
+<math><msubsup><mo lspace="0em" rspace="0.16666666666666666em">sin</mo><mn>3</mn><mn>2</mn></msubsup><mi>𝑥</mi></math>
+<math><msubsup><mo form="prefix" lspace="0em" rspace="0em">lim</mo><mi>𝑥</mi><mi>𝑦</mi></msubsup></math>
+<math><msubsup><mo form="prefix" lspace="0em" rspace="0em">max</mo><mi>𝑏</mi><mi>𝑎</mi></msubsup></math>
+<math display="block"><msup><mo form="prefix" lspace="0em" rspace="0em">sin</mo><mn>2</mn></msup></math>
+<math display="block"><msubsup><mo lspace="0em" rspace="0.16666666666666666em">sin</mo><mn>3</mn><mn>2</mn></msubsup><mi>𝑥</mi></math>
+<math display="block"><mover><mo form="prefix" lspace="0em" rspace="0em">lim</mo><mi>𝑦</mi></mover></math>
+<math><mo lspace="0em" rspace="0.16666666666666666em">sin</mo><mo form="prefix" lspace="0em" rspace="0.16666666666666666em">sin</mo><mi>𝑥</mi></math>
+<math><mo lspace="0em" rspace="0.16666666666666666em">sin</mo><mo form="prefix" lspace="0em" rspace="0.16666666666666666em">cos</mo><mo form="prefix" lspace="0em" rspace="0em">tan</mo></math>
+<math><mo lspace="0em" rspace="0.16666666666666666em">lim</mo><mo form="prefix" lspace="0em" rspace="0em">sup</mo></math>
+<math><mo lspace="0em" rspace="0.16666666666666666em">lim</mo><mo form="prefix" lspace="0em" rspace="0em">inf</mo></math>
+<math><mi>𝑎</mi><mo form="prefix" lspace="0.16666666666666666em" rspace="0.16666666666666666em">lim</mo><mi>𝑏</mi></math>
+<math><mrow><mo>(</mo><mo form="prefix" lspace="0em" rspace="0em">sin</mo><mo>)</mo></mrow></math>
+<math><mrow><mo>(</mo><mrow><mo lspace="0em" rspace="0.16666666666666666em">sin</mo><mi>𝑥</mi></mrow><mo>)</mo></mrow></math>
+<math><mo lspace="0em" rspace="0em">sin</mo><mrow><mo>(</mo><mi>𝑥</mi><mo>)</mo></mrow></math>
+<math><mo lspace="0em" rspace="0em">sin</mo><mrow><mo>[</mo><mi>𝑥</mi><mo>]</mo></mrow></math>
+<math><mo lspace="0em" rspace="0em">sin</mo><mrow><mo>{</mo><mi>𝑥</mi><mo>}</mo></mrow></math>
+<math><mo lspace="0em" rspace="0em">sin</mo><mo lspace="0em" rspace="0em">|</mo><mi>𝑥</mi><mo stretchy="false">|</mo></math>
+<math><mo lspace="0em" rspace="0em">sin</mo><mo>,</mo><mo form="prefix" lspace="0em" rspace="0em">cos</mo></math>
+<math><mo lspace="0em" rspace="0em">sin</mo><mo>=</mo><mo form="prefix" lspace="0em" rspace="0em">cos</mo></math>
+<math><mo lspace="0em" rspace="0.16666666666666666em">sin</mo><mo form="prefix">+</mo><mo form="prefix" lspace="0.16666666666666666em" rspace="0em">cos</mo></math>
+<math><mn>2</mn><mo form="prefix" lspace="0.16666666666666666em" rspace="0.16666666666666666em">sin</mo><mi>𝑥</mi></math>
+<math><mo lspace="0em" rspace="0.16666666666666666em">sin</mo><mn>2</mn></math>
+<math><mo lspace="0em" rspace="0.16666666666666666em">sin</mo><mtext>x</mtext></math>
+<math><mtext>x</mtext><mo form="prefix" lspace="0.16666666666666666em" rspace="0em">sin</mo></math>
+<math><msup><mo form="prefix" lspace="0em" rspace="0em">sin</mo><mo>′</mo></msup></math>
+<math><msup><mo lspace="0em" rspace="0em">sin</mo><mo>′</mo></msup><mrow><mo>(</mo><mi>𝑥</mi><mo>)</mo></mrow></math>
+<math><msup><mo lspace="0em" rspace="0.16666666666666666em">sin</mo><mo>″</mo></msup><msup><mrow><mo>(</mo><mi>𝑥</mi><mo>)</mo></mrow><mn>2</mn></msup></math>
+<math><mo lspace="0em" rspace="0.16666666666666666em">sin</mo><mi>.</mi></math>
+<math><mo lspace="0em" rspace="0.16666666666666666em">sin</mo><mo>!</mo></math>
+<math><msub><mo lspace="0em" rspace="0.16666666666666666em">log</mo><mi>𝑎</mi></msub><msup><mi>𝑏</mi><mi>𝑐</mi></msup></math>
+<math><mo lspace="0em" rspace="0.16666666666666666em">ln</mo><msup><mi>𝑒</mi><mi>𝑥</mi></msup></math>
+<math><mo lspace="0em" rspace="0em">exp</mo><mrow><mo>(</mo><mrow><mo>−</mo><mfrac><msup><mi>𝑥</mi><mn>2</mn></msup><mn>2</mn></mfrac></mrow><mo>)</mo></mrow></math>
+<math><mo lspace="0em" rspace="0.16666666666666666em">arg</mo><mo form="prefix" lspace="0em" rspace="0em">max</mo></math>
+<math><mo lspace="0em" rspace="0em">deg</mo><mrow><mo>(</mo><mi>𝑓</mi><mo>)</mo></mrow></math>
+<math><mo lspace="0em" rspace="0.16666666666666666em">dim</mo><mi>𝑉</mi></math>
+<math><mo lspace="0em" rspace="0.16666666666666666em">ker</mo><mi>𝑇</mi></math>
+<math><mo lspace="0em" rspace="0em">hom</mo><mrow><mo>(</mo><mrow><mi>𝐴</mi><mo>,</mo><mi>𝐵</mi></mrow><mo>)</mo></mrow></math>
+<math><msub><mo form="prefix" lspace="0em" rspace="0em">id</mo><mi>𝐴</mi></msub></math>
+<math><mo lspace="0em" rspace="0em">im</mo><mrow><mo>(</mo><mi>𝑓</mi><mo>)</mo></mrow></math>
+<math><mo lspace="0em" rspace="0em">tr</mo><mrow><mo>(</mo><mi>𝐴</mi><mo>)</mo></mrow></math>
+<math><mo form="prefix" lspace="0em" rspace="0em">mod</mo></math>
+<math><mi>𝑎</mi><mo form="prefix" lspace="0.16666666666666666em" rspace="0.16666666666666666em">mod</mo><mi>𝑏</mi></math>
+<math><mo lspace="0em" rspace="0em">Pr</mo><mrow><mo>[</mo><mi>𝑋</mi><mo>]</mo></mrow></math>
+<math><msub><mo lspace="0em" rspace="0.16666666666666666em">sup</mo><mi>𝑥</mi></msub><msub><mo form="prefix" lspace="0em" rspace="0em">inf</mo><mi>𝑦</mi></msub></math>
+<math display="block"><munder><mo lspace="0em" rspace="0.16666666666666666em">sup</mo><mi>𝑥</mi></munder><munder><mo form="prefix" lspace="0em" rspace="0em">inf</mo><mi>𝑦</mi></munder></math>
+<math><mo lspace="0em" rspace="0.16666666666666666em">gcd</mo><mo form="prefix" lspace="0em" rspace="0em">lcm</mo></math>
+<math display="block"><munder><mo lspace="0em" rspace="0.16666666666666666em">gcd</mo><mi>𝑎</mi></munder><munder><mo form="prefix" lspace="0em" rspace="0em">lcm</mo><mi>𝑏</mi></munder></math>
+<math><mo lspace="0em" rspace="0.16666666666666666em">sinc</mo><mo form="prefix" lspace="0em" rspace="0.16666666666666666em">cosh</mo><mo form="prefix" lspace="0em" rspace="0.16666666666666666em">sinh</mo><mo form="prefix" lspace="0em" rspace="0.16666666666666666em">tanh</mo><mo form="prefix" lspace="0em" rspace="0.16666666666666666em">coth</mo><mo form="prefix" lspace="0em" rspace="0.16666666666666666em">sech</mo><mo form="prefix" lspace="0em" rspace="0em">csch</mo></math>
+<math><mo lspace="0em" rspace="0.16666666666666666em">arcsin</mo><mo form="prefix" lspace="0em" rspace="0.16666666666666666em">arccos</mo><mo form="prefix" lspace="0em" rspace="0em">arctan</mo></math>
+<math><mo lspace="0em" rspace="0.16666666666666666em">sec</mo><mo form="prefix" lspace="0em" rspace="0.16666666666666666em">csc</mo><mo form="prefix" lspace="0em" rspace="0.16666666666666666em">cot</mo><mo form="prefix" lspace="0em" rspace="0.16666666666666666em">ctg</mo><mo form="prefix" lspace="0em" rspace="0.16666666666666666em">tg</mo><mo form="prefix" lspace="0em" rspace="0em">lg</mo></math>
+<math display="block"><munder><mo form="prefix" lspace="0em" rspace="0em">det</mo><mi>𝑎</mi></munder></math>
+<math><msub><mo form="prefix" lspace="0em" rspace="0em">det</mo><mi>𝑎</mi></msub></math>
+<math display="block"><munder><mo lspace="0em" rspace="0.16666666666666666em">max</mo><mi>𝑎</mi></munder><munder><mo form="prefix" lspace="0em" rspace="0em">min</mo><mi>𝑏</mi></munder></math>
+<math display="block"><munder><mo lspace="0em" rspace="0.16666666666666666em">lim inf</mo><mi>𝑎</mi></munder><munder><mo form="prefix" lspace="0em" rspace="0em">lim sup</mo><mi>𝑏</mi></munder></math>
+<math><mi>𝑎</mi><mo>,</mo><mi>𝑏</mi><mo>;</mo><mi>𝑐</mi><mo lspace="0.2777777777777778em" rspace="0.2777777777777778em">:</mo><mi>𝑑</mi><mi>.</mi><mi>𝑒</mi></math>
+<math><mi>𝑎</mi><mo>,</mo><mi>𝑏</mi><mo>;</mo><mi>𝑐</mi><mo lspace="0.2777777777777778em" rspace="0.2777777777777778em">:</mo><mi>𝑑</mi><mi>.</mi><mi>𝑒</mi></math>
+<math><mi>𝑎</mi><mi>.</mi><mi>.</mi><mi>𝑏</mi></math>
+<math><mi>𝑎</mi><mi>.</mi><mi>.</mi><mi>𝑏</mi></math>
+<math><mi>𝑎</mi><mi>…</mi></math>
+<math><mi>…</mi><mi>𝑎</mi></math>
+<math><mi>…</mi><mo>,</mo><mi>𝑎</mi></math>
+<math><mi>𝑎</mi><mo>,</mo><mi>…</mi></math>
+<math><mrow><mo>(</mo><mrow><mi>𝑎</mi><mo>,</mo><mi>…</mi><mo>,</mo><mi>𝑏</mi></mrow><mo>)</mo></mrow></math>
+<math><mrow><mo>[</mo><mrow><mn>1</mn><mo>,</mo><mn>2</mn><mo>,</mo><mi>…</mi></mrow><mo>]</mo></mrow></math>
+<math><msub><mi>𝑎</mi><mn>1</mn></msub><mo>,</mo><mi>…</mi><mo>,</mo><msub><mi>𝑎</mi><mi>𝑛</mi></msub></math>
+<math><msub><mi>𝑎</mi><mn>1</mn></msub><mi>⋯</mi><msub><mi>𝑎</mi><mi>𝑛</mi></msub></math>
+<math><msub><mi>𝑎</mi><mn>1</mn></msub><mi>…</mi><msub><mi>𝑎</mi><mi>𝑛</mi></msub></math>
+<math><mn>1</mn><mo>,</mo><mn>2</mn><mo>;</mo><mn>3</mn><mo>,</mo><mn>4</mn></math>
+<math><mi>𝑥</mi><mo lspace="0.2777777777777778em" rspace="0.2777777777777778em">:</mo><mi>𝑦</mi></math>
+<math><mi>𝑥</mi><mo lspace="0.2777777777777778em" rspace="0.2777777777777778em">:</mo><mi>𝑦</mi></math>
+<math><mi>𝑥</mi><mo lspace="0.2777777777777778em" rspace="0.2777777777777778em">:</mo><mi>𝑦</mi></math>
+<math><mi>𝑥</mi><mo lspace="0.2777777777777778em" rspace="0.2777777777777778em">:</mo><mi>𝑦</mi></math>
+<math><mi>𝑎</mi><mo lspace="0.2777777777777778em" rspace="0em">:</mo><mo rspace="0.2777777777777778em">:</mo><mi>𝑏</mi></math>
+<math><mi>𝑎</mi><mo>≔</mo><mi>𝑏</mi></math>
+<math><mi>𝑓</mi><mo lspace="0.2777777777777778em" rspace="0.2777777777777778em">:</mo><mi>𝐴</mi><mo stretchy="false">→</mo><mi>𝐵</mi></math>
+<math><mi>𝑥</mi><mo lspace="0em" rspace="0em">|</mo><mi>𝑦</mi></math>
+<math><mi>𝑥</mi><mo stretchy="false">‖</mo><mi>𝑦</mi></math>
+<math><mo stretchy="false">|</mo><mi>𝑥</mi></math>
+<math><mi>𝑥</mi><mo stretchy="false">|</mo></math>
+<math><mo stretchy="false">‖</mo></math>
+<math><mo lspace="0em" rspace="0em">|</mo></math>
+<math><mo stretchy="false">|</mo><mi>𝑎</mi><mo lspace="0em" rspace="0em">|</mo><mi>𝑏</mi><mo lspace="0em" rspace="0em">|</mo><mi>𝑐</mi><mo stretchy="false">|</mo></math>
+<math><mo stretchy="false">|</mo><mi>𝑎</mi><mo lspace="0em" rspace="0em">|</mo><mo>+</mo><mo lspace="0em" rspace="0em">|</mo><mi>𝑏</mi><mo stretchy="false">|</mo></math>
+<math><mo>−</mo><mo lspace="0em" rspace="0em">|</mo><mi>𝑎</mi><mo stretchy="false">|</mo></math>
+<math><mo stretchy="false">|</mo><mo>−</mo><mi>𝑎</mi><mo stretchy="false">|</mo></math>
+<math><mo stretchy="false">|</mo><mi>𝑎</mi><mo>−</mo><mi>𝑏</mi><mo stretchy="false">|</mo></math>
+<math><mo stretchy="false">‖</mo><mi>𝑎</mi><mo lspace="0em" rspace="0em">|</mo><mo>−</mo><mo lspace="0em" rspace="0em">|</mo><mi>𝑏</mi><mo stretchy="false">‖</mo></math>
+<math><mo form="infix" lspace="0em">&lt;</mo><mi>𝑎</mi><mo form="infix" rspace="0em">></mo></math>
+<math><mi>𝑎</mi><mo>&lt;</mo><mi>𝑏</mi><mo>></mo><mi>𝑐</mi></math>
+<math><mi>𝑎</mi><mo>></mo><mi>𝑏</mi></math>
+<math><mo stretchy="false">[</mo><mi>𝑎</mi></math>
+<math><mi>𝑎</mi><mo stretchy="false">]</mo></math>
+<math><mo form="postfix" stretchy="false">]</mo><mi>𝑎</mi><mo form="prefix" stretchy="false">[</mo></math>
+<math><mo form="postfix" stretchy="false">)</mo><mi>𝑎</mi><mo form="prefix" stretchy="false">(</mo></math>
+<math><mrow><mo>(</mo><mi>𝑎</mi><mo>)</mo></mrow><mo stretchy="false">)</mo></math>
+<math><mo stretchy="false">(</mo><mrow><mo>(</mo><mi>𝑎</mi><mo>)</mo></mrow></math>
+<math><mo stretchy="false">{</mo><mi>𝑎</mi></math>
+<math><mi>𝑎</mi><mo stretchy="false">}</mo></math>
+<math><mrow><mo>(</mo><mi>𝑎</mi><mo>]</mo></mrow></math>
+<math><mrow><mo>[</mo><mi>𝑎</mi><mo>)</mo></mrow></math>
+<math><mrow><mo>(</mo><mi>𝑎</mi><mo>}</mo></mrow></math>
+<math><mrow><mo>{</mo><mi>𝑎</mi><mo>]</mo></mrow></math>
+<math><mrow><mo>(</mo><mrow></mrow><mo>)</mo></mrow></math>
+<math><mrow><mo>[</mo><mrow></mrow><mo>]</mo></mrow></math>
+<math><mrow><mo>{</mo><mrow></mrow><mo>}</mo></mrow></math>
+<math><mrow><mo>(</mo><mrow><mo>(</mo><mrow></mrow><mo>)</mo></mrow><mo>)</mo></mrow></math>
+<math><mrow><mo>(</mo><mrow><mo>[</mo><mrow><mo>{</mo><mrow></mrow><mo>}</mo></mrow><mo>]</mo></mrow><mo>)</mo></mrow></math>
+<math><mrow><mo>(</mo><mi>𝑎</mi><mo>)</mo></mrow><mrow><mo>(</mo><mi>𝑏</mi><mo>)</mo></mrow><mrow><mo>(</mo><mi>𝑐</mi><mo>)</mo></mrow></math>
+<math><mrow><mo>(</mo><mi>𝑎</mi><mo>)</mo></mrow><mrow><mo>[</mo><mi>𝑏</mi><mo>]</mo></mrow><mrow><mo>{</mo><mi>𝑐</mi><mo>}</mo></mrow></math>
+<math><mi>𝑎</mi><mrow><mo>(</mo><mi>𝑏</mi><mo>)</mo></mrow><mi>𝑐</mi><mrow><mo>[</mo><mi>𝑑</mi><mo>]</mo></mrow><mi>𝑒</mi><mrow><mo>{</mo><mi>𝑓</mi><mo>}</mo></mrow><mi>𝑔</mi></math>
+<math><mrow><mo>(</mo><mrow><mi>𝑎</mi><mo>+</mo><mi>𝑏</mi></mrow><mo>]</mo></mrow></math>
+<math><mrow><mo>(</mo><mfrac><mi>𝑎</mi><mi>𝑏</mi></mfrac><mo>]</mo></mrow></math>
+<math display="block"><mrow><mo>(</mo><mfrac><mi>𝑎</mi><mi>𝑏</mi></mfrac><mo>]</mo></mrow></math>
+<math><mrow><mo>[</mo><mfrac><mi>𝑎</mi><mi>𝑏</mi></mfrac><mo>)</mo></mrow></math>
+<math display="block"><mrow><mo>{</mo><mfrac><mi>𝑎</mi><mi>𝑏</mi></mfrac><mo>)</mo></mrow></math>
+<math><mo form="postfix">!</mo></math>
+<math><mo form="postfix">!</mo><mi>𝑎</mi></math>
+<math><mi>𝑎</mi><mo form="postfix">!</mo><mo>!</mo></math>
+<math><mo form="postfix">!</mo><mo form="postfix">!</mo><mi>𝑎</mi></math>
+<math><mi>𝑎</mi><mo form="postfix">!</mo><mo>+</mo><mi>𝑏</mi><mo>!</mo></math>
+<math><mi>𝑎</mi><mo>≠</mo><mi>𝑏</mi><mo>!</mo></math>
+<math><mfrac><mrow><mi>𝑛</mi><mo>!</mo></mrow><mrow><mi>𝑘</mi><mo>!</mo></mrow></mfrac></math>
+<math><mfrac><mrow><mi>𝑛</mi><mo>!</mo></mrow><mrow><mi>𝑘</mi><mo>!</mo></mrow></mfrac></math>
+<math><msup><mrow><mi>𝑛</mi><mo>!</mo></mrow><mn>2</mn></msup></math>
+<math><msup><mi>𝑛</mi><mrow><mn>2</mn><mo>!</mo></mrow></msup></math>
+<math><msub><mi>𝑛</mi><mrow><mi>𝑖</mi><mo>!</mo></mrow></msub></math>
+<math><mi>𝑎</mi><mi>𝑏</mi></math>
+<math><mi>𝑎</mi><mi>𝑏</mi></math>
+<math><mi>𝑎</mi><mi>𝑏</mi></math>
+<math><mi>𝑎</mi><mi>𝑏</mi></math>
+<math><mi>𝑥</mi></math>
+<math><munder accentunder="true"><mi>𝑥</mi><mo fence="false">̱</mo></munder></math>
+<math><munder accentunder="true"><mi>𝑥</mi><mo>⃯</mo></munder></math>
+<math><munder accentunder="true"><mi>𝑥</mi><mo>̥</mo></munder></math>
+<math><munder accentunder="true"><mi>𝑥</mi><mo>̰</mo></munder></math>
+<math><munder accentunder="true"><mi>𝑥</mi><mo stretchy="true">̲</mo></munder></math>
+<math><mover accent="true"><mi>𝑥</mi><mo>̧</mo></mover></math>
+<math><mover accent="true"><mi>𝑥</mi><mo>̨</mo></mover></math>
+<math><mover accent="true"><mi>𝑥</mi><mo≯</mo></mover></math>
+<math><mover accent="true"><mi>𝑥</mi><mo>⃒</mo></mover></math>
+<math><mover accent="true"><mi>𝑥</mi><mo>̉</mo></mover></math>
+<math><mover accent="true"><mi>𝑥</mi><mo>̚</mo></mover></math>
+<math><mover accent="true"><mi>𝑥</mi><mo>ͅ</mo></mover></math>
+<math><mover accent="true"><mi>𝑥</mi><mo>͜</mo></mover></math>
+<math><mover accent="true"><mi>𝑥</mi><mo>͢</mo></mover></math>
+<math><munder accentunder="true"><mi>𝑥</mi><mo>᷂</mo></munder></math>
+<math><mover accent="true"><mi>𝑥</mi><mo>⏞</mo></mover></math>
+<math><munder accentunder="true"><mi>𝑥</mi><mo>⏟</mo></munder></math>
+<math><mover accent="true"><mi>𝑥</mi><mo>⎴</mo></mover></math>
+<math><munder accentunder="true"><mi>𝑥</mi><mo>⎵</mo></munder></math>
+<math><munder accentunder="true"><mi>𝑥</mi><mo>֑</mo></munder></math>
+<math><munder accentunder="true"><mi>𝑥</mi><mo>ٟ</mo></munder></math>
+<math><munder accentunder="true"><mi>𝑥</mi><mo>᪵</mo></munder></math>
+<math><munder accentunder="true"><mi>𝑥</mi><mo>᷽</mo></munder></math>
+<math><munder accentunder="true"><mi>𝑥</mi><mo>︧</mo></munder></math>
+<math><mover accent="true"><mi>𝑥</mi><mo>̡</mo></mover></math>
+<math><mover accent="true"><mi>𝑥</mi><mo>̴</mo></mover></math>
+<math><mo lspace="0em" rspace="0em"></mo></math>
+<math><mi>𝑎</mi><mo>�</mo><mi>𝑏</mi></math>
+<math><msub><mo form="prefix" lspace="0em" rspace="0em" largeop="true"></mo><mi>𝑖</mi></msub></math>

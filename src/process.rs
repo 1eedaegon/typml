@@ -1,27 +1,117 @@
-//! Spacing between the items of a group.
+//! Spacing between the items of a group, and its split into rows and
+//! columns.
 //!
-//! Ported from `typst-library/src/math/ir/process.rs` (Typst 0.15.1,
-//! Apache-2.0).
+//! Ported from `typst-library/src/math/ir/process.rs` and `multiline.rs`
+//! (Typst 0.15.1, Apache-2.0).
 
 use unicode_math_class::MathClass;
 
-use crate::Error;
-use crate::ir::{Item, MEDIUM, MathSize, Raw, THICK, THIN};
+use crate::ir::{Item, MEDIUM, MathSize, Raw, Style, THICK, THIN};
 
-/// Applies spacing to the raw items of a group and drops alignment points.
+/// The result of processing the items of a group.
+pub enum GroupResult {
+    /// There were no line breaks, and alignment points were dropped.
+    Flat(Vec<Item>),
+    /// Rows, each split into columns at its alignment points.
+    Multiline(Vec<Vec<Item>>),
+}
+
+/// Applies spacing to the raw items of a group.
 ///
-/// `closing` says whether a closing delimiter follows the items. `split` says
-/// whether alignment points split the group into columns.
+/// `closing` says whether a closing delimiter follows the items. `pad` says
+/// whether rows get the same number of columns. `split` says whether
+/// alignment points split the items into columns even without a line break.
 pub fn process_group(
     items: impl IntoIterator<Item = Raw>,
+    style: Style,
     closing: bool,
+    pad: bool,
     split: bool,
-) -> Result<Vec<Item>, Error> {
-    let preprocessed = preprocess(items, closing);
-    if preprocessed.linebreaks > 0 || (split && preprocessed.has_align) {
-        return Err(Error::unsupported("line breaks and alignment points"));
+) -> GroupResult {
+    let preprocessed = preprocess(items, closing, false);
+    if preprocessed.linebreaks == 0 && !(split && preprocessed.has_align) {
+        return GroupResult::Flat(
+            preprocessed
+                .items
+                .into_iter()
+                .filter_map(Raw::into_item)
+                .collect(),
+        );
     }
-    Ok(preprocessed.items.into_iter().filter_map(Raw::into_item).collect())
+
+    let mut rows = Vec::new();
+    let mut row = Vec::new();
+    for raw in preprocessed.items.into_iter().chain([Raw::Linebreak]) {
+        match raw {
+            Raw::Linebreak => rows.push(split_at_align(row.drain(..), style)),
+            other => row.push(other),
+        }
+    }
+
+    if pad {
+        let columns = rows.iter().map(Vec::len).max().unwrap_or_default();
+        for row in &mut rows {
+            pad_to(row, columns, style);
+        }
+    }
+
+    GroupResult::Multiline(rows)
+}
+
+/// Processes the items of a table cell: line breaks are dropped, alignment
+/// points split the cell into sub-columns.
+pub fn process_table_cell(items: impl IntoIterator<Item = Raw>, style: Style) -> Vec<Item> {
+    let preprocessed = preprocess(items, false, true);
+    if preprocessed.has_align {
+        split_at_align(preprocessed.items, style)
+    } else {
+        let items = preprocessed
+            .items
+            .into_iter()
+            .filter_map(Raw::into_item)
+            .collect();
+        vec![Item::wrap(items, style)]
+    }
+}
+
+/// Appends empty columns until the row has `length` of them.
+pub fn pad_to(row: &mut Vec<Item>, length: usize, style: Style) {
+    while row.len() < length {
+        row.push(Item::wrap(Vec::new(), style));
+    }
+}
+
+/// Splits the items of a row into columns.
+///
+/// An operator that starts a left-aligned column is still infix: the term
+/// before it sits in the column to its left.
+fn split_at_align(items: impl IntoIterator<Item = Raw>, style: Style) -> Vec<Item> {
+    let mut columns = vec![Vec::new()];
+    let mut at_boundary = false;
+    for raw in items {
+        match raw {
+            Raw::Align => {
+                columns.push(Vec::new());
+                at_boundary = true;
+            }
+            Raw::Linebreak => unreachable!("rows are split at line breaks first"),
+            Raw::Item(mut item) => {
+                if at_boundary && !item.is_ignorant() {
+                    if columns.len().is_multiple_of(2)
+                        && matches!(item.class(), MathClass::Relation | MathClass::Binary)
+                    {
+                        item.set_align_form_infix();
+                    }
+                    at_boundary = false;
+                }
+                columns.last_mut().unwrap().push(item);
+            }
+        }
+    }
+    columns
+        .into_iter()
+        .map(|column| Item::wrap(column, style))
+        .collect()
 }
 
 struct Preprocessed {
@@ -30,7 +120,11 @@ struct Preprocessed {
     linebreaks: u32,
 }
 
-fn preprocess(items: impl IntoIterator<Item = Raw>, closing: bool) -> Preprocessed {
+fn preprocess(
+    items: impl IntoIterator<Item = Raw>,
+    closing: bool,
+    strip_linebreaks: bool,
+) -> Preprocessed {
     let mut resolved: Vec<Raw> = Vec::new();
     let mut last: Option<usize> = None;
     let mut space: Option<Item> = None;
@@ -73,10 +167,12 @@ fn preprocess(items: impl IntoIterator<Item = Raw>, closing: bool) -> Preprocess
             }
 
             Raw::Linebreak => {
-                linebreaks += 1;
-                resolved.push(Raw::Linebreak);
-                space = None;
-                last = None;
+                if !strip_linebreaks {
+                    linebreaks += 1;
+                    resolved.push(Raw::Linebreak);
+                    space = None;
+                    last = None;
+                }
                 continue;
             }
 
@@ -89,10 +185,7 @@ fn preprocess(items: impl IntoIterator<Item = Raw>, closing: bool) -> Preprocess
             && let Some(Raw::Item(previous)) = last.map(|i| &resolved[i])
             && matches!(
                 previous.class(),
-                MathClass::Normal
-                    | MathClass::Alphabetic
-                    | MathClass::Closing
-                    | MathClass::Fence
+                MathClass::Normal | MathClass::Alphabetic | MathClass::Closing | MathClass::Fence
             )
         {
             item.set_class(MathClass::Binary);
@@ -124,6 +217,7 @@ fn preprocess(items: impl IntoIterator<Item = Raw>, closing: bool) -> Preprocess
         resolved.remove(index);
     }
 
+    // A line break at the very end does not start a new row.
     if !closing
         && let Some(index) = resolved.iter().rposition(|raw| !raw.is_ignorant())
         && matches!(resolved[index], Raw::Linebreak)
@@ -132,7 +226,11 @@ fn preprocess(items: impl IntoIterator<Item = Raw>, closing: bool) -> Preprocess
         linebreaks -= 1;
     }
 
-    Preprocessed { items: resolved, has_align, linebreaks }
+    Preprocessed {
+        items: resolved,
+        has_align,
+        linebreaks,
+    }
 }
 
 fn last_non_ignorant(items: &mut [Raw]) -> Option<&mut Raw> {

@@ -8,7 +8,9 @@ use typst_assets::mathml::{
 };
 use unicode_math_class::MathClass;
 
-use crate::ir::{Component, Glyph, Item, Kind, MathSize, Props, Scripts, Stretch};
+use crate::ir::{
+    Accent, Align, Component, Glyph, Item, Kind, MathSize, Props, Rel, Scripts, Stretch,
+};
 
 const SPACE_WIDTH: f64 = 4.0 / 18.0;
 const PRIME_CHAR: char = '′';
@@ -20,7 +22,7 @@ pub fn write_equation(item: &Item, block: bool) -> String {
         embellishment: None,
         css: CssContext::new(block),
     };
-    let mut math = Node::new("math");
+    let mut math = Element::new("math");
     if block {
         math.attr("display", "block");
     }
@@ -40,23 +42,30 @@ enum Node {
 struct Element {
     tag: &'static str,
     attrs: Vec<(&'static str, String)>,
+    /// The `style` attribute, which is replaced as a whole.
+    style: Option<String>,
     children: Vec<Node>,
 }
 
 impl Node {
-    fn new(tag: &'static str) -> Element {
-        Element { tag, attrs: Vec::new(), children: Vec::new() }
-    }
-
     fn write(&self, out: &mut String) {
         match self {
-            Self::Text(text) => escape(text, out),
+            Self::Text(text) => escape(text, false, out),
             Self::Element(element) => element.write(out),
         }
     }
 }
 
 impl Element {
+    fn new(tag: &'static str) -> Self {
+        Self {
+            tag,
+            attrs: Vec::new(),
+            style: None,
+            children: Vec::new(),
+        }
+    }
+
     fn attr(&mut self, name: &'static str, value: impl Into<String>) {
         self.attrs.push((name, value.into()));
     }
@@ -94,10 +103,16 @@ impl Element {
             out.push(' ');
             out.push_str(name);
             out.push_str("=\"");
-            escape(value, out);
+            escape(value, true, out);
             out.push('"');
         }
-        if self.children.is_empty() {
+        if let Some(style) = &self.style {
+            out.push_str(" style=\"");
+            escape(style, true, out);
+            out.push('"');
+        }
+        // Only the elements that never have content are self-closing.
+        if matches!(self.tag, "mspace" | "mprescripts") {
             out.push_str("/>");
             return;
         }
@@ -111,12 +126,13 @@ impl Element {
     }
 }
 
-fn escape(text: &str, out: &mut String) {
+/// Escapes text, and quotes as well inside an attribute value.
+fn escape(text: &str, attribute: bool, out: &mut String) {
     for c in text.chars() {
         match c {
             '&' => out.push_str("&amp;"),
             '<' => out.push_str("&lt;"),
-            '"' => out.push_str("&quot;"),
+            '"' if attribute => out.push_str("&quot;"),
             c => out.push(c),
         }
     }
@@ -127,14 +143,52 @@ fn into_node(mut nodes: Vec<Node>) -> Node {
     if nodes.len() == 1 {
         nodes.pop().unwrap()
     } else {
-        Node::new("mrow").with_children(nodes).pack()
+        Element::new("mrow").with_children(nodes).pack()
     }
+}
+
+/// Formats a number with at most `precision` decimals.
+fn css_number(value: f64, precision: i32) -> String {
+    let factor = 10f64.powi(precision);
+    let rounded = (value * factor).round() / factor;
+    format!("{rounded}")
 }
 
 /// Formats a length in em the way Typst writes CSS lengths.
 fn css_em(value: f64) -> String {
-    let rounded = (value * 10000.0).round() / 10000.0;
-    format!("{rounded}em")
+    format!("{}em", css_number(value, 4))
+}
+
+/// Formats a relative size as a CSS length, a percentage or a sum of both.
+fn css_rel(size: Rel) -> String {
+    let parts = [
+        (size.ratio * 100.0, 2, "%"),
+        (size.em, 4, "em"),
+        (size.pt, 4, "pt"),
+    ];
+    let mut out = String::new();
+    let mut count = 0;
+    for (value, precision, unit) in parts {
+        if value == 0.0 {
+            continue;
+        }
+        if count == 0 {
+            out.push_str(&css_number(value, precision));
+        } else if value < 0.0 {
+            out.push_str(" - ");
+            out.push_str(&css_number(-value, precision));
+        } else {
+            out.push_str(" + ");
+            out.push_str(&css_number(value, precision));
+        }
+        out.push_str(unit);
+        count += 1;
+    }
+    match count {
+        0 => "0".into(),
+        1 => out,
+        _ => format!("calc({out})"),
+    }
 }
 
 /// Where an item sits among its siblings, which decides the default form of
@@ -192,7 +246,11 @@ struct CssContext {
 impl CssContext {
     fn new(block: bool) -> Self {
         Self {
-            math_style: if block { MathStyle::Normal } else { MathStyle::Compact },
+            math_style: if block {
+                MathStyle::Normal
+            } else {
+                MathStyle::Compact
+            },
             math_shift: MathShift::Normal,
             math_depth: 0,
         }
@@ -200,30 +258,50 @@ impl CssContext {
 
     fn depth_auto_add(self) -> Self {
         let add = u32::from(self.math_style == MathStyle::Compact);
-        Self { math_depth: self.math_depth + add, ..self }
+        Self {
+            math_depth: self.math_depth + add,
+            ..self
+        }
     }
 
     fn depth_add(self, n: u32) -> Self {
-        Self { math_depth: self.math_depth + n, ..self }
+        Self {
+            math_depth: self.math_depth + n,
+            ..self
+        }
     }
 
     fn style_compact(self) -> Self {
-        Self { math_style: MathStyle::Compact, ..self }
+        Self {
+            math_style: MathStyle::Compact,
+            ..self
+        }
     }
 
     fn shift_compact(self) -> Self {
-        Self { math_shift: MathShift::Compact, ..self }
+        Self {
+            math_shift: MathShift::Compact,
+            ..self
+        }
     }
 
     fn from(size: MathSize, cramped: bool) -> Self {
-        let math_shift = if cramped { MathShift::Compact } else { MathShift::Normal };
+        let math_shift = if cramped {
+            MathShift::Compact
+        } else {
+            MathShift::Normal
+        };
         let (math_style, math_depth) = match size {
             MathSize::Display => (MathStyle::Normal, 0),
             MathSize::Text => (MathStyle::Compact, 0),
             MathSize::Script => (MathStyle::Compact, 1),
             MathSize::ScriptScript => (MathStyle::Compact, 2),
         };
-        Self { math_style, math_shift, math_depth }
+        Self {
+            math_style,
+            math_shift,
+            math_depth,
+        }
     }
 }
 
@@ -247,11 +325,7 @@ impl Context {
 
     /// Handles an item and returns its nodes. `only` is the operator form to
     /// prefer if the item turns out to be alone.
-    fn handle_into_nodes_with_only_form(
-        &mut self,
-        item: &Item,
-        only: Option<Form>,
-    ) -> Vec<Node> {
+    fn handle_into_nodes_with_only_form(&mut self, item: &Item, only: Option<Form>) -> Vec<Node> {
         let previous = std::mem::take(&mut self.nodes);
         self.handle_into_self(item, only);
         std::mem::replace(&mut self.nodes, previous)
@@ -294,7 +368,7 @@ impl Context {
 }
 
 fn mspace(width: String) -> Element {
-    Node::new("mspace").with_attr("width", width)
+    Element::new("mspace").with_attr("width", width)
 }
 
 fn handle_item(item: &Item, ctx: &mut Context, position: NodePosition) {
@@ -315,8 +389,8 @@ fn handle_item(item: &Item, ctx: &mut Context, position: NodePosition) {
 
     let target = CssContext::from(props.size, props.cramped);
     // The tracked depth is clamped at 2, the deepest level that exists.
-    let scriptlevel = (target.math_depth != ctx.css.math_depth.min(2))
-        .then(|| target.math_depth.to_string());
+    let scriptlevel =
+        (target.math_depth != ctx.css.math_depth.min(2)).then(|| target.math_depth.to_string());
     let displaystyle = (target.math_style != ctx.css.math_style)
         .then(|| (target.math_style == MathStyle::Normal).to_string());
     let math_shift = (target.math_shift != ctx.css.math_shift).then(|| {
@@ -358,37 +432,60 @@ fn handle_item(item: &Item, ctx: &mut Context, position: NodePosition) {
     let css = if target != ctx.css { target } else { ctx.css };
     let node = ctx.with_css(css, |ctx| match &comp.kind {
         Kind::Glyph(glyph) => handle_glyph(glyph, ctx, props, position),
-        Kind::Radical { radicand, index } => {
-            handle_radical(radicand, index.as_deref(), ctx)
-        }
+        Kind::Radical { radicand, index } => handle_radical(radicand, index.as_deref(), ctx),
         Kind::Scripts(scripts) => handle_scripts(scripts, ctx),
-        Kind::Accent { base, accent, below, dotless } => {
-            handle_accent(base, accent, *below, *dotless, ctx)
-        }
+        Kind::Accent(accent) => handle_accent(accent, ctx),
+        Kind::Multiline(rows) => handle_multiline(rows, ctx),
+        Kind::Table {
+            cells,
+            align,
+            alternating,
+        } => handle_table(cells, *align, *alternating, ctx),
+        Kind::Ignored(base) => ctx.handle_into_node(base),
         Kind::Primes(count) => {
             let text: String = std::iter::repeat_n(PRIME_CHAR, *count).collect();
-            make_mo(&text, ctx, props, position, Some(Form::Postfix), Flags::NONE, None)
+            make_mo(
+                &text,
+                ctx,
+                props,
+                position,
+                Some(Form::Postfix),
+                Flags::NONE,
+                None,
+            )
         }
-        Kind::Fraction { numerator, denominator, line } => {
-            handle_fraction(numerator, denominator, *line, ctx)
-        }
-        Kind::Text(text) if props.class() == MathClass::Large => {
-            make_mo(text, ctx, props, position, Some(Form::Prefix), Flags::NONE, None)
-        }
-        Kind::Text(text) => Node::new("mtext").with_text(text).pack(),
-        Kind::Number(text) => Node::new("mn").with_text(text).pack(),
+        Kind::Fraction {
+            numerator,
+            denominator,
+            line,
+        } => handle_fraction(numerator, denominator, *line, ctx),
+        Kind::Text(text) if props.class() == MathClass::Large => make_mo(
+            text,
+            ctx,
+            props,
+            position,
+            Some(Form::Prefix),
+            Flags::NONE,
+            None,
+        ),
+        Kind::Text(text) => Element::new("mtext").with_text(text).pack(),
+        Kind::Number(text) => Element::new("mn").with_text(text).pack(),
         Kind::Fenced { open, close, body } => {
             handle_fenced(open.as_deref(), close.as_deref(), body, ctx)
         }
         Kind::Group(_) => ctx.handle_into_node(item),
     });
 
+    // The node can be the element of an inner item, when this item has no
+    // element of its own. Its style is replaced then, like Typst does.
     let node = match node {
-        Node::Element(element) => element
-            .with_optional_attr("scriptlevel", scriptlevel.clone())
-            .with_optional_attr("displaystyle", displaystyle)
-            .with_optional_attr("style", math_shift)
-            .pack(),
+        Node::Element(element) => {
+            let mut element = element
+                .with_optional_attr("scriptlevel", scriptlevel.clone())
+                .with_optional_attr("displaystyle", displaystyle);
+            element.style = math_shift;
+            element.pack()
+        }
         text => text,
     };
     ctx.push(node);
@@ -406,38 +503,35 @@ fn handle_item(item: &Item, ctx: &mut Context, position: NodePosition) {
     }
 }
 
-fn handle_fraction(
-    numerator: &Item,
-    denominator: &Item,
-    line: bool,
-    ctx: &mut Context,
-) -> Node {
+fn handle_fraction(numerator: &Item, denominator: &Item, line: bool, ctx: &mut Context) -> Node {
     let num = ctx.with_css(ctx.css.depth_auto_add().style_compact(), |ctx| {
         ctx.handle_into_node(numerator)
     });
-    let denom = ctx
-        .with_css(ctx.css.depth_auto_add().style_compact().shift_compact(), |ctx| {
-            ctx.handle_into_node(denominator)
-        });
-    Node::new("mfrac")
+    let denom = ctx.with_css(
+        ctx.css.depth_auto_add().style_compact().shift_compact(),
+        |ctx| ctx.handle_into_node(denominator),
+    );
+    Element::new("mfrac")
         .with_children(vec![num, denom])
         .with_optional_attr("linethickness", (!line).then(|| "0".into()))
         .pack()
 }
 
 fn handle_radical(radicand: &Item, index: Option<&Item>, ctx: &mut Context) -> Node {
-    let radicand =
-        ctx.with_css(ctx.css.shift_compact(), |ctx| ctx.handle_into_nodes(radicand));
+    let radicand = ctx.with_css(ctx.css.shift_compact(), |ctx| {
+        ctx.handle_into_nodes(radicand)
+    });
     let index = index.map(|index| {
-        ctx.with_css(ctx.css.depth_add(2).style_compact().shift_compact(), |ctx| {
-            ctx.handle_into_node(index)
-        })
+        ctx.with_css(
+            ctx.css.depth_add(2).style_compact().shift_compact(),
+            |ctx| ctx.handle_into_node(index),
+        )
     });
     match index {
-        Some(index) => {
-            Node::new("mroot").with_children(vec![into_node(radicand), index]).pack()
-        }
-        None => Node::new("msqrt").with_children(radicand).pack(),
+        Some(index) => Element::new("mroot")
+            .with_children(vec![into_node(radicand), index])
+            .pack(),
+        None => Element::new("msqrt").with_children(radicand).pack(),
     }
 }
 
@@ -450,21 +544,28 @@ struct Flags {
 }
 
 impl Flags {
-    const NONE: Self = Self { fence: false, separator: false, largeop: false };
+    const NONE: Self = Self {
+        fence: false,
+        separator: false,
+        largeop: false,
+    };
 }
 
-fn handle_glyph(
-    glyph: &Glyph,
-    ctx: &mut Context,
-    props: &Props,
-    position: NodePosition,
-) -> Node {
+fn handle_glyph(glyph: &Glyph, ctx: &mut Context, props: &Props, position: NodePosition) -> Node {
     let text = &glyph.text;
 
     // Primes and the factorial sign have class Normal but are postfix
     // operators, unless the class was set to something else.
     if props.class() == MathClass::Normal && (is_prime(text) || text == "!") {
-        return make_mo(text, ctx, props, position, Some(Form::Postfix), Flags::NONE, None);
+        return make_mo(
+            text,
+            ctx,
+            props,
+            position,
+            Some(Form::Postfix),
+            Flags::NONE,
+            None,
+        );
     }
 
     let mut form = None;
@@ -476,7 +577,7 @@ fn handle_glyph(
         | MathClass::GlyphPart
         | MathClass::Space => {
             let mathvariant = will_auto_transform(text).then(|| "normal".to_string());
-            return Node::new("mi")
+            return Element::new("mi")
                 .with_text(text)
                 .with_optional_attr("mathvariant", mathvariant)
                 .pack();
@@ -503,26 +604,112 @@ fn handle_glyph(
     make_mo(text, ctx, props, position, form, flags, Some(glyph.stretch))
 }
 
-fn handle_accent(
-    base: &Item,
-    accent: &Item,
-    below: bool,
-    dotless: bool,
+fn handle_multiline(rows: &[Vec<Item>], ctx: &mut Context) -> Node {
+    let mut row_nodes = Vec::with_capacity(rows.len());
+    for row in rows {
+        let mut cells = Vec::with_capacity(row.len());
+        for cell in row {
+            cells.push(
+                Element::new("mtd")
+                    .with_children(ctx.handle_into_nodes(cell))
+                    .pack(),
+            );
+        }
+        row_nodes.push(Element::new("mtr").with_children(cells).pack());
+    }
+
+    let mut class = String::from("multiline-equation");
+    if rows.first().is_some_and(|row| row.len() > 1) {
+        class.push_str(" aligned");
+    }
+    Element::new("mtable")
+        .with_attr("class", class)
+        .with_children(row_nodes)
+        .pack()
+}
+
+fn handle_table(
+    cells: &[Vec<Vec<Item>>],
+    align: Align,
+    alternating: bool,
     ctx: &mut Context,
 ) -> Node {
+    let (columns, has_sub_columns) = cells.first().map_or((0, false), |row| {
+        (row.len(), row.iter().any(|cell| cell.len() > 1))
+    });
+
+    let css = ctx.css.depth_auto_add().style_compact().shift_compact();
+    let mut row_nodes = Vec::with_capacity(cells.len());
+    for row in cells {
+        let mut nodes = Vec::new();
+        for cell in row {
+            for (i, sub_column) in cell.iter().enumerate() {
+                let body = ctx.with_css(css, |ctx| ctx.handle_into_nodes(sub_column));
+                let class = table_cell_class(i, cell.len(), columns, alternating);
+                nodes.push(
+                    Element::new("mtd")
+                        .with_children(body)
+                        .with_optional_attr("class", class)
+                        .pack(),
+                );
+            }
+        }
+        row_nodes.push(Element::new("mtr").with_children(nodes).pack());
+    }
+
+    let class = match (alternating, align) {
+        (false, _) if columns == 1 => Some("cases"),
+        (true, _) if columns == 1 && has_sub_columns => Some("aligned"),
+        (_, Align::Start) => Some("left-align"),
+        (_, Align::End) => Some("right-align"),
+        (_, Align::Center) => None,
+    };
+    Element::new("mtable")
+        .with_children(row_nodes)
+        .with_optional_attr("class", class.map(String::from))
+        .pack()
+}
+
+/// The class of a cell that is one of several sub-columns.
+fn table_cell_class(
+    index: usize,
+    count: usize,
+    columns: usize,
+    alternating: bool,
+) -> Option<String> {
+    if count <= 1 || columns <= 1 || !alternating {
+        return None;
+    }
+    let align = if index.is_multiple_of(2) {
+        "right-align"
+    } else {
+        "left-align"
+    };
+    let flush = if index == 0 {
+        "right-flush"
+    } else if index + 1 == count {
+        "left-flush"
+    } else {
+        "flushed"
+    };
+    Some(format!("{align} {flush}"))
+}
+
+fn handle_accent(accent: &Accent, ctx: &mut Context) -> Node {
+    let below = accent.below;
     let (tag, attr, css) = if below {
         ("munder", "accentunder", ctx.css)
     } else {
         ("mover", "accent", ctx.css.shift_compact())
     };
-    let base = ctx.with_css(css, |ctx| ctx.handle_into_node(base));
+    let base = ctx.with_css(css, |ctx| ctx.handle_into_node(&accent.base));
 
     // The stylesheet removes the dot of i and j under an accent; this class
     // turns that off.
-    let dotted = (!below && !dotless).then(|| "dotted".to_string());
-    let accent = ctx.handle_into_node_lone(accent);
+    let dotted = (!accent.spreads && !below && !accent.dotless).then(|| "dotted".to_string());
+    let accent = ctx.handle_into_node_lone(&accent.accent);
 
-    Node::new(tag)
+    Element::new(tag)
         .with_children(vec![base, accent])
         .with_attr(attr, "true")
         .with_optional_attr("class", dotted)
@@ -536,7 +723,8 @@ fn handle_scripts(scripts: &Scripts, ctx: &mut Context) -> Node {
     let sub_css = sup_css.shift_compact();
 
     let mut handle = |item: &Option<Item>, css: CssContext| {
-        item.as_ref().map(|item| ctx.with_css(css, |ctx| ctx.handle_into_node_lone(item)))
+        item.as_ref()
+            .map(|item| ctx.with_css(css, |ctx| ctx.handle_into_node_lone(item)))
     };
 
     let t = handle(&scripts.top, sup_css);
@@ -552,13 +740,13 @@ fn handle_scripts(scripts: &Scripts, ctx: &mut Context) -> Node {
         (None, Some(tr), None, None) => Some(("msup", vec![tr])),
         (None, Some(tr), None, Some(br)) => Some(("msubsup", vec![br, tr])),
         (tl, tr, bl, br) => {
-            let unwrap = |node: Option<Node>| node.unwrap_or(Node::new("mrow").pack());
+            let unwrap = |node: Option<Node>| node.unwrap_or(Element::new("mrow").pack());
             Some((
                 "mmultiscripts",
                 vec![
                     unwrap(br),
                     unwrap(tr),
-                    Node::new("mprescripts").pack(),
+                    Element::new("mprescripts").pack(),
                     unwrap(bl),
                     unwrap(tl),
                 ],
@@ -568,7 +756,7 @@ fn handle_scripts(scripts: &Scripts, ctx: &mut Context) -> Node {
     if let Some((tag, others)) = corners {
         let mut children = vec![base];
         children.extend(others);
-        base = Node::new(tag).with_children(children).pack();
+        base = Element::new(tag).with_children(children).pack();
     }
 
     let limits = match (t, b) {
@@ -580,7 +768,7 @@ fn handle_scripts(scripts: &Scripts, ctx: &mut Context) -> Node {
     if let Some((tag, others)) = limits {
         let mut children = vec![base];
         children.extend(others);
-        base = Node::new(tag).with_children(children).pack();
+        base = Element::new(tag).with_children(children).pack();
     }
 
     base
@@ -603,7 +791,7 @@ fn handle_fenced(
 
     // Always an `mrow`: browsers do not insert the inferred one everywhere
     // the specification says they should.
-    Node::new("mrow").with_children(children).pack()
+    Element::new("mrow").with_children(children).pack()
 }
 
 fn make_mo(
@@ -629,7 +817,7 @@ fn make_mo(
     }
 
     let initial_form = position.form();
-    let info = OperatorInfo::of(
+    let info = operator_info(
         text,
         form.unwrap_or(initial_form),
         form.filter(|f| *f != initial_form).is_some(),
@@ -653,8 +841,7 @@ fn make_mo(
     let rspace = (force_space || rspace != info.rspace).then(|| format!("{rspace}em"));
 
     let fence = (flags.fence != is_fence(text)).then(|| flags.fence.to_string());
-    let separator =
-        (flags.separator != is_separator(text)).then(|| flags.separator.to_string());
+    let separator = (flags.separator != is_separator(text)).then(|| flags.separator.to_string());
     let largeop = (flags.largeop != info.properties.contains(Properties::LARGEOP))
         .then(|| flags.largeop.to_string());
 
@@ -671,16 +858,22 @@ fn make_mo(
         (Some(c), None) if is_stretch_axis_inline(c)
     );
     let explicit = stretch.is_some_and(|stretch| {
-        if inline_axis { stretch.is_explicit_x() } else { stretch.is_explicit_y() }
+        if inline_axis {
+            stretch.is_explicit_x()
+        } else {
+            stretch.is_explicit_y()
+        }
     });
-    let stretchy = (explicit != info.properties.contains(Properties::STRETCHY))
-        .then(|| explicit.to_string());
-    let symmetric = (explicit
-        && !inline_axis
-        && !info.properties.contains(Properties::SYMMETRIC))
-    .then(|| "true".to_string());
+    let stretchy =
+        (explicit != info.properties.contains(Properties::STRETCHY)).then(|| explicit.to_string());
+    let symmetric = (explicit && !inline_axis && !info.properties.contains(Properties::SYMMETRIC))
+        .then(|| "true".to_string());
+    let minsize = stretch
+        .filter(|_| explicit)
+        .and_then(|stretch| stretch.requested(inline_axis))
+        .map(css_rel);
 
-    Node::new("mo")
+    Element::new("mo")
         .with_text(text)
         .with_optional_attr("form", form)
         .with_optional_attr("fence", fence)
@@ -689,9 +882,24 @@ fn make_mo(
         .with_optional_attr("rspace", rspace)
         .with_optional_attr("stretchy", stretchy)
         .with_optional_attr("symmetric", symmetric)
+        .with_optional_attr("minsize", minsize)
         .with_optional_attr("largeop", largeop)
         .with_optional_attr("movablelimits", movablelimits)
         .pack()
+}
+
+/// Looks an operator up in the dictionary of MathML Core.
+///
+/// The dictionary has no entry above the surrogates, and the lookup asserts
+/// in debug builds that it is not asked for one. Such an operator gets the
+/// default entry, which is also what the lookup returns in release builds.
+fn operator_info(text: &str, form: Form, explicit_form: bool) -> &'static OperatorInfo {
+    let above_surrogates = text.chars().any(|c| ('\u{e000}'..='\u{ffff}').contains(&c));
+    OperatorInfo::of(
+        if above_surrogates { "" } else { text },
+        form,
+        explicit_form,
+    )
 }
 
 /// Removes `form`, `lspace` and `rspace` from a lone `mo`.
@@ -699,20 +907,27 @@ fn strip_inert_mo_attrs(mut node: Node) -> Node {
     if let Node::Element(element) = &mut node
         && element.tag == "mo"
     {
-        element.attrs.retain(|(name, _)| !matches!(*name, "form" | "lspace" | "rspace"));
+        element
+            .attrs
+            .retain(|(name, _)| !matches!(*name, "form" | "lspace" | "rspace"));
     }
     node
 }
 
 fn is_prime(text: &str) -> bool {
     let mut chars = text.chars();
-    matches!((chars.next(), chars.next()), (Some('′' | '″' | '‴' | '⁗'), None))
+    matches!(
+        (chars.next(), chars.next()),
+        (Some('′' | '″' | '‴' | '⁗'), None)
+    )
 }
 
 /// Whether the item is an embellished operator in the sense of MathML Core
 /// § 3.2.4.1.
 fn is_embellished_operator(item: &Item) -> bool {
-    let Item::Component(Component { kind, props }) = item else { return false };
+    let Item::Component(Component { kind, props }) = item else {
+        return false;
+    };
     match kind {
         Kind::Glyph(_) => !matches!(
             props.class(),
@@ -724,11 +939,12 @@ fn is_embellished_operator(item: &Item) -> bool {
         ),
         Kind::Text(_) => props.class() == MathClass::Large,
         Kind::Scripts(scripts) => is_embellished_operator(&scripts.base),
-        Kind::Accent { base, .. } => is_embellished_operator(base),
+        Kind::Accent(accent) => is_embellished_operator(&accent.base),
         Kind::Fraction { numerator, .. } => is_embellished_operator(numerator),
         Kind::Group(items) => {
-            let mut items =
-                items.iter().filter(|item| !item.is_ignorant() && !is_space_like(item));
+            let mut items = items
+                .iter()
+                .filter(|item| !item.is_ignorant() && !is_space_like(item));
             items.next().is_some_and(is_embellished_operator) && items.next().is_none()
         }
         _ => false,
@@ -741,9 +957,10 @@ fn is_space_like(item: &Item) -> bool {
         Item::Spacing(..) | Item::Space => true,
         Item::Component(Component { kind, props }) => match kind {
             Kind::Text(_) => props.class() != MathClass::Large,
-            Kind::Group(items) => {
-                items.iter().filter(|item| !item.is_ignorant()).all(is_space_like)
-            }
+            Kind::Group(items) => items
+                .iter()
+                .filter(|item| !item.is_ignorant())
+                .all(is_space_like),
             _ => false,
         },
     }
@@ -751,12 +968,14 @@ fn is_space_like(item: &Item) -> bool {
 
 /// Whether an embellished operator has top or bottom attachments somewhere.
 fn has_limits(item: &Item) -> bool {
-    let Item::Component(Component { kind, .. }) = item else { return false };
+    let Item::Component(Component { kind, .. }) = item else {
+        return false;
+    };
     match kind {
         Kind::Scripts(scripts) => {
             scripts.top.is_some() || scripts.bottom.is_some() || has_limits(&scripts.base)
         }
-        Kind::Accent { base, .. } => has_limits(base),
+        Kind::Accent(accent) => has_limits(&accent.base),
         Kind::Fraction { numerator, .. } => has_limits(numerator),
         Kind::Group(items) => items.iter().any(has_limits),
         _ => false,

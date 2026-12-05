@@ -7,17 +7,18 @@ use std::cell::Cell;
 
 use codex::styling::{MathStyle, to_style};
 use unicode_math_class::MathClass;
+use unicode_normalization::char::canonical_combining_class;
 use unicode_segmentation::UnicodeSegmentation;
 
-use crate::Error;
-use crate::content::{Attach, Content};
-use crate::ir::{Item, Kind, Limits, MathSize, Props, Raw, Scripts, Stretch, Style};
-use crate::process::process_group;
-
-type Result<T> = std::result::Result<T, Error>;
+use crate::content::{Attach, Content, Delimiters, FracStyle};
+use crate::ir::{
+    Accent, Align, Component, Item, Kind, Limits, MathSize, Props, Raw, Rel, Scripts, Stretch,
+    Style,
+};
+use crate::process::{GroupResult, pad_to, process_group, process_table_cell};
 
 /// Resolves the body of an equation.
-pub fn resolve_equation(body: &Content, style: Style) -> Result<Item> {
+pub fn resolve_equation(body: &Content, style: Style) -> Item {
     Resolver { items: Vec::new() }.resolve_into_item(body, style)
 }
 
@@ -32,88 +33,200 @@ impl Resolver {
     }
 
     /// Resolves content and returns where its items start in the buffer.
-    fn resolve_into_items(&mut self, content: &Content, style: Style) -> Result<usize> {
+    fn resolve_into_items(&mut self, content: &Content, style: Style) -> usize {
         let start = self.items.len();
-        self.resolve_into_self(content, style)?;
-        Ok(start)
+        self.resolve_into_self(content, style);
+        start
     }
 
     /// Resolves content into a single item.
-    fn resolve_into_item(&mut self, content: &Content, style: Style) -> Result<Item> {
-        let start = self.resolve_into_items(content, style)?;
+    fn resolve_into_item(&mut self, content: &Content, style: Style) -> Item {
+        let start = self.resolve_into_items(content, style);
         let len = self.items.len() - start;
 
+        // A lone line break or alignment point is not an item.
         if len == 1 && matches!(self.items.last(), Some(Raw::Item(_))) {
-            return Ok(self.items.pop().and_then(Raw::into_item).unwrap());
+            return self.items.pop().and_then(Raw::into_item).unwrap();
         }
 
-        let items = process_group(self.items.drain(start..), false, false)?;
-        Ok(Item::wrap(items, style))
+        match process_group(self.items.drain(start..), style, false, true, false) {
+            GroupResult::Multiline(rows) => Item::multiline(rows, style),
+            GroupResult::Flat(items) => Item::wrap(items, style),
+        }
+    }
+
+    fn resolve_symbol_into_item(&mut self, c: char, style: Style) -> Item {
+        self.resolve_into_item(&Content::symbol(c), style)
     }
 
     /// Flattens sequences and styles, then resolves the leaves.
-    fn resolve_into_self(&mut self, content: &Content, style: Style) -> Result<()> {
+    fn resolve_into_self(&mut self, content: &Content, style: Style) {
         match content {
             Content::Seq(children) => {
                 for child in children {
-                    self.resolve_into_self(child, style)?;
+                    self.resolve_into_self(child, style);
                 }
-                Ok(())
             }
-            Content::Styled(change, body) => {
-                self.resolve_into_self(body, style.with(*change))
-            }
+            Content::Styled(change, body) => self.resolve_into_self(body, style.with(*change)),
             leaf => self.resolve_leaf(leaf, style),
         }
     }
 
-    fn resolve_leaf(&mut self, content: &Content, style: Style) -> Result<()> {
+    fn resolve_leaf(&mut self, content: &Content, style: Style) {
         match content {
             Content::Seq(_) | Content::Styled(..) => unreachable!(),
             Content::Symbol(text) => self.resolve_symbol(text, style),
-            Content::Text(text) => self.resolve_text(text, style)?,
+            Content::Text(text) => self.resolve_text(text, style),
             Content::Space => self.push(Item::Space),
             Content::Linebreak => self.push(Raw::Linebreak),
             Content::Align => self.push(Raw::Align),
             Content::H { em, weak } => self.push(Item::Spacing(*em, *weak)),
             Content::Attach(attach) => {
                 let outer = [const { AttachmentList::End }; 6];
-                let item = self.resolve_inner_attach(attach, &outer, false, style)?;
+                let item = self.resolve_inner_attach(attach, &outer, false, style);
                 self.push(item);
             }
-            Content::Primes(count) => self.resolve_primes(*count, style)?,
-            Content::Frac { num, denom } => self.resolve_frac(num, denom, style)?,
-            Content::Root { index, radicand } => {
-                self.resolve_root(index.as_deref(), radicand, style)?
+            Content::Primes(count) => self.resolve_primes(*count, style),
+            Content::Frac {
+                num,
+                denom,
+                style: frac,
+            } => match frac {
+                FracStyle::Vertical => {
+                    let denom = std::slice::from_ref(denom.as_ref());
+                    self.resolve_vertical_frac(num, denom, false, style)
+                }
+                FracStyle::Horizontal => self.resolve_horizontal_frac(num, denom, style),
+                FracStyle::Skewed => {
+                    // MathML Core has no skewed fraction: Typst writes the
+                    // numerator alone.
+                    let numerator = self.resolve_into_item(num, style.for_numerator());
+                    self.push(Item::component(
+                        Kind::Ignored(Box::new(numerator)),
+                        Props::new(style, None),
+                    ));
+                }
+            },
+            Content::Binom { upper, lower } => {
+                self.resolve_vertical_frac(upper, lower, true, style)
             }
-            Content::Lr(body) => self.resolve_lr(body, style)?,
-            Content::Accent { base, accent, dotless } => {
-                self.resolve_accent(base, *accent, *dotless, style)?
+            Content::Root { index, radicand } => {
+                self.resolve_root(index.as_deref(), radicand, style)
+            }
+            Content::Lr { body, size } => self.resolve_lr(body, *size, style),
+            Content::Mid(body) => {
+                let start = self.resolve_into_items(body, style);
+                for raw in &mut self.items[start..] {
+                    if let Raw::Item(item) = raw {
+                        item.set_mid_stretched(Some(false));
+                        item.set_class(MathClass::Relation);
+                    }
+                }
+            }
+            Content::Accent {
+                base,
+                accent,
+                dotless,
+            } => self.resolve_accent(base, *accent, *dotless, style),
+            Content::Spreader {
+                body,
+                annotation,
+                c,
+                below,
+            } => self.resolve_spreader(body, annotation.as_deref(), *c, *below, style),
+            Content::Line { body, below } => {
+                // A line over the body cramps it.
+                let body_style = if *below { style } else { style.cramped() };
+                let base = self.resolve_into_item(body, body_style);
+                self.push_ignored(base, style);
+            }
+            Content::Cancel(body) => {
+                let base = self.resolve_into_item(body, style);
+                self.push_ignored(base, style);
+            }
+            Content::Vector {
+                children,
+                delim,
+                align,
+            } => {
+                let rows = children.iter().map(std::slice::from_ref);
+                let cells = self.resolve_cells(rows, *align, true, style);
+                self.resolve_delimiters(cells, *delim, style);
+            }
+            Content::Matrix { rows, delim, align } => {
+                let rows = rows.iter().map(Vec::as_slice);
+                let cells = self.resolve_cells(rows, *align, true, style);
+                self.resolve_delimiters(cells, *delim, style);
+            }
+            Content::Cases {
+                children,
+                delim,
+                reverse,
+            } => {
+                let rows = children.iter().map(std::slice::from_ref);
+                let cells = self.resolve_cells(rows, Align::Start, false, style);
+                let delim = if *reverse {
+                    (None, delim.1)
+                } else {
+                    (delim.0, None)
+                };
+                self.resolve_delimiters(cells, delim, style);
             }
             Content::Op { text, limits } => {
-                let mut item = self.resolve_into_item(text, style)?;
+                let mut item = self.resolve_into_item(text, style);
                 item.set_class(MathClass::Large);
-                item.set_limits(if *limits { Limits::Display } else { Limits::Never });
+                item.set_limits(if *limits {
+                    Limits::Display
+                } else {
+                    Limits::Never
+                });
                 self.push(item);
             }
             Content::Class(class, body) => {
-                let mut item = self.resolve_into_item(body, style)?;
+                let mut item = self.resolve_into_item(body, style);
                 item.set_explicit_class(*class);
                 item.set_limits(Limits::for_class(*class));
                 self.push(item);
             }
+            Content::Scripts(body) => {
+                let mut item = self.resolve_into_item(body, style);
+                item.set_limits(Limits::Never);
+                self.push(item);
+            }
+            Content::Limits { body, inline } => {
+                let mut item = self.resolve_into_item(body, style);
+                item.set_limits(if *inline {
+                    Limits::Always
+                } else {
+                    Limits::Display
+                });
+                self.push(item);
+            }
+            Content::Stretch { body, size } => {
+                let mut item = self.resolve_into_item(body, style);
+                item.update_stretch(*size);
+                self.push(item);
+            }
         }
-        Ok(())
+    }
+
+    /// Pushes an item that is written as its base, with the base's class.
+    fn push_ignored(&mut self, base: Item, style: Style) {
+        let props = Props::new(style, base.raw_class());
+        self.push(Item::component(Kind::Ignored(Box::new(base)), props));
     }
 
     /// Each grapheme cluster of a symbol becomes one glyph.
     fn resolve_symbol(&mut self, text: &str, style: Style) {
         for cluster in text.graphemes(true) {
+            if cluster.chars().all(is_default_ignorable) {
+                continue;
+            }
+
             let styled: String = cluster
                 .chars()
                 .flat_map(|c| {
-                    let select =
-                        MathStyle::select(c, style.variant, style.bold, style.italic);
+                    let select = MathStyle::select(c, style.variant, style.bold, style.italic);
                     to_style(c, select)
                 })
                 .collect();
@@ -126,131 +239,275 @@ impl Resolver {
         }
     }
 
-    fn resolve_text(&mut self, text: &str, style: Style) -> Result<()> {
-        if text.contains('\n') {
-            return Err(Error::unsupported("text with line breaks"));
-        }
-
+    fn resolve_text(&mut self, text: &str, style: Style) {
         // Text is upright unless it was explicitly made italic.
         let italic = style.italic.or(Some(false));
-        let dots = text.chars().filter(|&c| c == '.').count();
-        let number = text.chars().all(|c| c.is_ascii_digit() || c == '.')
-            && dots != text.len()
-            && dots <= 1;
-        let styled: String = text
-            .chars()
-            .flat_map(|c| {
-                to_style(c, MathStyle::select(c, style.variant, style.bold, italic))
-            })
-            .collect();
+        let create = |line: &str| {
+            let dots = line.chars().filter(|&c| c == '.').count();
+            let number = line.chars().all(|c| c.is_ascii_digit() || c == '.')
+                && dots != line.len()
+                && dots <= 1;
+            let styled: String = line
+                .chars()
+                .flat_map(|c| to_style(c, MathStyle::select(c, style.variant, style.bold, italic)))
+                .collect();
+            if number {
+                Item::number(styled, style)
+            } else {
+                Item::text(styled, style)
+            }
+        };
 
-        self.push(if number {
-            Item::number(styled, style)
-        } else {
-            Item::text(styled, style)
-        });
-        Ok(())
+        // A single trailing line break is dropped.
+        let mut lines: Vec<&str> = text.split('\n').collect();
+        if lines.last().is_some_and(|line| line.is_empty()) {
+            lines.pop();
+        }
+
+        let item = match lines.as_slice() {
+            [line] => create(line),
+            lines => {
+                let rows = lines.iter().map(|line| vec![create(line)]).collect();
+                Item::multiline(rows, style)
+            }
+        };
+        self.push(item);
     }
 
-    fn resolve_primes(&mut self, count: usize, style: Style) -> Result<()> {
+    fn resolve_primes(&mut self, count: usize, style: Style) {
         let c = match count {
             1 => '′',
             2 => '″',
             3 => '‴',
             4 => '⁗',
             _ => {
-                self.push(Item::component(Kind::Primes(count), Props::new(style, None)));
-                return Ok(());
+                self.push(Item::component(
+                    Kind::Primes(count),
+                    Props::new(style, None),
+                ));
+                return;
             }
         };
-        let item = self.resolve_into_item(&Content::symbol(c), style)?;
+        let item = self.resolve_symbol_into_item(c, style);
         self.push(item);
-        Ok(())
     }
 
-    fn resolve_frac(&mut self, num: &Content, denom: &Content, style: Style) -> Result<()> {
-        let numerator = self.resolve_into_item(num, style.for_numerator())?;
-        let denominator = self.resolve_into_item(denom, style.for_denominator())?;
-        self.push(Item::component(
+    /// A fraction, or a binomial when `binom` is set. Several lower parts
+    /// are separated by commas.
+    fn resolve_vertical_frac(
+        &mut self,
+        num: &Content,
+        denom: &[Content],
+        binom: bool,
+        style: Style,
+    ) {
+        let numerator = self.resolve_into_item(num, style.for_numerator());
+
+        let mut parts = Vec::new();
+        for (i, part) in denom.iter().enumerate() {
+            if i > 0 {
+                parts.push(Content::symbol(','));
+            }
+            parts.push(part.clone());
+        }
+        let denominator =
+            self.resolve_into_item(&Content::sequence(parts), style.for_denominator());
+
+        let frac = Item::component(
             Kind::Fraction {
                 numerator: Box::new(numerator),
                 denominator: Box::new(denominator),
-                line: true,
+                line: !binom,
             },
             Props::new(style, None),
-        ));
-        Ok(())
+        );
+
+        if binom {
+            let mut open = self.resolve_symbol_into_item('(', style);
+            open.set_stretch(Stretch::vertical());
+            let mut close = self.resolve_symbol_into_item(')', style);
+            close.set_stretch(Stretch::vertical());
+            self.push(fenced(Some(open), Some(close), frac, style));
+        } else {
+            self.push(frac);
+        }
+    }
+
+    /// A fraction written on one line with a slash.
+    fn resolve_horizontal_frac(&mut self, num: &Content, denom: &Content, style: Style) {
+        let num = self.resolve_into_item(num, style);
+        self.push(num);
+
+        let mut slash = self.resolve_symbol_into_item('/', style);
+        slash.set_class(MathClass::Binary);
+        slash.set_lspace(Some(0.0));
+        slash.set_rspace(Some(0.0));
+        self.push(slash);
+
+        let denom = self.resolve_into_item(denom, style);
+        self.push(denom);
     }
 
     /// The radicand is cramped, the index is cramped and in script-script
     /// size.
-    fn resolve_root(
-        &mut self,
-        index: Option<&Content>,
-        radicand: &Content,
-        style: Style,
-    ) -> Result<()> {
+    fn resolve_root(&mut self, index: Option<&Content>, radicand: &Content, style: Style) {
         let cramped = style.cramped();
-        let radicand = self.resolve_into_item(radicand, cramped)?;
-        let index = index
-            .map(|index| {
-                let style = Style { size: MathSize::ScriptScript, ..cramped };
-                self.resolve_into_item(index, style)
-            })
-            .transpose()?;
+        let radicand = self.resolve_into_item(radicand, cramped);
+        let index = index.map(|index| {
+            let style = Style {
+                size: MathSize::ScriptScript,
+                ..cramped
+            };
+            self.resolve_into_item(index, style)
+        });
         self.push(Item::component(
-            Kind::Radical { radicand: Box::new(radicand), index: index.map(Box::new) },
+            Kind::Radical {
+                radicand: Box::new(radicand),
+                index: index.map(Box::new),
+            },
             Props::new(style, None),
         ));
-        Ok(())
     }
 
     /// The base of an accent above is cramped.
-    fn resolve_accent(
-        &mut self,
-        base: &Content,
-        accent: char,
-        dotless: bool,
-        style: Style,
-    ) -> Result<()> {
-        // Typst also consults the canonical combining class, which only
-        // matters for accents that are not in its table of callable symbols.
-        let below = matches!(accent, '⏟' | '⎵' | '⏝' | '⏡');
+    fn resolve_accent(&mut self, base: &Content, accent: char, dotless: bool, style: Style) {
+        let below = is_bottom_accent(accent);
         let base_style = if below { style } else { style.cramped() };
-        let base = self.resolve_into_item(base, base_style)?;
+        let base = self.resolve_into_item(base, base_style);
 
-        let mut accent = self.resolve_into_item(&Content::symbol(accent), style)?;
+        let mut accent = self.resolve_symbol_into_item(accent, style);
         accent.set_class(MathClass::Diacritic);
         accent.set_stretch(Stretch::horizontal());
 
+        self.push(accent_item(base, accent, below, dotless, false, style));
+    }
+
+    /// A brace or similar under or over the body, with an optional
+    /// annotation beyond it.
+    fn resolve_spreader(
+        &mut self,
+        body: &Content,
+        annotation: Option<&Content>,
+        c: char,
+        below: bool,
+        style: Style,
+    ) {
+        let base = self.resolve_into_item(body, style);
+
+        let mut accent = self.resolve_symbol_into_item(c, style);
+        accent.set_class(MathClass::Diacritic);
+        accent.set_stretch(Stretch::horizontal());
+
+        let base = accent_item(base, accent, below, false, true, style);
+        let Some(annotation) = annotation else {
+            self.push(base);
+            return;
+        };
+
+        let annotation_style = if below {
+            style.for_subscript()
+        } else {
+            style.for_superscript()
+        };
+        let annotation = self.resolve_into_item(annotation, annotation_style);
+        let (top, bottom) = if below {
+            (None, Some(annotation))
+        } else {
+            (Some(annotation), None)
+        };
         let props = Props::new(style, base.raw_class());
-        self.push(Item::component(
-            Kind::Accent { base: Box::new(base), accent: Box::new(accent), below, dotless },
-            props,
-        ));
-        Ok(())
+        let scripts = Scripts {
+            base,
+            top,
+            bottom,
+            top_left: None,
+            bottom_left: None,
+            top_right: None,
+            bottom_right: None,
+        };
+        self.push(Item::component(Kind::Scripts(Box::new(scripts)), props));
+    }
+
+    /// Resolves the cells of a matrix, vector or cases into a table.
+    fn resolve_cells<'c>(
+        &mut self,
+        rows: impl Iterator<Item = &'c [Content]>,
+        align: Align,
+        alternating: bool,
+        style: Style,
+    ) -> Item {
+        let cell_style = style.for_denominator();
+
+        let mut cells: Vec<Vec<Vec<Item>>> = Vec::new();
+        for row in rows {
+            let mut resolved_row = Vec::with_capacity(row.len());
+            for cell in row {
+                let start = self.resolve_into_items(cell, cell_style);
+                resolved_row.push(process_table_cell(self.items.drain(start..), cell_style));
+            }
+            cells.push(resolved_row);
+        }
+
+        // Every row gets the same number of sub-columns in each column.
+        let columns = cells.first().map_or(0, Vec::len);
+        for c in 0..columns {
+            let max = cells
+                .iter()
+                .map(|row| row[c].len())
+                .max()
+                .unwrap_or_default();
+            for row in &mut cells {
+                pad_to(&mut row[c], max, cell_style);
+            }
+        }
+
+        Item::component(
+            Kind::Table {
+                cells,
+                align,
+                alternating,
+            },
+            Props::new(style, None),
+        )
+    }
+
+    fn resolve_delimiters(&mut self, cells: Item, delim: Delimiters, style: Style) {
+        let mut resolve = |c: Option<char>| {
+            c.map(|c| {
+                let mut item = self.resolve_symbol_into_item(c, style);
+                item.set_stretch(Stretch::vertical());
+                item
+            })
+        };
+        let open = resolve(delim.0);
+        let close = resolve(delim.1);
+        self.push(fenced(open, close, cells, style));
     }
 
     /// Stretches the delimiters at both ends and wraps the rest between them.
-    fn resolve_lr(&mut self, body: &Content, style: Style) -> Result<()> {
+    fn resolve_lr(&mut self, body: &Content, size: Rel, style: Style) {
         // An `lr` directly inside another one is implicit.
         let body = match body {
-            Content::Lr(inner) => inner,
+            Content::Lr { body: inner, size } if size.is_one() => inner,
             other => other,
         };
 
-        let start = self.resolve_into_items(body, style)?;
+        let start = self.resolve_into_items(body, style);
 
         // Leading and trailing ignorant items stay outside.
         let resolved = &self.items[start..];
-        let start_idx =
-            resolved.iter().position(|raw| !raw.is_ignorant()).unwrap_or(resolved.len());
-        let end_idx =
-            resolved.iter().rposition(|raw| !raw.is_ignorant()).map_or(start_idx, |i| i + 1);
+        let start_idx = resolved
+            .iter()
+            .position(|raw| !raw.is_ignorant())
+            .unwrap_or(resolved.len());
+        let end_idx = resolved
+            .iter()
+            .rposition(|raw| !raw.is_ignorant())
+            .map_or(start_idx, |i| i + 1);
         let inner_range = (start + start_idx)..(start + end_idx);
         let inner_items = &mut self.items[inner_range.clone()];
 
-        let stretch = Stretch::vertical();
+        let stretch = Stretch::vertical_to(size);
         let scale_if_delimiter = |item: &mut Item, apply: MathClass| {
             if matches!(
                 item.class(),
@@ -264,7 +521,7 @@ impl Resolver {
         match inner_items {
             [one] => {
                 if let Raw::Item(one) = one {
-                    if let Item::Component(crate::ir::Component {
+                    if let Item::Component(Component {
                         kind: Kind::Fenced { open, close, body },
                         ..
                     }) = one
@@ -275,7 +532,7 @@ impl Resolver {
                         if let Some(close) = close {
                             close.set_stretch(stretch);
                         }
-                        if let Item::Component(crate::ir::Component {
+                        if let Item::Component(Component {
                             kind: Kind::Group(items),
                             ..
                         }) = body.as_mut()
@@ -287,10 +544,10 @@ impl Resolver {
                             }
                         }
                     } else {
-                        one.set_y_stretch();
+                        one.set_y_stretch(size);
                     }
                 }
-                return Ok(());
+                return;
             }
             [first, .., last] => {
                 if let Raw::Item(first) = first {
@@ -316,34 +573,51 @@ impl Resolver {
 
         // Weak spacing next to a delimiter disappears.
         let len = inner.len();
-        let is_class = |raw: Option<&Raw>, class: MathClass| {
-            matches!(raw, Some(Raw::Item(item)) if item.class() == class)
-        };
+        let is_class = |raw: Option<&Raw>, class: MathClass| matches!(raw, Some(Raw::Item(item)) if item.class() == class);
         let opening_exists = is_class(inner.first(), MathClass::Opening);
         let closing_exists = is_class(inner.last(), MathClass::Closing);
         let mut index = 0;
         inner.retain(|raw| {
-            let discard = (index == 1 && opening_exists
-                || index + 2 == len && closing_exists)
+            let discard = (index == 1 && opening_exists || index + 2 == len && closing_exists)
                 && matches!(raw, Raw::Item(Item::Spacing(_, true)));
             index += 1;
             !discard
         });
 
-        let open = opening_exists.then(|| inner.remove(0).into_item().unwrap());
-        let close = closing_exists.then(|| inner.pop().and_then(Raw::into_item).unwrap());
+        let mut open = opening_exists.then(|| inner.remove(0).into_item().unwrap());
+        let mut close = closing_exists.then(|| inner.pop().and_then(Raw::into_item).unwrap());
 
-        let items = process_group(inner, close.is_some(), true)?;
-        let fenced = Item::component(
-            Kind::Fenced {
-                open: open.map(Box::new),
-                close: close.map(Box::new),
-                body: Box::new(Item::group(items, style)),
-            },
-            Props::new(style, None),
-        );
-        self.items.insert(start + start_idx, fenced.into());
-        Ok(())
+        let insert_pos = start + start_idx;
+        match process_group(inner, style, close.is_some(), false, true) {
+            GroupResult::Flat(items) => {
+                let body = Item::group(items, style);
+                self.items
+                    .insert(insert_pos, fenced(open, close, body, style).into());
+            }
+            // Every cell is fenced on its own. The first one gets the
+            // opening delimiter and the last one the closing delimiter.
+            GroupResult::Multiline(rows) => {
+                let row_count = rows.len();
+                let mut expanded = Vec::new();
+                for (r, row) in rows.into_iter().enumerate() {
+                    if r > 0 {
+                        expanded.push(Raw::Linebreak);
+                    }
+                    let column_count = row.len();
+                    for (c, cell) in row.into_iter().enumerate() {
+                        if c > 0 {
+                            expanded.push(Raw::Align);
+                        }
+                        let is_first = r == 0 && c == 0;
+                        let is_last = r + 1 == row_count && c + 1 == column_count;
+                        let open = open.take_if(|_| is_first);
+                        let close = close.take_if(|_| is_last);
+                        expanded.push(fenced(open, close, cell, style).into());
+                    }
+                }
+                self.items.splice(insert_pos..insert_pos, expanded);
+            }
+        }
     }
 
     /// Resolves the base of an attachment, merging outer attachments inwards.
@@ -353,7 +627,7 @@ impl Resolver {
         outer_attachments: &[AttachmentList; 6],
         outer_t_inside_tr: bool,
         style: Style,
-    ) -> Result<Item> {
+    ) -> Item {
         let sup_style = style.for_superscript();
         let sub_style = style.for_subscript();
 
@@ -378,9 +652,9 @@ impl Resolver {
         };
 
         let base = if let Content::Attach(base) = &elem.base {
-            self.resolve_inner_attach(base, &attachments, t_inside_tr, style)?
+            self.resolve_inner_attach(base, &attachments, t_inside_tr, style)
         } else {
-            self.resolve_into_item(&elem.base, style)?
+            self.resolve_into_item(&elem.base, style)
         };
 
         let [t, b, tl, tr, bl, br] = attachments.map(|list| match list {
@@ -389,7 +663,7 @@ impl Resolver {
         });
 
         if [&t, &b, &tl, &tr, &bl, &br].iter().all(|a| a.is_none()) {
-            return Ok(base);
+            return base;
         }
 
         // Without limits, a top attachment moves to the top right and primes
@@ -412,24 +686,91 @@ impl Resolver {
             (Some(t), None) if !limits => (None, Some(t)),
             (t, tr) => (t, tr),
         };
-        let (b, br) = if limits || br.is_some() { (b, br) } else { (None, b) };
+        let (b, br) = if limits || br.is_some() {
+            (b, br)
+        } else {
+            (None, b)
+        };
 
         let mut layout = |content: Option<Content>, style: Style| {
-            content.map(|content| self.resolve_into_item(&content, style)).transpose()
+            content.map(|content| self.resolve_into_item(&content, style))
         };
 
         let scripts = Scripts {
-            top: layout(t, sup_style)?,
-            bottom: layout(b, sub_style)?,
-            top_left: layout(tl, sup_style)?,
-            bottom_left: layout(bl, sub_style)?,
-            top_right: layout(tr, sup_style)?,
-            bottom_right: layout(br, sub_style)?,
+            top: layout(t, sup_style),
+            bottom: layout(b, sub_style),
+            top_left: layout(tl, sup_style),
+            bottom_left: layout(bl, sub_style),
+            top_right: layout(tr, sup_style),
+            bottom_right: layout(br, sub_style),
             base,
         };
         let props = Props::new(style, scripts.base.raw_class());
-        Ok(Item::component(Kind::Scripts(Box::new(scripts)), props))
+        Item::component(Kind::Scripts(Box::new(scripts)), props)
     }
+}
+
+fn fenced(open: Option<Item>, close: Option<Item>, body: Item, style: Style) -> Item {
+    Item::component(
+        Kind::Fenced {
+            open: open.map(Box::new),
+            close: close.map(Box::new),
+            body: Box::new(body),
+        },
+        Props::new(style, None),
+    )
+}
+
+fn accent_item(
+    base: Item,
+    accent: Item,
+    below: bool,
+    dotless: bool,
+    spreads: bool,
+    style: Style,
+) -> Item {
+    let props = Props::new(style, base.raw_class());
+    let accent = Accent {
+        base,
+        accent,
+        below,
+        dotless,
+        spreads,
+    };
+    Item::component(Kind::Accent(Box::new(accent)), props)
+}
+
+/// Whether a character has the Unicode property Default_Ignorable_Code_Point,
+/// like a zero-width space or a variation selector. Such characters are
+/// never shown on their own.
+fn is_default_ignorable(c: char) -> bool {
+    matches!(
+        c,
+        '\u{00ad}'
+            | '\u{034f}'
+            | '\u{061c}'
+            | '\u{115f}'..='\u{1160}'
+            | '\u{17b4}'..='\u{17b5}'
+            | '\u{180b}'..='\u{180f}'
+            | '\u{200b}'..='\u{200f}'
+            | '\u{202a}'..='\u{202e}'
+            | '\u{2060}'..='\u{206f}'
+            | '\u{3164}'
+            | '\u{fe00}'..='\u{fe0f}'
+            | '\u{feff}'
+            | '\u{ffa0}'
+            | '\u{fff0}'..='\u{fff8}'
+            | '\u{1bca0}'..='\u{1bca3}'
+            | '\u{1d173}'..='\u{1d17a}'
+            | '\u{e0000}'..='\u{e0fff}'
+    )
+}
+
+/// Whether an accent goes below its base: the spreading ones that do, and
+/// combining marks whose canonical combining class is "below".
+fn is_bottom_accent(c: char) -> bool {
+    const BELOW: u8 = 220;
+    matches!(c, '⏟' | '⎵' | '⏝' | '⏡') || canonical_combining_class(c) == BELOW
 }
 
 /// A stack-allocated linked list used to merge nested attachments.
@@ -439,7 +780,10 @@ impl Resolver {
 /// levels would separate `t: 3` from `b: 4`, so every level needs the whole
 /// list of outer attachments.
 enum AttachmentList<'a> {
-    Node { data: Cell<Option<Content>>, outer: &'a AttachmentList<'a> },
+    Node {
+        data: Cell<Option<Content>>,
+        outer: &'a AttachmentList<'a>,
+    },
     End,
 }
 
@@ -452,17 +796,23 @@ impl<'a> AttachmentList<'a> {
             }
         }
         let data = content.or_else(|| merge_inward(outer));
-        AttachmentList::Node { data: Cell::new(data), outer }
+        AttachmentList::Node {
+            data: Cell::new(data),
+            outer,
+        }
     }
 
     fn unmerge(mut self: &Self, content: Content) {
         let mut data = Some(content);
         while data.is_some()
-            && let AttachmentList::Node { data: outer_data, outer } = self
+            && let AttachmentList::Node {
+                data: outer_data,
+                outer,
+            } = self
         {
             data = outer_data.replace(data);
             self = outer;
         }
-        assert!(data.is_none(), "only called if we previously merged inward");
+        assert!(data.is_none(), "only called after merging inward");
     }
 }

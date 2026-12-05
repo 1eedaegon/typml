@@ -35,7 +35,11 @@ pub struct Style {
 impl Style {
     pub fn new(block: bool) -> Self {
         Self {
-            size: if block { MathSize::Display } else { MathSize::Text },
+            size: if block {
+                MathSize::Display
+            } else {
+                MathSize::Text
+            },
             cramped: false,
             variant: None,
             bold: false,
@@ -55,7 +59,10 @@ impl Style {
     }
 
     pub fn cramped(self) -> Self {
-        Self { cramped: true, ..self }
+        Self {
+            cramped: true,
+            ..self
+        }
     }
 
     pub fn for_superscript(self) -> Self {
@@ -123,10 +130,68 @@ fn is_integral_char(c: char) -> bool {
     ('∫'..='∳').contains(&c) || ('⨋'..='⨜').contains(&c)
 }
 
+/// A size relative to a base: a ratio of it plus absolute parts.
+#[derive(Debug, Clone, Copy, PartialEq)]
+pub struct Rel {
+    pub ratio: f64,
+    pub em: f64,
+    pub pt: f64,
+}
+
+impl Rel {
+    pub const ONE: Self = Self {
+        ratio: 1.0,
+        em: 0.0,
+        pt: 0.0,
+    };
+
+    pub fn is_one(self) -> bool {
+        self == Self::ONE
+    }
+
+    /// This size taken relative to `base`.
+    fn of(self, base: Self) -> Self {
+        Self {
+            ratio: base.ratio * self.ratio,
+            em: self.ratio * base.em + self.em,
+            pt: self.ratio * base.pt + self.pt,
+        }
+    }
+}
+
+/// How cells of a table are aligned.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum Align {
+    Start,
+    Center,
+    End,
+}
+
 /// How a glyph stretches along one axis.
 #[derive(Debug, Clone, Copy, Default)]
 pub struct StretchInfo {
     pub explicit: bool,
+    /// The size that was asked for, if it is not 100%.
+    pub requested: Option<Rel>,
+}
+
+impl StretchInfo {
+    pub fn from_size(size: Rel) -> Self {
+        Self {
+            explicit: false,
+            requested: (!size.is_one()).then_some(size),
+        }
+    }
+
+    fn merge(&mut self, other: Self) {
+        if let Some(requested) = other.requested {
+            self.requested = Some(
+                self.requested
+                    .map_or(requested, |target| requested.of(target)),
+            );
+        }
+        self.explicit = self.explicit || other.explicit;
+    }
 }
 
 #[derive(Debug, Clone, Copy, Default)]
@@ -137,16 +202,54 @@ pub struct Stretch {
 
 impl Stretch {
     pub fn vertical() -> Self {
-        Self { x: None, y: Some(StretchInfo::default()) }
+        Self::vertical_to(Rel::ONE)
+    }
+
+    pub fn vertical_to(size: Rel) -> Self {
+        Self {
+            x: None,
+            y: Some(StretchInfo::from_size(size)),
+        }
+    }
+
+    /// Stretches along both axes, on top of what is already there.
+    pub fn update(mut self, size: Rel) -> Self {
+        let info = StretchInfo {
+            explicit: true,
+            ..StretchInfo::from_size(size)
+        };
+        for axis in [&mut self.x, &mut self.y] {
+            match axis {
+                Some(existing) => existing.merge(info),
+                None => *axis = Some(info),
+            }
+        }
+        self
     }
 
     pub fn horizontal() -> Self {
-        Self { x: Some(StretchInfo::default()), y: None }
+        Self {
+            x: Some(StretchInfo::default()),
+            y: None,
+        }
     }
 
     pub fn explicit(self) -> Self {
-        let mark = |_| StretchInfo { explicit: true };
-        Self { x: self.x.map(mark), y: self.y.map(mark) }
+        let mark = |info: StretchInfo| StretchInfo {
+            explicit: true,
+            ..info
+        };
+        Self {
+            x: self.x.map(mark),
+            y: self.y.map(mark),
+        }
+    }
+
+    /// The size asked for along the given axis, unless it is 100%.
+    pub fn requested(self, inline_axis: bool) -> Option<Rel> {
+        let info = if inline_axis { self.x } else { self.y };
+        info.and_then(|info| info.requested)
+            .filter(|size| !size.is_one())
     }
 
     pub fn is_explicit_y(self) -> bool {
@@ -212,13 +315,44 @@ pub struct Scripts {
 }
 
 #[derive(Debug)]
+pub struct Accent {
+    pub base: Item,
+    pub accent: Item,
+    pub below: bool,
+    pub dotless: bool,
+    /// Whether the accent spans the base, like a brace does.
+    pub spreads: bool,
+}
+
+#[derive(Debug)]
 pub enum Kind {
     Group(Vec<Item>),
-    Radical { radicand: Box<Item>, index: Option<Box<Item>> },
-    Fenced { open: Option<Box<Item>>, close: Option<Box<Item>>, body: Box<Item> },
-    Fraction { numerator: Box<Item>, denominator: Box<Item>, line: bool },
+    Radical {
+        radicand: Box<Item>,
+        index: Option<Box<Item>>,
+    },
+    Fenced {
+        open: Option<Box<Item>>,
+        close: Option<Box<Item>>,
+        body: Box<Item>,
+    },
+    Fraction {
+        numerator: Box<Item>,
+        denominator: Box<Item>,
+        line: bool,
+    },
     Scripts(Box<Scripts>),
-    Accent { base: Box<Item>, accent: Box<Item>, below: bool, dotless: bool },
+    Accent(Box<Accent>),
+    /// Rows of columns that are aligned with each other.
+    Multiline(Vec<Vec<Item>>),
+    /// Rows of cells, each split into sub-columns at alignment points.
+    Table {
+        cells: Vec<Vec<Vec<Item>>>,
+        align: Align,
+        alternating: bool,
+    },
+    /// A decoration MathML Core cannot express, written as its base alone.
+    Ignored(Box<Item>),
     Primes(usize),
     Text(String),
     Number(String),
@@ -277,7 +411,11 @@ impl Item {
 
     /// Wraps items in a group unless there is exactly one.
     pub fn wrap(mut items: Vec<Item>, style: Style) -> Self {
-        if items.len() == 1 { items.pop().unwrap() } else { Self::group(items, style) }
+        if items.len() == 1 {
+            items.pop().unwrap()
+        } else {
+            Self::group(items, style)
+        }
     }
 
     pub fn glyph(text: String, style: Style) -> Self {
@@ -320,7 +458,10 @@ impl Item {
 
     fn glyph_mut(&mut self) -> Option<&mut Glyph> {
         match self {
-            Self::Component(Component { kind: Kind::Glyph(glyph), .. }) => Some(glyph),
+            Self::Component(Component {
+                kind: Kind::Glyph(glyph),
+                ..
+            }) => Some(glyph),
             _ => None,
         }
     }
@@ -371,8 +512,7 @@ impl Item {
             return true;
         }
         self.props().is_some_and(|props| {
-            props.spaced
-                && matches!(props.class(), MathClass::Normal | MathClass::Alphabetic)
+            props.spaced && matches!(props.class(), MathClass::Normal | MathClass::Alphabetic)
         })
     }
 
@@ -382,16 +522,20 @@ impl Item {
 
     pub fn mid_stretched(&self) -> Option<bool> {
         match self {
-            Self::Component(Component { kind: Kind::Glyph(glyph), .. }) => {
-                glyph.mid_stretched
-            }
+            Self::Component(Component {
+                kind: Kind::Glyph(glyph),
+                ..
+            }) => glyph.mid_stretched,
             _ => None,
         }
     }
 
     pub fn as_slice(&self) -> &[Item] {
         match self {
-            Self::Component(Component { kind: Kind::Group(items), .. }) => items,
+            Self::Component(Component {
+                kind: Kind::Group(items),
+                ..
+            }) => items,
             _ => std::slice::from_ref(self),
         }
     }
@@ -436,6 +580,13 @@ impl Item {
         }
     }
 
+    /// Marks an operator that starts a left-aligned column as infix.
+    pub fn set_align_form_infix(&mut self) {
+        if let Some(props) = self.props_mut() {
+            props.align_form_infix = true;
+        }
+    }
+
     pub fn set_mid_stretched(&mut self, value: Option<bool>) {
         if let Some(glyph) = self.glyph_mut() {
             glyph.mid_stretched = value;
@@ -453,9 +604,22 @@ impl Item {
         }
     }
 
-    pub fn set_y_stretch(&mut self) {
+    pub fn set_y_stretch(&mut self, size: Rel) {
         if let Some(glyph) = self.glyph_mut() {
-            glyph.stretch.y = Some(StretchInfo { explicit: true });
+            glyph.stretch.y = Some(StretchInfo {
+                explicit: true,
+                ..StretchInfo::from_size(size)
+            });
         }
+    }
+
+    pub fn update_stretch(&mut self, size: Rel) {
+        if let Some(glyph) = self.glyph_mut() {
+            glyph.stretch = glyph.stretch.update(size);
+        }
+    }
+
+    pub fn multiline(rows: Vec<Vec<Item>>, style: Style) -> Self {
+        Self::component(Kind::Multiline(rows), Props::new(style, None))
     }
 }

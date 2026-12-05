@@ -118,3 +118,1540 @@ $[0, 1)$
 $-(a + b)$
 $x^(-1)$
 $n! / (k! (n - k)!)$
+$ a &= b \ c &= d $
+$ a = b \ c = d $
+$ x &= 1 + 2 \ &= 3 $
+$ a &= b & c &= d \ e &= f & g &= h $
+$ a + b &= c \ d &= e + f $
+$a \ b$
+$ f(x) &= (x + 1)^2 \ &= x^2 + 2 x + 1 $
+$ a & b & c \ d & e & f $
+$ x & = y \ z $
+$ (a \ b) $
+$ (a &= b \ c &= d) $
+$ a &= b $
+$ sum_i x_i &= 1 \ product_i y_i &= 2 $
+$ a \ b \ c $
+$ a + \ b $
+$ a &+ b \ c &- d $
+$ a & < b \ & <= c $
+$ x \ $
+$ [a \ b] + c $
+$mat(1, 2; 3, 4)$
+$ mat(1, 2; 3, 4) $
+$ mat(a, b, c) $
+$ mat(1; 2; 3) $
+$ mat(delim: "[", 1, 2; 3, 4) $
+$ mat(delim: "|", a, b; c, d) $
+$ mat(delim: #none, 1, 2; 3, 4) $
+$ mat(delim: "{", 1; 2) $
+$ mat(delim: bar.v.double, 1, 2; 3, 4) $
+$ mat(delim: #("[", "|"), 1; 2) $
+$ mat(delim: #(none, "]"), 1; 2) $
+$ mat(1, 2; 3) $
+$ mat(1, 2, 3; 4, 5, 6; 7, 8, 9) $
+$ mat(align: #left, 1, 22; 333, 4) $
+$ mat(align: #right, 1, 22; 333, 4) $
+$ mat(a &= b, c; d, e &= f) $
+$ mat(augment: #1, 1, 2; 3, 4) $
+$ mat(gap: #1em, 1, 2; 3, 4) $
+$ mat(row-gap: #1em, column-gap: #2em, 1, 2; 3, 4) $
+$ mat(x^2, 1/2; sqrt(y), alpha) $
+$ mat(1, 2; 3, 4)^T $
+$ mat(1, , 3; , 5, ) $
+$ mat(#1, #2; #3, #4) $
+$ mat(a + b, c - d; -e, f) $
+$ vec(1, 2, 3) $
+$vec(a, b)$
+$ vec(delim: "[", x, y) $
+$ vec(align: #left, 1, 22) $
+$ vec(a &= b, c &= d) $
+$ vec(gap: #1em, 1, 2) $
+$ vec(x) $
+$ cases(1 "if" x > 0, 0 "otherwise") $
+$ f(x) = cases(x "if" x >= 0, -x "if" x < 0) $
+$ cases(a &= b, c &= d) $
+$ cases(a & "if" b, c & "else") $
+$ cases(delim: "[", a, b) $
+$ cases(reverse: #true, a, b) $
+$cases(a, b)$
+$ binom(n, k) $
+$binom(n, k)$
+$ binom(n, k_1, k_2) $
+$ A = mat(a_(1 1), dots.h, a_(1 n); dots.v, dots.down, dots.v; a_(m 1), dots.h, a_(m n)) $
+$ det mat(delim: "|", a, b; c, d) = a d - b c $
+$ mat(1, 2; 3, 4) vec(x, y) = vec(5, 6) $
+$bb(R)$
+$bb(N) subset bb(Z)$
+$cal(A)$
+$frak(g)$
+$mono(x)$
+$sans(A)$
+$serif(A)$
+$scr(L)$
+$bold(A) bold(x)$
+$bold(alpha)$
+$bold(1)$
+$upright(A)$
+$italic(A)$
+$bold(upright(x))$
+$bold(italic(x))$
+$upright(bold(Gamma))$
+$italic(Gamma)$
+$bb(1)$
+$cal(L)(f)$
+$sans(bold(x))$
+$frak(bold(A))$
+$bb(a b c)$
+$upright(d) x$
+$upright("d") x$
+$bold("text")$
+$italic("text")$
+$mono("code")$
+$sans(x + 1)$
+$bold(x + y)$
+$bold(sum)$
+$cal(O)(n)$
+$bb(P)(X = x)$
+$display(sum_i x_i)$
+$inline(sum_i x_i)$
+$ inline(sum_i x_i) $
+$script(x)$
+$sscript(x)$
+$ script(a/b) $
+$display(a/b)$
+$x^display(y)$
+$display(x, cramped: #true)$
+$script(x, cramped: #false)$
+$ a + script(b) + c $
+$ inline(a/b) + a/b $
+$lr((a/b))$
+$ lr((a/b)) $
+$lr([a, b))$
+$lr(|x|)$
+$ lr(| x/y |) $
+$lr((a), size: #150%)$
+$lr((a), size: #2em)$
+$lr((a), size: #(100%))$
+$lr(a/b |)$
+$lr(( a mid(|) b ))$
+$ {x mid(|) x > 0} $
+$abs(x, size: #200%)$
+$lr(a)$
+$lr(a b)$
+$lr(])$
+$a mid(|) b$
+$floor(x/2)$
+$ceil(x) + floor(y)$
+$norm(v)_2$
+$abs(a + b) <= abs(a) + abs(b)$
+$bracket.l(x)$
+$bar.v(x)$
+$paren.l(a + b)$
+$stretch(->)$
+$stretch(=>, size: #200%)$
+$a stretch(->, size: #150%) b$
+$stretch(arrow.r)^"text"$
+$ x stretch(=)^"def" y $
+$stretch(|, size: #200%)$
+$stretch(\[, size: #150%) x$
+$attach(a, t: b)$
+$attach(a, b: c)$
+$attach(a, tl: 1, bl: 2)$
+$attach(a, tl: 1, tr: 2, bl: 3, br: 4)$
+$attach(a, t: 1, b: 2, tl: 3, tr: 4, bl: 5, br: 6)$
+$attach(sum, t: n, b: i)$
+$ attach(sum, t: n, b: i) $
+$attach(Pi, t: alpha, b: beta)$
+$limits(a)_b^c$
+$limits(sum)_i$
+$scripts(sum)_i^n$
+$ scripts(sum)_i^n $
+$limits(x, inline: #false)_i$
+$ limits(x, inline: #false)_i $
+$attach(attach(a, t: 1), b: 2)$
+$attach(a^1, b: 2)$
+$attach(x', t: 2)$
+$attach(a, br: #none)$
+$x'_1$
+$x''_1^2$
+$x'''''$
+$f'''(x)$
+$f''''$
+$a_b'$
+$op("foo") x$
+$op("lim", limits: #true)_(x -> 0)$
+$ op("lim", limits: #true)_(x -> 0) $
+$op("a b")$
+$a op("mod") b$
+$class("relation", a)$
+$a class("binary", ast) b$
+$class("opening", x) y$
+$class("large", A)_i$
+$ class("large", A)_i^n $
+$class("normal", +)$
+$a class("punctuation", .) b$
+$a class("fence", |) b$
+$a class("closing", ]) b$
+$a class("unary", -) b$
+$a class("vary", +) b$
+$accent(x, hat)$
+$accent(x, "^")$
+$accent(a, arrow)$
+$accent(a, ->)$
+$hat(x)^2$
+$hat(x)_i$
+$tilde(x y)$
+$overline(x)$
+$underline(x)$
+$overline(a + b)$
+$overline(x)^2$
+$arrow(A B)$
+$dot(x) + dot.double(y)$
+$dot.triple(x)$
+$grave(a)$
+$acute(a)$
+$breve(a)$
+$caron(a)$
+$hat(i) + hat(j)$
+$hat(dotless: #false, i)$
+$tilde(alpha)$
+$arrow.l(x)$
+$arrow.l.r(x)$
+$harpoon(x)$
+$diaer(x)$
+$acute.double(x)$
+$hat(x, size: #150%)$
+$hat(+)$
+$ hat(sum)_i $
+$underbrace(a + b)$
+$underbrace(a + b, "sum")$
+$ underbrace(1 + 2 + dots.c + n, n "terms") $
+$overbrace(a + b)$
+$overbrace(a + b, c)$
+$underbracket(x)$
+$overbracket(x, y)$
+$underparen(x)$
+$overparen(x, 1)$
+$undershell(x)$
+$overshell(x, 2)$
+$cancel(x)$
+$a cancel(b) c$
+$cancel(x + y)/z$
+$cancel(x, cross: #true)$
+$frac(a, b)$
+$frac(a, b, style: "horizontal")$
+$frac(a, b, style: "skewed")$
+$frac(a + b, c, style: "horizontal")$
+$frac(1, 2)^2$
+$1/2/3$
+$a/b/c$
+$(a/b)/c$
+$a/(b/c)$
+$1/x^2$
+$x^1/2$
+$a_1/b_2$
+$sin x/y$
+$(a)/(b)$
+$((a))/b$
+$[a]/b$
+$a/2 b$
+$1/2 x$
+$a b/c d$
+$-1/2$
+$(-1)/2$
+$a/b + c/d$
+$ a/b + c/d = (a d + b c)/(b d) $
+$ 1/(1 + 1/(1 + 1/x)) $
+$x^(1/2)$
+$x_(1/2)$
+$e^(-x^2/2)$
+$√x$
+$∛x$
+$∜x$
+$√(x + 1)$
+$root(3, x + y)$
+$sqrt(sqrt(x))$
+$sqrt(a/b)$
+$ sqrt(a/b) $
+$root(n, x)^2$
+$sqrt(x)_i$
+$sqrt(x) sqrt(y)$
+$a + -b$
+$a - -b$
+$+a$
+$a = +b$
+$a (-b)$
+$a times -b$
+$- a$
+$a -$
+$a +$
+$-$
+$+$
+$=$
+$a = = b$
+$a <= >= b$
+$a , b$
+$a ; b$
+$a;b$
+$a.b$
+$a . b$
+$a :b$
+$a | b$
+$a || b$
+$a divides b$
+$a | b | c$
+$(a | b)$
+$[a|b]$
+$a!$
+$a! b$
+$n! k!$
+$a ! b$
+$3!$
+$(n)!$
+$a' b'$
+$a.$
+$a,$
+$,a$
+$a...$
+$1, 2, ..., n$
+$1 + 2 + ... + n$
+$a dots b$
+$a dots.c b$
+$x med y$
+$x thick y$
+$x wide y$
+$x thin thin y$
+$a quad$
+$quad a$
+$"a" "b"$
+$"a" x$
+$x "a"$
+$"a b"$
+$"1"$
+$"1.5"$
+$"a" + "b"$
+$"if" x "then" y$
+$a "is" "not" b$
+$""$
+$1.5$
+$1.$
+$.5$
+$1,000$
+$1 000$
+$1.2.3$
+$3x$
+$x 3$
+$2^10$
+$10^(-3)$
+$alpha beta gamma delta epsilon zeta eta theta iota kappa lambda mu nu xi omicron pi rho sigma tau upsilon phi chi psi omega$
+$Alpha Beta Gamma Delta Theta Lambda Xi Pi Sigma Phi Psi Omega$
+$NN ZZ QQ RR CC$
+$nabla partial oo nothing$
+$forall exists exists.not$
+$in in.not subset supset subset.eq supset.eq union inter$
+$ union.big_i A_i $
+$union.big_i A_i$
+$and or not$
+$not a$
+$a and b or c$
+$arrow.r arrow.l arrow.t arrow.b arrow.l.r$
+$arrow.r.double arrow.l.double arrow.l.r.double$
+$a |-> b ~> c <-> d <=> e ==> f <== g --> h <-- i$
+$approx tilde.eq eq.not lt.eq gt.eq equiv prop$
+$a ~ b$
+$a approx b$
+$plus minus times div dot ast star$
+$a div b$
+$plus.minus minus.plus$
+$f compose g$
+$a ast b$
+$a * b$
+$integral integral.double integral.triple integral.cont$
+$ integral.double_D f dif A $
+$ integral.cont_C F dot dif r $
+$sum product product.co$
+$ product_(i=1)^n a_i $
+$a perp b$
+$a parallel b$
+$tack.r tack.l models$
+$top bot$
+$therefore because$
+$a^dagger$
+$a^*$
+$a^ast$
+$a_*$
+$aleph beth$
+$Re Im$
+$theta.alt phi.alt epsilon.alt rho.alt sigma.alt pi.alt kappa.alt$
+$angle degree$
+$prime$
+$sum_(i=1)^n$
+$ sum_i $
+$ sum^n $
+$ sum_(i in I) x_i $
+$ integral_a^b f(x) dif x $
+$integral_a^b f$
+$ lim_(x -> oo) 1/x = 0 $
+$ max_x f(x) $
+$max_x f$
+$ min_(x, y) g $
+$ sup_n a_n $
+$ limsup_(n -> oo) a_n $
+$liminf_n a_n$
+$ det(A) $
+$gcd(a, b) = 1$
+$ Pr(A) $
+$ sum_i sum_j a_(i j) $
+$ sum_(i=1)^n sum_(j=1)^m a_(i j) $
+$ sum_i^n x_i^2 $
+$ integral x dif x $
+$ sum x $
+$a sum b$
+$ a sum b $
+$ 2 sum_i x_i $
+$ sum_i x_i + 1 $
+$ (sum_i x_i)^2 $
+$ sin^2 x + cos^2 x = 1 $
+$sin^2 x$
+$ln x$
+$exp(x)$
+$sin(x) cos(y)$
+$sin x cos y$
+$a sin x$
+$2 sin x$
+$sin 2 x$
+$tan theta = sin theta / cos theta$
+$lim x$
+$lim$
+$sin$
+$f sin$
+$sin^(-1) x$
+$ lim_(h -> 0) (f(x + h) - f(x))/h $
+$(dif y)/(dif x)$
+$dif x$
+$x dif x$
+$dif x dif y$
+$Dif x$
+$a dif$
+$(dif)$
+$()$
+$(a, b)$
+$(a; b)$
+$[a]$
+${a}$
+${a, b}$
+$(a] [b)$
+$]a, b[$
+$(a/b)$
+$ (a/b) $
+$ [a/b] $
+$ {a/b} $
+$(a)(b)$
+$(a)b$
+$a(b)$
+$a (b)$
+$2(a + b)$
+$(a + b)(c + d)$
+$((a + b) c)$
+$(a (b c))$
+$[(a)]$
+$f(g(x))$
+$f(x)(y)$
+$f (x)$
+$f(x) g(y)$
+$(x, y) in RR^2$
+$[0, 1]$
+$(0, 1]$
+$x in [a, b]$
+$|a| |b|$
+$|a + b|$
+$||a||$
+$|x|^2$
+$floor.l x floor.r$
+$ceil.l x ceil.r$
+$[| x |]$
+$(a,)$
+$(,a)$
+$( a )$
+$(a b)$
+$f(a b)$
+$f(a, b; c)$
+$f(a b, c)$
+$f()$
+$f( )$
+$alpha(x)$
+$pi(n)$
+$Gamma(n + 1) = n!$
+$sin(a + b)$
+$ln(x)/x$
+$f(x)^2$
+$f^2(x)$
+$f_1(x)$
+$f_i^j(x)$
+$P(A | B)$
+$ P(A | B) = P(A inter B)/P(B) $
+$E[X]$
+$O(n log n)$
+$a\+b$
+$\#$
+$a\/b$
+$\(a\)$
+$\&$
+$a & b$
+$&$
+$a^b^c$
+$a_b_c$
+$a^b_c$
+$a_b^c$
+$a^(b)_(c)$
+$a^(b c)$
+$a_(b, c)$
+$a^(-1)$
+$a^+$
+$x^2y$
+$x^2 y$
+$e^x^2$
+$a'^b$
+$a'_b$
+$x_1, x_2, ..., x_n$
+$x_1 + x_2 + dots.c + x_n$
+$a_(i, j)$
+$a_(i+1)$
+$a_i+1$
+$T^(mu nu)$
+$R^mu_(nu rho sigma)$
+$Gamma^i_(j k)$
+$attach(F, tl: 2, bl: 1)$
+$ integral_(-oo)^oo e^(-x^2) dif x = sqrt(pi) $
+$ nabla times bold(E) = -(partial bold(B))/(partial t) $
+$ nabla dot bold(B) = 0 $
+$ f(x) = 1/(sigma sqrt(2 pi)) e^(-1/2 ((x - mu)/sigma)^2) $
+$ zeta(s) = sum_(n=1)^oo 1/n^s = product_p 1/(1 - p^(-s)) $
+$ (partial u)/(partial t) = alpha nabla^2 u $
+$ F = G (m_1 m_2)/r^2 $
+$ binom(n, k) = n!/(k! (n-k)!) $
+$ sum_(k=0)^oo x^k/k! = e^x $
+$ cos(a + b) = cos a cos b - sin a sin b $
+$ A = mat(1, 2; 3, 4), quad det A = -2 $
+$ bold(v) = vec(v_1, v_2, v_3) $
+$ |x| = cases(x "if" x >= 0, -x "otherwise") $
+$ forall epsilon > 0, exists delta > 0 : |x - a| < delta => |f(x) - f(a)| < epsilon $
+$ P(A | B) = (P(B | A) P(A))/P(B) $
+$ H(X) = -sum_x p(x) log p(x) $
+$ hat(theta) = arg max_theta L(theta) $
+$ norm(x)_2 = sqrt(sum_i x_i^2) $
+$ dif/(dif x) x^n = n x^(n-1) $
+$ integral u dif v = u v - integral v dif u $
+$ a_n = a_(n-1) + a_(n-2) $
+$ phi = (1 + sqrt(5))/2 $
+$ x_(n+1) = x_n - f(x_n)/(f'(x_n)) $
+$ sigma^2 = 1/n sum_(i=1)^n (x_i - mu)^2 $
+$ bold(A) bold(x) = lambda bold(x) $
+$ det(A - lambda I) = 0 $
+$ T(n) = 2 T(n/2) + O(n) $
+$ a equiv b (mod n) $
+$ x in RR^n, y in RR^m $
+$ f: RR^n -> RR^m $
+$ A subset.eq B <=> forall x (x in A => x in B) $
+$ {x in RR | x > 0} $
+$ [a, b) = {x | a <= x < b} $
+$ sum_(i=1)^n i^2 = (n(n+1)(2n+1))/6 $
+$ (a + b)^2 = a^2 + 2 a b + b^2 $
+$ x^2 - y^2 = (x + y)(x - y) $
+$ e^(i theta) = cos theta + i sin theta $
+$ 1 + 1/2 + 1/4 + dots.c = 2 $
+$ 0.999... = 1 $
+$ sqrt(2) approx 1.414 $
+$ 6.022 times 10^23 $
+$ (a + b)^n = sum_(k=0)^n binom(n, k) a^k b^(n-k) $
+$ cal(L){f}(s) = integral_0^oo f(t) e^(-s t) dif t $
+$ hat(f)(xi) = integral_(-oo)^oo f(x) e^(-2 pi i x xi) dif x $
+$ bold(x)^* = arg min_(bold(x)) norm(bold(A) bold(x) - bold(b))_2^2 $
+$ p(x | y) prop p(y | x) p(x) $
+$ EE[X] = sum_x x P(X = x) $
+$ "Var"(X) = EE[X^2] - EE[X]^2 $
+$ x_1 &= 1 \ x_2 &= 2 \ x_3 &= 3 $
+$ (a + b)^2 &= (a + b)(a + b) \ &= a^2 + 2 a b + b^2 $
+$(a$
+$a)$
+$mat(1, 2; 3, 4; )$
+$mat(;)$
+$mat()$
+$vec()$
+$cases()$
+$lr()$
+$mat(augment: #(-1), 1, 2; 3, 4)$
+$mat(augment: #(hline: 1), 1, 2; 3, 4)$
+$lr((a), size: #20pt)$
+$lr((a), size: #(50% + 1em))$
+$lr((a), size: #1cm)$
+$lr((a), size: #0.5em)$
+$lr((a), size: #133.333%)$
+$stretch(stretch(->, size: #150%), size: #200%)$
+$stretch(a)$
+$stretch(a + b)$
+$stretch(lr((a)), size: #200%)$
+$accent(x, "\u{0323}")$
+$accent(x, dot)$
+$accent(x, tilde)$
+$accent(x, macron)$
+$accent(x, "~")$
+$accent(x, arrow.l)$
+$accent(x, harpoon.lt)$
+$accent(a + b, hat)$
+$accent(x, "x")$
+$x^(y^(z^w))$
+$x_(y_(z_w))$
+$ x^(y^(z^w)) $
+$ x^(a/b) $
+$ x^(a/(b/c)) $
+$ a/(b^(c/d)) $
+$ (a/b)/(c/d) $
+$ sum_(i=1)^(n/2) x $
+$ sum_(sum_i) x $
+$ sqrt(x^(a/b)) $
+$ root(a/b, x) $
+$root(a^b, x)$
+$ mat(a/b, c; d, e^f) $
+$ mat(mat(1, 2; 3, 4), 0; 0, 1) $
+$ mat(cases(a, b), c) $
+$ cases(mat(1, 2), 3) $
+$ vec(a/b, sum_i x_i) $
+$ mat(sum_i x_i) $
+$mat(1, 2)^(mat(3; 4))$
+$x_mat(1; 2)$
+$ x^(a \ b) $
+$ sqrt(a \ b) $
+$ (a \ b)/c $
+$ a_(b \ c) $
+$ mat(a \ b, c) $
+$ cases(a \ b, c) $
+$ vec(a \ b) $
+$ a & b $
+$ a && b $
+$ a & b & c $
+$ a &= b &= c \ d $
+$ &= a \ &= b $
+$ a \ &= b $
+$ a = b & "text" \ c = d & "more" $
+$ sum_i & x \ y & z $
+$ f(a \ b) $
+$ abs(a \ b) $
+$ lr((a \ b \ c)) $
+$ (a & b \ c & d) $
+$ [a &= b \ c &= d] + e $
+$ {a \ b} $
+$ a + (b \ c) + d $
+$"a\nb"$
+$ "line one\nline two" $
+$"a\n"$
+$"\n"$
+$"multi word text" x$
+$"x = 1" y$
+$"3" + "4"$
+$"3.14" r$
+$"a"^2$
+$"a"_"b"$
+$x^"a"$
+$sum_"all" x$
+$ sum_"all" x $
+$"über"$
+$"한글"$
+$"a$b"$
+$"<tag> & \"quotes\""$
+$a < b > c & d$
+$a "&" b$
+$\$$
+$\\$
+$a \\ b$
+$\"$
+$\'$
+$a\'$
+$\u{221E}$
+$\u{1D4D0}$
+$a\ b$
+$a~b$
+$a ~ ~ b$
+$x'y'$
+$x'' + y'''$
+$(x)'$
+$f(x)'$
+$[a]'$
+$x'^2_1$
+$x_1'^2$
+$x^2'$
+$'$
+$''$
+$a ' b$
+$a_b_c^d$
+$a^b_c^d$
+$sum'$
+$sum'_i$
+$ sum'_i^n $
+$limits(sum')_i$
+$ integral'_a^b $
+$a^1^2^3$
+$a_1_2_3$
+$x^(a)^(b)$
+$dots.h.c dots.v dots.down dots.up$
+$a dots.h b$
+$a, dots, b$
+$a + dots.c + b$
+$a dots.h.c b$
+$a ... b$
+$a + ... + b$
+$a,...,b$
+$1, ..., n$
+$arrow.l.r arrow.l.r.double arrow.l.r.long$
+$a arrow.squiggly b$
+$a arrow.r.bar b$
+$a arrow.r.hook b$
+$a arrow.r.twohead b$
+$a harpoons.rtlb b$
+$a arrows.rr b$
+$a arrow.t b arrow.b c$
+$a arrow.tr b$
+$lt gt lt.eq gt.eq lt.not gt.not$
+$a lt b$
+$a lt.double b$
+$a eq.not b$
+$a eq.triple b$
+$a eq.def b$
+$a colon.eq b$
+$a := b$
+$a ::= b$
+$a =: b$
+$a << b >> c$
+$a <<< b >>> c$
+$a prec b succ c$
+$a prec.eq b$
+$a tilde.op b$
+$a tilde.equiv b$
+$a approx.not b$
+$a subset.not b$
+$a subset.neq b$
+$a in.rev b$
+$A union B inter C$
+$A union.sq B$
+$A without B$
+$A backslash B$
+$A times B$
+$A times.o B$
+$a plus.o b$
+$a dot.o b$
+$a minus.o b$
+$a ast.op b$
+$a star.op b$
+$a bullet b$
+$a circle.small b$
+$a div.o b$
+$a and.big b$
+$ and.big_i a_i $
+$ or.big_i a_i $
+$ plus.o.big_i a_i $
+$ times.o.big_i a_i $
+$ union.sq.big_i a_i $
+$ dot.o.big_i a_i $
+$ product.co_i a_i $
+$ integral.surf_S F $
+$ integral.vol_V f $
+$integral.cont_C f$
+$integral_a^b$
+$ integral.double_D $
+$not (a and b)$
+$a => b <=> not b => not a$
+$forall x. P(x)$
+$exists! x$
+$exists.not x$
+$a tack.r b$
+$a tack.r.double b$
+$a models b$
+$a forces b$
+$top bot$
+$emptyset$
+$nothing.rev$
+$a perp b$
+$angle A B C$
+$angle.spheric$
+$triangle A B C$
+$triangle.stroked.t$
+$square.stroked$
+$diamond.stroked$
+$a parallel.not b$
+$degree$
+$30 degree$
+$x percent$
+$a amp b$
+$hash$
+$dollar 5$
+$section 2$
+$pilcrow$
+$dagger dagger.double$
+$a^dagger.double$
+$checkmark$
+$ballot$
+$infinity$
+$oo + oo$
+$-oo$
+$aleph_0$
+$planck$
+$lr((a), size: #(2em - 50%))$
+$lr((a), size: #(-1em + 300%))$
+$lr((a), size: #(1em + 2pt + 50%))$
+$mat(augment: #(vline: 1, hline: 1), 1, 2; 3, 4)$
+$vec(1, 2, delim: "[")$
+$mat(1, 2, delim: "[")$
+$mat(1, 2; 3, 4, delim: "[")$
+$hat(x, dotless: #true)$
+$upright(sum)$
+$italic(1)$
+$bold(+)$
+$bb(sum)$
+$bb(pi)$
+$bb(Gamma)$
+$cal(a)$
+$frak(1)$
+$sans(alpha)$
+$sans(1)$
+$mono(1 + 2)$
+$bold(Gamma)$
+$bold(italic(Gamma))$
+$italic(alpha)$
+$upright(alpha)$
+$upright(partial)$
+$bold(nabla)$
+$italic(nabla)$
+$bold(sans(a))$
+$bold(frak(a))$
+$bold(cal(a))$
+$bold(scr(a))$
+$bold(bb(a))$
+$italic(bb(d))$
+$bb(D) italic(bb(D))$
+$serif(sans(a))$
+$upright(a b) c$
+$a upright(b) c$
+$bold(a_b^c)$
+$bold(a/b)$
+$bold(sqrt(a))$
+$bold(mat(a; b))$
+$upright(f)(x)$
+$upright(e)^x$
+$upright(i) + upright(d)$
+$dotless.i dotless.j$
+$hat(dotless.i)$
+$i j$
+$bold(i)$
+$A B C D E F G H I J K L M N O P Q R S T U V W X Y Z$
+$a b c d e f g h i j k l m n o p q r s t u v w x y z$
+$bb(A B C D E F G H I J K L M N O P Q R S T U V W X Y Z)$
+$cal(A B C D E F G H I J K L M N O P Q R S T U V W X Y Z)$
+$frak(A B C D E F G H I J K L M N O P Q R S T U V W X Y Z)$
+$scr(A B C D E F G H I J K L M N O P Q R S T U V W X Y Z)$
+$bold(a b c d e f g h i j k l m n o p q r s t u v w x y z)$
+$0 1 2 3 4 5 6 7 8 9$
+$bold(0 1 2 3 4 5 6 7 8 9)$
+$bb(0 1 2 3 4 5 6 7 8 9)$
+$mono(0 1 2 3 4 5 6 7 8 9)$
+$1 2$
+$12 345$
+$1 + 23$
+$0.5 x$
+$x 0.5$
+$1/2.5$
+$2 3/4$
+$-1$
+$- 1$
+$1 - 1$
+$1 -1$
+$a -1$
+$a - 1$
+$(- 1)$
+$x = - 1$
+$x = -1$
+$x times -1$
+$x^-$
+$x_+^-$
+$a +- b$
+$a -+ b$
+$a + + b$
+$+ + a$
+$a = b = c$
+$a < b < c$
+$a <= b <= c$
+$a in b in c$
+$a + b = c + d$
+$a = b + c = d$
+$a, b = c$
+$a = b, c = d$
+$a; b; c$
+$a: b: c$
+$f(x): x > 0$
+$f(x) := x^2$
+$x |-> x^2$
+$a -> b -> c$
+$a => b => c$
+$a <-> b$
+$a ~ b ~ c$
+$a | b$
+$a |b|$
+$a mid(|) b mid(|) c$
+$lr(a mid(|) b)$
+$lr(( a mid(|) b mid(|) c ))$
+$lr(( a/b mid(|) c/d ))$
+$ lr(( a/b mid(|) c/d )) $
+$lr({ a mid(:) b })$
+$chevron.l a, b chevron.r$
+$chevron.l(x)$
+$lr(chevron.l a/b chevron.r)$
+$brace.l a brace.r$
+$bracket.l a bracket.r$
+$paren.l a paren.r$
+$bar.v a bar.v$
+$bar.v.double a bar.v.double$
+$floor.l a floor.r$
+$lr(floor.l a/b floor.r)$
+$lr(ceil.l a/b ceil.r)$
+$lr(bar.v a/b bar.v)$
+$lr(|a/b|)$
+$lr(||a/b||)$
+$lr([a/b])$
+$lr({a/b})$
+$lr((a/b])$
+$lr(a/b)$
+$lr(a/b ))$
+$lr(a + b)$
+$lr(x)$
+$lr(( ))$
+$lr(( thin a thin ))$
+$( thin a thin )$
+$lr(( a, b ), size: #150%) + lr([c], size: #200%)$
+$lr(1, 2)$
+$lr(a, b, c)$
+$lr((a, b), [c, d])$
+$abs(x) abs(y)$
+$abs(abs(x))$
+$norm(norm(x))$
+$abs(x)^2$
+$abs(x)_1$
+$abs(a/b)$
+$ abs(sum_i x_i) $
+$floor(a) ceil(b) round(c)$
+$floor(x, size: #150%)$
+$ceil(x, size: #150%)$
+$round(x, size: #150%)$
+$norm(x, size: #150%)$
+$brace.l(x)$
+$paren.l(x)$
+$bar.v.double(x)$
+$floor.l(x)$
+$ceil.l(x)$
+$bracket.l.stroked(x)$
+$bracket.l.stroked x bracket.r.stroked$
+$tilde(x)^2_i$
+$hat(a b c)$
+$hat(a + b)$
+$hat(hat(x))$
+$tilde(hat(x))$
+$hat(x_i)$
+$hat(x)_i^2$
+$hat(A)$
+$hat(alpha)$
+$hat(1)$
+$hat(sum)$
+$hat("text")$
+$hat(a/b)$
+$hat(sqrt(x))$
+$arrow(x)_i$
+$arrow(a) dot arrow(b)$
+$arrow(a) times arrow(b)$
+$macron(x) = 1/n sum x_i$
+$dot(x) = f(x)$
+$dot.double(x) + omega^2 x = 0$
+$dot.quad(x)$
+$circle(x)$
+$tilde.basic(x)$
+$dash(x)$
+$acute(e) grave(e) breve(e) caron(e) macron(e) diaer(e)$
+$arrow.r(x) arrow.l(x) arrow.l.r(x)$
+$harpoon.rt(x)$
+$harpoon.lt(x)$
+$accent(x, dot.double)$
+$accent(x, circle)$
+$accent(x, breve)$
+$accent(x, caron)$
+$accent(x, grave)$
+$accent(x, acute)$
+$accent(x, dash)$
+$accent(x, <->)$
+$accent(x, <-)$
+$accent(x, "→")$
+$accent(x, ".")$
+$accent(x, "-")$
+$accent(x, "¨")$
+$accent(x, \u{0302})$
+$accent(x, hat, dotless: #false)$
+$accent(i, hat)$
+$accent(i, hat, dotless: #false)$
+$accent(x, hat, size: #200%)$
+$underbrace(x)_y$
+$underbrace(x, y)_z$
+$overbrace(x)^y$
+$overbrace(x, y)^z$
+$underbrace(overbrace(x, a), b)$
+$overbrace(underbrace(x, a), b)$
+$ underbrace(a + b, "first") + overbrace(c + d, "second") $
+$ overbrace(a + underbrace(b + c, 2) + d, 1) $
+$underbrace(a, b c)$
+$underbrace(sum_i x_i, n)$
+$ underbrace(sum_i x_i, n) $
+$underbracket(a + b, c)$
+$overbracket(a + b)$
+$underparen(a + b, c)$
+$overparen(a + b)$
+$undershell(a + b, c)$
+$overshell(a + b)$
+$underline(a + b)$
+$underline(x)_i$
+$overline(x)_i$
+$overline(overline(x))$
+$overline(a/b)$
+$underline(sum)$
+$overline(sum)_i$
+$ overline(sum)_i $
+$overline(+)$
+$a overline(+) b$
+$a underline(=) b$
+$cancel(sum)_i$
+$cancel(+)$
+$a cancel(+) b$
+$cancel(a/b)$
+$cancel(cancel(x))$
+$cancel(x, inverted: #true)$
+$cancel(x, length: #200%)$
+$cancel(x)^2$
+$(a + b) cancel((c + d))/cancel((c + d))$
+$frac(a, b, style: "vertical")$
+$frac(a/b, c, style: "horizontal")$
+$frac(a, b/c, style: "horizontal")$
+$frac(sum, b, style: "horizontal")$
+$frac(a, b, style: "skewed") + c$
+$frac(sum, b, style: "skewed")_i$
+$x^frac(a, b, style: "horizontal")$
+$frac(1, 2) frac(3, 4)$
+$frac(frac(a, b), frac(c, d))$
+$frac(a, frac(b, frac(c, d)))$
+$ frac(a, frac(b, frac(c, frac(d, e)))) $
+$frac(sum_i x_i, n)$
+$ frac(sum_i x_i, n) $
+$frac(a, b)^c_d$
+$frac("a", "b")$
+$frac(a + b, c + d) frac(e, f)$
+$binom(a + b, c)$
+$binom(n, k)^2$
+$binom(binom(a, b), c)$
+$ binom(n, k) binom(m, j) $
+$binom(n, 1, 2, 3)$
+$binom(a/b, c)$
+$sqrt(a) / sqrt(b)$
+$sqrt(a)^2$
+$sqrt(a + b)^(1/2)$
+$sqrt(a^2)$
+$sqrt(a_i)$
+$sqrt(sum_i x_i)$
+$ sqrt(sum_i x_i) $
+$sqrt(1 + sqrt(1 + sqrt(1 + x)))$
+$root(3, root(3, x))$
+$root(a + b, c + d)$
+$root(sum, x)$
+$ root(n, sum_i x_i) $
+$root("n", "x")$
+$sqrt("text")$
+$√2$
+$√2 x$
+$√x y$
+$√(a) b$
+$2√x$
+$∛(x + y)^2$
+$op("A")_i^n$
+$ op("A")_i^n $
+$op("A", limits: #true)_i^n$
+$ op("A", limits: #true)_i^n $
+$op("A") op("B")$
+$a op("A") b$
+$op(a)$
+$op(a + b)$
+$op(alpha)$
+$op(sum)_i$
+$ op(sum)_i $
+$op("lim sup")$
+$op("arg max", limits: #true)_x f$
+$ op("arg max", limits: #true)_x f $
+$op("text", limits: #false)$
+$limits(lim)_x$
+$scripts(lim)_x$
+$ scripts(lim)_x $
+$limits(integral)_a^b$
+$ limits(integral)_a^b $
+$ integral_a^b $
+$scripts(max)_x$
+$ scripts(max)_x $
+$limits(a + b)_c$
+$scripts(a + b)_c$
+$limits(a)_b$
+$ limits(a)_b $
+$limits(a, inline: #true)_b$
+$limits(->)^a$
+$ limits(->)^a $
+$scripts(->)^a$
+$->^a$
+$ ->^a_b $
+$=^"def"$
+$ =^"def" $
+$a =^"def" b$
+$a ->^f b$
+$ a ->^f b $
+$a ~^1 b$
+$+_a$
+$ +_a $
+$in_a$
+$<_1$
+$ <_1^2 $
+$sum_a^b$
+$ sum_a^b $
+$ sum_a $
+$ sum^b $
+$ product_a^b $
+$ union.big_a^b $
+$ integral_a^b $
+$ lim_a^b $
+$ max_a^b $
+$ sin_a^b $
+$ a_b^c $
+$ class("large", x)_a^b $
+$class("large", x)_a^b$
+$ class("relation", x)_a^b $
+$class("relation", x)_a^b$
+$ class("binary", x)_a^b $
+$class("normal", sum)_a^b$
+$ class("normal", sum)_a^b $
+$class("normal", =)^a$
+$class("large", sum)$
+$ class("large", sum) $
+$class("large", a + b)$
+$ class("large", a + b)_i $
+$class("relation", a + b)$
+$x class("relation", a + b) y$
+$x class("binary", a/b) y$
+$x class("opening", a) y class("closing", b) z$
+$x class("punctuation", a) y$
+$class("unary", a) b$
+$a class("vary", b) c$
+$class("vary", b) c$
+$a class("fence", b) c$
+$lr(class("opening", a) x/y class("closing", b))$
+$class("normal", in)$
+$a class("normal", in) b$
+$a class("normal", ,) b$
+$attach(a, t: b, tr: c)$
+$attach(a, b: b, br: c)$
+$attach(a, t: b, b: c)$
+$ attach(a, t: b, b: c) $
+$attach(sum, tl: a, bl: b)$
+$ attach(sum, tr: a, br: b) $
+$ attach(sum, t: a, tr: b) $
+$attach(a, tl: b)$
+$attach(a, bl: b)$
+$attach(a, tr: b)$
+$attach(a, br: b)$
+$attach(a, tl: b, tr: c)$
+$attach(a, bl: b, br: c)$
+$attach(a, tl: b, br: c)$
+$attach(a, tr: b, bl: c)$
+$attach(a, t: b, bl: c)$
+$attach(a, b: b, tl: c)$
+$attach(a, t: 1, b: 2, tl: 3, bl: 4)$
+$attach(limits(a), t: b)$
+$attach(limits(a), t: b, tr: c)$
+$attach(limits(a), tl: b, t: c, tr: d)$
+$attach(a/b, t: c)$
+$attach(a + b, t: c)$
+$attach((a + b), t: c)$
+$attach(sqrt(a), t: c)$
+$attach(a, t: b/c)$
+$attach(a, t: b + c)$
+$attach(a, t: #none)$
+$attach(a)$
+$attach(attach(a, tl: b), tr: c)$
+$attach(attach(a, t: b), t: c)$
+$attach(attach(a, t: b), tr: c)$
+$attach(attach(attach(a, t: 1), b: 2), t: 3, b: 4)$
+$attach(a', t: b)$
+$attach(a, tr: ', t: b)$
+$attach(a, t: ')$
+$a^'$
+$a^''$
+$a_'$
+$a^(')$
+$a^('')$
+$a^(b')$
+$a^b''$
+$x^2'''$
+$x'''^2$
+$x'_i^2$
+$x''''''$
+$x'''''''_1^2$
+$f'(x) + f''(x) + f'''(x) + f''''(x) + f'''''(x)$
+$(f g)' = f' g + f g'$
+$(a')'$
+$a'b$
+$a' b$
+$a ' b '$
+$2'$
+$"a"'$
+$sum'$
+$alpha'$
+$alpha'_i$
+$hat(x)'$
+$sqrt(x)'$
+$abs(x)'$
+$x/y'$
+$x'/y$
+$x' / y'$
+$mat(1, 2)'$
+$display(a)$
+$display(a + b)$
+$display(sum)$
+$display(sum_i)$
+$display(a/b) + a/b$
+$ display(a/b) + a/b $
+$inline(a/b) + a/b$
+$script(a/b) + a/b$
+$sscript(a/b) + a/b$
+$ sscript(a/b) + a/b $
+$display(x^2)$
+$script(x^2)$
+$sscript(x^2)$
+$x^script(y)$
+$x^sscript(y)$
+$x^inline(y)$
+$x_display(y)$
+$x^(y^display(z))$
+$a/display(b)$
+$display(a)/b$
+$sqrt(display(a))$
+$sqrt(script(a))$
+$root(display(n), a)$
+$display(display(a))$
+$script(display(a))$
+$display(script(a))$
+$inline(display(sum_i))$
+$display(inline(sum_i))$
+$ inline(sum_i) + sum_i $
+$display(sum_i) + sum_i$
+$display(lim_x) + lim_x$
+$display(integral_a^b)$
+$script(sum_i)$
+$ script(sum_i) $
+$display(a, cramped: #false)$
+$inline(a, cramped: #true)$
+$inline(a^2, cramped: #true)$
+$inline(a^2, cramped: #false)$
+$script(a^2, cramped: #false)$
+$script(a^2, cramped: #true)$
+$ display(a^2, cramped: #true) $
+$ a^2 + display(a^2, cramped: #true) + inline(a^2) $
+$display(mat(1, 2; 3, 4))$
+$script(mat(1, 2; 3, 4))$
+$mat(display(a/b))$
+$display(cases(a, b))$
+$display(binom(n, k))$
+$display(hat(x))$
+$display(sqrt(x))$
+$display(a b)$
+$display(a) b$
+$a display(+) b$
+$a script(+) b$
+$a sscript(=) b$
+$script(a + b)$
+$script(a = b)$
+$α + β$
+$∑_i x_i$
+$ ∑_i x_i $
+$∫ f$
+$ ∫_a^b f $
+$x ∈ ℝ$
+$a ≤ b ≠ c$
+$∞$
+$a → b$
+$x²$
+$½$
+$é$
+$가$
+$a 가 b$
+$ℵ_0$
+$∂f/∂x$
+$∇ × F$
+$∀x ∃y$
+$A ∪ B ∩ C$
+$a ⊕ b ⊗ c$
+$⟨a, b⟩$
+$⌊x⌋ + ⌈y⌉$
+$‖x‖$
+$a ± b ∓ c$
+$a · b × c ÷ d$
+$… ⋯ ⋮ ⋱$
+$ℏ ℓ ℘$
+$∏_i ∐_i$
+$ ⋃_i ⋂_i $
+$∮ ∬ ∭$
+$\u{200B}$
+$a\u{200B}b$
+$a\u{00A0}b$
+$#1$
+$#1.5$
+$#"a"$
+$#none$
+$#1/#2$
+$x^#2$
+$#2 x$
+$mat(#(1, 2), #(3, 4))$
+$#(-1)$
+$#(1)$
+$mat(1,2;3,4)$
+$mat(1 , 2 ; 3 , 4)$
+$mat(a b, c d)$
+$mat(a, b;)$
+$mat(,)$
+$mat(;;)$
+$vec(,)$
+$vec(a,,b)$
+$f(,)$
+$sin(,)$
+$sin(a; b)$
+$f(a;b)$
+$f(;)$
+$x_{a}$
+$x^{a b}$
+$a^(b)(c)$
+$a \ \ b$
+$ \ a$
+$ a \ \ b $
+$ a \ b \ $
+$ \ $
+$ sqrt(a & b) $
+$ x^(a & b) $
+$ (a & b) $
+$ lr((a & b)) $
+$ mat(a & b & c, d) $
+$ cases(a & b & c, d & e) $
+$ vec(a & b, c) $
+$ mat(a & b, c & d; e & f, g & h) $
+$ mat(a &, b) $
+$ mat(& a, b) $
+$ cases(& a, b &) $
+$a^(b^(c^(d^e)))$
+$a_(b_(c_(d_e)))$
+$a^(b/c^(d/e))$
+$ a^(b/c^(d/e)) $
+$ display(a^(b^c)) $
+$script(a/b^c)$
+$a/b/c/d$
+$ a/(b/(c/(d/e))) $
+$a^(b_(c^d))$
+$sum_(i_(j_k))$
+$ sum_(i_(j_k))^(n^(m^l)) $
+$a dif b dif$
+$(dif x)$
+$dif$
+$dif dif x$
+$1/(dif x)$
+$integral dif x$
+$ integral dif x $
+$a quad quad b$
+$quad$
+$a thin$
+$thin a$
+$a thin thin thin b$
+$a thin med thick b$
+$a + thin b$
+$a thin + b$
+$a = quad b$
+$(thin a)$
+$(a thin)$
+$dif x thin dif y$
+$a dif x$
+$sin dif x$
+$x^dif$
+$dif^2 x$
+$dif/dif x$
+$(dif^2 y)/(dif x^2)$
+$ lr((a \ b), size: #150%) $
+$ lr([a &= b \ c &= d], size: #200%) $
+$ abs(a \ b) + c $
+$ floor(a & b \ c & d) $
+$ {a \ b mid(|) c} $
+$ (a mid(|) b \ c) $
+$sin^2$
+$sin_2$
+$sin^2_3 x$
+$lim_x^y$
+$max^a_b$
+$ sin^2 $
+$ sin^2_3 x $
+$ lim^y $
+$sin sin x$
+$sin cos tan$
+$lim sup$
+$lim inf$
+$a lim b$
+$(sin)$
+$(sin x)$
+$sin (x)$
+$sin[x]$
+$sin{x}$
+$sin|x|$
+$sin, cos$
+$sin = cos$
+$sin + cos$
+$2sin x$
+$sin 2$
+$sin "x"$
+$"x" sin$
+$sin'$
+$sin'(x)$
+$sin''(x)^2$
+$sin.$
+$sin!$
+$log_a b^c$
+$ln e^x$
+$exp(-x^2/2)$
+$arg max$
+$deg(f)$
+$dim V$
+$ker T$
+$hom(A, B)$
+$id_A$
+$im(f)$
+$tr(A)$
+$mod$
+$a mod b$
+$Pr[X]$
+$sup_x inf_y$
+$ sup_x inf_y $
+$gcd lcm$
+$ gcd_a lcm_b $
+$sinc cosh sinh tanh coth sech csch$
+$arcsin arccos arctan$
+$sec csc cot ctg tg lg$
+$ det_a $
+$det_a$
+$ max_a min_b $
+$ liminf_a limsup_b $
+$a, b; c: d. e$
+$a,b;c:d.e$
+$a . . b$
+$a .. b$
+$a ...$
+$... a$
+$..., a$
+$a, ...$
+$(a, ..., b)$
+$[1, 2, ...]$
+$a_1, ..., a_n$
+$a_1 dots.c a_n$
+$a_1 dots.h a_n$
+$1, 2; 3, 4$
+$x: y$
+$x : y$
+$x :y$
+$x:y$
+$a::b$
+$a:=b$
+$f:A->B$
+$x|y$
+$x||y$
+$|x$
+$x|$
+$||$
+$|$
+$|a|b|c|$
+$|a| + |b|$
+$-|a|$
+$|-a|$
+$|a - b|$
+$||a| - |b||$
+$<a>$
+$a<b>c$
+$a>b$
+$[a$
+$a]$
+$]a[$
+$)a($
+$(a))$
+$((a)$
+${a$
+$a}$
+$(a]$
+$[a)$
+$(a}$
+${a]$
+$( )$
+$[ ]$
+${ }$
+$(())$
+$([{}])$
+$(a)(b)(c)$
+$(a)[b]{c}$
+$a(b)c[d]e{f}g$
+$(a + b]$
+$(a/b]$
+$ (a/b] $
+$[a/b)$
+$ {a/b) $
+$!$
+$!a$
+$a!!$
+$!!a$
+$a! + b!$
+$a != b!$
+$n!/k!$
+$(n!)/(k!)$
+$n!^2$
+$n^2!$
+$n_i!$
+$a\u{00AD}b$
+$a\u{FE0F}b$
+$a\u{2060}b$
+$a\u{200D}b$
+$\u{FEFF}x$
+$accent(x, "\u{0331}")$
+$accent(x, "\u{20EF}")$
+$accent(x, "\u{0325}")$
+$accent(x, "\u{0330}")$
+$accent(x, "\u{0332}")$
+$accent(x, "\u{0327}")$
+$accent(x, "\u{0328}")$
+$accent(x, "\u{0338}")$
+$accent(x, "\u{20D2}")$
+$accent(x, "\u{0309}")$
+$accent(x, "\u{031A}")$
+$accent(x, "\u{0345}")$
+$accent(x, "\u{035C}")$
+$accent(x, "\u{0362}")$
+$accent(x, "\u{1DC2}")$
+$accent(x, "⏞")$
+$accent(x, "⏟")$
+$accent(x, "⎴")$
+$accent(x, "⎵")$
+$accent(x, "\u{0591}")$
+$accent(x, "\u{065F}")$
+$accent(x, "\u{1AB5}")$
+$accent(x, "\u{1DFD}")$
+$accent(x, "\u{FE27}")$
+$accent(x, "\u{0321}")$
+$accent(x, "\u{0334}")$
+$class("binary", \u{E000})$
+$a class("relation", \u{FFFD}) b$
+$class("large", \u{F8FF})_i$

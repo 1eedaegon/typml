@@ -1,0 +1,33 @@
+$lr(angle.l a, b angle.r)$
+$angle.l(x)$
+$x3$
+$ell hbar$
+$angle.l x angle.r$
+$ i hbar (partial)/(partial t) Psi = hat(H) Psi $
+$ angle.l u, v angle.r <= norm(u) norm(v) $
+$x^$
+$root(x)$
+$sqrt()$
+$frac(a)$
+$mat(delim: "a", 1)$
+$abc$
+$foo(x)$
+$alpha.foo$
+$binom(n)$
+$mid()$
+$attach()$
+$accent(x, "ab")$
+$primes(2)$
+$a wedge b$
+$not.double$
+$lr(( a/b)$
+$lr(()$
+$imath jmath$
+$h planck.reduce$
+$lr(angle.l a mid(|) b angle.r)$
+$lr(angle.l a | b angle.r)$
+$angle.l a, b angle.r$
+$bracket.l(a, b)$
+$sscript(a, b)$
+$中文$
+$vec(#1, #2)$
