@@ -1,24 +1,23 @@
 [package]
 name = "typml"
-version = "0.0.0"
+version = "0.1.0"
 edition = "2024"
+rust-version = "1.92"
 license = "Apache-2.0"
 description = "Typst math to MathML Core, without the Typst compiler"
-publish = false
+repository = "https://github.com/1eedaegon/typml"
+readme = "README.md"
+keywords = ["typst", "mathml", "math", "html"]
+categories = ["mathematics", "text-processing"]
+exclude = ["/.github", "/scripts", "/tests", "/tools"]
 
+# The output is checked against one version of Typst, so its crates are pinned.
 [dependencies]
 libm = "0.2"
-codex = { version = "0.3.0", default-features = false, features = ["styling"] }
-typst-assets = { version = "0.15.1", default-features = false }
-typst-syntax = "0.15.1"
-typst-utils = "0.15.1"
+codex = { version = "=0.3.0", default-features = false, features = ["styling"] }
+typst-assets = { version = "=0.15.1", default-features = false }
+typst-syntax = "=0.15.1"
+typst-utils = "=0.15.1"
 unicode-math-class = "0.1"
 unicode-normalization = "0.1"
 unicode-segmentation = "1"
-
-[profile.release]
-opt-level = "s"
-lto = true
-codegen-units = 1
-panic = "abort"
-strip = true
