@@ -1,0 +1,75 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+# Each commit on main gets a run of its own that nothing cancels: publish.yml needs a successful main
+# run for the exact commit of a release tag.
+concurrency:
+  group: ci-${{ github.ref == 'refs/heads/main' && github.sha || github.ref }}
+  cancel-in-progress: ${{ github.ref != 'refs/heads/main' }}
+
+env:
+  TOOLCHAIN: 1.99.1
+  MSRV: "1.92"
+  TYPST: 0.15.1
+  TYPST_SHA256: a6d077d0a95eed5a2eba715b2dae06be954f624ccbf85758a03f389ded33118c
+
+jobs:
+  checks:
+    name: Format, lint, test, package
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      # A pull request finds a commit subject the release would refuse.
+      - name: Commit subjects as the release reads them
+        if: github.event_name == 'pull_request'
+        run: bash tools/release.sh subjects
+      - run: bash tests/release/run.sh
+      - run: rustup toolchain install "$TOOLCHAIN" --profile minimal --component rustfmt,clippy && rustup default "$TOOLCHAIN"
+      - run: cargo fmt --check
+      - run: cargo clippy --locked --all-targets -- -D warnings
+      - run: cargo test --locked
+      # Builds the crate from its .crate file, as crates.io would get it.
+      - run: cargo package --locked
+
+  msrv:
+    name: Oldest supported Rust
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - run: rustup toolchain install "$MSRV" --profile minimal && rustup default "$MSRV"
+      - run: cargo check --locked
+
+  # The stored output has to be what the Typst compiler writes today, not what it wrote once.
+  oracle:
+    name: Expected output is Typst's
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Install the Typst compiler
+        run: |
+          set -eu
+          curl -sSfL -o "$RUNNER_TEMP/typst.tar.xz" \
+            "https://github.com/typst/typst/releases/download/v$TYPST/typst-x86_64-unknown-linux-musl.tar.xz"
+          echo "$TYPST_SHA256  $RUNNER_TEMP/typst.tar.xz" | sha256sum --check
+          tar -xJf "$RUNNER_TEMP/typst.tar.xz" -C "$RUNNER_TEMP"
+          echo "$RUNNER_TEMP/typst-x86_64-unknown-linux-musl" >> "$GITHUB_PATH"
+      - run: scripts/oracle.sh
+      - run: git diff --exit-code -- tests/oracle
