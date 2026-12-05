@@ -5,8 +5,7 @@ name: Release
 # workflow dispatches this one with `publish` checked after it created a validated tag, and a run by hand
 # can use the same input for recovery. Publishing also requires the repository variable
 # CRATES_IO_PUBLISH to be `true` and the `crates-io` environment. Trusted Publishing on crates.io must
-# name this repository, publish.yml and that environment. Without it, the secret CARGO_REGISTRY_TOKEN
-# publishes, which is how the first version gets there.
+# name this repository, publish.yml and that environment.
 
 on:
   push:
@@ -130,13 +129,10 @@ jobs:
           set -eu
           code=$(curl -s -o /dev/null -w '%{http_code}' -A 'typml-release' "https://crates.io/api/v1/crates/typml/$VERSION")
           if [ "$code" = 200 ]; then echo "missing=false" >> "$GITHUB_OUTPUT"; else echo "missing=true" >> "$GITHUB_OUTPUT"; fi
-      # Trusted Publishing can only be set up for a crate that exists. Until it is, this step fails
-      # and the token in the secret CARGO_REGISTRY_TOKEN publishes instead.
       - uses: rust-lang/crates-io-auth-action@3268eb413133e2960fa4ae0e963ca76380c54cd9 # v1.0.6
         if: steps.registry.outputs.missing == 'true'
         id: auth
-        continue-on-error: true
       - if: steps.registry.outputs.missing == 'true'
         run: cargo publish --locked
         env:
-          CARGO_REGISTRY_TOKEN: ${{ steps.auth.outputs.token || secrets.CARGO_REGISTRY_TOKEN }}
+          CARGO_REGISTRY_TOKEN: ${{ steps.auth.outputs.token }}
