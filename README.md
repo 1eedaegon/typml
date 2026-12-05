@@ -53,16 +53,17 @@ let page = format!("<style>{}</style>{}", typml::CSS, block);
 
 ## Preamble
 
-A `Converter` takes Typst markup that comes before every equation, like the top of a document: `#set` and `#show` rules and `#let` definitions.
+A `Converter` takes Typst markup that comes before every equation, written like the top of a document: `#set` and `#show` rules and `#let` definitions. Keep it in a file of its own, here `math.typ`:
+
+```typ
+#set math.mat(delim: "[")
+#let ket(x) = $lr(| #x chevron.r)$
+```
 
 ```rust
 use typml::{Config, Converter, MathDisplay};
 
-let preamble = r#"
-    #set math.mat(delim: "[")
-    #let ket(x) = $lr(| #x chevron.r)$
-"#;
-let converter = Converter::new(Config { preamble: preamble.into() })?;
+let converter = Converter::new(Config { preamble: include_str!("math.typ").into() })?;
 let mathml = converter.to_mathml("mat(1, 2) ket(psi)", MathDisplay::Inline)?;
 ```
 
@@ -126,6 +127,19 @@ These return an error. typml never returns output that differs from Typst's.
 | Labels, counters, state, queries | They need a document |
 
 Layout elements that Typst leaves out of HTML, such as `rect`, `v` and `align`, are left out with the same warning.
+
+Where the output leaves something out, typml does what Typst 0.15.1 does. These are the issues in Typst's repository:
+
+| Behavior | Typst |
+| --- | --- |
+| `overline` and `underline` are written as their body, with a warning | [#8509](https://github.com/typst/typst/issues/8509): MathML Core has no element for them |
+| A skewed fraction is written as its numerator, with a warning | [#8701](https://github.com/typst/typst/issues/8701) |
+| `augment` of a matrix draws no lines | [#8253](https://github.com/typst/typst/issues/8253) |
+| `gap`, `row-gap` and `column-gap` change nothing | [#8260](https://github.com/typst/typst/issues/8260) |
+| `h` with a ratio or a fraction makes no space | [#6358](https://github.com/typst/typst/pull/6358) |
+| Equations are not numbered | [#8117](https://github.com/typst/typst/issues/8117) |
+| A smart quote would be text outside any element, so it is an error here | [#8697](https://github.com/typst/typst/issues/8697) |
+| An HTML element inside `<math>` is an error here | A note in Typst's source says the content of an equation is not restricted yet. HTML export is tracked in [#5512](https://github.com/typst/typst/issues/5512) |
 
 ## Verification
 
