@@ -1,3 +1,6 @@
 $#lorem(3)$
 $#numbering("1", 2)$
 $#upper($a$)$
+$#[#set math.mat(delim: "["); $mat(1, 2)$]$
+$#[#set math.frac(style: "horizontal"); $a/b$]$
+$#[#show "x": [y]; $x$]$

@@ -93,7 +93,7 @@ Layout elements that Typst leaves out of HTML, such as `rect`, `v` and `align`, 
 | Same output | 2,231 equations give byte for byte the MathML of Typst 0.15.1 |
 | Same rejections | 118 equations that Typst rejects are errors |
 | No HTML | 50 equations for which Typst writes HTML into the equation are errors |
-| Known gaps | 3 equations that are valid in Typst and not implemented are errors |
+| Known gaps | 6 equations that are valid in Typst and not implemented are errors |
 | Stylesheet | `typml::CSS` equals the stylesheet in Typst's output |
 | No panic | about 27,000 mutations of the corpus, nesting up to 100,000 levels, and code that loops, recurses or doubles its values without end |
 | Size | a release build of `examples/convert` is 0.57 MB larger than a program that only prints its arguments, with `opt-level = "s"` and LTO; the same program with math-core 0.9 for LaTeX is 0.22 MB larger |
