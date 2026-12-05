@@ -9,6 +9,7 @@ const CASES: &str = include_str!("oracle/cases.txt");
 fn converter(preamble: &str) -> Converter {
     Converter::new(Config {
         preamble: preamble.into(),
+        ..Config::default()
     })
     .unwrap()
 }
@@ -81,6 +82,7 @@ fn a_wrong_preamble_is_an_error_when_the_converter_is_made() {
     let error = |preamble: &str| {
         Converter::new(Config {
             preamble: preamble.into(),
+            ..Config::default()
         })
         .unwrap_err()
         .to_string()

@@ -27,6 +27,7 @@ mod mathml;
 mod methods;
 mod ops;
 mod process;
+mod quotes;
 mod resolve;
 mod tables;
 mod value;
@@ -121,11 +122,33 @@ pub struct Config {
     ///     #set math.mat(delim: "[")
     ///     #let ket(x) = $lr(| #x chevron.r)$
     /// "#;
-    /// let converter = Converter::new(Config { preamble: preamble.into() }).unwrap();
+    /// let config = Config { preamble: preamble.into(), ..Config::default() };
+    /// let converter = Converter::new(config).unwrap();
     /// let mathml = converter.to_mathml("mat(1, 2) ket(psi)", MathDisplay::Inline).unwrap();
     /// assert!(mathml.contains("<mo>[</mo>"));
     /// ```
     pub preamble: String,
+    /// Writes what Typst's MathML leaves out or breaks, in typml's own way.
+    /// Off by default, and then the output is Typst's.
+    ///
+    /// - `overline` and `underline` draw their line, and `cancel` a line
+    ///   through its body.
+    /// - A skewed fraction is written on one line.
+    /// - A matrix gets the lines of its `augment`, and a matrix, a vector
+    ///   and `cases` their gaps.
+    /// - Text markup such as `*strong*`, a link, raw text or a value shown
+    ///   as code goes inside an `mtext`, and so does a smart quote. Typst
+    ///   writes these where they end the equation in a browser.
+    ///
+    /// ```
+    /// use typml::{Config, Converter, MathDisplay};
+    ///
+    /// let config = Config { extensions: true, ..Config::default() };
+    /// let converter = Converter::new(config).unwrap();
+    /// let mathml = converter.to_mathml("overline(x + y)", MathDisplay::Inline).unwrap();
+    /// assert!(mathml.contains("border-top"));
+    /// ```
+    pub extensions: bool,
 }
 
 /// Converts equations with a [`Config`].
@@ -136,6 +159,7 @@ pub struct Config {
 #[derive(Debug, Clone, Default)]
 pub struct Converter {
     preamble: String,
+    extensions: bool,
 }
 
 impl Converter {
@@ -143,6 +167,7 @@ impl Converter {
     pub fn new(config: Config) -> Result<Self, Error> {
         let converter = Self {
             preamble: config.preamble.trim().to_string(),
+            extensions: config.extensions,
         };
         converter.convert("", MathDisplay::Inline)?;
         Ok(converter)
@@ -155,7 +180,7 @@ impl Converter {
 
     /// Converts an equation like [`convert`], after the preamble.
     pub fn convert(&self, source: &str, display: MathDisplay) -> Result<Output, Error> {
-        convert_after(&self.preamble, source, display)
+        convert_after(&self.preamble, self.extensions, source, display)
     }
 }
 
@@ -175,10 +200,15 @@ pub fn to_mathml(source: &str, display: MathDisplay) -> Result<String, Error> {
 /// large enough. One beyond 256 KiB or 512 levels of nesting is an error, and
 /// so is code that runs for too long or builds values that are too large.
 pub fn convert(source: &str, display: MathDisplay) -> Result<Output, Error> {
-    convert_after("", source, display)
+    convert_after("", false, source, display)
 }
 
-fn convert_after(preamble: &str, source: &str, display: MathDisplay) -> Result<Output, Error> {
+fn convert_after(
+    preamble: &str,
+    extensions: bool,
+    source: &str,
+    display: MathDisplay,
+) -> Result<Output, Error> {
     let block = display == MathDisplay::Block;
     let source = source.trim();
     if source.len() > MAX_LEN || preamble.len() > MAX_LEN {
@@ -191,7 +221,7 @@ fn convert_after(preamble: &str, source: &str, display: MathDisplay) -> Result<O
     if preamble.is_empty() && source.len() <= INLINE_LEN && !source.contains('#') {
         let root = typst_syntax::parse_math(source);
         if depth(&root) <= INLINE_DEPTH {
-            return convert_tree(None, &root, block);
+            return convert_tree(None, &root, block, extensions);
         }
     }
 
@@ -204,7 +234,7 @@ fn convert_after(preamble: &str, source: &str, display: MathDisplay) -> Result<O
         if depth(&root) > MAX_DEPTH || preamble.as_ref().is_some_and(|p| depth(p) > MAX_DEPTH) {
             return Err(too_deep());
         }
-        convert_tree(preamble.as_ref(), &root, block)
+        convert_tree(preamble.as_ref(), &root, block, extensions)
     })
 }
 
@@ -218,6 +248,7 @@ fn convert_tree(
     preamble: Option<&SyntaxNode>,
     root: &SyntaxNode,
     block: bool,
+    extensions: bool,
 ) -> Result<Output, Error> {
     let mut vm = eval::Vm::new();
     let rules = match preamble {
@@ -240,7 +271,12 @@ fn convert_tree(
         return Err(too_deep());
     }
 
-    let (item, resolved) = resolve::resolve_equation(&content, ir::Style::new(block));
+    // Typst writes these in a way that breaks the equation.
+    if !extensions && let Some(foreign) = content.foreign() {
+        return Err(Error::unsupported(foreign));
+    }
+
+    let (item, resolved) = resolve::resolve_equation(&content, ir::Style::new(block), extensions);
     let (mathml, written) = mathml::write_equation(&item, block);
     let mut warnings = vm.warnings;
     warnings.extend(resolved);

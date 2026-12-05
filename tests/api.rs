@@ -108,6 +108,7 @@ fn the_types_can_cross_threads() {
 fn conversions_on_many_threads_give_the_same_output() {
     let converter = Converter::new(Config {
         preamble: "#let two = 2".into(),
+        ..Config::default()
     })
     .unwrap();
     let sources = [

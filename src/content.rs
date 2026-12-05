@@ -71,21 +71,40 @@ pub enum Content {
         body: Box<Content>,
         below: bool,
     },
-    Cancel(Box<Content>),
+    Cancel {
+        body: Box<Content>,
+        inverted: bool,
+        cross: bool,
+    },
+    /// A quote from markup, double or single. Which typographic quote it
+    /// becomes depends on what is before it. Typst writes it as text
+    /// outside any element.
+    Quote(bool),
+    /// An HTML element around content, such as `<strong>`. Typst writes it
+    /// into the equation as it is, which ends the `math` element in a
+    /// browser.
+    Html {
+        open: String,
+        close: &'static str,
+        body: Box<Content>,
+    },
     Vector {
         children: Vec<Content>,
         delim: Option<Delimiters>,
         align: Option<Align>,
+        extras: TableExtras,
     },
     Matrix {
         rows: Vec<Vec<Content>>,
         delim: Option<Delimiters>,
         align: Option<Align>,
+        extras: TableExtras,
     },
     Cases {
         children: Vec<Content>,
         delim: Option<Delimiters>,
         reverse: Option<bool>,
+        extras: TableExtras,
     },
     Op {
         text: Box<Content>,
@@ -109,6 +128,18 @@ pub enum Content {
     Shown(usize, Box<Content>),
     /// Content that the show rule with this index was already applied to.
     Guarded(usize, Box<Content>),
+}
+
+/// What Typst's MathML leaves out of a table: the lines of an `augment`
+/// and the gaps between cells. Written only when extensions are on.
+#[derive(Debug, Clone, Default, PartialEq)]
+pub struct TableExtras {
+    /// Offsets of horizontal and vertical lines, counted from the end when
+    /// negative.
+    pub hlines: Vec<i64>,
+    pub vlines: Vec<i64>,
+    pub row_gap: Option<Rel>,
+    pub column_gap: Option<Rel>,
 }
 
 /// The opening and closing delimiter of a matrix, vector or cases.
@@ -180,6 +211,7 @@ impl Content {
             | Self::Align
             | Self::H { .. }
             | Self::Absent { .. }
+            | Self::Quote(_)
             | Self::Primes(_) => {}
             Self::Seq(children) | Self::Vector { children, .. } | Self::Cases { children, .. } => {
                 out.extend(children)
@@ -211,7 +243,8 @@ impl Content {
             | Self::Mid(body)
             | Self::Accent { base: body, .. }
             | Self::Line { body, .. }
-            | Self::Cancel(body)
+            | Self::Cancel { body, .. }
+            | Self::Html { body, .. }
             | Self::Op { text: body, .. }
             | Self::Class(_, body)
             | Self::Scripts(body)
@@ -233,6 +266,7 @@ impl Content {
             | Self::Align
             | Self::H { .. }
             | Self::Absent { .. }
+            | Self::Quote(_)
             | Self::Primes(_) => {}
             Self::Seq(children) | Self::Vector { children, .. } | Self::Cases { children, .. } => {
                 children.iter_mut().for_each(f)
@@ -273,7 +307,8 @@ impl Content {
             | Self::Mid(body)
             | Self::Accent { base: body, .. }
             | Self::Line { body, .. }
-            | Self::Cancel(body)
+            | Self::Cancel { body, .. }
+            | Self::Html { body, .. }
             | Self::Op { text: body, .. }
             | Self::Class(_, body)
             | Self::Scripts(body)
@@ -317,6 +352,23 @@ impl Content {
             pending.extend(children.drain(..).map(|child| (child, level + 1)));
         }
         (count, deepest)
+    }
+
+    /// What in this content Typst does not write as MathML, if anything.
+    pub fn foreign(&self) -> Option<String> {
+        let mut pending = vec![self];
+        while let Some(node) = pending.pop() {
+            match node {
+                Self::Quote(_) => {
+                    return Some("a smart quote, which Typst writes outside any element".into());
+                }
+                Self::Html { open, .. } => {
+                    return Some(format!("`{open}`, which Typst writes as HTML"));
+                }
+                _ => node.push_children(&mut pending),
+            }
+        }
+        None
     }
 
     pub fn depth(&self) -> usize {

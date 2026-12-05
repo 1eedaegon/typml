@@ -79,11 +79,9 @@ impl Value {
             Self::None => Content::empty(),
             Self::Int(value) => Content::Text(format_int(value)),
             Self::Float(value) => Content::Text(format_float(value)),
+            // Typst shows any other value as code.
             other => {
-                return Err(Error::unsupported(format!(
-                    "showing a value of type {} in an equation",
-                    other.kind()
-                )));
+                crate::library::inline_html("raw", Content::Text(crate::library::repr(&other)?))?
             }
         })
     }

@@ -7,7 +7,7 @@
 use codex::styling::MathVariant;
 use unicode_math_class::MathClass;
 
-use crate::content::{Delimiters, FracStyle, StyleChange};
+use crate::content::{Delimiters, FracStyle, StyleChange, TableExtras};
 
 pub const THIN: f64 = 1.0 / 6.0;
 pub const MEDIUM: f64 = 2.0 / 9.0;
@@ -432,6 +432,18 @@ pub enum Kind {
         cells: Vec<Vec<Vec<Item>>>,
         align: Align,
         alternating: bool,
+        extras: TableExtras,
+    },
+    /// HTML for the inside of an `mtext`, already written.
+    Raw(String),
+    /// An item in an `mrow` with a CSS declaration, such as the line of a
+    /// cancel.
+    Decorated(String, Box<Item>),
+    /// A fraction on one line with a raised numerator and a lowered
+    /// denominator.
+    Skewed {
+        numerator: Box<Item>,
+        denominator: Box<Item>,
     },
     /// An element that is not written at all.
     Absent(&'static str),

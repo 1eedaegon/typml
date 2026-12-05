@@ -157,11 +157,17 @@ impl Vm {
                 spaced: true,
             },
             ast::Expr::Label(_) => return Ok(Value::None),
-            ast::Expr::SmartQuote(_)
-            | ast::Expr::Strong(_)
-            | ast::Expr::Emph(_)
-            | ast::Expr::Raw(_)
-            | ast::Expr::Link(_)
+            ast::Expr::SmartQuote(quote) => Content::Quote(quote.double()),
+            ast::Expr::Strong(strong) => {
+                library::inline_html("strong", self.eval_markup(strong.body())?)?
+            }
+            ast::Expr::Emph(emph) => library::inline_html("emph", self.eval_markup(emph.body())?)?,
+            ast::Expr::Raw(raw) if !raw.block() => {
+                let lines: Vec<&str> = raw.lines().map(|line| line.get().as_str()).collect();
+                library::inline_html("raw", Content::Text(lines.join("\n")))?
+            }
+            ast::Expr::Link(link) => library::link(link.get(), None)?,
+            ast::Expr::Raw(_)
             | ast::Expr::Ref(_)
             | ast::Expr::Heading(_)
             | ast::Expr::ListItem(_)

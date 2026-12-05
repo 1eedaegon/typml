@@ -1,15 +1,68 @@
 # typml
 
-Typst 컴파일러 없이 Typst 수식을 MathML Core로 바꾸는 Rust 라이브러리입니다. `typst compile --format html`이 쓰는 `<math>` 요소와 같은 결과를 냅니다.
+Typst 수식을 MathML로 바꾸는 Rust 라이브러리입니다. Typst 컴파일러가 들어 있지 않아서, 정적 사이트 생성기가 빌드할 때 `$x^2$`를 `<math>` 요소로 바꾸는 용도로 가볍게 쓸 수 있습니다. 페이지에는 스크립트가 필요 없습니다.
 
-[설치와 사용법](README.md#install) · [검증 범위](README.md#verification)
+출력은 `typst compile --format html`이 같은 수식에 대해 쓰는 것과 같습니다. Typst 컴파일러를 넣으면 프로그램이 수십 MB 커지고, typml은 약 0.65 MB 커집니다.
 
-- **설치** — `Cargo.toml`에 `typml = "0.1.0"`을 넣습니다. Rust 1.92 이상이 필요합니다.
-- **변환** — `typml::to_mathml("a^2 + b^2 = c^2", MathDisplay::Block)`. 달러 기호 없이 소스를 넘기고, 블록 수식(`Block`)인지 문장 안 수식(`Inline`)인지 정합니다. 경고도 받으려면 `typml::convert`를 씁니다. [Convert](README.md#convert)
-- **스타일시트** — 여러 줄 수식과 행렬의 정렬은 클래스로 표현됩니다. `typml::CSS`(1.5 KB)를 페이지에 한 번 넣습니다. [Stylesheet](README.md#stylesheet)
-- **문서 전체 설정** — `Converter::new(Config { preamble })`에 Typst 머리말을 넣으면 `#set`, `#show`, `#let`이 모든 수식에 적용됩니다. [Preamble](README.md#preamble)
-- **코드** — 수식 안의 `#` 코드를 평가합니다. 변수, 연산, `if`·`for`·`while`, 함수, 배열·사전, `calc`·`math`·`sym` 모듈을 지원합니다. [Code](README.md#code)
-- **한계** — 소스 256 KiB, 중첩 512단계, 평가 10만 회, 호출 깊이 64를 넘으면 오류입니다. 어떤 입력에도 패닉하지 않습니다. [Limits](README.md#limits)
-- **변환하지 않는 것** — Typst가 수식 안에 HTML 요소를 쓰는 경우(굵은 글씨, 링크, 배열을 그대로 출력 등)와 `lorem`, `numbering`, `regex`, `import`는 오류입니다. Typst와 다른 출력은 내지 않습니다. [Not converted](README.md#not-converted)
-- **검증** — 수식 2,476개의 출력이 Typst 0.15.1과 바이트 단위로 같고, Typst가 거부하는 166개는 여기서도 거부합니다. Chrome 외의 브라우저, 다른 Typst 버전, WebAssembly, Windows는 확인하지 않았습니다.
-- **라이선스** — Apache-2.0. 일부는 [Typst](https://github.com/typst/typst)에서 옮겼습니다([NOTICE](NOTICE)).
+[English](README.md)
+
+## 사용
+
+`cargo add typml`로 추가합니다.
+
+```rust
+use typml::MathDisplay;
+
+let mathml = typml::to_mathml("x = (-b plus.minus sqrt(b^2 - 4 a c)) / (2 a)", MathDisplay::Block)?;
+let page = format!("<style>{}</style>{mathml}", typml::CSS);
+```
+
+수식은 달러 기호 없이 넘깁니다. `Block`은 `$ x $`, `Inline`은 `$x$`입니다. `typml::CSS`는 행렬과 여러 줄 수식을 정렬하는 1.5 KB 스타일시트로, 페이지에 한 번만 넣으면 됩니다.
+
+수식 안의 코드는 Typst에서처럼 실행됩니다. `#let`, 함수, `if`, 반복문, `set`·`show` 규칙, 배열, 사전, `calc`를 쓸 수 있습니다.
+
+## 공통 정의
+
+모든 수식 앞에 둘 내용은 머리말에 씁니다. Typst 문서의 첫 부분처럼 쓰므로 별도 파일로 둘 수 있습니다.
+
+```typ
+#set math.mat(delim: "[")
+#let ket(x) = $lr(| #x chevron.r)$
+```
+
+```rust
+use typml::{Config, Converter, MathDisplay};
+
+let converter = Converter::new(Config {
+    preamble: include_str!("math.typ").into(),
+    ..Config::default()
+})?;
+let mathml = converter.to_mathml("mat(1, 2) ket(psi)", MathDisplay::Inline)?;
+```
+
+## 확장
+
+Typst의 MathML 출력은 아직 새 기능이라 빠진 것이 있습니다. `Config`에 `extensions: true`를 주면 typml이 그 부분을 직접 씁니다. 기본값은 꺼짐이고, 그때 출력은 Typst와 완전히 같습니다.
+
+| 수식 | Typst | 확장을 켜면 |
+| --- | --- | --- |
+| `overline`, `underline`, `cancel` | 선 없이 본체만 ([#8509](https://github.com/typst/typst/issues/8509)) | 선을 그림 |
+| `frac(a, b, style: "skewed")` | 분자만 ([#8701](https://github.com/typst/typst/issues/8701)) | 빗금 양쪽에 분자와 분모 |
+| 행렬의 `augment`, `gap` | 무시 ([#8253](https://github.com/typst/typst/issues/8253), [#8260](https://github.com/typst/typst/issues/8260)) | 선과 간격 |
+| `*굵게*`, `_강조_`, 코드 글꼴, 링크, `#(1, 2)`, 따옴표 | 브라우저에서 수식을 끊는 HTML ([#8697](https://github.com/typst/typst/issues/8697)). typml은 오류를 냄 | HTML이 허용되는 `<mtext>` 안에 씀 |
+
+## 안 되는 것
+
+`lorem`, `numbering`, `regex`, `import`는 구현하지 않았습니다. 레이블, 카운터, 수식 번호는 문서 전체가 있어야 합니다. `box`나 `heading` 같은 블록은 수식 안에 넣을 수 없습니다. 모두 오류를 돌려줍니다.
+
+변환에는 한도가 있습니다. 수식이 너무 길거나(256 KiB), 너무 깊게 중첩되거나(512단계), 코드가 너무 오래 돌면 오류를 돌려줍니다.
+
+## 확인 방법
+
+`scripts/oracle.sh`가 수식 2,476개를 Typst 0.15.1로 컴파일하고, 테스트는 typml이 같은 바이트를 쓰는지 봅니다. CI는 컴파일러를 다시 돌려 저장된 출력이 맞는지 확인합니다. Typst가 거부하는 166개는 여기서도 오류여야 합니다.
+
+확장은 비교할 Typst 출력이 없습니다. Chrome과 WebKit(Safari의 엔진)에서 눈으로 확인했고, 테스트가 그 출력을 고정합니다. Firefox는 확인하지 못했습니다.
+
+## 라이선스
+
+Apache-2.0. 일부는 [Typst](https://github.com/typst/typst)에서 옮겼습니다([NOTICE](NOTICE)).

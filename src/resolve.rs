@@ -10,18 +10,20 @@ use unicode_math_class::MathClass;
 use unicode_normalization::char::canonical_combining_class;
 use unicode_segmentation::UnicodeSegmentation;
 
-use crate::content::{Attach, Content, Delimiters, FracStyle};
+use crate::content::{Attach, Content, Delimiters, FracStyle, TableExtras};
 use crate::ir::{
     Accent, Align, Component, Item, Kind, Limits, MathSize, Props, Raw, Rel, Scripts, Stretch,
     Style,
 };
 use crate::process::{GroupResult, pad_to, process_group, process_table_cell};
+use crate::quotes::Quotes;
 
 /// Resolves the body of an equation.
-pub fn resolve_equation(body: &Content, style: Style) -> (Item, Vec<String>) {
+pub fn resolve_equation(body: &Content, style: Style, extensions: bool) -> (Item, Vec<String>) {
     let mut resolver = Resolver {
         items: Vec::new(),
         warnings: Vec::new(),
+        extensions,
     };
     let item = resolver.resolve_into_item(body, style);
     (item, resolver.warnings)
@@ -31,6 +33,8 @@ struct Resolver {
     /// The working buffer of resolved items.
     items: Vec<Raw>,
     warnings: Vec<String>,
+    /// Whether to write what Typst's MathML leaves out.
+    extensions: bool,
 }
 
 impl Resolver {
@@ -70,19 +74,45 @@ impl Resolver {
     fn resolve_into_self(&mut self, content: &Content, style: Style) {
         let mut leaves = Vec::new();
         flatten(content, style, &mut leaves);
+        let mut quotes = Quotes::default();
         for (leaf, style) in collapse_spaces(leaves) {
-            self.resolve_leaf(leaf, style);
+            match leaf {
+                Content::Quote(double) => self.resolve_text(quotes.quote(*double), style),
+                Content::Html { .. } => {
+                    let mut html = String::new();
+                    self.write_phrasing(leaf, &mut quotes, &mut html);
+                    let mut props = Props::new(style, None);
+                    props.spaced = true;
+                    self.push(Item::component(Kind::Raw(html), props));
+                }
+                Content::Text(text) => {
+                    quotes.text(text);
+                    self.resolve_text(text, style);
+                }
+                Content::Space => {
+                    quotes.space();
+                    self.push(Item::Space);
+                }
+                _ => {
+                    quotes.object();
+                    self.resolve_leaf(leaf, style);
+                }
+            }
         }
     }
 
     fn resolve_leaf(&mut self, content: &Content, style: Style) {
         match content {
-            Content::Seq(_) | Content::Styled(..) | Content::Shown(..) | Content::Guarded(..) => {
-                unreachable!()
-            }
+            // Sequences were flattened, and text is resolved with the quotes.
+            Content::Seq(_)
+            | Content::Styled(..)
+            | Content::Shown(..)
+            | Content::Guarded(..)
+            | Content::Text(_)
+            | Content::Space
+            | Content::Quote(_)
+            | Content::Html { .. } => unreachable!(),
             Content::Symbol(text) => self.resolve_symbol(text, style),
-            Content::Text(text) => self.resolve_text(text, style),
-            Content::Space => self.push(Item::Space),
             Content::Absent { name, spaced } => {
                 let mut props = Props::new(style, None);
                 props.spaced = *spaced;
@@ -122,13 +152,19 @@ impl Resolver {
                     self.resolve_horizontal_frac(&num, &denom, style)
                 }
                 FracStyle::Skewed => {
-                    // MathML Core has no skewed fraction: Typst writes the
-                    // numerator alone.
                     let numerator = self.resolve_into_item(num, style.for_numerator());
-                    self.push(Item::component(
-                        Kind::Ignored(Box::new(numerator), "skewed fraction"),
-                        Props::new(style, None),
-                    ));
+                    let kind = if self.extensions {
+                        let denominator = self.resolve_into_item(denom, style.for_denominator());
+                        Kind::Skewed {
+                            numerator: Box::new(numerator),
+                            denominator: Box::new(denominator),
+                        }
+                    } else {
+                        // MathML Core has no skewed fraction: Typst writes
+                        // the numerator alone.
+                        Kind::Ignored(Box::new(numerator), "skewed fraction")
+                    };
+                    self.push(Item::component(kind, Props::new(style, None)));
                 }
             },
             Content::Binom { upper, lower } => {
@@ -167,36 +203,58 @@ impl Resolver {
                 // A line over the body cramps it.
                 let body_style = if *below { style } else { style.cramped() };
                 let base = self.resolve_into_item(body, body_style);
-                let name = if *below { "underline" } else { "overline" };
-                self.push_ignored(base, name, style);
+                if self.extensions {
+                    let css = if *below { UNDERLINE_CSS } else { OVERLINE_CSS };
+                    self.push_decorated(css.into(), base, body_style);
+                } else {
+                    let name = if *below { "underline" } else { "overline" };
+                    self.push_ignored(base, name, style);
+                }
             }
-            Content::Cancel(body) => {
+            Content::Cancel {
+                body,
+                inverted,
+                cross,
+            } => {
                 let base = self.resolve_into_item(body, style);
-                self.push_ignored(base, "cancel", style);
+                if self.extensions {
+                    self.push_decorated(cancel_css(*inverted, *cross), base, style);
+                } else {
+                    self.push_ignored(base, "cancel", style);
+                }
             }
+
             Content::Vector {
                 children,
                 delim,
                 align,
+                extras,
             } => {
                 let rows = children.iter().map(std::slice::from_ref);
                 let align = align.unwrap_or(style.defaults.vec_align);
-                let cells = self.resolve_cells(rows, align, true, "elements", style);
+                let cells = self.resolve_cells(rows, align, true, "elements", extras, style);
                 self.resolve_delimiters(cells, delim.unwrap_or(style.defaults.vec_delim), style);
             }
-            Content::Matrix { rows, delim, align } => {
+            Content::Matrix {
+                rows,
+                delim,
+                align,
+                extras,
+            } => {
                 let rows = rows.iter().map(Vec::as_slice);
                 let align = align.unwrap_or(style.defaults.mat_align);
-                let cells = self.resolve_cells(rows, align, true, "cells", style);
+                let cells = self.resolve_cells(rows, align, true, "cells", extras, style);
                 self.resolve_delimiters(cells, delim.unwrap_or(style.defaults.mat_delim), style);
             }
             Content::Cases {
                 children,
                 delim,
                 reverse,
+                extras,
             } => {
                 let rows = children.iter().map(std::slice::from_ref);
-                let cells = self.resolve_cells(rows, Align::Start, false, "branches", style);
+                let cells =
+                    self.resolve_cells(rows, Align::Start, false, "branches", extras, style);
                 let delim = delim.unwrap_or(style.defaults.cases_delim);
                 let delim = if reverse.unwrap_or(style.defaults.cases_reverse) {
                     (None, delim.1)
@@ -241,6 +299,52 @@ impl Resolver {
                 self.push(item);
             }
         }
+    }
+
+    /// Writes content as HTML for the inside of an `mtext`: text as text,
+    /// elements as their tags and math as a `math` element of its own.
+    fn write_phrasing(&mut self, content: &Content, quotes: &mut Quotes, out: &mut String) {
+        match content {
+            Content::Seq(children) => {
+                for child in children {
+                    self.write_phrasing(child, quotes, out);
+                }
+            }
+            Content::Styled(_, body) | Content::Shown(_, body) | Content::Guarded(_, body) => {
+                self.write_phrasing(body, quotes, out)
+            }
+            Content::Text(text) | Content::Symbol(text) => {
+                quotes.text(text);
+                out.push_str(&text.replace('&', "&amp;").replace('<', "&lt;"));
+            }
+            Content::Quote(double) => out.push_str(quotes.quote(*double)),
+            Content::Space => {
+                quotes.space();
+                out.push(' ');
+            }
+            Content::Linebreak => out.push_str("<br>"),
+            Content::Align | Content::H { .. } | Content::Absent { .. } => {}
+            Content::Html { open, close, body } => {
+                out.push_str(open);
+                self.write_phrasing(body, quotes, out);
+                out.push_str(close);
+            }
+            math => {
+                quotes.object();
+                let (item, warnings) = resolve_equation(math, Style::new(false), true);
+                self.warnings.extend(warnings);
+                let (mathml, warnings) = crate::mathml::write_equation(&item, false);
+                self.warnings.extend(warnings);
+                out.push_str(&mathml);
+            }
+        }
+    }
+
+    /// Pushes an item in a row of its own with a CSS declaration, with the
+    /// item's class.
+    fn push_decorated(&mut self, css: String, base: Item, style: Style) {
+        let props = Props::new(style, base.raw_class());
+        self.push(Item::component(Kind::Decorated(css, Box::new(base)), props));
     }
 
     /// Pushes an item that is written as its base, with the base's class.
@@ -468,6 +572,7 @@ impl Resolver {
         align: Align,
         alternating: bool,
         children: &str,
+        extras: &TableExtras,
         style: Style,
     ) -> Item {
         let cell_style = style.for_denominator();
@@ -508,6 +613,12 @@ impl Resolver {
                 cells,
                 align,
                 alternating,
+                // Typst's MathML has no lines and no gaps.
+                extras: if self.extensions {
+                    extras.clone()
+                } else {
+                    TableExtras::default()
+                },
             },
             Props::new(style, None),
         )
@@ -813,6 +924,33 @@ fn collapse_spaces(leaves: Vec<(&Content, Style)>) -> Vec<(&Content, Style)> {
         kept.remove(previous_space);
     }
     kept
+}
+
+/// The line of an `overline` and of an `underline`, as a border. An accent
+/// that stretches is placed too high by WebKit.
+const OVERLINE_CSS: &str = "border-top: 0.05em solid; padding-top: 0.1em";
+const UNDERLINE_CSS: &str = "border-bottom: 0.05em solid; padding-bottom: 0.1em";
+
+/// A line from corner to corner as a CSS background: rising to the right,
+/// falling when inverted, both for a cross. The padding lets the line go
+/// past the body, and the margin takes the room back.
+fn cancel_css(inverted: bool, cross: bool) -> String {
+    let line = |direction: &str| {
+        format!(
+            "linear-gradient(to {direction}, transparent calc(50% - 0.03em), \
+             currentColor calc(50% - 0.03em), currentColor calc(50% + 0.03em), \
+             transparent calc(50% + 0.03em))"
+        )
+    };
+    let (rising, falling) = (line("bottom right"), line("top right"));
+    format!(
+        "padding: 0.15em 0.1em; margin: -0.15em -0.1em; background: {}",
+        match (cross, inverted) {
+            (true, _) => format!("{rising}, {falling}"),
+            (false, true) => falling,
+            (false, false) => rising,
+        }
+    )
 }
 
 fn fenced(open: Option<Item>, close: Option<Item>, body: Item, style: Style) -> Item {

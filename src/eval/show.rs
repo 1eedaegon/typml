@@ -54,7 +54,7 @@ fn selects(native: Native, node: &Content) -> bool {
         | (Native::Op, Content::Op { .. })
         | (Native::Class, Content::Class(..))
         | (Native::Stretch, Content::Stretch { .. })
-        | (Native::Cancel, Content::Cancel(_))
+        | (Native::Cancel, Content::Cancel { .. })
         | (Native::AnyAccent, Content::Accent { .. })
         | (Native::Primes, Content::Primes(_)) => true,
         (Native::Line { below }, Content::Line { below: found, .. }) => below == *found,

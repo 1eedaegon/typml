@@ -8,6 +8,7 @@ use typst_assets::mathml::{
 };
 use unicode_math_class::MathClass;
 
+use crate::content::TableExtras;
 use crate::ir::{
     Accent, Align, Component, Glyph, Item, Kind, MathSize, Props, Rel, Scripts, Stretch,
 };
@@ -88,6 +89,8 @@ fn write_text(text: &str, flow: &mut TextFlow, out: &mut String) {
 enum Node {
     Element(Element),
     Text(String),
+    /// HTML that is already written, for the inside of an `mtext`.
+    Raw(String),
 }
 
 struct Element {
@@ -95,6 +98,9 @@ struct Element {
     attrs: Vec<(&'static str, String)>,
     /// The `style` attribute, which is replaced as a whole.
     style: Option<String>,
+    /// A CSS declaration of the element's own, which stays when the style
+    /// is replaced.
+    decoration: Option<String>,
     children: Vec<Node>,
 }
 
@@ -102,6 +108,11 @@ impl Node {
     fn write(&self, flow: &mut TextFlow, out: &mut String) {
         match self {
             Self::Text(text) => write_text(text, flow, out),
+            Self::Raw(html) => {
+                flow.after -= 1;
+                flow.before = true;
+                out.push_str(html);
+            }
             Self::Element(element) => element.write(flow, out),
         }
     }
@@ -110,6 +121,7 @@ impl Node {
     fn count_text(&self) -> usize {
         match self {
             Self::Text(text) => usize::from(!text.is_empty()),
+            Self::Raw(_) => 1,
             Self::Element(element) => element.children.iter().map(Node::count_text).sum(),
         }
     }
@@ -121,6 +133,7 @@ impl Element {
             tag,
             attrs: Vec::new(),
             style: None,
+            decoration: None,
             children: Vec::new(),
         }
     }
@@ -165,9 +178,14 @@ impl Element {
             escape(value, true, out);
             out.push('"');
         }
-        if let Some(style) = &self.style {
+        let declarations: Vec<&str> = [&self.decoration, &self.style]
+            .into_iter()
+            .flatten()
+            .map(String::as_str)
+            .collect();
+        if !declarations.is_empty() {
             out.push_str(" style=\"");
-            escape(style, true, out);
+            escape(&declarations.join("; "), true, out);
             out.push('"');
         }
         // Only the elements that never have content are self-closing.
@@ -506,7 +524,20 @@ fn handle_item(item: &Item, ctx: &mut Context, position: NodePosition) {
             cells,
             align,
             alternating,
-        } => handle_table(cells, *align, *alternating, ctx),
+            extras,
+        } => handle_table(cells, *align, *alternating, extras, ctx),
+        Kind::Raw(html) => Element::new("mtext")
+            .with_children(vec![Node::Raw(html.clone())])
+            .pack(),
+        Kind::Decorated(css, body) => {
+            let mut row = Element::new("mrow").with_children(ctx.handle_into_nodes(body));
+            row.decoration = Some(css.clone());
+            row.pack()
+        }
+        Kind::Skewed {
+            numerator,
+            denominator,
+        } => handle_skewed(numerator, denominator, ctx),
         Kind::Ignored(base, name) => {
             ctx.warnings
                 .push(format!("{name} was ignored during MathML export"));
@@ -699,10 +730,92 @@ fn handle_multiline(rows: &[Vec<Item>], ctx: &mut Context) -> Node {
         .pack()
 }
 
+/// A fraction on one line: the numerator raised before a fraction slash
+/// and the denominator lowered after it.
+fn handle_skewed(numerator: &Item, denominator: &Item, ctx: &mut Context) -> Node {
+    let sup_css = ctx.css.depth_add(1).style_compact();
+    let sub_css = sup_css.shift_compact();
+    let numerator = ctx.with_css(sup_css, |ctx| ctx.handle_into_node_lone(numerator));
+    let denominator = ctx.with_css(sub_css, |ctx| ctx.handle_into_node_lone(denominator));
+    let script = |tag, script| {
+        Element::new(tag)
+            .with_children(vec![Element::new("mrow").pack(), script])
+            .pack()
+    };
+    let slash = Element::new("mo")
+        .with_text("\u{2044}")
+        .with_attr("lspace", "0")
+        .with_attr("rspace", "0")
+        .pack();
+    Element::new("mrow")
+        .with_children(vec![
+            script("msup", numerator),
+            slash,
+            script("msub", denominator),
+        ])
+        .pack()
+}
+
+/// The thickness and kind of the lines of an `augment`.
+const TABLE_LINE: &str = "0.05em solid";
+
+/// The CSS of a cell for the lines and gaps of its table. `first` and
+/// `last` say whether the cell is at the start and the end of its column,
+/// which several cells share when the column has alignment points.
+fn table_cell_css(
+    extras: &TableExtras,
+    (row, rows): (usize, usize),
+    (column, columns): (usize, usize),
+    (first, last): (bool, bool),
+) -> Option<String> {
+    // A line at offset `n` comes after the first `n` rows or columns, and
+    // a negative offset counts from the end.
+    let at = |lines: &[i64], offset: usize, count: usize| {
+        lines.iter().any(|&line| {
+            let line = if line < 0 { count as i64 + line } else { line };
+            line == offset as i64
+        })
+    };
+    let mut css = Vec::new();
+    if row == 0 && at(&extras.hlines, 0, rows) {
+        css.push(format!("border-top: {TABLE_LINE}"));
+    }
+    if at(&extras.hlines, row + 1, rows) {
+        css.push(format!("border-bottom: {TABLE_LINE}"));
+    }
+    if column == 0 && first && at(&extras.vlines, 0, columns) {
+        css.push(format!("border-left: {TABLE_LINE}"));
+    }
+    if last && at(&extras.vlines, column + 1, columns) {
+        css.push(format!("border-right: {TABLE_LINE}"));
+    }
+    // Half of a gap on each side that faces another cell.
+    if let Some(gap) = extras.row_gap {
+        let half = css_rel(gap.map(|part| part / 2.0));
+        if row > 0 {
+            css.push(format!("padding-top: {half}"));
+        }
+        if row + 1 < rows {
+            css.push(format!("padding-bottom: {half}"));
+        }
+    }
+    if let Some(gap) = extras.column_gap {
+        let half = css_rel(gap.map(|part| part / 2.0));
+        if column > 0 && first {
+            css.push(format!("padding-left: {half}"));
+        }
+        if column + 1 < columns && last {
+            css.push(format!("padding-right: {half}"));
+        }
+    }
+    (!css.is_empty()).then(|| css.join("; "))
+}
+
 fn handle_table(
     cells: &[Vec<Vec<Item>>],
     align: Align,
     alternating: bool,
+    extras: &TableExtras,
     ctx: &mut Context,
 ) -> Node {
     let (columns, has_sub_columns) = cells.first().map_or((0, false), |row| {
@@ -711,18 +824,22 @@ fn handle_table(
 
     let css = ctx.css.depth_auto_add().style_compact().shift_compact();
     let mut row_nodes = Vec::with_capacity(cells.len());
-    for row in cells {
+    for (r, row) in cells.iter().enumerate() {
         let mut nodes = Vec::new();
-        for cell in row {
+        for (c, cell) in row.iter().enumerate() {
             for (i, sub_column) in cell.iter().enumerate() {
                 let body = ctx.with_css(css, |ctx| ctx.handle_into_nodes(sub_column));
                 let class = table_cell_class(i, cell.len(), columns, alternating);
-                nodes.push(
-                    Element::new("mtd")
-                        .with_children(body)
-                        .with_optional_attr("class", class)
-                        .pack(),
+                let mut cell_element = Element::new("mtd")
+                    .with_children(body)
+                    .with_optional_attr("class", class);
+                cell_element.style = table_cell_css(
+                    extras,
+                    (r, cells.len()),
+                    (c, columns),
+                    (i == 0, i + 1 == cell.len()),
                 );
+                nodes.push(cell_element.pack());
             }
         }
         row_nodes.push(Element::new("mtr").with_children(nodes).pack());

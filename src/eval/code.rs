@@ -213,7 +213,7 @@ impl Vm {
         Ok(output)
     }
 
-    fn eval_markup(&mut self, markup: ast::Markup) -> Result<Content> {
+    pub(super) fn eval_markup(&mut self, markup: ast::Markup) -> Result<Content> {
         self.eval_markup_exprs(markup.exprs())
     }
 

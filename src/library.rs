@@ -7,7 +7,7 @@ use unicode_math_class::MathClass;
 
 use crate::Error;
 use crate::calc::{self, Calc};
-use crate::content::{Attach, Content, Delimiters, FracStyle, StyleChange};
+use crate::content::{Attach, Content, Delimiters, FracStyle, StyleChange, TableExtras};
 use crate::ir::{Align, MathSize, Rel, THIN};
 use crate::tables::{ABSENT, ACCENTS, COLORS, DELIMITERS, HTML, OPERATORS, SPACINGS};
 use crate::value::{Args, Func, Module, Result, Symbol, Value, format_float, format_int};
@@ -391,11 +391,7 @@ impl Native {
             Self::Type(kind) => {
                 return Err(Error::unsupported(format!("converting a value to {kind}")));
             }
-            Self::Html(name) => {
-                return Err(Error::unsupported(format!(
-                    "`{name}`, which Typst writes as HTML"
-                )));
-            }
+            Self::Html(name) => Value::Content(html_element(name, &mut args)?),
             Self::Linebreak => {
                 args.ignore(&["justify"]);
                 Value::Content(Content::Linebreak)
@@ -489,30 +485,48 @@ impl Native {
                 Content::Binom { upper, lower }
             }
             Self::Vector => {
-                args.ignore(&["gap"]);
+                let extras = TableExtras {
+                    row_gap: gap(args, "gap")?,
+                    ..Default::default()
+                };
                 Content::Vector {
                     delim: args.named("delim").map(delimiters).transpose()?,
                     align: args.named("align").map(alignment).transpose()?,
                     children: args.all()?,
+                    extras,
                 }
             }
             Self::Matrix => {
-                args.ignore(&["gap", "row-gap", "column-gap"]);
+                let both = gap(args, "gap")?;
+                let mut extras = TableExtras {
+                    row_gap: gap(args, "row-gap")?.or(both),
+                    column_gap: gap(args, "column-gap")?.or(both),
+                    ..Default::default()
+                };
                 let augment = args.named("augment");
                 let delim = args.named("delim").map(delimiters).transpose()?;
                 let align = args.named("align").map(alignment).transpose()?;
                 let rows = matrix_rows(args.positional.drain(..).collect())?;
                 if let Some(augment) = augment {
-                    check_augment(augment, &rows)?;
+                    (extras.hlines, extras.vlines) = check_augment(augment, &rows)?;
                 }
-                Content::Matrix { rows, delim, align }
+                Content::Matrix {
+                    rows,
+                    delim,
+                    align,
+                    extras,
+                }
             }
             Self::Cases => {
-                args.ignore(&["gap"]);
+                let extras = TableExtras {
+                    row_gap: gap(args, "gap")?,
+                    ..Default::default()
+                };
                 Content::Cases {
                     delim: args.named("delim").map(delimiters).transpose()?,
                     reverse: args.named_flag("reverse")?,
                     children: args.all()?,
+                    extras,
                 }
             }
             Self::Style(change) => args.expect("body")?.styled(change),
@@ -564,8 +578,12 @@ impl Native {
                 body: boxed(args.expect("body")?),
             },
             Self::Cancel => {
-                args.ignore(&["length", "inverted", "cross", "angle", "stroke"]);
-                Content::Cancel(boxed(args.expect("body")?))
+                args.ignore(&["length", "angle", "stroke"]);
+                Content::Cancel {
+                    inverted: args.named_flag("inverted")?.unwrap_or(false),
+                    cross: args.named_flag("cross")?.unwrap_or(false),
+                    body: boxed(args.expect("body")?),
+                }
             }
             Self::Line { below } => Content::Line {
                 body: boxed(args.expect("body")?),
@@ -636,7 +654,7 @@ impl Native {
 }
 
 /// The representation of a value as code.
-fn repr(value: &Value) -> Result<String> {
+pub fn repr(value: &Value) -> Result<String> {
     Ok(match value {
         Value::None => "none".into(),
         Value::Auto => "auto".into(),
@@ -828,9 +846,9 @@ fn matrix_rows(values: Vec<Value>) -> Result<Vec<Vec<Content>>> {
     Ok(rows)
 }
 
-/// Checks that the lines an `augment` asks for are inside the matrix. The
-/// lines themselves cannot be drawn in MathML Core.
-fn check_augment(augment: Value, rows: &[Vec<Content>]) -> Result<()> {
+/// Reads the lines an `augment` asks for and checks that they are inside
+/// the matrix. Typst's MathML does not draw them.
+fn check_augment(augment: Value, rows: &[Vec<Content>]) -> Result<(Vec<i64>, Vec<i64>)> {
     fn offsets(value: Value) -> Result<Vec<i64>> {
         match value {
             Value::Int(offset) => Ok(vec![offset]),
@@ -867,18 +885,100 @@ fn check_augment(augment: Value, rows: &[Vec<Content>]) -> Result<()> {
     let row_count = rows.len() as i64;
     let column_count = rows.first().map_or(0, Vec::len) as i64;
     let outside = |offset: i64, count: i64| offset > count || offset.abs() > count;
-    if let Some(offset) = hline.into_iter().find(|&offset| outside(offset, row_count)) {
+    if let Some(offset) = hline
+        .iter()
+        .copied()
+        .find(|&offset| outside(offset, row_count))
+    {
         return Err(Error::new(format!(
             "cannot draw a horizontal line at offset {offset} in a matrix with {row_count} rows"
         )));
     }
     if let Some(offset) = vline
-        .into_iter()
+        .iter()
+        .copied()
         .find(|&offset| outside(offset, column_count))
     {
         return Err(Error::new(format!(
             "cannot draw a vertical line at offset {offset} in a matrix with {column_count} columns"
         )));
     }
-    Ok(())
+    Ok((hline, vline))
+}
+
+/// The elements of text that can be written inside an `mtext`, with the
+/// tags Typst writes for them.
+const INLINE_HTML: &[(&str, &str, &str)] = &[
+    ("strong", "<strong>", "</strong>"),
+    ("emph", "<em>", "</em>"),
+    ("raw", "<code>", "</code>"),
+    ("sub", "<sub>", "</sub>"),
+    ("super", "<sup>", "</sup>"),
+    ("strike", "<s>", "</s>"),
+    ("highlight", "<mark>", "</mark>"),
+];
+
+/// The schemes a link may have. Anything else could run a script.
+const LINK_SCHEMES: &[&str] = &["http://", "https://", "mailto:", "tel:"];
+
+/// Wraps content in the HTML element Typst writes for an element of text.
+pub fn inline_html(name: &str, body: Content) -> Result<Content> {
+    let Some(&(_, open, close)) = INLINE_HTML.iter().find(|(element, ..)| *element == name) else {
+        return Err(Error::unsupported(format!(
+            "`{name}`, which Typst writes as HTML"
+        )));
+    };
+    Ok(Content::Html {
+        open: open.into(),
+        close,
+        body: Box::new(body),
+    })
+}
+
+/// A link around its body, or around its address without one.
+pub fn link(destination: &str, body: Option<Content>) -> Result<Content> {
+    if !LINK_SCHEMES
+        .iter()
+        .any(|scheme| destination.starts_with(scheme))
+    {
+        return Err(Error::unsupported(format!("a link to `{destination}`")));
+    }
+    let escaped = destination
+        .replace('&', "&amp;")
+        .replace('<', "&lt;")
+        .replace('"', "&quot;");
+    Ok(Content::Html {
+        open: format!("<a href=\"{escaped}\">"),
+        close: "</a>",
+        body: Box::new(body.unwrap_or_else(|| Content::Text(destination.into()))),
+    })
+}
+
+/// Calls an element that Typst writes as HTML.
+fn html_element(name: &'static str, args: &mut Args) -> Result<Content> {
+    let text = |value: Value| match value {
+        Value::Str(text) => Ok(Content::Text(text)),
+        other => other.content(),
+    };
+    if name == "link" {
+        let destination = match args.expect_value("dest")? {
+            Value::Str(url) => url,
+            other => return Err(Error::unsupported(format!("a link to {}", other.kind()))),
+        };
+        let body = args.next().map(text).transpose()?;
+        return link(&destination, body);
+    }
+    if !INLINE_HTML.iter().any(|(element, ..)| *element == name) {
+        return Err(Error::unsupported(format!(
+            "`{name}`, which Typst writes as HTML"
+        )));
+    }
+    // What can be set on these does not reach an equation.
+    args.named.clear();
+    inline_html(name, text(args.expect_value("body")?)?)
+}
+
+/// A named gap between cells, if it was given.
+fn gap(args: &mut Args, name: &str) -> Result<Option<Rel>> {
+    args.named(name).map(Value::rel).transpose()
 }
