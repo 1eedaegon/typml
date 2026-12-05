@@ -6,7 +6,7 @@ use typst_syntax::ast::{self, AstNode};
 
 use super::{Flow, Vm};
 use crate::Error;
-use crate::content::Content;
+use crate::content::{Content, StyleChange};
 use crate::ir::Rel;
 use crate::library::Native;
 use crate::ops;
@@ -180,9 +180,15 @@ impl Vm {
     }
 
     /// Evaluates statements and joins their values.
-    fn eval_block<'a>(&mut self, exprs: impl Iterator<Item = ast::Expr<'a>>) -> Result<Value> {
+    fn eval_block<'a>(&mut self, mut exprs: impl Iterator<Item = ast::Expr<'a>>) -> Result<Value> {
         let mut output = Value::None;
-        for expr in exprs {
+        while let Some(expr) = exprs.next() {
+            // A set rule applies to what follows it in the block.
+            if let ast::Expr::SetRule(set) = expr {
+                let changes = self.eval_set(set)?;
+                let rest = self.deeper(|vm| vm.eval_block(exprs))?.display()?;
+                return ops::join(output, Value::Content(rest.styled_with(&changes)));
+            }
             let value = self.eval(expr)?;
             output = ops::join(output, value)?;
             if self.flow.is_some() {
@@ -193,14 +199,45 @@ impl Vm {
     }
 
     fn eval_markup(&mut self, markup: ast::Markup) -> Result<Content> {
+        self.eval_markup_exprs(markup.exprs())
+    }
+
+    fn eval_markup_exprs<'a>(
+        &mut self,
+        mut exprs: impl Iterator<Item = ast::Expr<'a>>,
+    ) -> Result<Content> {
         let mut output = Content::empty();
-        for expr in markup.exprs() {
+        while let Some(expr) = exprs.next() {
+            if let ast::Expr::SetRule(set) = expr {
+                let changes = self.eval_set(set)?;
+                let rest = self.deeper(|vm| vm.eval_markup_exprs(exprs))?;
+                return Ok(output.join(rest.styled_with(&changes)));
+            }
             output = output.join(self.eval_display(expr)?);
             if self.flow.is_some() {
                 break;
             }
         }
         Ok(output)
+    }
+
+    /// Evaluates a set rule into the changes it makes.
+    pub(super) fn eval_set(&mut self, set: ast::SetRule) -> Result<Vec<StyleChange>> {
+        if let Some(condition) = set.condition()
+            && !self.eval(condition)?.bool()?
+        {
+            return Ok(Vec::new());
+        }
+        let target = set.target();
+        let name = target.to_untyped().full_text().to_string();
+        let args = self.eval_args(set.args(), name)?;
+        match self.eval(target)? {
+            Value::Func(Func::Native(native)) => native.set_rule(args),
+            other => Err(Error::new(format!(
+                "expected function, found {}",
+                other.kind()
+            ))),
+        }
     }
 
     fn closure(&mut self, closure: ast::Closure) -> Result<Value> {

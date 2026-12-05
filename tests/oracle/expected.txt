@@ -2229,3 +2229,50 @@
 <math><mn>6</mn></math>
 <math><mn>2</mn></math>
 <math><mtext>same</mtext></math>
+<math><mrow><mo>[</mo><mtable><mtr><mtd><mn>1</mn></mtd><mtd><mn>2</mn></mtd></mtr></mtable><mo>]</mo></mrow></math>
+<math><mrow><mo>[</mo><mtable><mtr><mtd><mn>1</mn></mtd><mtd><mn>2</mn></mtd></mtr></mtable><mo>]</mo></mrow></math>
+<math><mi>𝑎</mi><mo lspace="0em" rspace="0em">/</mo><mi>𝑏</mi></math>
+<math><mrow><mo>(</mo><mrow><mi>𝑎</mi><mo>+</mo><mi>𝑏</mi></mrow><mo>)</mo></mrow><mo lspace="0em" rspace="0em">/</mo><mi>𝑐</mi></math>
+<math><mrow><mo>(</mo><mrow><mi>𝑎</mi><mo>+</mo><mi>𝑏</mi></mrow><mo>)</mo></mrow><mo lspace="0em" rspace="0em">/</mo><mrow><mo>(</mo><mrow><mi>𝑐</mi><mo>+</mo><mi>𝑑</mi></mrow><mo>)</mo></mrow></math>
+<math><mrow><mi>𝑎</mi><mo>+</mo><mi>𝑏</mi></mrow><mo lspace="0em" rspace="0em">/</mo><mi>𝑐</mi></math>
+<math><mrow><mn>1</mn><mo lspace="0em" rspace="0em">/</mo><mn>2</mn></mrow><mo lspace="0em" rspace="0em">/</mo><mn>3</mn></math>
+<math><mi scriptlevel="1">𝑎</mi></math>
+<math><mfrac><mi>𝑎</mi><mi>𝑏</mi></mfrac></math>
+<math><mrow><mo>[</mo><mtable class="left-align"><mtr><mtd><mn>1</mn></mtd></mtr><mtr><mtd><mn>22</mn></mtd></mtr></mtable><mo>]</mo></mrow></math>
+<math><mrow><mtable class="cases"><mtr><mtd><mi>𝑎</mi></mtd></mtr><mtr><mtd><mi>𝑏</mi></mtd></mtr></mtable><mo>}</mo></mrow></math>
+<math><mrow><mo>[</mo><mtable class="cases"><mtr><mtd><mi>𝑎</mi></mtd></mtr><mtr><mtd><mi>𝑏</mi></mtd></mtr></mtable></mrow></math>
+<math><mrow><mo minsize="150%">(</mo><mi>𝑎</mi><mo minsize="150%">)</mo></mrow><mrow><mo minsize="150%">[</mo><mi>𝑏</mi><mo minsize="150%">]</mo></mrow></math>
+<math><mrow><mo minsize="150%">(</mo><mrow><mo minsize="150%">(</mo><mi>𝑎</mi><mo minsize="150%">)</mo></mrow><mo minsize="150%">)</mo></mrow></math>
+<math><mrow><mo minsize="150%">|</mo><mi>𝑥</mi><mo minsize="150%">|</mo></mrow><mi>𝑓</mi><mrow><mo minsize="150%">(</mo><mi>𝑦</mi><mo minsize="150%">)</mo></mrow></math>
+<math><mo lspace="0em" rspace="0em" minsize="200%">→</mo></math>
+<math><mover accent="true" class="dotted"><mi>𝑖</mi><mo>̂</mo></mover></math>
+<math><mover accent="true" class="dotted"><mi>𝑖</mi><mo>̂</mo></mover></math>
+<math><msub><mi>𝑎</mi><mi>𝑏</mi></msub></math>
+<math><msub><mo lspace="0em" rspace="0.16666666666666666em">x</mo><mi>𝑎</mi></msub><msub><mo form="prefix" lspace="0em" rspace="0.16666666666666666em">lim</mo><mi>𝑎</mi></msub><msub><mo form="prefix" lspace="0em" rspace="0em">sin</mo><mi>𝑎</mi></msub></math>
+<math><mrow><mo>(</mo><mtable><mtr><mtd><mn>1</mn></mtd></mtr></mtable><mo>)</mo></mrow><mrow><mo>[</mo><mtable><mtr><mtd><mn>2</mn></mtd></mtr></mtable><mo>]</mo></mrow></math>
+<math><mrow><mo>(</mo><mtable><mtr><mtd><mn>1</mn></mtd></mtr></mtable><mo>)</mo></mrow><mrow><mo>[</mo><mtable><mtr><mtd><mn>2</mn></mtd></mtr></mtable><mo>]</mo></mrow></math>
+<math><mrow><mo>[</mo><mtable><mtr><mtd><mn>1</mn></mtd></mtr></mtable><mo>]</mo></mrow></math>
+<math><mrow><mo>[</mo><mtable><mtr><mtd><mn>1</mn></mtd></mtr></mtable><mo>]</mo></mrow></math>
+<math><mrow><mo>(</mo><mtable><mtr><mtd><mn>1</mn></mtd></mtr></mtable><mo>)</mo></mrow></math>
+<math><mi>𝑥</mi></math>
+<math><mrow><mo minsize="2em">(</mo><mi>𝑥</mi><mo minsize="2em">)</mo></mrow></math>
+<math><mrow><mo>|</mo><mtable class="right-align"><mtr><mtd><mn>1</mn></mtd><mtd><mn>22</mn></mtd></mtr><mtr><mtd><mn>333</mn></mtd><mtd><mn>4</mn></mtd></mtr></mtable><mo>|</mo></mrow></math>
+<math><mrow><mo>{</mo><mtable><mtr><mtd><mn>1</mn></mtd></mtr></mtable><mo>}</mo></mrow></math>
+<math><mrow><mo>(</mo><mtable><mtr><mtd><mn>1</mn></mtd><mtd><mn>2</mn></mtd></mtr></mtable><mo>)</mo></mrow></math>
+<math><mrow><mtable><mtr><mtd><mn>1</mn></mtd><mtd><mn>2</mn></mtd></mtr></mtable></mrow></math>
+<math><mrow><mo>[</mo><mtable><mtr><mtd><mn>1</mn></mtd><mtd><mn>2</mn></mtd></mtr></mtable><mo>|</mo></mrow></math>
+<math><mi>𝑥</mi></math>
+<math><mi>𝑥</mi></math>
+<math><mi>𝑥</mi></math>
+<math><mi>𝑥</mi></math>
+<math><mrow><mo>(</mo><mtable><mtr><mtd><mn>1</mn></mtd></mtr></mtable><mo>)</mo></mrow><mrow><mo>[</mo><mtable><mtr><mtd><mn>2</mn></mtd></mtr></mtable><mo>]</mo></mrow><mrow><mo>{</mo><mtable class="cases"><mtr><mtd><mn>3</mn></mtd></mtr></mtable></mrow></math>
+<math><mtext>a</mtext><mspace width="0.2222em"/><mrow><mo>[</mo><mtable><mtr><mtd><mn>1</mn></mtd></mtr></mtable><mo>]</mo></mrow><mspace width="0.2222em"/><mtext>b</mtext></math>
+<math><mrow><mo>[</mo><mtable><mtr><mtd><mn>1</mn></mtd></mtr></mtable><mo>]</mo></mrow></math>
+<math><mrow><mo>(</mo><mtable><mtr><mtd><mn>1</mn></mtd></mtr></mtable><mo>)</mo></mrow></math>
+<math><mrow><mo>[</mo><mtable><mtr><mtd><mn>1</mn></mtd></mtr></mtable><mo>]</mo></mrow><mrow><mo>(</mo><mtable><mtr><mtd><mn>2</mn></mtd></mtr></mtable><mo>)</mo></mrow></math>
+<math><mrow><mo>[</mo><mtable><mtr><mtd><mn>1</mn></mtd></mtr></mtable><mo>]</mo></mrow><mrow><mo>|</mo><mtable><mtr><mtd><mn>1</mn></mtd></mtr></mtable><mo>|</mo></mrow></math>
+<math><mrow><mo>(</mo><mtable><mtr><mtd><mn>1</mn></mtd></mtr></mtable><mo>)</mo></mrow><mrow><mo>[</mo><mtable><mtr><mtd><mn>2</mn></mtd></mtr></mtable><mo>]</mo></mrow><mrow><mo>(</mo><mtable><mtr><mtd><mn>3</mn></mtd></mtr></mtable><mo>)</mo></mrow></math>
+<math><mrow><mo>[</mo><mtable><mtr><mtd><mn>1</mn></mtd><mtd><mn>2</mn></mtd></mtr><mtr><mtd><mn>3</mn></mtd><mtd><mn>4</mn></mtd></mtr></mtable><mo>]</mo></mrow></math>
+<math><mrow><mo>|</mo><mi>𝜓</mi><mo>⟩</mo></mrow><mo>+</mo><mrow><mo>|</mo><mi>𝜑</mi><mo>⟩</mo></mrow></math>
+<math><mn>1</mn><mo lspace="0em" rspace="0em">/</mo><mn>2</mn><mo>+</mo><mrow><mo>(</mo><mrow><mi>𝑎</mi><mo>+</mo><mi>𝑏</mi></mrow><mo>)</mo></mrow><mo lspace="0em" rspace="0em">/</mo><mi>𝑐</mi></math>
+<math><mi>𝒂</mi><mo lspace="0.2222222222222222em" rspace="0.2222222222222222em">⋅</mo><mrow><mo>[</mo><mtable><mtr><mtd><mn>1</mn></mtd></mtr><mtr><mtd><mn>2</mn></mtd></mtr></mtable><mo>]</mo></mrow></math>

@@ -2229,3 +2229,50 @@ $#array.at((1, 2), 0)$
 $#array.range(1, 4).sum()$
 $#str.split("a b").len()$
 $#if float.inf == calc.inf [same]$
+$#[#set math.mat(delim: "["); $mat(1, 2)$]$
+$#{set math.mat(delim: "["); $mat(1, 2)$}$
+$#[#set math.frac(style: "horizontal"); $a/b$]$
+$#[#set math.frac(style: "horizontal"); $(a + b)/c$]$
+$#[#set math.frac(style: "horizontal"); $(a + b)/(c + d)$]$
+$#[#set math.frac(style: "horizontal"); $frac(a + b, c)$]$
+$#[#set math.frac(style: "horizontal"); $1/2/3$]$
+$#[#set math.frac(style: "skewed"); $a/b$]$
+$#[#set math.frac(style: "horizontal"); $frac(a, b, style: "vertical")$]$
+$#[#set math.vec(delim: "[", align: left); $vec(1, 22)$]$
+$#[#set math.cases(reverse: true); $cases(a, b)$]$
+$#[#set math.cases(delim: "["); $cases(a, b)$]$
+$#[#set math.lr(size: 150%); $(a) lr([b])$]$
+$#[#set math.lr(size: 150%); $((a))$]$
+$#[#set math.lr(size: 150%); $abs(x) f(y)$]$
+$#[#set math.stretch(size: 200%); $stretch(->)$]$
+$#[#set math.accent(dotless: false); $hat(i)$]$
+$#[#set math.accent(dotless: false); $accent(i, hat)$]$
+$#[#set math.limits(inline: false); $limits(a)_b$]$
+$#[#set math.op(limits: true); $op("x")_a$ $lim_a$ $sin_a$]$
+$#[#set math.mat(delim: "["); $mat(delim: "(", 1)$ $mat(2)$]$
+$#[$mat(1)$ #set math.mat(delim: "["); $mat(2)$]$
+$#let m = $mat(1)$; #[#set math.mat(delim: "["); #m]$
+$#[#set math.mat(delim: "[") if true; $mat(1)$]$
+$#[#set math.mat(delim: "[") if false; $mat(1)$]$
+$#[#set text(fill: red); $x$]$
+$#[#set text(size: 20pt); $lr((x), size: #2em)$]$
+$#{set math.mat(delim: "|"); set math.mat(align: right); $mat(1, 22; 333, 4)$}$
+$#[#set math.mat(delim: "["); #set math.mat(delim: "{"); $mat(1)$]$
+$#[#set math.mat(augment: 1); $mat(1, 2)$]$
+$#[#set math.mat(delim: none); $mat(1, 2)$]$
+$#[#set math.mat(delim: ("[", "|")); $mat(1, 2)$]$
+$#[#set math.equation(numbering: "(1)"); $x$]$
+$#[#set math.cancel(cross: true); $cancel(x)$]$
+$#[#set align(center); $x$]$
+$#[#set par(justify: true); $x$]$
+$#[#set math.vec(delim: "["); $mat(1)$ $vec(2)$ $cases(3)$]$
+$#{set math.mat(delim: "["); [a $mat(1)$ b]}$
+$#[#set math.mat(delim: "["); #[$mat(1)$]]$
+$#[#[#set math.mat(delim: "[");] $mat(1)$]$
+$#let f() = { set math.mat(delim: "["); $mat(1)$ }; #f() mat(2)$
+$#for d in ("[", "|") { set math.mat(delim: d); $mat(1)$ }$
+$mat(1) #[#set math.mat(delim: "["); $mat(2)$] mat(3)$
+$#[#set math.mat(delim: "["); $mat(1, 2; 3, 4)$]$
+$#[#let ket(x) = $lr(| #x chevron.r)$; $ket(psi) + ket(phi)$]$
+$#[#set math.frac(style: "horizontal"); #let half = $1/2$; $half + (a + b)/c$]$
+$#[#let vv(x) = $bold(#x)$; #set math.vec(delim: "["); $vv(a) dot vec(1, 2)$]$

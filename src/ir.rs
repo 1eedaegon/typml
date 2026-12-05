@@ -7,7 +7,7 @@
 use codex::styling::MathVariant;
 use unicode_math_class::MathClass;
 
-use crate::content::StyleChange;
+use crate::content::{Delimiters, FracStyle, StyleChange};
 
 pub const THIN: f64 = 1.0 / 6.0;
 pub const MEDIUM: f64 = 2.0 / 9.0;
@@ -30,6 +30,43 @@ pub struct Style {
     pub variant: Option<MathVariant>,
     pub bold: bool,
     pub italic: Option<bool>,
+    pub defaults: Defaults,
+}
+
+/// What elements use for fields that were not given. Set rules change it.
+#[derive(Debug, Clone, Copy)]
+pub struct Defaults {
+    pub mat_delim: Delimiters,
+    pub mat_align: Align,
+    pub vec_delim: Delimiters,
+    pub vec_align: Align,
+    pub cases_delim: Delimiters,
+    pub cases_reverse: bool,
+    pub frac_style: FracStyle,
+    pub lr_size: Rel,
+    pub accent_dotless: bool,
+    pub limits_inline: bool,
+    pub op_limits: bool,
+    pub stretch_size: Rel,
+}
+
+impl Default for Defaults {
+    fn default() -> Self {
+        Self {
+            mat_delim: (Some('('), Some(')')),
+            mat_align: Align::Center,
+            vec_delim: (Some('('), Some(')')),
+            vec_align: Align::Center,
+            cases_delim: (Some('{'), Some('}')),
+            cases_reverse: false,
+            frac_style: FracStyle::Vertical,
+            lr_size: Rel::ONE,
+            accent_dotless: true,
+            limits_inline: true,
+            op_limits: false,
+            stretch_size: Rel::ONE,
+        }
+    }
 }
 
 impl Style {
@@ -44,6 +81,7 @@ impl Style {
             variant: None,
             bold: false,
             italic: None,
+            defaults: Defaults::default(),
         }
     }
 
@@ -54,6 +92,18 @@ impl Style {
             StyleChange::Variant(v) => self.variant = Some(v),
             StyleChange::Size(v) => self.size = v,
             StyleChange::Cramped(v) => self.cramped = v,
+            StyleChange::MatDelim(v) => self.defaults.mat_delim = v,
+            StyleChange::MatAlign(v) => self.defaults.mat_align = v,
+            StyleChange::VecDelim(v) => self.defaults.vec_delim = v,
+            StyleChange::VecAlign(v) => self.defaults.vec_align = v,
+            StyleChange::CasesDelim(v) => self.defaults.cases_delim = v,
+            StyleChange::CasesReverse(v) => self.defaults.cases_reverse = v,
+            StyleChange::FracStyle(v) => self.defaults.frac_style = v,
+            StyleChange::LrSize(v) => self.defaults.lr_size = v,
+            StyleChange::AccentDotless(v) => self.defaults.accent_dotless = v,
+            StyleChange::LimitsInline(v) => self.defaults.limits_inline = v,
+            StyleChange::OpLimits(v) => self.defaults.op_limits = v,
+            StyleChange::StretchSize(v) => self.defaults.stretch_size = v,
         }
         self
     }
@@ -144,6 +194,24 @@ impl Rel {
         em: 0.0,
         pt: 0.0,
     };
+
+    /// Applies `f` to the ratio and to both lengths.
+    pub fn map(self, f: impl Fn(f64) -> f64) -> Self {
+        Self {
+            ratio: f(self.ratio),
+            em: f(self.em),
+            pt: f(self.pt),
+        }
+    }
+
+    /// Combines the parts of two sizes with `f`.
+    pub fn zip(self, other: Self, f: impl Fn(f64, f64) -> f64) -> Self {
+        Self {
+            ratio: f(self.ratio, other.ratio),
+            em: f(self.em, other.em),
+            pt: f(self.pt, other.pt),
+        }
+    }
 
     pub fn em(em: f64) -> Self {
         Self {

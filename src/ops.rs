@@ -4,7 +4,6 @@ use std::cmp::Ordering;
 
 use crate::Error;
 use crate::content::Content;
-use crate::ir::Rel;
 use crate::value::{Func, Result, Value};
 
 /// The most elements a repetition may produce.
@@ -16,10 +15,6 @@ fn mismatch(verb: &str, a: &Value, joiner: &str, b: &Value) -> Error {
 
 fn too_large() -> Error {
     Error::new("value is too large")
-}
-
-fn rel(ratio: f64, em: f64, pt: f64) -> Value {
-    Value::Rel(Rel { ratio, em, pt })
 }
 
 /// Joins the values of consecutive statements in a block or a loop.
@@ -66,7 +61,7 @@ pub fn add(a: Value, b: Value) -> Result<Value> {
         (Int(a), Float(b)) => Float(a as f64 + b),
         (Float(a), Int(b)) => Float(a + b as f64),
         (Float(a), Float(b)) => Float(a + b),
-        (Rel(a), Rel(b)) => rel(a.ratio + b.ratio, a.em + b.em, a.pt + b.pt),
+        (Rel(a), Rel(b)) => Rel(a.zip(b, |a, b| a + b)),
         (Fraction(a), Fraction(b)) => Fraction(a + b),
         (a @ (Int(_) | Float(_) | Rel(_) | Fraction(_) | Bool(_)), b) => {
             return Err(mismatch("add", &a, "and", &b));
@@ -86,7 +81,7 @@ pub fn sub(a: Value, b: Value) -> Result<Value> {
         (Int(a), Float(b)) => Float(a as f64 - b),
         (Float(a), Int(b)) => Float(a - b as f64),
         (Float(a), Float(b)) => Float(a - b),
-        (Rel(a), Rel(b)) => rel(a.ratio - b.ratio, a.em - b.em, a.pt - b.pt),
+        (Rel(a), Rel(b)) => Rel(a.zip(b, |a, b| a - b)),
         (Fraction(a), Fraction(b)) => Fraction(a - b),
         (Angle(a), Angle(b)) => Angle(a - b),
         (a, b) => return Err(mismatch("subtract", &b, "from", &a)),
@@ -95,14 +90,13 @@ pub fn sub(a: Value, b: Value) -> Result<Value> {
 
 pub fn mul(a: Value, b: Value) -> Result<Value> {
     use Value::*;
-    let scale = |size: crate::ir::Rel, by: f64| rel(size.ratio * by, size.em * by, size.pt * by);
     Ok(match (a, b) {
         (Int(a), Int(b)) => Int(a.checked_mul(b).ok_or_else(too_large)?),
         (Int(a), Float(b)) => Float(a as f64 * b),
         (Float(a), Int(b)) => Float(a * b as f64),
         (Float(a), Float(b)) => Float(a * b),
-        (Rel(size), Int(by)) | (Int(by), Rel(size)) => scale(size, by as f64),
-        (Rel(size), Float(by)) | (Float(by), Rel(size)) => scale(size, by),
+        (Rel(size), Int(by)) | (Int(by), Rel(size)) => Rel(size.map(|part| part * by as f64)),
+        (Rel(size), Float(by)) | (Float(by), Rel(size)) => Rel(size.map(|part| part * by)),
         (Fraction(a), Int(b)) | (Int(b), Fraction(a)) => Fraction(a * b as f64),
         (Fraction(a), Float(b)) | (Float(b), Fraction(a)) => Fraction(a * b),
         (Angle(a), Int(b)) | (Int(b), Angle(a)) => Angle(a * b as f64),
@@ -141,8 +135,8 @@ pub fn div(a: Value, b: Value) -> Result<Value> {
         (Int(a), Float(b)) => Float(a as f64 / b),
         (Float(a), Int(b)) => Float(a / b as f64),
         (Float(a), Float(b)) => Float(a / b),
-        (Rel(size), Int(by)) => rel(size.ratio, size.em, size.pt).scaled(1.0 / by as f64),
-        (Rel(size), Float(by)) => rel(size.ratio, size.em, size.pt).scaled(1.0 / by),
+        (Rel(size), Int(by)) => Rel(size.map(|part| part / by as f64)),
+        (Rel(size), Float(by)) => Rel(size.map(|part| part / by)),
         (Fraction(a), Int(b)) => Fraction(a / b as f64),
         (Fraction(a), Float(b)) => Fraction(a / b),
         (Angle(a), Int(b)) => Angle(a / b as f64),
@@ -152,21 +146,12 @@ pub fn div(a: Value, b: Value) -> Result<Value> {
     })
 }
 
-impl Value {
-    fn scaled(self, by: f64) -> Value {
-        match self {
-            Value::Rel(size) => rel(size.ratio * by, size.em * by, size.pt * by),
-            other => other,
-        }
-    }
-}
-
 pub fn neg(value: Value) -> Result<Value> {
     use Value::*;
     Ok(match value {
         Int(value) => Int(value.checked_neg().ok_or_else(too_large)?),
         Float(value) => Float(-value),
-        Rel(size) => rel(-size.ratio, -size.em, -size.pt),
+        Rel(size) => Rel(size.map(|part| -part)),
         Fraction(value) => Fraction(-value),
         Angle(value) => Angle(-value),
         other => {

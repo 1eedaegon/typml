@@ -116,3 +116,7 @@ $#"a".b$
 $#[a].b$
 $#str.len(1)$
 $#float.inf == calc.inf$
+$#[#set math.mat(foo: 1); $mat(1)$]$
+$#[#set math.mat(1); $mat(1)$]$
+$#[#set math.sqrt(x); $x$]$
+$#[#set math.frac(style: "x"); $a/b$]$

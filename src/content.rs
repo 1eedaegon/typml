@@ -34,7 +34,11 @@ pub enum Content {
     Frac {
         num: Box<Content>,
         denom: Box<Content>,
-        style: FracStyle,
+        /// `None` where the style is the one that is set.
+        style: Option<FracStyle>,
+        /// Whether the parts lost their parentheses to the slash.
+        num_deparen: bool,
+        denom_deparen: bool,
     },
     Binom {
         upper: Box<Content>,
@@ -46,13 +50,13 @@ pub enum Content {
     },
     Lr {
         body: Box<Content>,
-        size: Rel,
+        size: Option<Rel>,
     },
     Mid(Box<Content>),
     Accent {
         base: Box<Content>,
         accent: char,
-        dotless: bool,
+        dotless: Option<bool>,
     },
     /// A brace, bracket, parenthesis or shell that spans the body.
     Spreader {
@@ -69,22 +73,22 @@ pub enum Content {
     Cancel(Box<Content>),
     Vector {
         children: Vec<Content>,
-        delim: Delimiters,
-        align: Align,
+        delim: Option<Delimiters>,
+        align: Option<Align>,
     },
     Matrix {
         rows: Vec<Vec<Content>>,
-        delim: Delimiters,
-        align: Align,
+        delim: Option<Delimiters>,
+        align: Option<Align>,
     },
     Cases {
         children: Vec<Content>,
-        delim: Delimiters,
-        reverse: bool,
+        delim: Option<Delimiters>,
+        reverse: Option<bool>,
     },
     Op {
         text: Box<Content>,
-        limits: bool,
+        limits: Option<bool>,
     },
     Class(MathClass, Box<Content>),
     /// Forces attachments to be scripts.
@@ -92,11 +96,11 @@ pub enum Content {
     /// Forces attachments to be limits, in display style or always.
     Limits {
         body: Box<Content>,
-        inline: bool,
+        inline: Option<bool>,
     },
     Stretch {
         body: Box<Content>,
-        size: Rel,
+        size: Option<Rel>,
     },
     Styled(StyleChange, Box<Content>),
 }
@@ -143,6 +147,20 @@ pub enum StyleChange {
     Variant(MathVariant),
     Size(MathSize),
     Cramped(bool),
+    // What a set rule changes: the value an element uses for a field that
+    // was not given.
+    MatDelim(Delimiters),
+    MatAlign(Align),
+    VecDelim(Delimiters),
+    VecAlign(Align),
+    CasesDelim(Delimiters),
+    CasesReverse(bool),
+    FracStyle(FracStyle),
+    LrSize(Rel),
+    AccentDotless(bool),
+    LimitsInline(bool),
+    OpLimits(bool),
+    StretchSize(Rel),
 }
 
 impl Content {
@@ -234,7 +252,7 @@ impl Content {
     }
 
     /// Wraps the body in delimiters that stretch with it.
-    pub fn delimited(body: Content, left: char, right: char, size: Rel) -> Self {
+    pub fn delimited(body: Content, left: char, right: char, size: Option<Rel>) -> Self {
         let body = Self::Seq(vec![Self::symbol(left), body, Self::symbol(right)]);
         Self::Lr {
             body: Box::new(body),
@@ -244,6 +262,14 @@ impl Content {
 
     pub fn styled(self, change: StyleChange) -> Self {
         Self::Styled(change, Box::new(self))
+    }
+
+    /// Applies several changes. A later one overrides an earlier one.
+    pub fn styled_with(self, changes: &[StyleChange]) -> Self {
+        changes
+            .iter()
+            .rev()
+            .fold(self, |content, change| content.styled(*change))
     }
 
     /// Joins two pieces of content the way `+` does in Typst.

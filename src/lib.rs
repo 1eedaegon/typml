@@ -96,6 +96,58 @@ pub struct Output {
     pub warnings: Vec<String>,
 }
 
+/// Settings that apply to every equation a [`Converter`] converts.
+#[derive(Debug, Clone, Default, PartialEq, Eq)]
+pub struct Config {
+    /// Typst markup that comes before every equation, like the top of a
+    /// document: `#set` rules for the elements of math and `#let`
+    /// definitions. What it would show in a document is dropped.
+    ///
+    /// ```
+    /// use typml::{Config, Converter, MathDisplay};
+    ///
+    /// let preamble = r#"
+    ///     #set math.mat(delim: "[")
+    ///     #let ket(x) = $lr(| #x chevron.r)$
+    /// "#;
+    /// let converter = Converter::new(Config { preamble: preamble.into() }).unwrap();
+    /// let mathml = converter.to_mathml("mat(1, 2) ket(psi)", MathDisplay::Inline).unwrap();
+    /// assert!(mathml.contains("<mo>[</mo>"));
+    /// ```
+    pub preamble: String,
+}
+
+/// Converts equations with a [`Config`].
+///
+/// With a preamble, every equation is converted on a thread of its own,
+/// because the preamble is code. That takes tens of microseconds more per
+/// equation than [`convert`] does.
+#[derive(Debug, Clone, Default)]
+pub struct Converter {
+    preamble: String,
+}
+
+impl Converter {
+    /// Checks the preamble by evaluating it once.
+    pub fn new(config: Config) -> Result<Self, Error> {
+        let converter = Self {
+            preamble: config.preamble.trim().to_string(),
+        };
+        converter.convert("", MathDisplay::Inline)?;
+        Ok(converter)
+    }
+
+    /// Converts an equation like [`to_mathml`], after the preamble.
+    pub fn to_mathml(&self, source: &str, display: MathDisplay) -> Result<String, Error> {
+        self.convert(source, display).map(|output| output.mathml)
+    }
+
+    /// Converts an equation like [`convert`], after the preamble.
+    pub fn convert(&self, source: &str, display: MathDisplay) -> Result<Output, Error> {
+        convert_after(&self.preamble, source, display)
+    }
+}
+
 /// Converts the source of a Typst equation, without its dollar signs, to a
 /// MathML `<math>` element.
 ///
@@ -112,29 +164,36 @@ pub fn to_mathml(source: &str, display: MathDisplay) -> Result<String, Error> {
 /// large enough. One beyond 256 KiB or 512 levels of nesting is an error, and
 /// so is code that runs for too long or builds values that are too large.
 pub fn convert(source: &str, display: MathDisplay) -> Result<Output, Error> {
+    convert_after("", source, display)
+}
+
+fn convert_after(preamble: &str, source: &str, display: MathDisplay) -> Result<Output, Error> {
     let block = display == MathDisplay::Block;
     let source = source.trim();
-    if source.len() > MAX_LEN {
+    if source.len() > MAX_LEN || preamble.len() > MAX_LEN {
         return Err(Error::new(format!(
-            "the equation is longer than {MAX_LEN} bytes"
+            "the source is longer than {MAX_LEN} bytes"
         )));
     }
 
     // Without code, the conversion is as deep as the syntax tree.
-    if source.len() <= INLINE_LEN && !source.contains('#') {
+    if preamble.is_empty() && source.len() <= INLINE_LEN && !source.contains('#') {
         let root = typst_syntax::parse_math(source);
         if depth(&root) <= INLINE_DEPTH {
-            return convert_tree(&root, block);
+            return convert_tree(None, &root, block);
         }
     }
 
-    let stack = STACK_BASE + source.len() * STACK_PER_BYTE + 2 * MAX_DEPTH * STACK_PER_LEVEL;
+    let stack = STACK_BASE
+        + (preamble.len() + source.len()) * STACK_PER_BYTE
+        + 2 * MAX_DEPTH * STACK_PER_LEVEL;
     on_large_stack(stack, || {
+        let preamble = (!preamble.is_empty()).then(|| typst_syntax::parse(preamble));
         let root = typst_syntax::parse_math(source);
-        if depth(&root) > MAX_DEPTH {
+        if depth(&root) > MAX_DEPTH || preamble.as_ref().is_some_and(|p| depth(p) > MAX_DEPTH) {
             return Err(too_deep());
         }
-        convert_tree(&root, block)
+        convert_tree(preamble.as_ref(), &root, block)
     })
 }
 
@@ -144,7 +203,18 @@ fn too_deep() -> Error {
     ))
 }
 
-fn convert_tree(root: &SyntaxNode, block: bool) -> Result<Output, Error> {
+fn convert_tree(
+    preamble: Option<&SyntaxNode>,
+    root: &SyntaxNode,
+    block: bool,
+) -> Result<Output, Error> {
+    let mut vm = eval::Vm::new();
+    let changes = match preamble {
+        Some(preamble) => eval_preamble(&mut vm, preamble)
+            .map_err(|error| Error::new(format!("in the preamble: {error}")))?,
+        None => Vec::new(),
+    };
+
     if let Some(error) = root.errors_and_warnings().0.into_iter().next() {
         return Err(Error::new(error.message.to_string()));
     }
@@ -152,8 +222,7 @@ fn convert_tree(root: &SyntaxNode, block: bool) -> Result<Output, Error> {
         .cast::<ast::Math>()
         .ok_or_else(|| Error::new("the source is not an equation"))?;
 
-    let mut vm = eval::Vm::new();
-    let content = vm.eval_equation(math)?;
+    let content = vm.eval_equation(math)?.styled_with(&changes);
     if content.depth() > 2 * MAX_DEPTH {
         return Err(too_deep());
     }
@@ -164,6 +233,20 @@ fn convert_tree(root: &SyntaxNode, block: bool) -> Result<Output, Error> {
     warnings.extend(resolved);
     warnings.extend(written);
     Ok(Output { mathml, warnings })
+}
+
+/// Runs the preamble for its definitions and returns its set rules.
+fn eval_preamble(
+    vm: &mut eval::Vm,
+    preamble: &SyntaxNode,
+) -> Result<Vec<content::StyleChange>, Error> {
+    if let Some(error) = preamble.errors_and_warnings().0.into_iter().next() {
+        return Err(Error::new(error.message.to_string()));
+    }
+    let markup = preamble
+        .cast::<ast::Markup>()
+        .ok_or_else(|| Error::new("the preamble is not markup"))?;
+    vm.eval_preamble(markup)
 }
 
 /// The depth of a syntax tree, computed without recursion.

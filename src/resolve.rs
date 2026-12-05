@@ -99,12 +99,26 @@ impl Resolver {
                 num,
                 denom,
                 style: frac,
-            } => match frac {
+                num_deparen,
+                denom_deparen,
+            } => match frac.unwrap_or(style.defaults.frac_style) {
                 FracStyle::Vertical => {
                     let denom = std::slice::from_ref(denom.as_ref());
                     self.resolve_vertical_frac(num, denom, false, style)
                 }
-                FracStyle::Horizontal => self.resolve_horizontal_frac(num, denom, style),
+                FracStyle::Horizontal => {
+                    // On one line, the parentheses the slash took are needed.
+                    let parenthesized = |part: &Content, lost: bool| {
+                        if lost {
+                            Content::delimited(part.clone(), '(', ')', None)
+                        } else {
+                            part.clone()
+                        }
+                    };
+                    let num = parenthesized(num, *num_deparen);
+                    let denom = parenthesized(denom, *denom_deparen);
+                    self.resolve_horizontal_frac(&num, &denom, style)
+                }
                 FracStyle::Skewed => {
                     // MathML Core has no skewed fraction: Typst writes the
                     // numerator alone.
@@ -121,7 +135,9 @@ impl Resolver {
             Content::Root { index, radicand } => {
                 self.resolve_root(index.as_deref(), radicand, style)
             }
-            Content::Lr { body, size } => self.resolve_lr(body, *size, style),
+            Content::Lr { body, size } => {
+                self.resolve_lr(body, size.unwrap_or(style.defaults.lr_size), style)
+            }
             Content::Mid(body) => {
                 let start = self.resolve_into_items(body, style);
                 for raw in &mut self.items[start..] {
@@ -135,7 +151,10 @@ impl Resolver {
                 base,
                 accent,
                 dotless,
-            } => self.resolve_accent(base, *accent, *dotless, style),
+            } => {
+                let dotless = dotless.unwrap_or(style.defaults.accent_dotless);
+                self.resolve_accent(base, *accent, dotless, style)
+            }
             Content::Spreader {
                 body,
                 annotation,
@@ -159,13 +178,15 @@ impl Resolver {
                 align,
             } => {
                 let rows = children.iter().map(std::slice::from_ref);
-                let cells = self.resolve_cells(rows, *align, true, "elements", style);
-                self.resolve_delimiters(cells, *delim, style);
+                let align = align.unwrap_or(style.defaults.vec_align);
+                let cells = self.resolve_cells(rows, align, true, "elements", style);
+                self.resolve_delimiters(cells, delim.unwrap_or(style.defaults.vec_delim), style);
             }
             Content::Matrix { rows, delim, align } => {
                 let rows = rows.iter().map(Vec::as_slice);
-                let cells = self.resolve_cells(rows, *align, true, "cells", style);
-                self.resolve_delimiters(cells, *delim, style);
+                let align = align.unwrap_or(style.defaults.mat_align);
+                let cells = self.resolve_cells(rows, align, true, "cells", style);
+                self.resolve_delimiters(cells, delim.unwrap_or(style.defaults.mat_delim), style);
             }
             Content::Cases {
                 children,
@@ -174,7 +195,8 @@ impl Resolver {
             } => {
                 let rows = children.iter().map(std::slice::from_ref);
                 let cells = self.resolve_cells(rows, Align::Start, false, "branches", style);
-                let delim = if *reverse {
+                let delim = delim.unwrap_or(style.defaults.cases_delim);
+                let delim = if reverse.unwrap_or(style.defaults.cases_reverse) {
                     (None, delim.1)
                 } else {
                     (delim.0, None)
@@ -184,7 +206,7 @@ impl Resolver {
             Content::Op { text, limits } => {
                 let mut item = self.resolve_into_item(text, style);
                 item.set_class(MathClass::Large);
-                item.set_limits(if *limits {
+                item.set_limits(if limits.unwrap_or(style.defaults.op_limits) {
                     Limits::Display
                 } else {
                     Limits::Never
@@ -204,7 +226,7 @@ impl Resolver {
             }
             Content::Limits { body, inline } => {
                 let mut item = self.resolve_into_item(body, style);
-                item.set_limits(if *inline {
+                item.set_limits(if inline.unwrap_or(style.defaults.limits_inline) {
                     Limits::Always
                 } else {
                     Limits::Display
@@ -213,7 +235,7 @@ impl Resolver {
             }
             Content::Stretch { body, size } => {
                 let mut item = self.resolve_into_item(body, style);
-                item.update_stretch(*size);
+                item.update_stretch(size.unwrap_or(style.defaults.stretch_size));
                 self.push(item);
             }
         }
@@ -506,7 +528,11 @@ impl Resolver {
     fn resolve_lr(&mut self, body: &Content, size: Rel, style: Style) {
         // An `lr` directly inside another one is implicit.
         let body = match body {
-            Content::Lr { body: inner, size } if size.is_one() => inner,
+            Content::Lr { body: inner, size }
+                if size.unwrap_or(style.defaults.lr_size).is_one() =>
+            {
+                inner
+            }
             other => other,
         };
 

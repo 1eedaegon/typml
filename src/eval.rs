@@ -7,8 +7,7 @@ use std::rc::Rc;
 
 use typst_syntax::ast::{self, AstNode};
 
-use crate::content::{Attach, Content, FracStyle};
-use crate::ir::Rel;
+use crate::content::{Attach, Content, StyleChange};
 use crate::library::{self, Native};
 use crate::value::{Args, Closure, Func, Result, Value};
 use crate::{Error, MAX_DEPTH};
@@ -117,16 +116,21 @@ impl Vm {
                 let close = self.eval_display(delimited.close())?;
                 Content::Lr {
                     body: Box::new(open.join(body).join(close)),
-                    size: Rel::ONE,
+                    size: None,
                 }
             }
             ast::Expr::MathAttach(attach) => self.eval_attach(attach)?,
             ast::Expr::MathPrimes(primes) => Content::Primes(primes.count()),
-            ast::Expr::MathFrac(frac) => Content::Frac {
-                num: Box::new(self.eval_display(frac.num())?),
-                denom: Box::new(self.eval_display(frac.denom())?),
-                style: FracStyle::Vertical,
-            },
+            ast::Expr::MathFrac(frac) => {
+                let lost_parens = |expr: ast::Expr| matches!(expr, ast::Expr::Math(math) if math.was_deparenthesized());
+                Content::Frac {
+                    num: Box::new(self.eval_display(frac.num())?),
+                    denom: Box::new(self.eval_display(frac.denom())?),
+                    style: None,
+                    num_deparen: lost_parens(frac.num()),
+                    denom_deparen: lost_parens(frac.denom()),
+                }
+            }
             ast::Expr::MathRoot(root) => Content::Root {
                 index: root.index().map(|i| Box::new(Content::Text(i.to_string()))),
                 radicand: Box::new(self.eval_display(root.radicand())?),
@@ -222,6 +226,38 @@ impl Vm {
         library::std(name).ok_or_else(|| Error::new(format!("unknown variable: {name}")))
     }
 
+    /// Runs `f` one level deeper, within the limit on nesting.
+    fn deeper<T>(&mut self, f: impl FnOnce(&mut Self) -> Result<T>) -> Result<T> {
+        if self.depth >= MAX_DEPTH {
+            return Err(Error::new(format!(
+                "the equation is nested more than {MAX_DEPTH} levels deep"
+            )));
+        }
+        self.depth += 1;
+        let result = f(self);
+        self.depth -= 1;
+        result
+    }
+
+    /// Evaluates a preamble: definitions stay in scope, and the set rules
+    /// are returned to be applied to the equation. What the preamble would
+    /// show in a document is dropped.
+    pub fn eval_preamble(&mut self, markup: ast::Markup) -> Result<Vec<StyleChange>> {
+        let mut changes = Vec::new();
+        for expr in markup.exprs() {
+            match expr {
+                ast::Expr::SetRule(set) => changes.extend(self.eval_set(set)?),
+                other => {
+                    self.eval(other)?;
+                }
+            }
+            if self.flow.is_some() {
+                break;
+            }
+        }
+        Ok(changes)
+    }
+
     fn scoped<T>(&mut self, f: impl FnOnce(&mut Self) -> T) -> T {
         self.scopes.push(Vec::new());
         let result = f(self);
@@ -267,12 +303,9 @@ impl Vm {
                 Ok(Value::Symbol(symbol))
             }
             Value::Module(module) => library::member(module, name),
-            Value::Func(Func::Native(Native::Int)) if name == "max" => Ok(Value::Int(i64::MAX)),
-            Value::Func(Func::Native(Native::Int)) if name == "min" => Ok(Value::Int(i64::MIN)),
-            Value::Func(Func::Native(Native::Float)) if name == "inf" => {
-                Ok(Value::Float(f64::INFINITY))
-            }
-            Value::Func(Func::Native(Native::Float)) if name == "nan" => Ok(Value::Float(f64::NAN)),
+            Value::Func(Func::Native(native)) => native
+                .constant(name)
+                .ok_or_else(|| Error::new(format!("function does not contain field `{name}`"))),
             Value::Dict(pairs) => pairs
                 .into_iter()
                 .find(|(key, _)| key == name)
@@ -417,7 +450,7 @@ impl Vm {
         }
         Ok(Content::Lr {
             body: Box::new(Content::Seq(body)),
-            size: Rel::ONE,
+            size: None,
         })
     }
 

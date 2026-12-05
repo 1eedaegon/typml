@@ -316,8 +316,13 @@ impl Args {
         self.named(name).map_or(Ok(default), Value::bool)
     }
 
-    pub fn named_size(&mut self) -> Result<Rel> {
-        self.named("size").map_or(Ok(Rel::ONE), Value::rel)
+    pub fn named_size(&mut self) -> Result<Option<Rel>> {
+        self.named("size").map(Value::rel).transpose()
+    }
+
+    /// A named boolean, or `None` if it was not given.
+    pub fn named_flag(&mut self, name: &str) -> Result<Option<bool>> {
+        self.named(name).map(Value::bool).transpose()
     }
 
     pub fn named_content(&mut self, name: &str) -> Result<Option<Content>> {

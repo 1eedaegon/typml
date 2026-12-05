@@ -144,3 +144,32 @@ pub const COLORS: &[&str] = &[
     "black", "gray", "silver", "white", "navy", "blue", "aqua", "teal", "eastern", "purple",
     "fuchsia", "maroon", "red", "orange", "yellow", "olive", "green", "lime",
 ];
+
+/// Elements that Typst writes into an equation as HTML.
+pub const HTML: &[&str] = &[
+    "par",
+    "page",
+    "block",
+    "box",
+    "heading",
+    "list",
+    "enum",
+    "terms",
+    "table",
+    "figure",
+    "raw",
+    "strong",
+    "emph",
+    "link",
+    "smartquote",
+    "highlight",
+    "strike",
+    "underline",
+    "overline",
+    "footnote",
+    "quote",
+    "sub",
+    "super",
+    "smallcaps",
+    "image",
+];

@@ -9,7 +9,7 @@ use crate::Error;
 use crate::calc::{self, Calc};
 use crate::content::{Attach, Content, Delimiters, FracStyle, StyleChange};
 use crate::ir::{Align, MathSize, Rel, THIN};
-use crate::tables::{ABSENT, ACCENTS, COLORS, DELIMITERS, OPERATORS, SPACINGS};
+use crate::tables::{ABSENT, ACCENTS, COLORS, DELIMITERS, HTML, OPERATORS, SPACINGS};
 use crate::value::{Args, Func, Module, Result, Symbol, Value, format_float, format_int};
 
 /// The longest array `range` may produce.
@@ -65,6 +65,9 @@ pub enum Native {
     /// it stay.
     Absent(&'static str, bool),
     Metadata,
+    /// An element Typst writes as HTML. It cannot be used, but a set rule
+    /// for it is harmless.
+    Html(&'static str),
     /// A type whose methods can be called as `array.len(value)`.
     Type(&'static str),
     /// A constructor of a value without effect on MathML.
@@ -144,7 +147,10 @@ pub fn math(name: &str) -> Option<Value> {
 fn math_content(name: &str) -> Option<Value> {
     if let Some(&(_, text, limits)) = OPERATORS.iter().find(|(n, ..)| *n == name) {
         let text = Box::new(Content::Text(text.into()));
-        return Some(Value::Content(Content::Op { text, limits }));
+        return Some(Value::Content(Content::Op {
+            text,
+            limits: Some(limits),
+        }));
     }
     if let Some(&(_, width)) = SPACINGS.iter().find(|(n, _)| *n == name) {
         return Some(Value::Content(Content::H {
@@ -198,6 +204,9 @@ pub fn std(name: &str) -> Option<Value> {
         "stroke" => native(Native::Opaque("stroke")),
         name if COLORS.contains(&name) => Value::Opaque("color"),
         name => {
+            if let Some(html) = HTML.iter().find(|html| **html == name) {
+                return Some(native(Native::Html(html)));
+            }
             let absent = ABSENT.iter().find(|absent| **absent == name)?;
             native(Native::Absent(absent, true))
         }
@@ -226,6 +235,17 @@ fn normalize_accent(text: &str) -> Option<char> {
 }
 
 impl Native {
+    /// A constant in the scope of a type, such as `float.inf`.
+    pub fn constant(self, name: &str) -> Option<Value> {
+        Some(match (self, name) {
+            (Self::Int, "max") => Value::Int(i64::MAX),
+            (Self::Int, "min") => Value::Int(i64::MIN),
+            (Self::Float, "inf") => Value::Float(f64::INFINITY),
+            (Self::Float, "nan") => Value::Float(f64::NAN),
+            _ => return None,
+        })
+    }
+
     /// The type whose methods this constructor gives access to.
     pub fn type_name(self) -> Option<&'static str> {
         match self {
@@ -250,6 +270,62 @@ impl Native {
                     .find(|&&(left, _)| Some(left) == c)
                     .map(|&(left, right)| Self::Delimited(left, right))
             })
+    }
+
+    /// What `set` with this element as its target changes. Fields without
+    /// effect on MathML are accepted and dropped.
+    pub fn set_rule(self, mut args: Args) -> Result<Vec<StyleChange>> {
+        let mut changes = Vec::new();
+        let delim = args.named("delim").map(delimiters).transpose()?;
+        match self {
+            Self::Matrix => {
+                args.ignore(&["gap", "row-gap", "column-gap", "augment"]);
+                changes.extend(delim.map(StyleChange::MatDelim));
+                let align = args.named("align").map(alignment).transpose()?;
+                changes.extend(align.map(StyleChange::MatAlign));
+            }
+            Self::Vector => {
+                args.ignore(&["gap"]);
+                changes.extend(delim.map(StyleChange::VecDelim));
+                let align = args.named("align").map(alignment).transpose()?;
+                changes.extend(align.map(StyleChange::VecAlign));
+            }
+            Self::Cases => {
+                args.ignore(&["gap"]);
+                changes.extend(delim.map(StyleChange::CasesDelim));
+                changes.extend(args.named_flag("reverse")?.map(StyleChange::CasesReverse));
+            }
+            Self::Frac => {
+                let style = args.named("style").map(frac_style).transpose()?;
+                changes.extend(style.map(StyleChange::FracStyle));
+            }
+            Self::Lr => changes.extend(args.named_size()?.map(StyleChange::LrSize)),
+            Self::Stretch => changes.extend(args.named_size()?.map(StyleChange::StretchSize)),
+            Self::AnyAccent => {
+                args.ignore(&["size"]);
+                changes.extend(args.named_flag("dotless")?.map(StyleChange::AccentDotless));
+            }
+            Self::Limits => {
+                changes.extend(args.named_flag("inline")?.map(StyleChange::LimitsInline));
+            }
+            Self::Op => changes.extend(args.named_flag("limits")?.map(StyleChange::OpLimits)),
+            // Nothing that can be set on these reaches MathML.
+            Self::Text | Self::Cancel | Self::Equation | Self::Absent(..) | Self::Html(_) => {
+                args.positional.clear();
+                args.named.clear();
+            }
+            _ => {
+                return Err(Error::unsupported(format!(
+                    "a set rule for `{}`",
+                    args.callee
+                )));
+            }
+        }
+        if delim.is_some() && !matches!(self, Self::Matrix | Self::Vector | Self::Cases) {
+            return Err(Error::new("unexpected argument: delim"));
+        }
+        args.finish()?;
+        Ok(changes)
     }
 
     pub fn call(self, mut args: Args) -> Result<Value> {
@@ -315,6 +391,11 @@ impl Native {
             Self::Type(kind) => {
                 return Err(Error::unsupported(format!("converting a value to {kind}")));
             }
+            Self::Html(name) => {
+                return Err(Error::unsupported(format!(
+                    "`{name}`, which Typst writes as HTML"
+                )));
+            }
             Self::Linebreak => {
                 args.ignore(&["justify"]);
                 Value::Content(Content::Linebreak)
@@ -376,21 +457,13 @@ impl Native {
                 }
             }
             Self::Frac => {
-                let style = match args.named("style").map(Value::text).transpose()? {
-                    None => FracStyle::Vertical,
-                    Some(style) => match style.as_str() {
-                        "vertical" => FracStyle::Vertical,
-                        "skewed" => FracStyle::Skewed,
-                        "horizontal" => FracStyle::Horizontal,
-                        other => {
-                            return Err(Error::new(format!("unknown fraction style: {other}")));
-                        }
-                    },
-                };
+                let style = args.named("style").map(frac_style).transpose()?;
                 Content::Frac {
                     num: boxed(args.expect("num")?),
                     denom: boxed(args.expect("denom")?),
                     style,
+                    num_deparen: false,
+                    denom_deparen: false,
                 }
             }
             Self::Binom => {
@@ -404,16 +477,16 @@ impl Native {
             Self::Vector => {
                 args.ignore(&["gap"]);
                 Content::Vector {
-                    delim: delimiters(args.named("delim"), ('(', ')'))?,
-                    align: alignment(args.named("align"))?,
+                    delim: args.named("delim").map(delimiters).transpose()?,
+                    align: args.named("align").map(alignment).transpose()?,
                     children: args.all()?,
                 }
             }
             Self::Matrix => {
                 args.ignore(&["gap", "row-gap", "column-gap"]);
                 let augment = args.named("augment");
-                let delim = delimiters(args.named("delim"), ('(', ')'))?;
-                let align = alignment(args.named("align"))?;
+                let delim = args.named("delim").map(delimiters).transpose()?;
+                let align = args.named("align").map(alignment).transpose()?;
                 let rows = matrix_rows(args.positional.drain(..).collect())?;
                 if let Some(augment) = augment {
                     check_augment(augment, &rows)?;
@@ -423,8 +496,8 @@ impl Native {
             Self::Cases => {
                 args.ignore(&["gap"]);
                 Content::Cases {
-                    delim: delimiters(args.named("delim"), ('{', '}'))?,
-                    reverse: args.named_bool("reverse", false)?,
+                    delim: args.named("delim").map(delimiters).transpose()?,
+                    reverse: args.named_flag("reverse")?,
                     children: args.all()?,
                 }
             }
@@ -461,11 +534,11 @@ impl Native {
             }
             Self::Scripts => Content::Scripts(boxed(args.expect("body")?)),
             Self::Limits => Content::Limits {
-                inline: args.named_bool("inline", true)?,
+                inline: args.named_flag("inline")?,
                 body: boxed(args.expect("body")?),
             },
             Self::Op => Content::Op {
-                limits: args.named_bool("limits", false)?,
+                limits: args.named_flag("limits")?,
                 text: boxed(args.expect("text")?),
             },
             Self::Class => {
@@ -513,7 +586,7 @@ impl Native {
                 Content::Accent {
                     base,
                     accent,
-                    dotless: args.named_bool("dotless", true)?,
+                    dotless: args.named_flag("dotless")?,
                 }
             }
             Self::Accent(accent) => {
@@ -521,7 +594,7 @@ impl Native {
                 Content::Accent {
                     base: boxed(args.expect("base")?),
                     accent,
-                    dotless: args.named_bool("dotless", true)?,
+                    dotless: args.named_flag("dotless")?,
                 }
             }
             Self::Delimited(left, right) => {
@@ -534,6 +607,7 @@ impl Native {
             | Self::Float
             | Self::Range
             | Self::Type(_)
+            | Self::Html(_)
             | Self::Linebreak
             | Self::Upper
             | Self::Lower
@@ -621,14 +695,22 @@ fn math_class(name: &str) -> Result<MathClass> {
     })
 }
 
-fn alignment(value: Option<Value>) -> Result<Align> {
+fn alignment(value: Value) -> Result<Align> {
     match value {
-        None => Ok(Align::Center),
-        Some(Value::Align(align)) => Ok(align),
-        Some(other) => Err(Error::new(format!(
+        Value::Align(align) => Ok(align),
+        other => Err(Error::new(format!(
             "expected alignment, found {}",
             other.kind()
         ))),
+    }
+}
+
+fn frac_style(value: Value) -> Result<FracStyle> {
+    match value.text()?.as_str() {
+        "vertical" => Ok(FracStyle::Vertical),
+        "skewed" => Ok(FracStyle::Skewed),
+        "horizontal" => Ok(FracStyle::Horizontal),
+        other => Err(Error::new(format!("unknown fraction style: {other}"))),
     }
 }
 
@@ -668,17 +750,17 @@ fn matching_delimiter(delim: Option<char>) -> Option<char> {
     }
 }
 
-fn delimiters(value: Option<Value>, default: (char, char)) -> Result<Delimiters> {
+/// One delimiter and its counterpart, or an array of two.
+fn delimiters(value: Value) -> Result<Delimiters> {
     match value {
-        None => Ok((Some(default.0), Some(default.1))),
-        Some(Value::Array(pair)) => {
+        Value::Array(pair) => {
             let mut pair = pair.into_iter();
             match (pair.next(), pair.next(), pair.next()) {
                 (Some(open), Some(close), None) => Ok((delimiter(open)?, delimiter(close)?)),
                 _ => Err(Error::new("expected 2 delimiters")),
             }
         }
-        Some(value) => {
+        value => {
             let open = delimiter(value)?;
             Ok((open, matching_delimiter(open)))
         }
