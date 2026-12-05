@@ -1,11 +1,22 @@
 //! Typst math to MathML Core, without the Typst compiler.
 //!
+//! [`to_mathml`] converts the source of one equation to the `<math>` element
+//! that `typst compile --format html` writes for it, and [`convert`] returns
+//! the warnings as well. A [`Converter`] puts a preamble of `#set`, `#show`
+//! and `#let` before every equation it converts.
+//!
 //! ```
 //! use typml::MathDisplay;
 //!
 //! let mathml = typml::to_mathml("a^2 + b^2 = c^2", MathDisplay::Block).unwrap();
 //! assert!(mathml.starts_with("<math display=\"block\">"));
 //! ```
+//!
+//! Multi-line equations, matrices and `cases` are aligned by the classes in
+//! [`CSS`], so a page that shows them has to include that stylesheet.
+//!
+//! No input makes a conversion panic or run without bound. [`convert`] lists
+//! the limits past which it returns an error.
 
 mod calc;
 mod content;
