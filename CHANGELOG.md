@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+## 0.1.2 - 2026-12-05
+
+- docs: the preamble example reads a Typst file, and the limits link to Typst's issues (`741a0c9`)
+
 ## 0.1.1 - 2026-12-05
 
 - ci: publish with a token from the repository's secrets until Trusted Publishing is set up (`9ecc9a3`)

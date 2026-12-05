@@ -14,7 +14,7 @@ typml does not contain the Typst compiler. It uses Typst's parser and symbol tab
 
 ```toml
 [dependencies]
-typml = "0.1.1"
+typml = "0.1.2"
 ```
 
 Rust 1.92 or later.
