@@ -43,6 +43,9 @@ pub enum Calc {
     Lcm,
     Clamp,
     Norm,
+    Sinh,
+    Cosh,
+    Tanh,
 }
 
 /// A member of the `calc` module.
@@ -80,6 +83,9 @@ pub fn member(name: &str) -> Option<Value> {
         "lcm" => native(Calc::Lcm),
         "clamp" => native(Calc::Clamp),
         "norm" => native(Calc::Norm),
+        "sinh" => native(Calc::Sinh),
+        "cosh" => native(Calc::Cosh),
+        "tanh" => native(Calc::Tanh),
         _ => return None,
     })
 }
@@ -155,11 +161,29 @@ impl Calc {
             Self::Ceil => rounded(args.expect_value("value")?, f64::ceil),
             Self::Trunc => rounded(args.expect_value("value")?, f64::trunc),
             Self::Round => {
-                if args.named("digits").is_some() {
-                    return Err(Error::unsupported("rounding to digits"));
+                let digits = args.named("digits").map_or(Ok(0), Value::int)?;
+                let digits = i16::try_from(digits)
+                    .map_err(|_| Error::new("the number of digits is out of range"))?;
+                match args.expect_value("value")? {
+                    Value::Int(value) if digits >= 0 => Ok(Value::Int(value)),
+                    Value::Int(value) => typst_utils::round_int_with_precision(value, digits)
+                        .map(Value::Int)
+                        .ok_or_else(|| Error::new("the result is too large")),
+                    other => Ok(Value::Float(typst_utils::round_with_precision(
+                        number(&other)?,
+                        digits,
+                    ))),
                 }
-                rounded(args.expect_value("value")?, f64::round)
             }
+            Self::Sinh => Ok(Value::Float(libm::sinh(number(
+                &args.expect_value("value")?,
+            )?))),
+            Self::Cosh => Ok(Value::Float(libm::cosh(number(
+                &args.expect_value("value")?,
+            )?))),
+            Self::Tanh => Ok(Value::Float(libm::tanh(number(
+                &args.expect_value("value")?,
+            )?))),
             Self::Min | Self::Max => {
                 let mut best = args.expect_value("value")?;
                 while let Some(value) = args.next() {

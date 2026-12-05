@@ -6,6 +6,7 @@
 use codex::styling::MathVariant;
 use unicode_math_class::MathClass;
 
+use crate::Error;
 use crate::ir::{Align, MathSize, Rel};
 
 #[derive(Debug, Clone, PartialEq)]
@@ -103,6 +104,11 @@ pub enum Content {
         size: Option<Rel>,
     },
     Styled(StyleChange, Box<Content>),
+    /// Content that a show rule applies to, by the index of the rule. The
+    /// rule is applied when the equation is complete.
+    Shown(usize, Box<Content>),
+    /// Content that the show rule with this index was already applied to.
+    Guarded(usize, Box<Content>),
 }
 
 /// The opening and closing delimiter of a matrix, vector or cases.
@@ -211,8 +217,91 @@ impl Content {
             | Self::Scripts(body)
             | Self::Limits { body, .. }
             | Self::Stretch { body, .. }
-            | Self::Styled(_, body) => out.push(body),
+            | Self::Styled(_, body)
+            | Self::Shown(_, body)
+            | Self::Guarded(_, body) => out.push(body),
         }
+    }
+
+    /// Calls `f` on every direct child.
+    pub fn for_each_child_mut(&mut self, f: &mut dyn FnMut(&mut Content)) {
+        match self {
+            Self::Symbol(_)
+            | Self::Text(_)
+            | Self::Space
+            | Self::Linebreak
+            | Self::Align
+            | Self::H { .. }
+            | Self::Absent { .. }
+            | Self::Primes(_) => {}
+            Self::Seq(children) | Self::Vector { children, .. } | Self::Cases { children, .. } => {
+                children.iter_mut().for_each(f)
+            }
+            Self::Matrix { rows, .. } => rows.iter_mut().flatten().for_each(f),
+            Self::Attach(attach) => {
+                f(&mut attach.base);
+                let Attach {
+                    t,
+                    b,
+                    tl,
+                    bl,
+                    tr,
+                    br,
+                    ..
+                } = attach.as_mut();
+                [t, b, tl, bl, tr, br].into_iter().flatten().for_each(f);
+            }
+            Self::Frac { num, denom, .. } => {
+                f(num);
+                f(denom);
+            }
+            Self::Binom { upper, lower } => {
+                f(upper);
+                lower.iter_mut().for_each(f);
+            }
+            Self::Root { index, radicand } => {
+                index.iter_mut().for_each(|index| f(index));
+                f(radicand);
+            }
+            Self::Spreader {
+                body, annotation, ..
+            } => {
+                f(body);
+                annotation.iter_mut().for_each(|annotation| f(annotation));
+            }
+            Self::Lr { body, .. }
+            | Self::Mid(body)
+            | Self::Accent { base: body, .. }
+            | Self::Line { body, .. }
+            | Self::Cancel(body)
+            | Self::Op { text: body, .. }
+            | Self::Class(_, body)
+            | Self::Scripts(body)
+            | Self::Limits { body, .. }
+            | Self::Stretch { body, .. }
+            | Self::Styled(_, body)
+            | Self::Shown(_, body)
+            | Self::Guarded(_, body) => f(body),
+        }
+    }
+
+    /// Replaces every node for which `f` returns content. What a node is
+    /// replaced with is not visited again.
+    pub fn rewrite(
+        &mut self,
+        f: &mut dyn FnMut(&Content) -> Result<Option<Content>, Error>,
+    ) -> Result<(), Error> {
+        if let Some(replacement) = f(self)? {
+            *self = replacement;
+            return Ok(());
+        }
+        let mut result = Ok(());
+        self.for_each_child_mut(&mut |child| {
+            if result.is_ok() {
+                result = child.rewrite(f);
+            }
+        });
+        result
     }
 
     /// Visits every node without recursion and returns the number of nodes

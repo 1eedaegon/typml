@@ -209,7 +209,7 @@ fn convert_tree(
     block: bool,
 ) -> Result<Output, Error> {
     let mut vm = eval::Vm::new();
-    let changes = match preamble {
+    let rules = match preamble {
         Some(preamble) => eval_preamble(&mut vm, preamble)
             .map_err(|error| Error::new(format!("in the preamble: {error}")))?,
         None => Vec::new(),
@@ -222,24 +222,23 @@ fn convert_tree(
         .cast::<ast::Math>()
         .ok_or_else(|| Error::new("the source is not an equation"))?;
 
-    let content = vm.eval_equation(math)?.styled_with(&changes);
+    let content = vm.eval_equation(math)?;
+    let content = vm.apply_rules(rules, content)?;
+    let content = vm.realize(content)?;
     if content.depth() > 2 * MAX_DEPTH {
         return Err(too_deep());
     }
 
     let (item, resolved) = resolve::resolve_equation(&content, ir::Style::new(block));
-    let (mathml, written) = mathml::write_equation(&item, block)?;
+    let (mathml, written) = mathml::write_equation(&item, block);
     let mut warnings = vm.warnings;
     warnings.extend(resolved);
     warnings.extend(written);
     Ok(Output { mathml, warnings })
 }
 
-/// Runs the preamble for its definitions and returns its set rules.
-fn eval_preamble(
-    vm: &mut eval::Vm,
-    preamble: &SyntaxNode,
-) -> Result<Vec<content::StyleChange>, Error> {
+/// Runs the preamble for its definitions and returns its rules.
+fn eval_preamble(vm: &mut eval::Vm, preamble: &SyntaxNode) -> Result<Vec<eval::Rule>, Error> {
     if let Some(error) = preamble.errors_and_warnings().0.into_iter().next() {
         return Err(Error::new(error.message.to_string()));
     }

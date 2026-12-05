@@ -34,6 +34,8 @@ pub enum Value {
     Symbol(Symbol),
     Func(Func),
     Module(Module),
+    /// The arguments a function collected with `..name`.
+    Args(Vec<Value>, Vec<(String, Value)>),
     /// A value that cannot change the MathML, such as a color. Only its
     /// kind is kept.
     Opaque(&'static str),
@@ -60,6 +62,7 @@ impl Value {
             Self::Symbol(_) => "symbol",
             Self::Func(_) => "function",
             Self::Module(_) => "module",
+            Self::Args(..) => "arguments",
             Self::Opaque(kind) => kind,
         }
     }
@@ -160,6 +163,10 @@ impl Value {
                 Self::Str(text) => weight += text.len() / 16,
                 Self::Array(values) => {
                     pending.extend(values.iter().map(|value| (value, level + 1)));
+                }
+                Self::Args(positional, named) => {
+                    pending.extend(positional.iter().map(|value| (value, level + 1)));
+                    pending.extend(named.iter().map(|(_, value)| (value, level + 1)));
                 }
                 Self::Dict(pairs) => {
                     pending.extend(pairs.iter().map(|(_, value)| (value, level + 1)));

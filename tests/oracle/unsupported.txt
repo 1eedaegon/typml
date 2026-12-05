@@ -8,9 +8,7 @@ $#left$
 $#1em$
 $#50%$
 $#(1em + 2pt)$
-$#for x in (1, 2) { for y in (3, 4) { str(x * y) + " " } }$
 $#(1, 2, 3).contains(2)$
-$#"a\tb"$
 $#(1,)$
 $#[*bold*]$
 $#[_emph_]$

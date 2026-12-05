@@ -403,9 +403,23 @@ impl Native {
             Self::Upper | Self::Lower => match args.expect_value("text")? {
                 Value::Str(text) if matches!(self, Self::Upper) => Value::Str(text.to_uppercase()),
                 Value::Str(text) => Value::Str(text.to_lowercase()),
+                // In content, the case of text changes and symbols stay.
+                Value::Content(mut content) => {
+                    let upper = matches!(self, Self::Upper);
+                    content.rewrite(&mut |node| {
+                        Ok(match node {
+                            Content::Text(text) if upper => {
+                                Some(Content::Text(text.to_uppercase()))
+                            }
+                            Content::Text(text) => Some(Content::Text(text.to_lowercase())),
+                            _ => None,
+                        })
+                    })?;
+                    Value::Content(content)
+                }
                 other => {
-                    return Err(Error::unsupported(format!(
-                        "changing the case of {}",
+                    return Err(Error::new(format!(
+                        "expected string or content, found {}",
                         other.kind()
                     )));
                 }
@@ -631,6 +645,24 @@ fn repr(value: &Value) -> Result<String> {
         Value::Float(value) if value.fract() == 0.0 && value.is_finite() => format!("{value:.1}"),
         Value::Float(value) => value.to_string(),
         Value::Str(text) => format!("{text:?}"),
+        Value::Rel(size) => {
+            let mut parts = Vec::new();
+            let rounded = |value: f64| typst_utils::round_with_precision(value, 2);
+            if size.ratio != 0.0 {
+                parts.push(format!("{}%", rounded(size.ratio * 100.0)));
+            }
+            if size.pt != 0.0 || (size.ratio == 0.0 && size.em == 0.0) {
+                parts.push(format!("{}pt", rounded(size.pt)));
+            }
+            if size.em != 0.0 {
+                parts.push(format!("{}em", rounded(size.em)));
+            }
+            parts.join(" + ")
+        }
+        Value::Angle(radians) => {
+            let degrees = radians / (std::f64::consts::PI / 180.0);
+            format!("{}deg", typst_utils::round_with_precision(degrees, 2))
+        }
         Value::Array(values) => {
             let parts = values.iter().map(repr).collect::<Result<Vec<_>>>()?;
             match parts.as_slice() {

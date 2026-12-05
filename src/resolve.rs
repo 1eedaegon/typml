@@ -77,7 +77,9 @@ impl Resolver {
 
     fn resolve_leaf(&mut self, content: &Content, style: Style) {
         match content {
-            Content::Seq(_) | Content::Styled(..) => unreachable!(),
+            Content::Seq(_) | Content::Styled(..) | Content::Shown(..) | Content::Guarded(..) => {
+                unreachable!()
+            }
             Content::Symbol(text) => self.resolve_symbol(text, style),
             Content::Text(text) => self.resolve_text(text, style),
             Content::Space => self.push(Item::Space),
@@ -763,6 +765,8 @@ fn flatten<'a>(content: &'a Content, style: Style, leaves: &mut Vec<(&'a Content
             }
         }
         Content::Styled(change, body) => flatten(body, style.with(*change), leaves),
+        // Show rules were applied before the content got here.
+        Content::Shown(_, body) | Content::Guarded(_, body) => flatten(body, style, leaves),
         leaf => leaves.push((leaf, style)),
     }
 }

@@ -2276,3 +2276,130 @@
 <math><mrow><mo>|</mo><mi>𝜓</mi><mo>⟩</mo></mrow><mo>+</mo><mrow><mo>|</mo><mi>𝜑</mi><mo>⟩</mo></mrow></math>
 <math><mn>1</mn><mo lspace="0em" rspace="0em">/</mo><mn>2</mn><mo>+</mo><mrow><mo>(</mo><mrow><mi>𝑎</mi><mo>+</mo><mi>𝑏</mi></mrow><mo>)</mo></mrow><mo lspace="0em" rspace="0em">/</mo><mi>𝑐</mi></math>
 <math><mi>𝒂</mi><mo lspace="0.2222222222222222em" rspace="0.2222222222222222em">⋅</mo><mrow><mo>[</mo><mtable><mtr><mtd><mn>1</mn></mtd></mtr><mtr><mtd><mn>2</mn></mtd></mtr></mtable><mo>]</mo></mrow></math>
+<math><mtext>a<span style="white-space: pre-wrap">&#x9;</span>b</mtext></math>
+<math><mtext>3 4 6 8<span style="white-space: pre-wrap">&#x20;</span></mtext></math>
+<math><mtext>a<span style="white-space: pre-wrap">&#x20;&#x20;</span>b</mtext></math>
+<math><mtext>a<span style="white-space: pre-wrap">&#x20;</span></mtext></math>
+<math><mtext>a<span style="white-space: pre-wrap">&#x20;&#x20;&#x20;</span>b<span style="white-space: pre-wrap">&#x20;&#x20;</span>c<span style="white-space: pre-wrap">&#x20;</span></mtext></math>
+<math><mtext><span style="white-space: pre-wrap">&#x9;</span>a</mtext></math>
+<math><mtext>a<span style="white-space: pre-wrap">&#x9;</span></mtext></math>
+<math><mtext><span style="white-space: pre-wrap">&#x20;&#x20;</span>a</mtext></math>
+<math><mi>𝑥</mi><mspace width="0.2222em"/><mtext>a </mtext><mspace width="0.2222em"/><mi>𝑦</mi></math>
+<math><mtext>a b</mtext></math>
+<math><mi>𝑎</mi></math>
+<math><mtext>ABC</mtext><mspace width="0.2222em"/><mi>𝑥</mi><mspace width="0.2222em"/><mtext>DEF</mtext></math>
+<math><mtext>abc</mtext><mspace width="0.2222em"/><mi>𝑋</mi></math>
+<math><mtext>HELLO</mtext><mspace width="0.2222em"/><mi>𝑥</mi></math>
+<math><mtext>y</mtext></math>
+<math><mtext>y</mtext><mo>+</mo><msup><mtext>y</mtext><mn>2</mn></msup></math>
+<math><mtext>z</mtext><mspace width="0.2222em"/><mi>𝑦</mi></math>
+<math><mtext>(</mtext><mi>𝑥</mi><mtext>)</mtext></math>
+<math><mi>𝒙</mi><mo>+</mo><mi>𝑦</mi></math>
+<math><mtext>c</mtext><mtext>c</mtext><mspace width="0.2222em"/><mi>𝑎</mi><mi>𝑏</mi></math>
+<math><mtext>b</mtext><mtext>b</mtext><mtext>n</mtext><mtext>b</mtext><mtext>n</mtext><mtext>b</mtext></math>
+<math><mtext>one</mtext><mo>+</mo><mtext>one</mtext><mn>2</mn></math>
+<math><mi>𝑎</mi><mspace width="0.2222em"/><mtext>plus</mtext><mspace width="0.2222em"/><mi>𝑏</mi></math>
+<math><mtext>z</mtext><mspace width="0.2222em"/><mtext>z</mtext></math>
+<math><mtext>(</mtext><mspace width="0.2222em"/><mi>𝑥</mi><mtext>)</mtext></math>
+<math><msqrt><mi>𝑥</mi><mo>+</mo><mn>1</mn></msqrt></math>
+<math><mi>𝒙</mi></math>
+<math><mrow><mo>[</mo><mtable><mtr><mtd><mn>1</mn></mtd></mtr></mtable><mo>]</mo></mrow></math>
+<math><mtext>f</mtext></math>
+<math><mi>𝑥</mi><mspace width="0.2222em"/><mtext>y</mtext></math>
+<math><mn>3</mn></math>
+<math><mn>1</mn></math>
+<math><mn>23</mn></math>
+<math><mn>3</mn></math>
+<math><mn>2</mn></math>
+<math><mn>7</mn></math>
+<math><mn>7</mn></math>
+<math><mn>1</mn></math>
+<math><mrow><mo>(</mo><mtable><mtr><mtd><mi>𝑎</mi></mtd></mtr><mtr><mtd><mi>𝑏</mi></mtd></mtr></mtable><mo>)</mo></mrow></math>
+<math><mrow><mo>[</mo><mtable><mtr><mtd><mn>1</mn></mtd><mtd><mn>2</mn></mtd></mtr></mtable><mo>]</mo></mrow></math>
+<math><mn>2</mn></math>
+<math><mn>3</mn></math>
+<math><mn>4</mn></math>
+<math><mn>0</mn></math>
+<math><mn>3</mn></math>
+<math><mn>3</mn></math>
+<math><mn>2</mn></math>
+<math><mn>2</mn></math>
+<math><mn>2</mn></math>
+<math><mn>2</mn></math>
+<math><mn>2</mn></math>
+<math><mn>2</mn></math>
+<math><mn>1</mn></math>
+<math><mn>3</mn></math>
+<math><mn>3</mn></math>
+<math><mn>3</mn></math>
+<math><mn>9</mn></math>
+<math><mn>3</mn></math>
+<math><mn>7</mn></math>
+<math><mn>8</mn></math>
+<math><mn>9</mn></math>
+<math><mn>7</mn></math>
+<math><mn>2</mn></math>
+<math><mn>5</mn></math>
+<math><mn>6</mn></math>
+<math><mtext>ab</mtext></math>
+<math><mn>2</mn></math>
+<math><mn>3</mn></math>
+<math><mn>9</mn></math>
+<math><mn>7</mn></math>
+<math><mtext>0,1,4,9</mtext></math>
+<math><mn>0</mn></math>
+<math><mn>3</mn></math>
+<math><mtext>ab</mtext></math>
+<math><mn>5</mn></math>
+<math><mtext>|a|b|c|</mtext></math>
+<math><mtext>bba</mtext></math>
+<math><mtext>aaa</mtext></math>
+<math><mn>1.23</mn></math>
+<math><mn>2</mn></math>
+<math><mn>3</mn><mspace width="0.2222em"/><mtext>−3</mtext></math>
+<math><mn>1200</mn></math>
+<math><mn>5</mn></math>
+<math><mn>1</mn></math>
+<math><mn>3.0</mn></math>
+<math><mn>2</mn></math>
+<math><mn>1.1752011936438014</mn></math>
+<math><mn>1</mn></math>
+<math><mn>0.46211715726000974</mn></math>
+<math><mtext>1em</mtext></math>
+<math><mtext>10pt</mtext></math>
+<math><mtext>50%</mtext></math>
+<math><mtext>50% + 1em</mtext></math>
+<math><mtext>2pt + 1em</mtext></math>
+<math><mtext>1.5em</mtext></math>
+<math><mtext>0pt</mtext></math>
+<math><mtext>45deg</mtext></math>
+<math><mtext>45deg</mtext></math>
+<math><mtext>57.3deg</mtext></math>
+<math><mtext>30deg</mtext></math>
+<math><mtext>28.35pt</mtext></math>
+<math><mtext><span style="white-space: pre-wrap">&#x20;</span>a</mtext></math>
+<math><mtext><span style="white-space: pre-wrap">&#x20;</span>a<span style="white-space: pre-wrap">&#x20;</span></mtext></math>
+<math><mtext><span style="white-space: pre-wrap">&#x20;</span></mtext></math>
+<math><mi>𝑎</mi><mspace width="0.2222em"/><mtext> </mtext><mspace width="0.2222em"/><mi>𝑏</mi></math>
+<math><mtext><span style="white-space: pre-wrap">&#x20;</span>a</mtext><mspace width="0.2222em"/><mi>𝑏</mi></math>
+<math><mi>𝑎</mi><mspace width="0.2222em"/><mtext>b<span style="white-space: pre-wrap">&#x20;</span></mtext></math>
+<math><mtext>a</mtext><mspace width="0.2222em"/><mtext> b</mtext></math>
+<math><mtext>a<span style="white-space: pre-wrap">&#x20;</span></mtext><mspace width="1em"/></math>
+<math><mspace width="1em"/><mtext><span style="white-space: pre-wrap">&#x20;</span>a</mtext></math>
+<math><mtext>f</mtext><mo>+</mo><mi>𝑐</mi></math>
+<math><mtext>f</mtext><mo>+</mo><mtext>f</mtext></math>
+<math><mi>𝑟</mi><mo>+</mo><mi>𝑟</mi></math>
+<math><mi>𝑀</mi><mo>+</mo><mrow><mo>(</mo><mtable><mtr><mtd><mn>3</mn></mtd></mtr></mtable><mo>)</mo></mrow></math>
+<math><mi>𝐿</mi><mo>+</mo><mi>𝑓</mi><mi>𝐿</mi></math>
+<math><mi>𝐴</mi><mo>+</mo><mi>𝑦</mi></math>
+<math><mi>𝑂</mi><mi>𝑥</mi><mo>+</mo><mi>𝑂</mi><mi>𝑦</mi></math>
+<math><mi>𝑈</mi><mo>+</mo><mi>𝑦</mi></math>
+<math><mi>𝐻</mi></math>
+<math><mrow><mo>(</mo><mfrac><mn>1</mn><mrow><mo>(</mo><mfrac><mn>2</mn><mn>3</mn></mfrac><mo>)</mo></mrow></mfrac><mo>)</mo></mrow></math>
+<math><mtext>c</mtext><mspace width="0.2222em"/><mtext>c</mtext></math>
+<math><mtext>c</mtext><mspace width="0.2222em"/><mtext>c</mtext></math>
+<math><mtext>y</mtext><mspace width="0.2222em"/><mtext>z</mtext><mspace width="0.2222em"/><mtext>z</mtext></math>
+<math><mtext>b</mtext><mspace width="0.2222em"/><mi>𝑎</mi></math>
+<math><mi>𝑥</mi></math>
+<math><mi>𝑦</mi></math>
+<math><mo>+</mo><mi>𝑐</mi></math>

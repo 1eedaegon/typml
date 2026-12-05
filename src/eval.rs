@@ -7,7 +7,7 @@ use std::rc::Rc;
 
 use typst_syntax::ast::{self, AstNode};
 
-use crate::content::{Attach, Content, StyleChange};
+use crate::content::{Attach, Content};
 use crate::library::{self, Native};
 use crate::value::{Args, Closure, Func, Result, Value};
 use crate::{Error, MAX_DEPTH};
@@ -20,6 +20,10 @@ const MAX_WORK: usize = 2_000_000;
 const MAX_CALLS: usize = 64;
 
 mod code;
+mod place;
+mod show;
+
+pub use show::Rule;
 
 /// What interrupts the evaluation of a block.
 enum Flow {
@@ -40,6 +44,8 @@ pub struct Vm {
     steps: usize,
     work: usize,
     calls: usize,
+    /// The show rules with a selector, in the order they were declared.
+    shows: Vec<show::ShowRule>,
     pub warnings: Vec<String>,
 }
 
@@ -53,6 +59,7 @@ impl Vm {
             steps: 0,
             work: 0,
             calls: 0,
+            shows: Vec::new(),
             warnings: Vec::new(),
         }
     }
@@ -239,23 +246,23 @@ impl Vm {
         result
     }
 
-    /// Evaluates a preamble: definitions stay in scope, and the set rules
-    /// are returned to be applied to the equation. What the preamble would
-    /// show in a document is dropped.
-    pub fn eval_preamble(&mut self, markup: ast::Markup) -> Result<Vec<StyleChange>> {
-        let mut changes = Vec::new();
+    /// Evaluates a preamble: definitions stay in scope, and the set and
+    /// show rules are returned to be applied to the equation. What the
+    /// preamble would show in a document is dropped.
+    pub fn eval_preamble(&mut self, markup: ast::Markup) -> Result<Vec<Rule>> {
+        let mut rules = Vec::new();
         for expr in markup.exprs() {
-            match expr {
-                ast::Expr::SetRule(set) => changes.extend(self.eval_set(set)?),
-                other => {
-                    self.eval(other)?;
+            match self.eval_rule(expr)? {
+                Some(rule) => rules.push(rule),
+                None => {
+                    self.eval(expr)?;
                 }
             }
             if self.flow.is_some() {
                 break;
             }
         }
-        Ok(changes)
+        Ok(rules)
     }
 
     fn scoped<T>(&mut self, f: impl FnOnce(&mut Self) -> T) -> T {
@@ -265,28 +272,100 @@ impl Vm {
         result
     }
 
-    /// Binds a value to a pattern: a name, `_`, or names in parentheses.
+    /// Binds a value to a pattern: a name, `_`, or a destructuring of an
+    /// array or a dictionary.
     fn bind(&mut self, pattern: ast::Pattern, value: Value) -> Result<()> {
         match pattern {
             ast::Pattern::Normal(ast::Expr::Ident(ident)) => self.define(ident.as_str(), value),
             ast::Pattern::Placeholder(_) => {}
             ast::Pattern::Parenthesized(inner) => self.bind(inner.pattern(), value)?,
-            ast::Pattern::Destructuring(destructuring) => {
-                let mut values = value.array()?.into_iter();
-                for item in destructuring.items() {
-                    let ast::DestructuringItem::Pattern(pattern) = item else {
-                        return Err(Error::unsupported("named and spread patterns"));
-                    };
-                    let value = values
-                        .next()
-                        .ok_or_else(|| Error::new("not enough elements to destructure"))?;
+            ast::Pattern::Destructuring(destructuring) => match value {
+                Value::Array(values) => self.destructure_array(destructuring, values)?,
+                Value::Dict(pairs) => self.destructure_dict(destructuring, pairs)?,
+                other => {
+                    return Err(Error::new(format!("cannot destructure {}", other.kind())));
+                }
+            },
+            ast::Pattern::Normal(_) => return Err(Error::new("cannot destructure this pattern")),
+        }
+        Ok(())
+    }
+
+    /// Binds the elements of an array. One `..rest` takes what the patterns
+    /// before and after it leave over.
+    fn destructure_array(
+        &mut self,
+        destructuring: ast::Destructuring,
+        values: Vec<Value>,
+    ) -> Result<()> {
+        let items: Vec<ast::DestructuringItem> = destructuring.items().collect();
+        let sinks = items
+            .iter()
+            .filter(|item| matches!(item, ast::DestructuringItem::Spread(_)))
+            .count();
+        let fixed = items.len() - sinks;
+        if values.len() < fixed {
+            return Err(Error::new("not enough elements to destructure"));
+        }
+        if sinks == 0 && values.len() > fixed {
+            return Err(Error::new("too many elements to destructure"));
+        }
+
+        let mut rest_len = values.len() - fixed;
+        let mut values = values.into_iter();
+        for item in items {
+            match item {
+                ast::DestructuringItem::Pattern(pattern) => {
+                    let value = values.next().expect("the count was checked");
                     self.bind(pattern, value)?;
                 }
-                if values.next().is_some() {
-                    return Err(Error::new("too many elements to destructure"));
+                ast::DestructuringItem::Spread(spread) => {
+                    let rest: Vec<Value> = values.by_ref().take(rest_len).collect();
+                    rest_len = 0;
+                    if let Some(name) = spread.sink_ident() {
+                        self.define(name.as_str(), Value::Array(rest));
+                    }
+                }
+                ast::DestructuringItem::Named(_) => {
+                    return Err(Error::new("cannot destructure named pattern from an array"));
                 }
             }
-            ast::Pattern::Normal(_) => return Err(Error::unsupported("this pattern")),
+        }
+        Ok(())
+    }
+
+    /// Binds the entries of a dictionary by key. `..rest` takes the others.
+    fn destructure_dict(
+        &mut self,
+        destructuring: ast::Destructuring,
+        mut pairs: Vec<(String, Value)>,
+    ) -> Result<()> {
+        let mut take = |key: &str| {
+            let at = pairs.iter().position(|(existing, _)| existing == key);
+            at.map(|at| pairs.remove(at).1)
+                .ok_or_else(|| Error::new(format!("dictionary does not contain key \"{key}\"")))
+        };
+        let mut sink = None;
+        for item in destructuring.items() {
+            match item {
+                ast::DestructuringItem::Pattern(ast::Pattern::Normal(ast::Expr::Ident(name))) => {
+                    let value = take(name.as_str())?;
+                    self.define(name.as_str(), value);
+                }
+                ast::DestructuringItem::Named(named) => {
+                    let value = take(named.name().as_str())?;
+                    self.bind(named.pattern(), value)?;
+                }
+                ast::DestructuringItem::Spread(spread) => sink = Some(spread.sink_ident()),
+                ast::DestructuringItem::Pattern(_) => {
+                    return Err(Error::new(
+                        "cannot destructure unnamed pattern from dictionary",
+                    ));
+                }
+            }
+        }
+        if let Some(Some(name)) = sink {
+            self.define(name.as_str(), Value::Dict(pairs));
         }
         Ok(())
     }
@@ -423,6 +502,10 @@ impl Vm {
                 Value::None => {}
                 Value::Array(values) => positional.extend(values),
                 Value::Dict(pairs) => named.extend(pairs),
+                Value::Args(values, pairs) => {
+                    positional.extend(values);
+                    named.extend(pairs);
+                }
                 other => return Err(Error::new(format!("cannot spread {}", other.kind()))),
             },
         }
@@ -532,7 +615,16 @@ impl Vm {
         if let Some(name) = syntax.name() {
             self.define(name.as_str(), Value::Func(Func::Closure(closure.clone())));
         }
-        for param in syntax.params().children() {
+        // A sink takes the positional arguments that the parameters before
+        // and after it leave over, and the named ones nobody asked for.
+        let params: Vec<ast::Param> = syntax.params().children().collect();
+        let positional = params
+            .iter()
+            .filter(|p| matches!(p, ast::Param::Pos(_)))
+            .count();
+        let mut sink_len = args.positional.len().saturating_sub(positional);
+        let mut sink = None;
+        for param in params {
             match param {
                 ast::Param::Pos(pattern) => {
                     let value = args.next().ok_or_else(|| Error::new("missing argument"))?;
@@ -546,11 +638,24 @@ impl Vm {
                     };
                     self.define(name.as_str(), value);
                 }
-                ast::Param::Spread(_) => return Err(Error::unsupported("argument sinks")),
+                ast::Param::Spread(spread) => {
+                    let rest: Vec<Value> = args.positional.drain(..sink_len).collect();
+                    sink_len = 0;
+                    sink = Some((spread.sink_ident(), rest));
+                }
             }
         }
-        if !args.positional.is_empty() || !args.named.is_empty() {
-            return Err(Error::new("unexpected argument"));
+        match sink {
+            Some((name, rest)) => {
+                let named = std::mem::take(&mut args.named);
+                if let Some(name) = name {
+                    self.define(name.as_str(), Value::Args(rest, named));
+                }
+            }
+            None if !args.positional.is_empty() || !args.named.is_empty() => {
+                return Err(Error::new("unexpected argument"));
+            }
+            None => {}
         }
 
         let output = self.eval(syntax.body())?;

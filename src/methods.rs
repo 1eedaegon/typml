@@ -43,6 +43,29 @@ impl Vm {
             Value::Array(values) => self.array_method(values, name, &mut args)?,
             Value::Str(text) => string_method(&text, name, &mut args)?,
             Value::Dict(pairs) => dict_method(pairs, name, &mut args)?,
+            Value::Args(positional, named) => match name {
+                "pos" => Some(Value::Array(positional)),
+                "named" => Some(Value::Dict(named)),
+                "at" => match args.expect_value("key")? {
+                    Value::Str(key) => Some(
+                        named
+                            .into_iter()
+                            .find(|(existing, _)| *existing == key)
+                            .map(|(_, value)| value)
+                            .ok_or_else(|| Error::new(format!("missing argument: {key}")))?,
+                    ),
+                    index => {
+                        let index = index.int()?;
+                        Some(
+                            usize::try_from(index)
+                                .ok()
+                                .and_then(|at| positional.into_iter().nth(at))
+                                .ok_or_else(|| Error::new("arguments index out of bounds"))?,
+                        )
+                    }
+                },
+                _ => None,
+            },
             _ => None,
         };
         let value =
@@ -212,9 +235,6 @@ impl Vm {
                 flatten(values, &mut flat);
                 Value::Array(flat)
             }
-            "push" | "pop" | "insert" | "remove" => {
-                return Err(Error::unsupported("methods that change an array in place"));
-            }
             _ => return Ok(None),
         }))
     }
@@ -249,9 +269,6 @@ fn string_method(text: &str, name: &str, args: &mut Args) -> Result<Option<Value
         "split" => {
             let parts: Vec<&str> = match args.next() {
                 None | Some(Value::None) => text.split_whitespace().collect(),
-                Some(Value::Str(separator)) if separator.is_empty() => {
-                    return Err(Error::unsupported("splitting at the empty string"));
-                }
                 Some(Value::Str(separator)) => {
                     return Ok(Some(Value::Array(
                         text.split(separator.as_str())
@@ -284,10 +301,14 @@ fn string_method(text: &str, name: &str, args: &mut Args) -> Result<Option<Value
                     )));
                 }
             };
-            if args.named("count").is_some() {
-                return Err(Error::unsupported("replacing a limited number of times"));
+            match args.named("count") {
+                Some(count) => {
+                    let count = usize::try_from(count.int()?)
+                        .map_err(|_| Error::new("number must be at least zero"))?;
+                    Value::Str(text.replacen(from.as_str(), &to, count))
+                }
+                None => Value::Str(text.replace(from.as_str(), &to)),
             }
-            Value::Str(text.replace(from.as_str(), &to))
         }
         _ => return Ok(None),
     }))

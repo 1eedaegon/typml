@@ -25,14 +25,15 @@ if [ -s tests/oracle/gaps.txt ]; then
 fi
 
 compile() {
-  # One paragraph per case, so that inline equations stay inline, and one
-  # content block per case, so that definitions do not leak into the next.
-  awk '{ print "#[case " $0 "]"; print "" }' tests/oracle/cases.txt > "$work/cases.typ"
+  # One paragraph per case, so that every equation is alone in its context,
+  # and one content block per case, so that definitions do not leak into the
+  # next.
+  awk '{ print "#[" $0 "]"; print "" }' tests/oracle/cases.txt > "$work/cases.typ"
   "$TYPST" compile --features html --format html "$work/cases.typ" "$work/cases.html" 2> "$work/log"
 }
 
 until compile; do
-  line=$(grep -m1 -oE '^ *[0-9]+ │ #\[case' "$work/log" | grep -oE '[0-9]+' || true)
+  line=$(grep -m1 -oE '^ *[0-9]+ │ #\[\$' "$work/log" | grep -oE '[0-9]+' || true)
   if ! $prune || [ -z "$line" ]; then
     cat "$work/log" >&2
     exit 1
@@ -52,6 +53,8 @@ perl -0777 -ne 'print "$1\n" if /<style>(.*?)<\/style>/s' "$work/cases.html" > t
 # library does not write.
 mathml='math|mi|mo|mn|mtext|mspace|mrow|mfrac|msqrt|mroot|msub|msup|msubsup|munder|mover|munderover|mmultiscripts|mprescripts|mtable|mtr|mtd'
 foreign=$(perl -ne "
+  # A span that keeps whitespace is allowed inside a token element.
+  s{<span style=\"white-space: pre-wrap\">[^<]*</span>}{}g;
   my \$html = m{<(?!/?(?:$mathml)[ />])};
   # Text has to be inside a token element.
   (my \$rest = \$_) =~ s{<(mi|mo|mn|mtext)\b[^>]*>.*?</\1>}{}g;

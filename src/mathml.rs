@@ -8,7 +8,6 @@ use typst_assets::mathml::{
 };
 use unicode_math_class::MathClass;
 
-use crate::Error;
 use crate::ir::{
     Accent, Align, Component, Glyph, Item, Kind, MathSize, Props, Rel, Scripts, Stretch,
 };
@@ -17,7 +16,7 @@ const SPACE_WIDTH: f64 = 4.0 / 18.0;
 const PRIME_CHAR: char = '′';
 
 /// Writes the `<math>` element for a resolved equation.
-pub fn write_equation(item: &Item, block: bool) -> Result<(String, Vec<String>), Error> {
+pub fn write_equation(item: &Item, block: bool) -> (String, Vec<String>) {
     let mut ctx = Context {
         nodes: Vec::new(),
         embellishment: None,
@@ -31,27 +30,58 @@ pub fn write_equation(item: &Item, block: bool) -> Result<(String, Vec<String>),
     math.children = ctx.handle_into_nodes(item);
 
     let math = math.pack();
-    check_whitespace(&math)?;
+    let mut flow = TextFlow {
+        before: false,
+        after: math.count_text(),
+    };
     let mut out = String::new();
-    math.write(&mut out);
-    Ok((out, ctx.warnings))
+    math.write(&mut flow, &mut out);
+    (out, ctx.warnings)
 }
 
-/// Rejects text with whitespace that HTML would collapse. Typst protects it
-/// with a `span`, which is HTML and not MathML.
-fn check_whitespace(node: &Node) -> Result<(), Error> {
-    match node {
-        Node::Text(text) => {
-            let trailing = text.len() > 1 && text.ends_with(' ');
-            if text.contains('\t') || text.contains("  ") || trailing {
-                return Err(Error::unsupported(
-                    "text with a tab, two spaces in a row or a space at its end",
-                ));
-            }
-            Ok(())
-        }
-        Node::Element(element) => element.children.iter().try_for_each(check_whitespace),
+/// Where the writer is in the text of the equation.
+struct TextFlow {
+    /// Whether text was written before.
+    before: bool,
+    /// How many pieces of text are still to come.
+    after: usize,
+}
+
+/// Writes text. Whitespace that HTML would collapse goes into a span that
+/// keeps it, as in Typst's output: tabs, several spaces in a row, and a
+/// single space that has no text on one side of it.
+fn write_text(text: &str, flow: &mut TextFlow, out: &mut String) {
+    if text.is_empty() {
+        return;
     }
+    flow.after -= 1;
+
+    let chars: Vec<char> = text.chars().collect();
+    let mut i = 0;
+    while i < chars.len() {
+        if !matches!(chars[i], ' ' | '\t') {
+            let mut buffer = [0; 4];
+            escape(chars[i].encode_utf8(&mut buffer), false, out);
+            i += 1;
+            continue;
+        }
+        let start = i;
+        while i < chars.len() && matches!(chars[i], ' ' | '\t') {
+            i += 1;
+        }
+        let run = &chars[start..i];
+        let exposed = (start == 0 && !flow.before) || (i == chars.len() && flow.after == 0);
+        if run.len() == 1 && run[0] == ' ' && !exposed {
+            out.push(' ');
+            continue;
+        }
+        out.push_str("<span style=\"white-space: pre-wrap\">");
+        for c in run {
+            out.push_str(if *c == ' ' { "&#x20;" } else { "&#x9;" });
+        }
+        out.push_str("</span>");
+    }
+    flow.before = true;
 }
 
 /// A MathML element or a run of text.
@@ -69,10 +99,18 @@ struct Element {
 }
 
 impl Node {
-    fn write(&self, out: &mut String) {
+    fn write(&self, flow: &mut TextFlow, out: &mut String) {
         match self {
-            Self::Text(text) => escape(text, false, out),
-            Self::Element(element) => element.write(out),
+            Self::Text(text) => write_text(text, flow, out),
+            Self::Element(element) => element.write(flow, out),
+        }
+    }
+
+    /// The number of pieces of text that are not empty.
+    fn count_text(&self) -> usize {
+        match self {
+            Self::Text(text) => usize::from(!text.is_empty()),
+            Self::Element(element) => element.children.iter().map(Node::count_text).sum(),
         }
     }
 }
@@ -117,7 +155,7 @@ impl Element {
         Node::Element(self)
     }
 
-    fn write(&self, out: &mut String) {
+    fn write(&self, flow: &mut TextFlow, out: &mut String) {
         out.push('<');
         out.push_str(self.tag);
         for (name, value) in &self.attrs {
@@ -139,7 +177,7 @@ impl Element {
         }
         out.push('>');
         for child in &self.children {
-            child.write(out);
+            child.write(flow, out);
         }
         out.push_str("</");
         out.push_str(self.tag);

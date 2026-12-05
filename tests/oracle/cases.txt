@@ -2276,3 +2276,130 @@ $#[#set math.mat(delim: "["); $mat(1, 2; 3, 4)$]$
 $#[#let ket(x) = $lr(| #x chevron.r)$; $ket(psi) + ket(phi)$]$
 $#[#set math.frac(style: "horizontal"); #let half = $1/2$; $half + (a + b)/c$]$
 $#[#let vv(x) = $bold(#x)$; #set math.vec(delim: "["); $vv(a) dot vec(1, 2)$]$
+$#"a\tb"$
+$#for x in (1, 2) { for y in (3, 4) { str(x * y) + " " } }$
+$"a  b"$
+$"a "$
+$"a   b  c "$
+$"\ta"$
+$"a\t"$
+$"  a"$
+$x "a " y$
+$"a b"$
+$#upper($a$)$
+$#upper($"abc" x "def"$)$
+$#lower($"ABC" X$)$
+$#upper[hello $x$]$
+$#[#show "x": [y]; $x$]$
+$#[#show "x": [y]; $x + x^2$]$
+$#[#show "x": "z"; $x y$]$
+$#[#show "x": it => [(#it)]; $x$]$
+$#[#show "x": it => $bold(it)$; $x + y$]$
+$#[#show "ab": [c]; $"abab" a b$]$
+$#[#show "a": [b]; $"banana"$]$
+$#[#show "1": [one]; $1 + 12$]$
+$#[#show "+": [plus]; $a + b$]$
+$#[#show "x": [y]; #show "y": [z]; $x y$]$
+$#[#show: it => [(#it)]; $x$]$
+$#[#show: it => $sqrt(it)$; $x + 1$]$
+$#{show: math.bold; $x$}$
+$#[#show: set math.mat(delim: "["); $mat(1)$]$
+$#[#show math.frac: it => [f]; $a/b$]$
+$#[$x$ #show "x": [y]; $x$]$
+$#let f(..args) = args.pos().len(); #f(1, 2, 3)$
+$#let f(..args) = args.named().len(); #f(1, a: 2)$
+$#let f(a, ..rest) = rest.pos().map(str).join(); #f(1, 2, 3)$
+$#let f(..rest, z) = z; #f(1, 2, 3)$
+$#let f(a, ..rest, z) = rest.pos().len(); #f(1, 2, 3, 4)$
+$#let f(..args) = args.at(0); #f(7)$
+$#let f(..args) = args.at("k"); #f(k: 7)$
+$#let f(..) = 1; #f(1, 2, a: 3)$
+$#let f(..args) = math.vec(..args); #f($a$, $b$)$
+$#let wrap(..args) = math.mat(..args); #wrap(delim: "[", (1, 2))$
+$#let (a, ..rest) = (1, 2, 3); #rest.len()$
+$#let (..rest, z) = (1, 2, 3); #z$
+$#let (a, .., z) = (1, 2, 3); #(a + z)$
+$#let (a, ..b, c) = (1, 2); #b.len()$
+$#let (a: x, b: y) = (a: 1, b: 2); #(x + y)$
+$#let (a, b) = (a: 1, b: 2); #(a + b)$
+$#let (a, ..rest) = (a: 1, b: 2, c: 3); #rest.len()$
+$#let (a: (x, y)) = (a: (1, 2)); #y$
+$#for (k, ..v) in ((1, 2, 3),) [#v.len()]$
+$#(..(a: 1), b: 2).len()$
+$#(..(a: 1), a: 2).a$
+$#(a: 1, ..(a: 2)).a$
+$#(..none, a: 1).a$
+$#(..(1, 2), 3).len()$
+$#{let x = (1, 2); x.push(3); x.len()}$
+$#{let x = (1, 2); x.pop() + x.len()}$
+$#{let x = (1, 2); x.insert(0, 9); x.at(0)}$
+$#{let x = (1, 2, 3); x.remove(0) + x.len()}$
+$#{let x = (1, 2); x.at(0) = 5; x.sum()}$
+$#{let x = (1, 2); x.at(-1) += 5; x.sum()}$
+$#{let x = (1, 2); x.first() = 7; x.sum()}$
+$#{let x = (1, 2); x.last() *= 3; x.sum()}$
+$#{let d = (a: 1); d.b = 2; d.len()}$
+$#{let d = (a: 1); d.a = 5; d.a}$
+$#{let d = (a: 1); d.a += 5; d.a}$
+$#{let d = (a: 1); d.insert("b", 2); d.keys().join()}$
+$#{let d = (a: 1, b: 2); d.remove("a") + d.len()}$
+$#{let d = (a: (1, 2)); d.a.push(3); d.a.len()}$
+$#{let d = (a: (b: 1)); d.a.b = 9; d.a.b}$
+$#{let x = ((1, 2), (3,)); x.at(1).push(4); x.at(1).sum()}$
+$#{let x = (); for i in range(4) { x.push(i * i) }; x.map(str).join(",")}$
+$#{let x = (1, 2); x.remove(5, default: 0)}$
+$#{let d = (:); d.remove("a", default: 3)}$
+$#{let s = "a"; s += "b"; s}$
+$#"abc".split("").len()$
+$#"abc".split("").join("|")$
+$#"aaa".replace("a", "b", count: 2)$
+$#"aaa".replace("a", "b", count: 0)$
+$#calc.round(1.2345, digits: 2)$
+$#calc.round(1.5)$
+$#calc.round(2.5) #calc.round(-2.5)$
+$#calc.round(1234, digits: -2)$
+$#calc.round(5, digits: 2)$
+$#calc.round(1.005, digits: 2)$
+$#repr(calc.round(2.5))$
+$#repr(calc.floor(2.5))$
+$#calc.sinh(1)$
+$#calc.cosh(0)$
+$#calc.tanh(0.5)$
+$#repr(1em)$
+$#repr(10pt)$
+$#repr(50%)$
+$#repr(50% + 1em)$
+$#repr(1em + 2pt)$
+$#repr(1.5em)$
+$#repr(0pt)$
+$#repr(45deg)$
+$#repr(calc.atan(1))$
+$#repr(1rad)$
+$#repr(90deg / 3)$
+$#repr(1cm)$
+$" a"$
+$" a "$
+$" "$
+$a " " b$
+$" a" b$
+$a "b "$
+$"a" " b"$
+$"a "quad$
+$quad " a"$
+$#[#show math.frac: it => [f]; $a/b + c$]$
+$#[#show math.frac: [f]; $a/b + frac(c, d)$]$
+$#[#show math.root: it => $r$; $sqrt(x) + root(3, y)$]$
+$#[#show math.mat: it => $M$; $mat(1, 2) + vec(3)$]$
+$#[#show math.lr: it => $L$; $(a) + f(b)$]$
+$#[#show math.attach: it => $A$; $x^2 + y$]$
+$#[#show math.op: it => $O$; $sin x + lim y$]$
+$#[#show math.underline: it => $U$; $underline(x) + overline(y)$]$
+$#[#show math.accent: it => $H$; $hat(x)$]$
+$#[#show math.frac: it => $(it)$; $1/(2/3)$]$
+$#[#show "a": [b]; #show "b": [c]; $a b$]$
+$#[#show "b": [c]; #show "a": [b]; $a b$]$
+$#[#show "x": [y]; $x$ #show "y": [z]; $x y$]$
+$#let f(x) = { show "a": [b]; x }; #f($a$) a$
+$#[#show "x": it => it; $x$]$
+$#[#show "x": none; $x y$]$
+$#[#show math.frac: none; $a/b + c$]$

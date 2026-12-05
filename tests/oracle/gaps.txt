@@ -1,4 +1,3 @@
 $#lorem(3)$
 $#numbering("1", 2)$
-$#upper($a$)$
-$#[#show "x": [y]; $x$]$
+$#[#show regex("x"): [y]; $x$]$

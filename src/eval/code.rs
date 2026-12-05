@@ -4,6 +4,7 @@ use std::rc::Rc;
 
 use typst_syntax::ast::{self, AstNode};
 
+use super::place::is_mutating;
 use super::{Flow, Vm};
 use crate::Error;
 use crate::content::{Content, StyleChange};
@@ -53,8 +54,23 @@ impl Vm {
                         ast::DictItem::Keyed(keyed) => {
                             (self.eval(keyed.key())?.text()?, self.eval(keyed.expr())?)
                         }
-                        ast::DictItem::Spread(_) => {
-                            return Err(Error::unsupported("spreading into a dictionary"));
+                        ast::DictItem::Spread(spread) => {
+                            match self.eval(spread.expr())? {
+                                Value::None => {}
+                                Value::Dict(more) => {
+                                    for (key, value) in more {
+                                        pairs.retain(|(existing, _)| *existing != key);
+                                        pairs.push((key, value));
+                                    }
+                                }
+                                other => {
+                                    return Err(Error::new(format!(
+                                        "cannot spread {} into dictionary",
+                                        other.kind()
+                                    )));
+                                }
+                            }
+                            continue;
                         }
                     };
                     pairs.retain(|(existing, _)| *existing != key);
@@ -183,11 +199,10 @@ impl Vm {
     fn eval_block<'a>(&mut self, mut exprs: impl Iterator<Item = ast::Expr<'a>>) -> Result<Value> {
         let mut output = Value::None;
         while let Some(expr) = exprs.next() {
-            // A set rule applies to what follows it in the block.
-            if let ast::Expr::SetRule(set) = expr {
-                let changes = self.eval_set(set)?;
+            // A set or show rule applies to what follows it in the block.
+            if let Some(rule) = self.eval_rule(expr)? {
                 let rest = self.deeper(|vm| vm.eval_block(exprs))?.display()?;
-                return ops::join(output, Value::Content(rest.styled_with(&changes)));
+                return ops::join(output, Value::Content(self.apply_rule(rule, rest)?));
             }
             let value = self.eval(expr)?;
             output = ops::join(output, value)?;
@@ -208,10 +223,9 @@ impl Vm {
     ) -> Result<Content> {
         let mut output = Content::empty();
         while let Some(expr) = exprs.next() {
-            if let ast::Expr::SetRule(set) = expr {
-                let changes = self.eval_set(set)?;
+            if let Some(rule) = self.eval_rule(expr)? {
                 let rest = self.deeper(|vm| vm.eval_markup_exprs(exprs))?;
-                return Ok(output.join(rest.styled_with(&changes)));
+                return Ok(output.join(self.apply_rule(rule, rest)?));
             }
             output = output.join(self.eval_display(expr)?);
             if self.flow.is_some() {
@@ -266,41 +280,7 @@ impl Vm {
         }
 
         if let Assign | AddAssign | SubAssign | MulAssign | DivAssign = op {
-            let ast::Expr::Ident(target) = binary.lhs() else {
-                return Err(Error::unsupported("assigning to anything but a variable"));
-            };
-            let name = target.as_str();
-            let right = self.eval(binary.rhs())?;
-            let current = self
-                .local(name)?
-                .ok_or_else(|| Error::new(format!("unknown variable: {name}")))?;
-            let value = match op {
-                Assign => right,
-                AddAssign => ops::add(current, right)?,
-                SubAssign => ops::sub(current, right)?,
-                MulAssign => ops::mul(current, right)?,
-                _ => ops::div(current, right)?,
-            };
-            let captured = self.captured;
-            let (index, slot) = self
-                .scopes
-                .iter_mut()
-                .enumerate()
-                .rev()
-                .find_map(|(index, scope)| {
-                    let slot = scope
-                        .iter_mut()
-                        .rev()
-                        .find(|(existing, _)| existing == name)?;
-                    Some((index, slot))
-                })
-                .expect("the variable was just read");
-            if index < captured {
-                return Err(Error::new(
-                    "variables from outside the function are read-only and cannot be modified",
-                ));
-            }
-            slot.1 = value;
+            self.assign(binary)?;
             return Ok(Value::None);
         }
 
@@ -331,6 +311,11 @@ impl Vm {
 
         // `value.name(..)` is a method call unless `value` has such a field.
         if let ast::Expr::FieldAccess(access) = callee {
+            // A method that changes its target needs the place, not a copy.
+            if is_mutating(access.field().as_str()) {
+                let args = self.eval_args(call.args(), name)?;
+                return self.mutate(access.target(), access.field().as_str(), args);
+            }
             let target = self.eval(access.target())?;
             let field = access.field();
             let has_field = match &target {
@@ -372,7 +357,7 @@ impl Vm {
         self.call_value(function, args)
     }
 
-    fn eval_args(&mut self, args: ast::Args, callee: String) -> Result<Args> {
+    pub(super) fn eval_args(&mut self, args: ast::Args, callee: String) -> Result<Args> {
         let mut positional = Vec::new();
         let mut named = Vec::new();
         for arg in args.items() {

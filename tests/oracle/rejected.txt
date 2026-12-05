@@ -120,3 +120,15 @@ $#[#set math.mat(foo: 1); $mat(1)$]$
 $#[#set math.mat(1); $mat(1)$]$
 $#[#set math.sqrt(x); $x$]$
 $#[#set math.frac(style: "x"); $a/b$]$
+$#[#show "": [y]; $x$]$
+$#let f(a, ..rest) = a; #f()$
+$#let (a, b) = (a: 1); #a$
+$#let (a,) = (1, 2); #a$
+$#(..(1, 2), a: 1)$
+$#{let x = (1,); x.at(5) = 1}$
+$#{let d = (a: 1); d.at("z") = 1}$
+$#{let x = (); x.pop()}$
+$#{(1, 2).push(3)}$
+$#{let x = 1; x.push(2)}$
+$#let x = (1, 2); #let f() = { x.push(3) }; #f()$
+$#[#show "x": 5; $x y$]$
