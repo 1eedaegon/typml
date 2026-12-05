@@ -1,0 +1,120 @@
+$x$
+$ x $
+$a + b$
+$ a^2 + b^2 = c^2 $
+$x_1$
+$x_1^2$
+$x^(a + b)$
+$a b$
+$2 x$
+$3.14 r^2$
+$a - b$
+$-a$
+$a = -b$
+$a < b$
+$a <= b != c$
+$a -> b$
+$alpha + beta$
+$pi r^2$
+$Gamma(x)$
+$x in RR$
+$a times b$
+$a dot b$
+$plus.minus 1$
+$a/b$
+$ a/b $
+$(a + b)/c$
+$ (a + b)/(c + d) $
+$ x = (-b plus.minus sqrt(b^2 - 4 a c)) / (2 a) $
+$sqrt(x)$
+$root(3, x)$
+$sqrt(x^2 + y^2)$
+$(a + b)$
+$(a + b)^2$
+$[a, b]$
+$f(x)$
+$f(x, y)$
+$f'(x)$
+$f''(x)$
+$x'$
+$x'^2$
+$a, b, c$
+$a: b$
+$n!$
+$sin x$
+$sin(x)$
+$ lim_(x -> 0) f(x) $
+$lim_(x -> 0) f(x)$
+$ sum_(i=1)^n i $
+$sum_(i=1)^n i$
+$ integral_0^1 x dif x $
+$ e^(i pi) + 1 = 0 $
+$a "and" b$
+$"text"$
+$x y z$
+$1/2$
+$ 1/(1 + x^2) $
+$x^2^3$
+$x_(i j)$
+$a + b + c$
+$a b + c d$
+$|x|$
+$ |x| + ||y|| $
+$a...b$
+$A = pi r^2$
+$ E = m c^2 $
+$partial f$
+$nabla dot F$
+$oo$
+$a => b$
+$x >= 0$
+$ f: A -> B $
+$ sum_(k=0)^n k = (n(n+1))/2 $
+$hat(x)$
+$tilde(x)$
+$arrow(x)$
+$dot(x)$
+$macron(x)$
+$hat(i)$
+$ hat(x + y) $
+$abs(x)$
+$norm(x)$
+$floor(x)$
+$ceil(x)$
+$round(x)$
+$ abs(x/y) $
+$a > b$
+$a thin b$
+$a quad b$
+$x "is" y$
+$bold(x)$
+$upright(x)$
+$italic("ab")$
+$f(x) = sin(x)/x$
+$ lim_(n -> oo) (1 + 1/n)^n = e $
+$x^(y^z)$
+$a_b^c_d$
+$sqrt(1/2)$
+$ root(n, a b) $
+$delta_(i j)$
+$a + (b - c) dot d$
+$2^(-n)$
+$a slash b$
+$f: RR -> RR$
+$forall x in A, exists y$
+$A subset B union C$
+$x != y and y != z$
+$epsilon.alt$
+$arrow.r.long$
+$1 + 2 + dots.c + n$
+$max_(x in S) f(x)$
+$ max_(x in S) f(x) $
+$log_2 n$
+$e^x'$
+$a\_b$
+$(a)$
+$((a))$
+$[0, 1)$
+$-(a + b)$
+$x^(-1)$
+$n! / (k! (n - k)!)$

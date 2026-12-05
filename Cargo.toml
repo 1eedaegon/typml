@@ -1,0 +1,22 @@
+[package]
+name = "typml"
+version = "0.0.0"
+edition = "2024"
+license = "Apache-2.0"
+description = "Typst math to MathML Core, without the Typst compiler"
+publish = false
+
+[dependencies]
+codex = { version = "0.3.0", default-features = false, features = ["styling"] }
+typst-assets = { version = "0.15.1", default-features = false }
+typst-syntax = "0.15.1"
+typst-utils = "0.15.1"
+unicode-math-class = "0.1"
+unicode-segmentation = "1"
+
+[profile.release]
+opt-level = "s"
+lto = true
+codegen-units = 1
+panic = "abort"
+strip = true
