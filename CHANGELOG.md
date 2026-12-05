@@ -2,6 +2,11 @@
 
 ## Unreleased
 
+## 0.2.0 - 2026-12-05
+
+- chore: crates.io badge address that GitHub has not cached (`f0186dc`)
+- feat: extensions that write what Typst's MathML leaves out (`be39f44`)
+
 ## 0.1.2 - 2026-12-05
 
 - docs: the preamble example reads a Typst file, and the limits link to Typst's issues (`741a0c9`)

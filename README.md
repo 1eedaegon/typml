@@ -14,7 +14,7 @@ The output is what `typst compile --format html` writes for the same equation. T
 
 ```toml
 [dependencies]
-typml = "0.1.2"
+typml = "0.2.0"
 ```
 
 ```rust
