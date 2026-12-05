@@ -19,6 +19,16 @@ prune=false
 work="$(mktemp -d)"
 trap 'rm -rf "$work"' EXIT
 
+# An equation is listed once, and in one list only.
+for list in cases rejected unsupported gaps; do
+  awk '!seen[$0]++' "tests/oracle/$list.txt" > "$work/$list.txt"
+  cp "$work/$list.txt" "tests/oracle/$list.txt"
+done
+for list in rejected unsupported; do
+  grep -vxFf "tests/oracle/$list.txt" tests/oracle/cases.txt > "$work/known.txt" || true
+  cp "$work/known.txt" tests/oracle/cases.txt
+done
+
 if [ -s tests/oracle/gaps.txt ]; then
   grep -vxFf tests/oracle/gaps.txt tests/oracle/cases.txt > "$work/known.txt" || true
   cp "$work/known.txt" tests/oracle/cases.txt

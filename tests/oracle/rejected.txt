@@ -132,3 +132,35 @@ $#{(1, 2).push(3)}$
 $#{let x = 1; x.push(2)}$
 $#let x = (1, 2); #let f() = { x.push(3) }; #f()$
 $#[#show "x": 5; $x y$]$
+$#("a" / 2)$
+$#if 1 in 5 [y]$
+$#calc.abs("a")$
+$#calc.pow(-8, 0.5)$
+$#calc.asin(2)$
+$#calc.ln(0)$
+$#calc.fact(-1)$
+$#calc.binom(-1, 2)$
+$#calc.clamp(1, 5, 0)$
+$#calc.norm(p: 0, 1)$
+$#{continue}$
+$#let (a, b) = 5; #a$
+$#let (a: x) = (1, 2); #x$
+$pi(a: 1)$
+$#(..5,)$
+$#{let x = 1; x.a = 2}$
+$#{let x = (1,); x.remove(5)}$
+$#[#show 5: [x]; $y$]$
+$#"abc".contains(1)$
+$#"a b".split(1)$
+$#"abc".replace("a", 1)$
+$#(none - 1)$
+$#[#set math.attach(t: 1); $x$]$
+$#[#set math.frac(delim: "["); $x$]$
+$#int(none)$
+$#float(none)$
+$#array("a")$
+$#upper(5)$
+$mat(align: "x", 1)$
+$mat(delim: #("[",), 1)$
+$mat(augment: "a", 1)$
+$mat(augment: #(hline: "a"), 1)$

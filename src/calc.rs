@@ -242,8 +242,8 @@ impl Calc {
             }
             Self::Exp => {
                 let result = libm::exp(number(&args.expect_value("exponent")?)?);
-                if result.is_infinite() {
-                    return Err(Error::new("the result is too large"));
+                if result.is_nan() {
+                    return Err(Error::new("the result is not a real number"));
                 }
                 Ok(Value::Float(result))
             }

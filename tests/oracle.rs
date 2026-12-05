@@ -24,6 +24,50 @@ fn parse_case(case: &str) -> (&str, MathDisplay) {
     (inner, display)
 }
 
+/// An equation is in exactly one list, once. A list that lost its
+/// contents would make its test pass without checking anything.
+#[test]
+fn the_lists_are_filled_and_do_not_overlap() {
+    let lists = [
+        ("cases", CASES),
+        ("rejected", REJECTED),
+        ("unsupported", UNSUPPORTED),
+        ("gaps", GAPS),
+    ];
+    let mut seen = std::collections::HashMap::new();
+    for (name, list) in lists {
+        assert!(list.lines().count() > 0, "{name} is empty");
+        for case in list.lines() {
+            if let Some(other) = seen.insert(case, name) {
+                panic!("{case} is in {other} and in {name}");
+            }
+        }
+    }
+    assert_eq!(
+        CASES.lines().count(),
+        EXPECTED.lines().count(),
+        "run scripts/oracle.sh"
+    );
+}
+
+/// Every expected output is a whole `math` element, so a truncated file
+/// cannot pass for a match.
+#[test]
+fn expected_output_is_well_formed() {
+    for (case, expected) in CASES.lines().zip(EXPECTED.lines()) {
+        assert!(
+            expected.starts_with("<math") && expected.ends_with("</math>"),
+            "{case}"
+        );
+        let (_, block) = (case, case.starts_with("$ ") && case.ends_with(" $"));
+        assert_eq!(
+            expected.starts_with("<math display=\"block\""),
+            block,
+            "{case}"
+        );
+    }
+}
+
 #[test]
 fn stylesheet_matches_the_typst_compiler() {
     assert_eq!(typml::CSS, include_str!("oracle/style.css"));

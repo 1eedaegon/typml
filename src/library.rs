@@ -851,8 +851,8 @@ fn check_augment(augment: Value, rows: &[Vec<Content>]) -> Result<()> {
                 match key.as_str() {
                     "hline" => hline = offsets(value)?,
                     "vline" => vline = offsets(value)?,
-                    "stroke" => {}
-                    other => return Err(Error::new(format!("unexpected key \"{other}\""))),
+                    // Typst ignores the stroke here and any other key.
+                    _ => {}
                 }
             }
         }

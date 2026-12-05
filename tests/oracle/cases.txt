@@ -2285,7 +2285,6 @@ $"\ta"$
 $"a\t"$
 $"  a"$
 $x "a " y$
-$"a b"$
 $#upper($a$)$
 $#upper($"abc" x "def"$)$
 $#lower($"ABC" X$)$
@@ -2403,3 +2402,75 @@ $#let f(x) = { show "a": [b]; x }; #f($a$) a$
 $#[#show "x": it => it; $x$]$
 $#[#show "x": none; $x y$]$
 $#[#show math.frac: none; $a/b + c$]$
+$#if 90deg + 90deg == 180deg [y] else [n]$
+$a #h(1fr + 2fr) b$
+$#(2 - 0.5)$
+$#(1.5 * 2.5)$
+$a #h(2 * 1fr) b$
+$a #h(1fr * 1.5) b$
+$#if 2 * 45deg == 90deg [y] else [n]$
+$#if 45deg * 2.0 == 90deg [y] else [n]$
+$#((1, 2) * 2).len()$
+$#(3.0 / 1.5)$
+$a #h(1em / 2.0) b$
+$a #h(2fr / 2) b$
+$a #h(2fr / 2.0) b$
+$#if 90deg / 2 == 45deg [y] else [n]$
+$#if 90deg / 2.0 == 45deg [y] else [n]$
+$#(90deg / 45deg)$
+$a #h(-1fr) b$
+$#if true == true [y]$
+$#if 1fr == 1fr [y]$
+$#if left == left [y]$
+$#if left == right [y] else [n]$
+$#if sym.alpha == sym.alpha [y]$
+$#if $a$ == $a$ [y] else [n]$
+$#if $a$ == $b$ [y] else [n]$
+$#let f = x => x; #if f == f [y] else [n]$
+$#if false < true [y]$
+$#if 1.5 < 2.5 [y]$
+$#if 1fr < 2fr [y]$
+$#if 1pt < 2pt [y]$
+$#if 90deg - 45deg == 45deg [y]$
+$#if -45deg < 0deg [y]$
+$a #h(calc.abs(-1em)) b$
+$#calc.quo(7.5, 2)$
+$#calc.exp(1000)$
+$#calc.lcm(0, 5)$
+$#calc.norm(0, 0)$
+$#calc.norm(p: calc.inf, 1, -3)$
+$#let (a) = 1; #a$
+$mat(..#none)$
+$#(..none, 1).len()$
+$#let f() = { for i in range(3) { return i } }; #f()$
+$#for i in range(3) [a#if i == 1 { break }b]$
+$#if false and true [y] else [n]$
+$#{let x = (1, 2); (x).at(0) = 3; x.sum()}$
+$#{let x = (1, 2); x.insert(-1, 9); x.at(1)}$
+$#{let d = (a: 1); d.insert("a", 2); d.a}$
+$#[#show math.underbrace: [u]; $underbrace(x) + overbrace(y)$]$
+$#[#show math.frac: it => it; #show math.frac: it => $(it)$; $a/b$]$
+$ limits(sum_i)^n $
+$limits(sum_i)^n$
+$ class("large", sum_i x)^2 $
+$class("large", sum_i x)^2$
+$ scripts(sum_i x)^2 $
+$lr(lr(( a mid(|) b )), size: #150%)$
+$lr(lr(( a mid(|) b )))$
+$attach(x^2, tr: primes(#1))$
+$attach(attach(x, t: 2), tr: primes(#2))$
+$attach(attach(x, tr: primes(#2)), t: 2)$
+$attach(x', t: 2, tr: primes(#1))$
+$#str(sym.alpha)$
+$#int(5)$
+$#float(true)$
+$#repr(auto)$
+$mat(delim: "]", 1)$
+$mat(delim: "}", 1)$
+$mat(delim: ")", 1)$
+$mat(delim: chevron.r, 1)$
+$mat(augment: #(hline: (1,), vline: (1,)), 1, 2; 3, 4)$
+$mat(augment: #none, 1)$
+$mat(augment: #(foo: 1), 1)$
+$#[#show "x": [y]; $mat(x, 1; 2, x) + binom(x, 1) + root(x, x) + underbrace(x, x) + attach(x, t: x, bl: x) + vec(x) + cases(x) + x/x + hat(x) + cancel(x) + limits(x)_x + bold(x) + op(x)$]$
+$#upper($mat(a, "b"; "c", d) + binom("x", "y") + root("n", "z") + underbrace("u", "v") + attach("p", t: "q") + "r"/"s"$)$
