@@ -1,0 +1,14 @@
+$#import "helpers.typ": norm, RR; norm(x) in RR$
+$#import "helpers.typ"; #helpers.norm($v$) + #helpers.RR$
+$#import "helpers.typ" as h; #h.norm($v$)$
+$#import "helpers.typ": *; norm(RR)$
+$#import "helpers.typ": norm as n; n(a)$
+$#import "/helpers.typ": RR; RR^2$
+$#import "nested/outer.typ": both; both(y)$
+$#import "nested/inner.typ": one, twice; twice(one) + one$
+$#import "nested/deep/leaf.typ": leafnorm, unit; leafnorm(z) + unit$
+$#import "nested/outer.typ"; #outer.both($w$)$
+$#import "nested/../helpers.typ": norm; norm(q)$
+$#include "shown.typ"; + mat(3, 4)$
+$#import calc: pow; #pow(2, 5)$
+$#import "helpers.typ": norm; #let norm(x) = $chevron.l #x chevron.r$; norm(x)$

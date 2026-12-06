@@ -147,6 +147,11 @@ impl Vm {
                 self.flow = Some(Flow::Return(value));
                 Value::None
             }
+            ast::Expr::ModuleImport(import) => {
+                self.eval_import(import)?;
+                Value::None
+            }
+            ast::Expr::ModuleInclude(include) => Value::Content(self.eval_include(include)?),
             other => {
                 let source = other.to_untyped().full_text();
                 return Err(Error::unsupported(format!("`{source}`")));

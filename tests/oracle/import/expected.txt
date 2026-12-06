@@ -1,0 +1,14 @@
+<math><mrow><mo>‖</mo><mi>𝑥</mi><mo>‖</mo></mrow><mo>∈</mo><mi>ℝ</mi></math>
+<math><mrow><mo>‖</mo><mi>𝑣</mi><mo>‖</mo></mrow><mo>+</mo><mi>ℝ</mi></math>
+<math><mrow><mo>‖</mo><mi>𝑣</mi><mo>‖</mo></mrow></math>
+<math><mrow><mo>‖</mo><mi>ℝ</mi><mo>‖</mo></mrow></math>
+<math><mi>𝑛</mi><mrow><mo>(</mo><mi>𝑎</mi><mo>)</mo></mrow></math>
+<math><msup><mi>ℝ</mi><mn>2</mn></msup></math>
+<math><mrow><mo>‖</mo><mi>𝑦</mi><mo>‖</mo></mrow><mrow><mo>‖</mo><mi>𝑦</mi><mo>‖</mo></mrow></math>
+<math><mn>1</mn><mn>1</mn><mo>+</mo><mn>1</mn></math>
+<math><mrow><mo>‖</mo><mi>𝑧</mi><mo>‖</mo></mrow><mo>+</mo><mn>1</mn></math>
+<math><mrow><mo>‖</mo><mi>𝑤</mi><mo>‖</mo></mrow><mrow><mo>‖</mo><mi>𝑤</mi><mo>‖</mo></mrow></math>
+<math><mrow><mo>‖</mo><mi>𝑞</mi><mo>‖</mo></mrow></math>
+<math><mrow><mo>[</mo><mtable><mtr><mtd><mn>1</mn></mtd><mtd><mn>2</mn></mtd></mtr></mtable><mo>]</mo></mrow><mo>+</mo><mrow><mo>(</mo><mtable><mtr><mtd><mn>3</mn></mtd><mtd><mn>4</mn></mtd></mtr></mtable><mo>)</mo></mrow></math>
+<math><mn>32</mn></math>
+<math><mo stretchy="false">⟨</mo><mi>𝑥</mi><mo stretchy="false">⟩</mo></math>

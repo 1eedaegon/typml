@@ -40,6 +40,8 @@ let converter = Converter::new(Config {
 let mathml = converter.to_mathml("mat(1, 2) ket(psi)", MathDisplay::Inline)?;
 ```
 
+`Config`에 `root`(Typst 프로젝트의 루트처럼 경로의 기준이 되는 디렉터리)를 주면 `#import`와 `#include`로 파일을 읽습니다. 가져온 파일이 다른 파일을 또 가져와도 됩니다. `root`가 없으면 typml은 파일을 읽지 않습니다.
+
 ## 확장
 
 Typst의 MathML 출력은 아직 새 기능이라 빠진 것이 있습니다. `Config`에 `extensions: true`를 주면 typml이 그 부분을 직접 씁니다. 기본값은 꺼짐이고, 그때 출력은 Typst와 완전히 같습니다.
@@ -53,13 +55,13 @@ Typst의 MathML 출력은 아직 새 기능이라 빠진 것이 있습니다. `C
 
 ## 안 되는 것
 
-`lorem`, `numbering`, `regex`, `import`는 구현하지 않았습니다. 레이블, 카운터, 수식 번호는 문서 전체가 있어야 합니다. `box`나 `heading` 같은 블록은 수식 안에 넣을 수 없습니다. 모두 오류를 돌려줍니다.
+`lorem`, `numbering`, `regex`, 패키지(`@preview/..`)는 구현하지 않았습니다. 레이블, 카운터, 수식 번호는 문서 전체가 있어야 합니다. `box`나 `heading` 같은 블록은 수식 안에 넣을 수 없습니다. 모두 오류를 돌려줍니다.
 
 변환에는 한도가 있습니다. 수식이 너무 길거나(256 KiB), 너무 깊게 중첩되거나(512단계), 코드가 너무 오래 돌면 오류를 돌려줍니다.
 
 ## 확인 방법
 
-`scripts/oracle.sh`가 수식 2,476개를 Typst 0.15.1로 컴파일하고, 테스트는 typml이 같은 바이트를 쓰는지 봅니다. CI는 컴파일러를 다시 돌려 저장된 출력이 맞는지 확인합니다. Typst가 거부하는 166개는 여기서도 오류여야 합니다.
+`scripts/oracle.sh`가 수식 2,476개를 Typst 0.15.1로 컴파일하고, 테스트는 typml이 같은 바이트를 쓰는지 봅니다. CI는 컴파일러를 다시 돌려 저장된 출력이 맞는지 확인합니다. Typst가 거부하는 166개는 여기서도 오류여야 합니다. 파일을 가져오는 수식도 같은 방식으로 대조합니다.
 
 확장은 비교할 Typst 출력이 없습니다. Chrome과 WebKit(Safari의 엔진)에서 눈으로 확인했고, 테스트가 그 출력을 고정합니다. Firefox는 확인하지 못했습니다.
 

@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
-# Regenerates tests/oracle/expected.txt and tests/oracle/style.css from the
-# official Typst compiler.
+# Regenerates tests/oracle/expected.txt, tests/oracle/style.css and
+# tests/oracle/import/expected.txt from the official Typst compiler.
 #
 # Each line of tests/oracle/cases.txt is one equation, with its dollar signs.
 # Equations listed in tests/oracle/gaps.txt are taken out of the cases
@@ -86,6 +86,18 @@ if [ -n "$foreign" ]; then
     awk "$keep" "tests/oracle/$file.txt" > "$work/$file.txt"
     cp "$work/$file.txt" "tests/oracle/$file.txt"
   done
+fi
+
+# Equations that read files, compiled with tests/oracle/import as the root.
+# The document has to be inside its root.
+awk '{ print "#[" $0 "]"; print "" }' tests/oracle/import/cases.txt > tests/oracle/import/cases.typ
+trap 'rm -rf "$work" tests/oracle/import/cases.typ' EXIT
+"$TYPST" compile --features html --format html --root tests/oracle/import \
+  tests/oracle/import/cases.typ "$work/import.html" 2> "$work/log" || { cat "$work/log" >&2; exit 1; }
+perl -0777 -ne 'print "$1\n" while /(<math.*?<\/math>)/gs' "$work/import.html" > tests/oracle/import/expected.txt
+if [ "$(grep -c '' tests/oracle/import/cases.txt)" != "$(grep -c '' tests/oracle/import/expected.txt)" ]; then
+  echo "the equations that read files do not each give one equation" >&2
+  exit 1
 fi
 
 want=$(grep -c '' tests/oracle/cases.txt)

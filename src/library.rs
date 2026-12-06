@@ -220,6 +220,12 @@ pub fn member(module: Module, name: &str) -> Result<Value> {
         Module::Sym(symbols) => symbols.get(name).map(|binding| from_def(binding.def)),
         Module::Calc => calc::member(name),
         Module::Std => std(name),
+        // A later definition of a name replaces an earlier one.
+        Module::File(definitions) => definitions
+            .iter()
+            .rev()
+            .find(|(defined, _)| defined == name)
+            .map(|(_, value)| value.clone()),
     };
     found.ok_or_else(|| Error::new(format!("module does not contain `{name}`")))
 }

@@ -263,7 +263,7 @@ pub struct Closure {
     pub captured: Vec<(String, Value)>,
 }
 
-#[derive(Clone, Copy)]
+#[derive(Clone)]
 pub enum Module {
     /// Everything that is in scope in math.
     Math,
@@ -273,6 +273,8 @@ pub enum Module {
     Calc,
     /// Everything that is in scope in code.
     Std,
+    /// What a file defines.
+    File(Rc<Vec<(String, Value)>>),
 }
 
 /// The arguments of a call.

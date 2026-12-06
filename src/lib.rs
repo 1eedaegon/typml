@@ -33,6 +33,7 @@ mod tables;
 mod value;
 
 use std::fmt;
+use std::path::PathBuf;
 
 use typst_syntax::{SyntaxNode, ast};
 
@@ -44,6 +45,8 @@ const INLINE_DEPTH: usize = 32;
 const MAX_LEN: usize = 256 * 1024;
 /// Deeper syntax trees, evaluations and values are rejected.
 const MAX_DEPTH: usize = 512;
+/// Longer imported files are rejected.
+const MAX_IMPORT_LEN: usize = 64 * 1024;
 
 /// Stack reserved per byte of source, for parsing and for dropping the tree.
 /// Parsing was measured to use at most 0.1 KB per byte.
@@ -149,6 +152,14 @@ pub struct Config {
     /// assert!(mathml.contains("border-top"));
     /// ```
     pub extensions: bool,
+    /// The directory that `import` and `include` read files from, like the
+    /// root of a Typst project. A path that starts with `/` is relative to
+    /// it, and no path leaves it. Without a root, reading a file is an
+    /// error.
+    ///
+    /// An equation can read any file below the root, so the root should
+    /// hold nothing that its authors may not see.
+    pub root: Option<PathBuf>,
 }
 
 /// Converts equations with a [`Config`].
@@ -160,6 +171,7 @@ pub struct Config {
 pub struct Converter {
     preamble: String,
     extensions: bool,
+    root: Option<PathBuf>,
 }
 
 impl Converter {
@@ -168,6 +180,7 @@ impl Converter {
         let converter = Self {
             preamble: config.preamble.trim().to_string(),
             extensions: config.extensions,
+            root: config.root,
         };
         converter.convert("", MathDisplay::Inline)?;
         Ok(converter)
@@ -180,7 +193,7 @@ impl Converter {
 
     /// Converts an equation like [`convert`], after the preamble.
     pub fn convert(&self, source: &str, display: MathDisplay) -> Result<Output, Error> {
-        convert_after(&self.preamble, self.extensions, source, display)
+        convert_with(self, source, display)
     }
 }
 
@@ -200,15 +213,15 @@ pub fn to_mathml(source: &str, display: MathDisplay) -> Result<String, Error> {
 /// large enough. One beyond 256 KiB or 512 levels of nesting is an error, and
 /// so is code that runs for too long or builds values that are too large.
 pub fn convert(source: &str, display: MathDisplay) -> Result<Output, Error> {
-    convert_after("", false, source, display)
+    convert_with(&Converter::default(), source, display)
 }
 
-fn convert_after(
-    preamble: &str,
-    extensions: bool,
+fn convert_with(
+    converter: &Converter,
     source: &str,
     display: MathDisplay,
 ) -> Result<Output, Error> {
+    let preamble = converter.preamble.as_str();
     let block = display == MathDisplay::Block;
     let source = source.trim();
     if source.len() > MAX_LEN || preamble.len() > MAX_LEN {
@@ -221,12 +234,14 @@ fn convert_after(
     if preamble.is_empty() && source.len() <= INLINE_LEN && !source.contains('#') {
         let root = typst_syntax::parse_math(source);
         if depth(&root) <= INLINE_DEPTH {
-            return convert_tree(None, &root, block, extensions);
+            return convert_tree(converter, None, &root, block);
         }
     }
 
+    // An imported file is parsed while the equation is being evaluated.
+    let imported = converter.root.as_ref().map_or(0, |_| MAX_IMPORT_LEN);
     let stack = STACK_BASE
-        + (preamble.len() + source.len()) * STACK_PER_BYTE
+        + (preamble.len() + source.len() + imported) * STACK_PER_BYTE
         + 2 * MAX_DEPTH * STACK_PER_LEVEL;
     on_large_stack(stack, || {
         let preamble = (!preamble.is_empty()).then(|| typst_syntax::parse(preamble));
@@ -234,7 +249,7 @@ fn convert_after(
         if depth(&root) > MAX_DEPTH || preamble.as_ref().is_some_and(|p| depth(p) > MAX_DEPTH) {
             return Err(too_deep());
         }
-        convert_tree(preamble.as_ref(), &root, block, extensions)
+        convert_tree(converter, preamble.as_ref(), &root, block)
     })
 }
 
@@ -245,12 +260,13 @@ fn too_deep() -> Error {
 }
 
 fn convert_tree(
+    converter: &Converter,
     preamble: Option<&SyntaxNode>,
     root: &SyntaxNode,
     block: bool,
-    extensions: bool,
 ) -> Result<Output, Error> {
-    let mut vm = eval::Vm::new();
+    let extensions = converter.extensions;
+    let mut vm = eval::Vm::new(converter.root.as_deref());
     let rules = match preamble {
         Some(preamble) => eval_preamble(&mut vm, preamble)
             .map_err(|error| Error::new(format!("in the preamble: {error}")))?,

@@ -47,6 +47,8 @@ let converter = Converter::new(Config {
 let mathml = converter.to_mathml("mat(1, 2) ket(psi)", MathDisplay::Inline)?;
 ```
 
+`#import` and `#include` read files once the `Config` has a `root`, the directory that paths start from, like the root of a Typst project. Imported files can import others. Without a root typml reads no files.
+
 ## Extensions
 
 Typst's MathML export is new and leaves some things out. `extensions: true` in the `Config` makes typml write them. It is off by default, and then the output is exactly Typst's.
@@ -60,13 +62,13 @@ Typst's MathML export is new and leaves some things out. `extensions: true` in t
 
 ## What is missing
 
-`lorem`, `numbering`, `regex` and `import` are not implemented. Labels, counters and equation numbers need a whole document. Blocks such as `box` and `heading` cannot go inside an equation. All of these return an error.
+`lorem`, `numbering`, `regex` and packages (`@preview/..`) are not implemented. Labels, counters and equation numbers need a whole document. Blocks such as `box` and `heading` cannot go inside an equation. All of these return an error.
 
 The conversion is bounded. An equation that is too long (256 KiB), nested too deeply (512 levels) or whose code runs too long returns an error.
 
 ## How it is checked
 
-`scripts/oracle.sh` compiles 2,476 equations with Typst 0.15.1, and the tests require typml to write the same bytes. CI runs the compiler again to confirm the stored output. Another 166 equations that Typst rejects must be errors here too.
+`scripts/oracle.sh` compiles 2,476 equations with Typst 0.15.1, and the tests require typml to write the same bytes. CI runs the compiler again to confirm the stored output. Another 166 equations that Typst rejects must be errors here too. Equations that import files are compared the same way.
 
 Typst has no output to compare the extensions with. They were looked at in Chrome and in WebKit, the engine of Safari, and their tests keep that output fixed. Firefox was not checked.
 

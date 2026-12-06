@@ -3,6 +3,7 @@
 //! This replaces Typst's evaluator for what an equation can contain on its
 //! own: math, and code that needs nothing from the document around it.
 
+use std::path::{Path, PathBuf};
 use std::rc::Rc;
 
 use typst_syntax::ast::{self, AstNode};
@@ -20,6 +21,7 @@ const MAX_WORK: usize = 2_000_000;
 const MAX_CALLS: usize = 64;
 
 mod code;
+mod import;
 mod place;
 mod show;
 
@@ -46,12 +48,18 @@ pub struct Vm {
     calls: usize,
     /// The show rules with a selector, in the order they were declared.
     shows: Vec<show::ShowRule>,
+    /// The directory that `import` and `include` read from.
+    root: Option<PathBuf>,
+    /// The files being evaluated, relative to the root, innermost last.
+    files: Vec<PathBuf>,
     pub warnings: Vec<String>,
 }
 
 impl Vm {
-    pub fn new() -> Self {
+    pub fn new(root: Option<&Path>) -> Self {
         Self {
+            root: root.map(Path::to_path_buf),
+            files: Vec::new(),
             scopes: vec![Vec::new()],
             captured: 0,
             flow: None,
