@@ -68,7 +68,7 @@ The conversion is bounded. An equation that is too long (256 KiB), nested too de
 
 ## How it is checked
 
-`scripts/oracle.sh` compiles 2,476 equations with Typst 0.15.1, and the tests require typml to write the same bytes. CI runs the compiler again to confirm the stored output. Another 166 equations that Typst rejects must be errors here too. Equations that import files are compared the same way.
+`scripts/oracle.sh` compiles 7,365 equations with Typst 0.15.1, and the tests require typml to write the same bytes. CI runs the compiler again to confirm the stored output. Another 375 equations that Typst rejects must be errors here too. Equations that import files are compared the same way. The equations include every symbol of Typst with each of its variants, and every math function with each of its parameters.
 
 Typst has no output to compare the extensions with. They were looked at in Chrome and in WebKit, the engine of Safari, and their tests keep that output fixed. Firefox was not checked.
 

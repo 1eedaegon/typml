@@ -2474,3 +2474,4892 @@ $mat(augment: #none, 1)$
 $mat(augment: #(foo: 1), 1)$
 $#[#show "x": [y]; $mat(x, 1; 2, x) + binom(x, 1) + root(x, x) + underbrace(x, x) + attach(x, t: x, bl: x) + vec(x) + cases(x) + x/x + hat(x) + cancel(x) + limits(x)_x + bold(x) + op(x)$]$
 $#upper($mat(a, "b"; "c", d) + binom("x", "y") + root("n", "z") + underbrace("u", "v") + attach("p", t: "q") + "r"/"s"$)$
+$ wj $
+$ zwj $
+$ zwnj $
+$ zws $
+$ lrm $
+$ rlm $
+$ space $
+$ space.nobreak $
+$ space.nobreak.narrow $
+$ space.en $
+$ space.quad $
+$ space.third $
+$ space.quarter $
+$ space.sixth $
+$ space.med $
+$ space.fig $
+$ space.punct $
+$ space.thin $
+$ space.hair $
+$ paren.l $
+$ paren.l.flat $
+$ paren.l.closed $
+$ paren.l.stroked $
+$ paren.r $
+$ paren.r.flat $
+$ paren.r.closed $
+$ paren.r.stroked $
+$ paren.t $
+$ paren.b $
+$ brace.l $
+$ brace.l.stroked $
+$ brace.r $
+$ brace.r.stroked $
+$ brace.t $
+$ brace.b $
+$ bracket.l $
+$ bracket.l.tick.t $
+$ bracket.l.tick.b $
+$ bracket.l.stroked $
+$ bracket.r $
+$ bracket.r.tick.t $
+$ bracket.r.tick.b $
+$ bracket.r.stroked $
+$ bracket.t $
+$ bracket.b $
+$ shell.l $
+$ shell.l.stroked $
+$ shell.l.filled $
+$ shell.r $
+$ shell.r.stroked $
+$ shell.r.filled $
+$ shell.t $
+$ shell.b $
+$ bag.l $
+$ bag.r $
+$ mustache.l $
+$ mustache.r $
+$ bar.v $
+$ bar.v.double $
+$ bar.v.triple $
+$ bar.v.broken $
+$ bar.v.o $
+$ bar.h $
+$ fence.l $
+$ fence.l.double $
+$ fence.r $
+$ fence.r.double $
+$ fence.dotted $
+$ chevron.l $
+$ chevron.l.curly $
+$ chevron.l.dot $
+$ chevron.l.closed $
+$ chevron.l.double $
+$ chevron.r $
+$ chevron.r.curly $
+$ chevron.r.dot $
+$ chevron.r.closed $
+$ chevron.r.double $
+$ ceil.l $
+$ ceil.r $
+$ floor.l $
+$ floor.r $
+$ corner.l.t $
+$ corner.l.b $
+$ corner.r.t $
+$ corner.r.b $
+$ amp $
+$ amp.inv $
+$ ast.op $
+$ ast.op.o $
+$ ast.basic $
+$ ast.low $
+$ ast.double $
+$ ast.triple $
+$ ast.square $
+$ at $
+$ backslash $
+$ backslash.o $
+$ backslash.not $
+$ co $
+$ colon $
+$ colon.currency $
+$ colon.double $
+$ colon.tri $
+$ colon.tri.op $
+$ colon.eq $
+$ colon.double.eq $
+$ comma $
+$ comma.inv $
+$ comma.rev $
+$ dagger $
+$ dagger.double $
+$ dagger.triple $
+$ dagger.l $
+$ dagger.r $
+$ dagger.inv $
+$ dash.en $
+$ dash.em $
+$ dash.em.two $
+$ dash.em.three $
+$ dash.fig $
+$ dash.colon $
+$ dash.o $
+$ dash.wave $
+$ dash.wave.double $
+$ underscore $
+$ dot.op $
+$ dot.basic $
+$ dot.c $
+$ dot.o $
+$ dot.o.big $
+$ dot.square $
+$ dot.double $
+$ dot.triple $
+$ dot.quad $
+$ excl $
+$ excl.double $
+$ excl.inv $
+$ excl.quest $
+$ quest $
+$ quest.double $
+$ quest.excl $
+$ quest.inv $
+$ interrobang $
+$ interrobang.inv $
+$ hash $
+$ hyph $
+$ hyph.minus $
+$ hyph.nobreak $
+$ hyph.point $
+$ hyph.soft $
+$ numero $
+$ percent $
+$ permille $
+$ permyriad $
+$ pilcrow $
+$ pilcrow.rev $
+$ section $
+$ semi $
+$ semi.inv $
+$ semi.rev $
+$ slash $
+$ slash.o $
+$ slash.double $
+$ slash.triple $
+$ slash.big $
+$ dots.h.c $
+$ dots.h $
+$ dots.v $
+$ dots.down $
+$ dots.up $
+$ tilde.op $
+$ tilde.basic $
+$ tilde.dot $
+$ tilde.eq $
+$ tilde.eq.not $
+$ tilde.eq.rev $
+$ tilde.equiv $
+$ tilde.equiv.not $
+$ tilde.nequiv $
+$ tilde.not $
+$ tilde.rev $
+$ tilde.rev.equiv $
+$ tilde.triple $
+$ acute $
+$ acute.double $
+$ breve $
+$ caret $
+$ caron $
+$ hat $
+$ diaer $
+$ grave $
+$ macron $
+$ quote.double $
+$ quote.single $
+$ quote.l.double $
+$ quote.l.single $
+$ quote.r.double $
+$ quote.r.single $
+$ quote.chevron.l.double $
+$ quote.chevron.l.single $
+$ quote.chevron.r.double $
+$ quote.chevron.r.single $
+$ quote.high.double $
+$ quote.high.single $
+$ quote.low.double $
+$ quote.low.single $
+$ prime $
+$ prime.rev $
+$ prime.double $
+$ prime.double.rev $
+$ prime.triple $
+$ prime.triple.rev $
+$ prime.quad $
+$ plus $
+$ plus.o $
+$ plus.o.l $
+$ plus.o.r $
+$ plus.o.arrow $
+$ plus.o.big $
+$ plus.dot $
+$ plus.double $
+$ plus.minus $
+$ plus.square $
+$ plus.triangle $
+$ plus.triple $
+$ plus.hat $
+$ minus $
+$ minus.o $
+$ minus.dot $
+$ minus.plus $
+$ minus.square $
+$ minus.tilde $
+$ minus.triangle $
+$ div $
+$ div.o $
+$ div.slanted.o $
+$ times $
+$ times.big $
+$ times.o $
+$ times.o.l $
+$ times.o.r $
+$ times.o.hat $
+$ times.o.big $
+$ times.div $
+$ times.three.l $
+$ times.three.r $
+$ times.l $
+$ times.r $
+$ times.square $
+$ times.triangle $
+$ ratio $
+$ eq $
+$ eq.ast $
+$ eq.star $
+$ eq.o $
+$ eq.colon $
+$ eq.dot $
+$ eq.dots $
+$ eq.dots.down $
+$ eq.dots.up $
+$ eq.def $
+$ eq.delta $
+$ eq.equi $
+$ eq.est $
+$ eq.gt $
+$ eq.lt $
+$ eq.m $
+$ eq.not $
+$ eq.prec $
+$ eq.quest $
+$ eq.succ $
+$ eq.triple $
+$ eq.triple.not $
+$ eq.quad $
+$ gt $
+$ gt.o $
+$ gt.dot $
+$ gt.quest $
+$ gt.approx $
+$ gt.arc $
+$ gt.arc.eq $
+$ gt.closed $
+$ gt.closed.eq $
+$ gt.closed.eq.not $
+$ gt.closed.not $
+$ gt.double $
+$ gt.double.nested $
+$ gt.eq $
+$ gt.eq.slant $
+$ gt.eq.lt $
+$ gt.eq.not $
+$ gt.equiv $
+$ gt.lt $
+$ gt.lt.not $
+$ gt.neq $
+$ gt.napprox $
+$ gt.nequiv $
+$ gt.not $
+$ gt.ntilde $
+$ gt.tilde $
+$ gt.tilde.not $
+$ gt.tri $
+$ gt.tri.eq $
+$ gt.tri.eq.not $
+$ gt.tri.not $
+$ gt.triple $
+$ gt.triple.nested $
+$ lt $
+$ lt.o $
+$ lt.dot $
+$ lt.quest $
+$ lt.approx $
+$ lt.arc $
+$ lt.arc.eq $
+$ lt.closed $
+$ lt.closed.eq $
+$ lt.closed.eq.not $
+$ lt.closed.not $
+$ lt.double $
+$ lt.double.nested $
+$ lt.eq $
+$ lt.eq.slant $
+$ lt.eq.gt $
+$ lt.eq.not $
+$ lt.equiv $
+$ lt.gt $
+$ lt.gt.not $
+$ lt.neq $
+$ lt.napprox $
+$ lt.nequiv $
+$ lt.not $
+$ lt.ntilde $
+$ lt.tilde $
+$ lt.tilde.not $
+$ lt.tri $
+$ lt.tri.eq $
+$ lt.tri.eq.not $
+$ lt.tri.not $
+$ lt.triple $
+$ lt.triple.nested $
+$ approx $
+$ approx.eq $
+$ approx.not $
+$ approx.hat $
+$ prec $
+$ prec.approx $
+$ prec.curly.eq $
+$ prec.curly.eq.not $
+$ prec.double $
+$ prec.eq $
+$ prec.equiv $
+$ prec.napprox $
+$ prec.neq $
+$ prec.nequiv $
+$ prec.not $
+$ prec.ntilde $
+$ prec.tilde $
+$ succ $
+$ succ.approx $
+$ succ.curly.eq $
+$ succ.curly.eq.not $
+$ succ.double $
+$ succ.eq $
+$ succ.equiv $
+$ succ.napprox $
+$ succ.neq $
+$ succ.nequiv $
+$ succ.not $
+$ succ.ntilde $
+$ succ.tilde $
+$ equiv $
+$ equiv.not $
+$ smt $
+$ smt.eq $
+$ lat $
+$ lat.eq $
+$ prop $
+$ original $
+$ image $
+$ asymp $
+$ asymp.not $
+$ emptyset $
+$ emptyset.zero $
+$ emptyset.arrow.r $
+$ emptyset.arrow.l $
+$ emptyset.bar $
+$ emptyset.circle $
+$ emptyset.rev $
+$ nothing $
+$ nothing.zero $
+$ nothing.arrow.r $
+$ nothing.arrow.l $
+$ nothing.bar $
+$ nothing.circle $
+$ nothing.rev $
+$ without $
+$ complement $
+$ in $
+$ in.not $
+$ in.rev $
+$ in.rev.not $
+$ in.rev.small $
+$ in.small $
+$ subset $
+$ subset.approx $
+$ subset.closed $
+$ subset.closed.eq $
+$ subset.dot $
+$ subset.double $
+$ subset.eq $
+$ subset.eq.dot $
+$ subset.eq.not $
+$ subset.eq.sq $
+$ subset.eq.sq.not $
+$ subset.equiv $
+$ subset.neq $
+$ subset.nequiv $
+$ subset.not $
+$ subset.plus $
+$ subset.sq $
+$ subset.sq.neq $
+$ subset.tilde $
+$ subset.times $
+$ supset $
+$ supset.approx $
+$ supset.closed $
+$ supset.closed.eq $
+$ supset.dot $
+$ supset.double $
+$ supset.eq $
+$ supset.eq.dot $
+$ supset.eq.not $
+$ supset.eq.sq $
+$ supset.eq.sq.not $
+$ supset.equiv $
+$ supset.neq $
+$ supset.nequiv $
+$ supset.not $
+$ supset.plus $
+$ supset.sq $
+$ supset.sq.neq $
+$ supset.tilde $
+$ supset.times $
+$ union $
+$ union.serif $
+$ union.arrow $
+$ union.big $
+$ union.dot $
+$ union.dot.big $
+$ union.double $
+$ union.minus $
+$ union.or $
+$ union.plus $
+$ union.plus.big $
+$ union.sq $
+$ union.sq.serif $
+$ union.sq.big $
+$ union.sq.double $
+$ inter $
+$ inter.serif $
+$ inter.and $
+$ inter.big $
+$ inter.dot $
+$ inter.double $
+$ inter.sq $
+$ inter.sq.serif $
+$ inter.sq.big $
+$ inter.sq.double $
+$ infinity $
+$ infinity.bar $
+$ infinity.incomplete $
+$ infinity.tie $
+$ oo $
+$ partial $
+$ gradient $
+$ nabla $
+$ sum $
+$ sum.integral $
+$ product $
+$ product.co $
+$ integral $
+$ integral.arrow.hook $
+$ integral.ccw $
+$ integral.cont $
+$ integral.cont.ccw $
+$ integral.cont.cw $
+$ integral.cw $
+$ integral.dash $
+$ integral.dash.double $
+$ integral.double $
+$ integral.quad $
+$ integral.inter $
+$ integral.slash $
+$ integral.square $
+$ integral.surf $
+$ integral.times $
+$ integral.triple $
+$ integral.union $
+$ integral.vol $
+$ laplace $
+$ forall $
+$ exists $
+$ exists.not $
+$ top $
+$ bot $
+$ not $
+$ and $
+$ and.big $
+$ and.curly $
+$ and.dot $
+$ and.double $
+$ or $
+$ or.big $
+$ or.curly $
+$ or.dot $
+$ or.double $
+$ xor $
+$ xor.big $
+$ models $
+$ forces $
+$ forces.not $
+$ therefore $
+$ because $
+$ qed $
+$ mapsto $
+$ mapsto.long $
+$ mapsfrom $
+$ mapsfrom.long $
+$ compose $
+$ compose.o $
+$ convolve $
+$ convolve.o $
+$ multimap $
+$ multimap.double $
+$ tiny $
+$ miny $
+$ divides $
+$ divides.not $
+$ divides.not.rev $
+$ divides.struck $
+$ wreath $
+$ angle $
+$ angle.acute $
+$ angle.arc $
+$ angle.arc.rev $
+$ angle.azimuth $
+$ angle.obtuse $
+$ angle.rev $
+$ angle.right $
+$ angle.right.rev $
+$ angle.right.arc $
+$ angle.right.dot $
+$ angle.right.square $
+$ angle.s $
+$ angle.spatial $
+$ angle.spheric $
+$ angle.spheric.rev $
+$ angle.spheric.t $
+$ angzarr $
+$ parallel $
+$ parallel.struck $
+$ parallel.o $
+$ parallel.eq $
+$ parallel.equiv $
+$ parallel.not $
+$ parallel.slanted.eq $
+$ parallel.slanted.eq.tilde $
+$ parallel.slanted.equiv $
+$ parallel.tilde $
+$ perp $
+$ perp.o $
+$ earth $
+$ earth.alt $
+$ jupiter $
+$ mars $
+$ mercury $
+$ neptune $
+$ neptune.alt $
+$ saturn $
+$ sun $
+$ uranus $
+$ uranus.alt $
+$ venus $
+$ diameter $
+$ interleave $
+$ interleave.big $
+$ interleave.struck $
+$ join $
+$ join.r $
+$ join.l $
+$ join.l.r $
+$ bowtie.stroked $
+$ bowtie.stroked.big $
+$ bowtie.stroked.big.l $
+$ bowtie.stroked.big.r $
+$ bowtie.stroked.big.l.r $
+$ bowtie.filled $
+$ bowtie.filled.l $
+$ bowtie.filled.r $
+$ hourglass.stroked $
+$ hourglass.filled $
+$ degree $
+$ smash $
+$ power.standby $
+$ power.on $
+$ power.off $
+$ power.on.off $
+$ power.sleep $
+$ smile $
+$ frown $
+$ afghani $
+$ baht $
+$ bitcoin $
+$ cedi $
+$ cent $
+$ currency $
+$ dollar $
+$ dong $
+$ dorome $
+$ dram $
+$ euro $
+$ guarani $
+$ hryvnia $
+$ kip $
+$ lari $
+$ lira $
+$ manat $
+$ naira $
+$ pataca $
+$ peso $
+$ peso.philippine $
+$ pound $
+$ riel $
+$ riyal $
+$ ruble $
+$ rupee.indian $
+$ rupee.generic $
+$ rupee.tamil $
+$ rupee.wancho $
+$ shekel $
+$ som $
+$ taka $
+$ taman $
+$ tenge $
+$ togrog $
+$ won $
+$ yen $
+$ yuan $
+$ ballot $
+$ ballot.cross $
+$ ballot.check $
+$ ballot.check.heavy $
+$ checkmark $
+$ checkmark.light $
+$ checkmark.heavy $
+$ crossmark $
+$ crossmark.heavy $
+$ floral $
+$ floral.l $
+$ floral.r $
+$ refmark $
+$ cc $
+$ cc.by $
+$ cc.nc $
+$ cc.nd $
+$ cc.public $
+$ cc.sa $
+$ cc.zero $
+$ copyright $
+$ copyright.sound $
+$ copyleft $
+$ trademark $
+$ trademark.registered $
+$ trademark.service $
+$ maltese $
+$ suit.club.filled $
+$ suit.club.stroked $
+$ suit.diamond.filled $
+$ suit.diamond.stroked $
+$ suit.heart.filled $
+$ suit.heart.stroked $
+$ suit.spade.filled $
+$ suit.spade.stroked $
+$ note.up $
+$ note.down $
+$ note.whole $
+$ note.half $
+$ note.quarter $
+$ note.quarter.alt $
+$ note.eighth $
+$ note.eighth.alt $
+$ note.eighth.beamed $
+$ note.sixteenth $
+$ note.sixteenth.beamed $
+$ note.grace $
+$ note.grace.slash $
+$ rest.whole $
+$ rest.multiple $
+$ rest.multiple.measure $
+$ rest.half $
+$ rest.quarter $
+$ rest.eighth $
+$ rest.sixteenth $
+$ natural $
+$ natural.t $
+$ natural.b $
+$ flat $
+$ flat.t $
+$ flat.b $
+$ flat.double $
+$ flat.quarter $
+$ sharp $
+$ sharp.t $
+$ sharp.b $
+$ sharp.double $
+$ sharp.quarter $
+$ bullet $
+$ bullet.op $
+$ bullet.o $
+$ bullet.stroked $
+$ bullet.stroked.o $
+$ bullet.hole $
+$ bullet.hyph $
+$ bullet.tri $
+$ bullet.l $
+$ bullet.r $
+$ circle.stroked $
+$ circle.stroked.tiny $
+$ circle.stroked.small $
+$ circle.stroked.big $
+$ circle.filled $
+$ circle.filled.tiny $
+$ circle.filled.small $
+$ circle.filled.big $
+$ circle.dotted $
+$ ellipse.stroked.h $
+$ ellipse.stroked.v $
+$ ellipse.filled.h $
+$ ellipse.filled.v $
+$ triangle.stroked.t $
+$ triangle.stroked.b $
+$ triangle.stroked.r $
+$ triangle.stroked.l $
+$ triangle.stroked.bl $
+$ triangle.stroked.br $
+$ triangle.stroked.tl $
+$ triangle.stroked.tr $
+$ triangle.stroked.small.t $
+$ triangle.stroked.small.b $
+$ triangle.stroked.small.r $
+$ triangle.stroked.small.l $
+$ triangle.stroked.rounded $
+$ triangle.stroked.nested $
+$ triangle.stroked.dot $
+$ triangle.filled.t $
+$ triangle.filled.b $
+$ triangle.filled.r $
+$ triangle.filled.l $
+$ triangle.filled.bl $
+$ triangle.filled.br $
+$ triangle.filled.tl $
+$ triangle.filled.tr $
+$ triangle.filled.small.t $
+$ triangle.filled.small.b $
+$ triangle.filled.small.r $
+$ triangle.filled.small.l $
+$ square.stroked $
+$ square.stroked.tiny $
+$ square.stroked.small $
+$ square.stroked.medium $
+$ square.stroked.big $
+$ square.stroked.dotted $
+$ square.stroked.rounded $
+$ square.filled $
+$ square.filled.tiny $
+$ square.filled.small $
+$ square.filled.medium $
+$ square.filled.big $
+$ rect.stroked.h $
+$ rect.stroked.v $
+$ rect.filled.h $
+$ rect.filled.v $
+$ penta.stroked $
+$ penta.filled $
+$ hexa.stroked $
+$ hexa.filled $
+$ diamond.stroked $
+$ diamond.stroked.small $
+$ diamond.stroked.medium $
+$ diamond.stroked.dot $
+$ diamond.filled $
+$ diamond.filled.medium $
+$ diamond.filled.small $
+$ lozenge.stroked $
+$ lozenge.stroked.small $
+$ lozenge.stroked.medium $
+$ lozenge.filled $
+$ lozenge.filled.small $
+$ lozenge.filled.medium $
+$ parallelogram.stroked $
+$ parallelogram.filled $
+$ star.op $
+$ star.stroked $
+$ star.filled $
+$ arrow.r $
+$ arrow.r.long.bar $
+$ arrow.r.bar $
+$ arrow.r.curve $
+$ arrow.r.turn $
+$ arrow.r.dashed $
+$ arrow.r.dotted $
+$ arrow.r.double $
+$ arrow.r.double.bar $
+$ arrow.r.double.long $
+$ arrow.r.double.long.bar $
+$ arrow.r.double.not $
+$ arrow.r.double.struck $
+$ arrow.r.filled $
+$ arrow.r.hook $
+$ arrow.r.long $
+$ arrow.r.long.squiggly $
+$ arrow.r.loop $
+$ arrow.r.not $
+$ arrow.r.quad $
+$ arrow.r.squiggly $
+$ arrow.r.stop $
+$ arrow.r.stroked $
+$ arrow.r.struck $
+$ arrow.r.dstruck $
+$ arrow.r.tail $
+$ arrow.r.tail.struck $
+$ arrow.r.tail.dstruck $
+$ arrow.r.tilde $
+$ arrow.r.triple $
+$ arrow.r.twohead $
+$ arrow.r.twohead.bar $
+$ arrow.r.twohead.struck $
+$ arrow.r.twohead.dstruck $
+$ arrow.r.twohead.tail $
+$ arrow.r.twohead.tail.struck $
+$ arrow.r.twohead.tail.dstruck $
+$ arrow.r.open $
+$ arrow.r.wave $
+$ arrow.l $
+$ arrow.l.bar $
+$ arrow.l.curve $
+$ arrow.l.turn $
+$ arrow.l.dashed $
+$ arrow.l.dotted $
+$ arrow.l.double $
+$ arrow.l.double.bar $
+$ arrow.l.double.long $
+$ arrow.l.double.long.bar $
+$ arrow.l.double.not $
+$ arrow.l.double.struck $
+$ arrow.l.filled $
+$ arrow.l.hook $
+$ arrow.l.long $
+$ arrow.l.long.bar $
+$ arrow.l.long.squiggly $
+$ arrow.l.loop $
+$ arrow.l.not $
+$ arrow.l.quad $
+$ arrow.l.squiggly $
+$ arrow.l.stop $
+$ arrow.l.stroked $
+$ arrow.l.struck $
+$ arrow.l.dstruck $
+$ arrow.l.tail $
+$ arrow.l.tail.struck $
+$ arrow.l.tail.dstruck $
+$ arrow.l.tilde $
+$ arrow.l.triple $
+$ arrow.l.twohead $
+$ arrow.l.twohead.bar $
+$ arrow.l.twohead.struck $
+$ arrow.l.twohead.dstruck $
+$ arrow.l.twohead.tail $
+$ arrow.l.twohead.tail.struck $
+$ arrow.l.twohead.tail.dstruck $
+$ arrow.l.open $
+$ arrow.l.wave $
+$ arrow.t $
+$ arrow.t.bar $
+$ arrow.t.curve $
+$ arrow.t.turn $
+$ arrow.t.dashed $
+$ arrow.t.double $
+$ arrow.t.filled $
+$ arrow.t.quad $
+$ arrow.t.stop $
+$ arrow.t.stroked $
+$ arrow.t.struck $
+$ arrow.t.dstruck $
+$ arrow.t.triple $
+$ arrow.t.twohead $
+$ arrow.b $
+$ arrow.b.bar $
+$ arrow.b.curve $
+$ arrow.b.turn $
+$ arrow.b.dashed $
+$ arrow.b.double $
+$ arrow.b.filled $
+$ arrow.b.quad $
+$ arrow.b.stop $
+$ arrow.b.stroked $
+$ arrow.b.struck $
+$ arrow.b.dstruck $
+$ arrow.b.triple $
+$ arrow.b.twohead $
+$ arrow.l.r $
+$ arrow.l.r.double $
+$ arrow.l.r.double.long $
+$ arrow.l.r.double.not $
+$ arrow.l.r.double.struck $
+$ arrow.l.r.filled $
+$ arrow.l.r.long $
+$ arrow.l.r.not $
+$ arrow.l.r.stroked $
+$ arrow.l.r.struck $
+$ arrow.l.r.dstruck $
+$ arrow.l.r.open $
+$ arrow.l.r.wave $
+$ arrow.t.b $
+$ arrow.t.b.double $
+$ arrow.t.b.filled $
+$ arrow.t.b.stroked $
+$ arrow.tr $
+$ arrow.tr.bar $
+$ arrow.tr.double $
+$ arrow.tr.filled $
+$ arrow.tr.hook $
+$ arrow.tr.stroked $
+$ arrow.br $
+$ arrow.br.bar $
+$ arrow.br.double $
+$ arrow.br.filled $
+$ arrow.br.hook $
+$ arrow.br.stroked $
+$ arrow.tl $
+$ arrow.tl.bar $
+$ arrow.tl.double $
+$ arrow.tl.filled $
+$ arrow.tl.hook $
+$ arrow.tl.stroked $
+$ arrow.bl $
+$ arrow.bl.bar $
+$ arrow.bl.double $
+$ arrow.bl.filled $
+$ arrow.bl.hook $
+$ arrow.bl.stroked $
+$ arrow.tl.br $
+$ arrow.tr.bl $
+$ arrow.ccw $
+$ arrow.ccw.half $
+$ arrow.cw $
+$ arrow.cw.half $
+$ arrow.zigzag $
+$ arrows.rr $
+$ arrows.ll $
+$ arrows.tt $
+$ arrows.bb $
+$ arrows.lr $
+$ arrows.lr.stop $
+$ arrows.rl $
+$ arrows.rl.long $
+$ arrows.tb $
+$ arrows.bt $
+$ arrows.rrr $
+$ arrows.lll $
+$ arrowhead.t $
+$ arrowhead.b $
+$ harpoon.rt $
+$ harpoon.rt.bar $
+$ harpoon.rt.stop $
+$ harpoon.rb $
+$ harpoon.rb.bar $
+$ harpoon.rb.stop $
+$ harpoon.lt $
+$ harpoon.lt.bar $
+$ harpoon.lt.stop $
+$ harpoon.lb $
+$ harpoon.lb.bar $
+$ harpoon.lb.stop $
+$ harpoon.tl $
+$ harpoon.tl.bar $
+$ harpoon.tl.stop $
+$ harpoon.tr $
+$ harpoon.tr.bar $
+$ harpoon.tr.stop $
+$ harpoon.bl $
+$ harpoon.bl.bar $
+$ harpoon.bl.stop $
+$ harpoon.br $
+$ harpoon.br.bar $
+$ harpoon.br.stop $
+$ harpoon.lt.rt $
+$ harpoon.lb.rb $
+$ harpoon.lb.rt $
+$ harpoon.lt.rb $
+$ harpoon.tl.bl $
+$ harpoon.tr.br $
+$ harpoon.tl.br $
+$ harpoon.tr.bl $
+$ harpoons.rtrb $
+$ harpoons.blbr $
+$ harpoons.bltr $
+$ harpoons.lbrb $
+$ harpoons.ltlb $
+$ harpoons.ltrb $
+$ harpoons.ltrt $
+$ harpoons.rblb $
+$ harpoons.rtlb $
+$ harpoons.rtlt $
+$ harpoons.tlbr $
+$ harpoons.tltr $
+$ tack.r $
+$ tack.r.not $
+$ tack.r.long $
+$ tack.r.short $
+$ tack.r.double $
+$ tack.rr $
+$ tack.r.double.not $
+$ tack.rr.not $
+$ tack.rrr $
+$ tack.l $
+$ tack.l.long $
+$ tack.l.short $
+$ tack.l.double $
+$ tack.ll $
+$ tack.t $
+$ tack.t.big $
+$ tack.t.double $
+$ tack.tt $
+$ tack.t.short $
+$ tack.b $
+$ tack.b.big $
+$ tack.b.double $
+$ tack.bb $
+$ tack.b.short $
+$ tack.l.r $
+$ zero $
+$ zero.slashed $
+$ alpha $
+$ beta $
+$ beta.alt $
+$ chi $
+$ delta $
+$ digamma $
+$ epsilon $
+$ epsilon.alt $
+$ epsilon.alt.rev $
+$ eta $
+$ gamma $
+$ iota $
+$ iota.inv $
+$ kappa $
+$ kappa.alt $
+$ lambda $
+$ mu $
+$ nu $
+$ omega $
+$ omicron $
+$ phi $
+$ phi.alt $
+$ pi $
+$ pi.alt $
+$ psi $
+$ rho $
+$ rho.alt $
+$ sigma $
+$ sigma.alt $
+$ tau $
+$ theta $
+$ theta.alt $
+$ upsilon $
+$ xi $
+$ zeta $
+$ Alpha $
+$ Beta $
+$ Chi $
+$ Delta $
+$ Digamma $
+$ Epsilon $
+$ Eta $
+$ Gamma $
+$ Iota $
+$ Kappa $
+$ Lambda $
+$ Mu $
+$ Nu $
+$ Omega $
+$ Omega.inv $
+$ Omicron $
+$ Phi $
+$ Pi $
+$ Psi $
+$ Rho $
+$ Sigma $
+$ Tau $
+$ Theta $
+$ Theta.alt $
+$ Upsilon $
+$ Xi $
+$ Zeta $
+$ sha $
+$ Sha $
+$ aleph $
+$ beth $
+$ gimel $
+$ daleth $
+$ AA $
+$ BB $
+$ CC $
+$ DD $
+$ EE $
+$ FF $
+$ GG $
+$ HH $
+$ II $
+$ JJ $
+$ KK $
+$ LL $
+$ MM $
+$ NN $
+$ OO $
+$ PP $
+$ QQ $
+$ RR $
+$ SS $
+$ TT $
+$ UU $
+$ VV $
+$ WW $
+$ XX $
+$ YY $
+$ ZZ $
+$ angstrom $
+$ ell $
+$ pee $
+$ planck $
+$ Re $
+$ Im $
+$ dotless.i $
+$ dotless.j $
+$ die.six $
+$ die.five $
+$ die.four $
+$ die.three $
+$ die.two $
+$ die.one $
+$ errorbar.square.stroked $
+$ errorbar.square.filled $
+$ errorbar.diamond.stroked $
+$ errorbar.diamond.filled $
+$ errorbar.circle.stroked $
+$ errorbar.circle.filled $
+$ spacebar $
+$ gender $
+$ gender.male $
+$ gender.female $
+$ control $
+$ a wj b $
+$ a zwj b $
+$ a zwnj b $
+$ a zws b $
+$ a lrm b $
+$ a rlm b $
+$ a space b $
+$ a space.nobreak b $
+$ a space.nobreak.narrow b $
+$ a space.en b $
+$ a space.quad b $
+$ a space.third b $
+$ a space.quarter b $
+$ a space.sixth b $
+$ a space.med b $
+$ a space.fig b $
+$ a space.punct b $
+$ a space.thin b $
+$ a space.hair b $
+$ a paren.l b $
+$ a paren.l.flat b $
+$ a paren.l.closed b $
+$ a paren.l.stroked b $
+$ a paren.r b $
+$ a paren.r.flat b $
+$ a paren.r.closed b $
+$ a paren.r.stroked b $
+$ a paren.t b $
+$ a paren.b b $
+$ a brace.l b $
+$ a brace.l.stroked b $
+$ a brace.r b $
+$ a brace.r.stroked b $
+$ a brace.t b $
+$ a brace.b b $
+$ a bracket.l b $
+$ a bracket.l.tick.t b $
+$ a bracket.l.tick.b b $
+$ a bracket.l.stroked b $
+$ a bracket.r b $
+$ a bracket.r.tick.t b $
+$ a bracket.r.tick.b b $
+$ a bracket.r.stroked b $
+$ a bracket.t b $
+$ a bracket.b b $
+$ a shell.l b $
+$ a shell.l.stroked b $
+$ a shell.l.filled b $
+$ a shell.r b $
+$ a shell.r.stroked b $
+$ a shell.r.filled b $
+$ a shell.t b $
+$ a shell.b b $
+$ a bag.l b $
+$ a bag.r b $
+$ a mustache.l b $
+$ a mustache.r b $
+$ a bar.v b $
+$ a bar.v.double b $
+$ a bar.v.triple b $
+$ a bar.v.broken b $
+$ a bar.v.o b $
+$ a bar.h b $
+$ a fence.l b $
+$ a fence.l.double b $
+$ a fence.r b $
+$ a fence.r.double b $
+$ a fence.dotted b $
+$ a chevron.l b $
+$ a chevron.l.curly b $
+$ a chevron.l.dot b $
+$ a chevron.l.closed b $
+$ a chevron.l.double b $
+$ a chevron.r b $
+$ a chevron.r.curly b $
+$ a chevron.r.dot b $
+$ a chevron.r.closed b $
+$ a chevron.r.double b $
+$ a ceil.l b $
+$ a ceil.r b $
+$ a floor.l b $
+$ a floor.r b $
+$ a corner.l.t b $
+$ a corner.l.b b $
+$ a corner.r.t b $
+$ a corner.r.b b $
+$ a amp b $
+$ a amp.inv b $
+$ a ast.op b $
+$ a ast.op.o b $
+$ a ast.basic b $
+$ a ast.low b $
+$ a ast.double b $
+$ a ast.triple b $
+$ a ast.square b $
+$ a at b $
+$ a backslash b $
+$ a backslash.o b $
+$ a backslash.not b $
+$ a co b $
+$ a colon b $
+$ a colon.currency b $
+$ a colon.double b $
+$ a colon.tri b $
+$ a colon.tri.op b $
+$ a colon.eq b $
+$ a colon.double.eq b $
+$ a comma b $
+$ a comma.inv b $
+$ a comma.rev b $
+$ a dagger b $
+$ a dagger.double b $
+$ a dagger.triple b $
+$ a dagger.l b $
+$ a dagger.r b $
+$ a dagger.inv b $
+$ a dash.en b $
+$ a dash.em b $
+$ a dash.em.two b $
+$ a dash.em.three b $
+$ a dash.fig b $
+$ a dash.colon b $
+$ a dash.o b $
+$ a dash.wave b $
+$ a dash.wave.double b $
+$ a underscore b $
+$ a dot.op b $
+$ a dot.basic b $
+$ a dot.c b $
+$ a dot.o b $
+$ a dot.o.big b $
+$ a dot.square b $
+$ a dot.double b $
+$ a dot.triple b $
+$ a dot.quad b $
+$ a excl b $
+$ a excl.double b $
+$ a excl.inv b $
+$ a excl.quest b $
+$ a quest b $
+$ a quest.double b $
+$ a quest.excl b $
+$ a quest.inv b $
+$ a interrobang b $
+$ a interrobang.inv b $
+$ a hash b $
+$ a hyph b $
+$ a hyph.minus b $
+$ a hyph.nobreak b $
+$ a hyph.point b $
+$ a hyph.soft b $
+$ a numero b $
+$ a percent b $
+$ a permille b $
+$ a permyriad b $
+$ a pilcrow b $
+$ a pilcrow.rev b $
+$ a section b $
+$ a semi b $
+$ a semi.inv b $
+$ a semi.rev b $
+$ a slash b $
+$ a slash.o b $
+$ a slash.double b $
+$ a slash.triple b $
+$ a slash.big b $
+$ a dots.h.c b $
+$ a dots.h b $
+$ a dots.v b $
+$ a dots.down b $
+$ a dots.up b $
+$ a tilde.op b $
+$ a tilde.basic b $
+$ a tilde.dot b $
+$ a tilde.eq b $
+$ a tilde.eq.not b $
+$ a tilde.eq.rev b $
+$ a tilde.equiv b $
+$ a tilde.equiv.not b $
+$ a tilde.nequiv b $
+$ a tilde.not b $
+$ a tilde.rev b $
+$ a tilde.rev.equiv b $
+$ a tilde.triple b $
+$ a acute b $
+$ a acute.double b $
+$ a breve b $
+$ a caret b $
+$ a caron b $
+$ a hat b $
+$ a diaer b $
+$ a grave b $
+$ a macron b $
+$ a quote.double b $
+$ a quote.single b $
+$ a quote.l.double b $
+$ a quote.l.single b $
+$ a quote.r.double b $
+$ a quote.r.single b $
+$ a quote.chevron.l.double b $
+$ a quote.chevron.l.single b $
+$ a quote.chevron.r.double b $
+$ a quote.chevron.r.single b $
+$ a quote.high.double b $
+$ a quote.high.single b $
+$ a quote.low.double b $
+$ a quote.low.single b $
+$ a prime b $
+$ a prime.rev b $
+$ a prime.double b $
+$ a prime.double.rev b $
+$ a prime.triple b $
+$ a prime.triple.rev b $
+$ a prime.quad b $
+$ a plus b $
+$ a plus.o b $
+$ a plus.o.l b $
+$ a plus.o.r b $
+$ a plus.o.arrow b $
+$ a plus.o.big b $
+$ a plus.dot b $
+$ a plus.double b $
+$ a plus.minus b $
+$ a plus.square b $
+$ a plus.triangle b $
+$ a plus.triple b $
+$ a plus.hat b $
+$ a minus b $
+$ a minus.o b $
+$ a minus.dot b $
+$ a minus.plus b $
+$ a minus.square b $
+$ a minus.tilde b $
+$ a minus.triangle b $
+$ a div b $
+$ a div.o b $
+$ a div.slanted.o b $
+$ a times b $
+$ a times.big b $
+$ a times.o b $
+$ a times.o.l b $
+$ a times.o.r b $
+$ a times.o.hat b $
+$ a times.o.big b $
+$ a times.div b $
+$ a times.three.l b $
+$ a times.three.r b $
+$ a times.l b $
+$ a times.r b $
+$ a times.square b $
+$ a times.triangle b $
+$ a ratio b $
+$ a eq b $
+$ a eq.ast b $
+$ a eq.star b $
+$ a eq.o b $
+$ a eq.colon b $
+$ a eq.dot b $
+$ a eq.dots b $
+$ a eq.dots.down b $
+$ a eq.dots.up b $
+$ a eq.def b $
+$ a eq.delta b $
+$ a eq.equi b $
+$ a eq.est b $
+$ a eq.gt b $
+$ a eq.lt b $
+$ a eq.m b $
+$ a eq.not b $
+$ a eq.prec b $
+$ a eq.quest b $
+$ a eq.succ b $
+$ a eq.triple b $
+$ a eq.triple.not b $
+$ a eq.quad b $
+$ a gt b $
+$ a gt.o b $
+$ a gt.dot b $
+$ a gt.quest b $
+$ a gt.approx b $
+$ a gt.arc b $
+$ a gt.arc.eq b $
+$ a gt.closed b $
+$ a gt.closed.eq b $
+$ a gt.closed.eq.not b $
+$ a gt.closed.not b $
+$ a gt.double b $
+$ a gt.double.nested b $
+$ a gt.eq b $
+$ a gt.eq.slant b $
+$ a gt.eq.lt b $
+$ a gt.eq.not b $
+$ a gt.equiv b $
+$ a gt.lt b $
+$ a gt.lt.not b $
+$ a gt.neq b $
+$ a gt.napprox b $
+$ a gt.nequiv b $
+$ a gt.not b $
+$ a gt.ntilde b $
+$ a gt.tilde b $
+$ a gt.tilde.not b $
+$ a gt.tri b $
+$ a gt.tri.eq b $
+$ a gt.tri.eq.not b $
+$ a gt.tri.not b $
+$ a gt.triple b $
+$ a gt.triple.nested b $
+$ a lt b $
+$ a lt.o b $
+$ a lt.dot b $
+$ a lt.quest b $
+$ a lt.approx b $
+$ a lt.arc b $
+$ a lt.arc.eq b $
+$ a lt.closed b $
+$ a lt.closed.eq b $
+$ a lt.closed.eq.not b $
+$ a lt.closed.not b $
+$ a lt.double b $
+$ a lt.double.nested b $
+$ a lt.eq b $
+$ a lt.eq.slant b $
+$ a lt.eq.gt b $
+$ a lt.eq.not b $
+$ a lt.equiv b $
+$ a lt.gt b $
+$ a lt.gt.not b $
+$ a lt.neq b $
+$ a lt.napprox b $
+$ a lt.nequiv b $
+$ a lt.not b $
+$ a lt.ntilde b $
+$ a lt.tilde b $
+$ a lt.tilde.not b $
+$ a lt.tri b $
+$ a lt.tri.eq b $
+$ a lt.tri.eq.not b $
+$ a lt.tri.not b $
+$ a lt.triple b $
+$ a lt.triple.nested b $
+$ a approx b $
+$ a approx.eq b $
+$ a approx.not b $
+$ a approx.hat b $
+$ a prec b $
+$ a prec.approx b $
+$ a prec.curly.eq b $
+$ a prec.curly.eq.not b $
+$ a prec.double b $
+$ a prec.eq b $
+$ a prec.equiv b $
+$ a prec.napprox b $
+$ a prec.neq b $
+$ a prec.nequiv b $
+$ a prec.not b $
+$ a prec.ntilde b $
+$ a prec.tilde b $
+$ a succ b $
+$ a succ.approx b $
+$ a succ.curly.eq b $
+$ a succ.curly.eq.not b $
+$ a succ.double b $
+$ a succ.eq b $
+$ a succ.equiv b $
+$ a succ.napprox b $
+$ a succ.neq b $
+$ a succ.nequiv b $
+$ a succ.not b $
+$ a succ.ntilde b $
+$ a succ.tilde b $
+$ a equiv b $
+$ a equiv.not b $
+$ a smt b $
+$ a smt.eq b $
+$ a lat b $
+$ a lat.eq b $
+$ a prop b $
+$ a original b $
+$ a image b $
+$ a asymp b $
+$ a asymp.not b $
+$ a emptyset b $
+$ a emptyset.zero b $
+$ a emptyset.arrow.r b $
+$ a emptyset.arrow.l b $
+$ a emptyset.bar b $
+$ a emptyset.circle b $
+$ a emptyset.rev b $
+$ a nothing b $
+$ a nothing.zero b $
+$ a nothing.arrow.r b $
+$ a nothing.arrow.l b $
+$ a nothing.bar b $
+$ a nothing.circle b $
+$ a nothing.rev b $
+$ a without b $
+$ a complement b $
+$ a in b $
+$ a in.not b $
+$ a in.rev b $
+$ a in.rev.not b $
+$ a in.rev.small b $
+$ a in.small b $
+$ a subset b $
+$ a subset.approx b $
+$ a subset.closed b $
+$ a subset.closed.eq b $
+$ a subset.dot b $
+$ a subset.double b $
+$ a subset.eq b $
+$ a subset.eq.dot b $
+$ a subset.eq.not b $
+$ a subset.eq.sq b $
+$ a subset.eq.sq.not b $
+$ a subset.equiv b $
+$ a subset.neq b $
+$ a subset.nequiv b $
+$ a subset.not b $
+$ a subset.plus b $
+$ a subset.sq b $
+$ a subset.sq.neq b $
+$ a subset.tilde b $
+$ a subset.times b $
+$ a supset b $
+$ a supset.approx b $
+$ a supset.closed b $
+$ a supset.closed.eq b $
+$ a supset.dot b $
+$ a supset.double b $
+$ a supset.eq b $
+$ a supset.eq.dot b $
+$ a supset.eq.not b $
+$ a supset.eq.sq b $
+$ a supset.eq.sq.not b $
+$ a supset.equiv b $
+$ a supset.neq b $
+$ a supset.nequiv b $
+$ a supset.not b $
+$ a supset.plus b $
+$ a supset.sq b $
+$ a supset.sq.neq b $
+$ a supset.tilde b $
+$ a supset.times b $
+$ a union b $
+$ a union.serif b $
+$ a union.arrow b $
+$ a union.big b $
+$ a union.dot b $
+$ a union.dot.big b $
+$ a union.double b $
+$ a union.minus b $
+$ a union.or b $
+$ a union.plus b $
+$ a union.plus.big b $
+$ a union.sq b $
+$ a union.sq.serif b $
+$ a union.sq.big b $
+$ a union.sq.double b $
+$ a inter b $
+$ a inter.serif b $
+$ a inter.and b $
+$ a inter.big b $
+$ a inter.dot b $
+$ a inter.double b $
+$ a inter.sq b $
+$ a inter.sq.serif b $
+$ a inter.sq.big b $
+$ a inter.sq.double b $
+$ a infinity b $
+$ a infinity.bar b $
+$ a infinity.incomplete b $
+$ a infinity.tie b $
+$ a oo b $
+$ a partial b $
+$ a gradient b $
+$ a nabla b $
+$ a sum.integral b $
+$ a product b $
+$ a product.co b $
+$ a integral b $
+$ a integral.arrow.hook b $
+$ a integral.ccw b $
+$ a integral.cont b $
+$ a integral.cont.ccw b $
+$ a integral.cont.cw b $
+$ a integral.cw b $
+$ a integral.dash b $
+$ a integral.dash.double b $
+$ a integral.double b $
+$ a integral.quad b $
+$ a integral.inter b $
+$ a integral.slash b $
+$ a integral.square b $
+$ a integral.surf b $
+$ a integral.times b $
+$ a integral.triple b $
+$ a integral.union b $
+$ a integral.vol b $
+$ a laplace b $
+$ a forall b $
+$ a exists b $
+$ a exists.not b $
+$ a top b $
+$ a bot b $
+$ a not b $
+$ a and b $
+$ a and.big b $
+$ a and.curly b $
+$ a and.dot b $
+$ a and.double b $
+$ a or b $
+$ a or.big b $
+$ a or.curly b $
+$ a or.dot b $
+$ a or.double b $
+$ a xor b $
+$ a xor.big b $
+$ a models b $
+$ a forces b $
+$ a forces.not b $
+$ a therefore b $
+$ a because b $
+$ a qed b $
+$ a mapsto b $
+$ a mapsto.long b $
+$ a mapsfrom b $
+$ a mapsfrom.long b $
+$ a compose b $
+$ a compose.o b $
+$ a convolve b $
+$ a convolve.o b $
+$ a multimap b $
+$ a multimap.double b $
+$ a tiny b $
+$ a miny b $
+$ a divides b $
+$ a divides.not b $
+$ a divides.not.rev b $
+$ a divides.struck b $
+$ a wreath b $
+$ a angle b $
+$ a angle.acute b $
+$ a angle.arc b $
+$ a angle.arc.rev b $
+$ a angle.azimuth b $
+$ a angle.obtuse b $
+$ a angle.rev b $
+$ a angle.right b $
+$ a angle.right.rev b $
+$ a angle.right.arc b $
+$ a angle.right.dot b $
+$ a angle.right.square b $
+$ a angle.s b $
+$ a angle.spatial b $
+$ a angle.spheric b $
+$ a angle.spheric.rev b $
+$ a angle.spheric.t b $
+$ a angzarr b $
+$ a parallel b $
+$ a parallel.struck b $
+$ a parallel.o b $
+$ a parallel.eq b $
+$ a parallel.equiv b $
+$ a parallel.not b $
+$ a parallel.slanted.eq b $
+$ a parallel.slanted.eq.tilde b $
+$ a parallel.slanted.equiv b $
+$ a parallel.tilde b $
+$ a perp b $
+$ a perp.o b $
+$ a earth b $
+$ a earth.alt b $
+$ a jupiter b $
+$ a mars b $
+$ a mercury b $
+$ a neptune b $
+$ a neptune.alt b $
+$ a saturn b $
+$ a sun b $
+$ a uranus b $
+$ a uranus.alt b $
+$ a venus b $
+$ a diameter b $
+$ a interleave b $
+$ a interleave.big b $
+$ a interleave.struck b $
+$ a join b $
+$ a join.r b $
+$ a join.l b $
+$ a join.l.r b $
+$ a bowtie.stroked b $
+$ a bowtie.stroked.big b $
+$ a bowtie.stroked.big.l b $
+$ a bowtie.stroked.big.r b $
+$ a bowtie.stroked.big.l.r b $
+$ a bowtie.filled b $
+$ a bowtie.filled.l b $
+$ a bowtie.filled.r b $
+$ a hourglass.stroked b $
+$ a hourglass.filled b $
+$ a degree b $
+$ a smash b $
+$ a power.standby b $
+$ a power.on b $
+$ a power.off b $
+$ a power.on.off b $
+$ a power.sleep b $
+$ a smile b $
+$ a frown b $
+$ a afghani b $
+$ a baht b $
+$ a bitcoin b $
+$ a cedi b $
+$ a cent b $
+$ a currency b $
+$ a dollar b $
+$ a dong b $
+$ a dorome b $
+$ a dram b $
+$ a euro b $
+$ a guarani b $
+$ a hryvnia b $
+$ a kip b $
+$ a lari b $
+$ a lira b $
+$ a manat b $
+$ a naira b $
+$ a pataca b $
+$ a peso b $
+$ a peso.philippine b $
+$ a pound b $
+$ a riel b $
+$ a riyal b $
+$ a ruble b $
+$ a rupee.indian b $
+$ a rupee.generic b $
+$ a rupee.tamil b $
+$ a rupee.wancho b $
+$ a shekel b $
+$ a som b $
+$ a taka b $
+$ a taman b $
+$ a tenge b $
+$ a togrog b $
+$ a won b $
+$ a yen b $
+$ a yuan b $
+$ a ballot b $
+$ a ballot.cross b $
+$ a ballot.check b $
+$ a ballot.check.heavy b $
+$ a checkmark b $
+$ a checkmark.light b $
+$ a checkmark.heavy b $
+$ a crossmark b $
+$ a crossmark.heavy b $
+$ a floral b $
+$ a floral.l b $
+$ a floral.r b $
+$ a refmark b $
+$ a cc b $
+$ a cc.by b $
+$ a cc.nc b $
+$ a cc.nd b $
+$ a cc.public b $
+$ a cc.sa b $
+$ a cc.zero b $
+$ a copyright b $
+$ a copyright.sound b $
+$ a copyleft b $
+$ a trademark b $
+$ a trademark.registered b $
+$ a trademark.service b $
+$ a maltese b $
+$ a suit.club.filled b $
+$ a suit.club.stroked b $
+$ a suit.diamond.filled b $
+$ a suit.diamond.stroked b $
+$ a suit.heart.filled b $
+$ a suit.heart.stroked b $
+$ a suit.spade.filled b $
+$ a suit.spade.stroked b $
+$ a note.up b $
+$ a note.down b $
+$ a note.whole b $
+$ a note.half b $
+$ a note.quarter b $
+$ a note.quarter.alt b $
+$ a note.eighth b $
+$ a note.eighth.alt b $
+$ a note.eighth.beamed b $
+$ a note.sixteenth b $
+$ a note.sixteenth.beamed b $
+$ a note.grace b $
+$ a note.grace.slash b $
+$ a rest.whole b $
+$ a rest.multiple b $
+$ a rest.multiple.measure b $
+$ a rest.half b $
+$ a rest.quarter b $
+$ a rest.eighth b $
+$ a rest.sixteenth b $
+$ a natural b $
+$ a natural.t b $
+$ a natural.b b $
+$ a flat b $
+$ a flat.t b $
+$ a flat.b b $
+$ a flat.double b $
+$ a flat.quarter b $
+$ a sharp b $
+$ a sharp.t b $
+$ a sharp.b b $
+$ a sharp.double b $
+$ a sharp.quarter b $
+$ a bullet b $
+$ a bullet.op b $
+$ a bullet.o b $
+$ a bullet.stroked b $
+$ a bullet.stroked.o b $
+$ a bullet.hole b $
+$ a bullet.hyph b $
+$ a bullet.tri b $
+$ a bullet.l b $
+$ a bullet.r b $
+$ a circle.stroked b $
+$ a circle.stroked.tiny b $
+$ a circle.stroked.small b $
+$ a circle.stroked.big b $
+$ a circle.filled b $
+$ a circle.filled.tiny b $
+$ a circle.filled.small b $
+$ a circle.filled.big b $
+$ a circle.dotted b $
+$ a ellipse.stroked.h b $
+$ a ellipse.stroked.v b $
+$ a ellipse.filled.h b $
+$ a ellipse.filled.v b $
+$ a triangle.stroked.t b $
+$ a triangle.stroked.b b $
+$ a triangle.stroked.r b $
+$ a triangle.stroked.l b $
+$ a triangle.stroked.bl b $
+$ a triangle.stroked.br b $
+$ a triangle.stroked.tl b $
+$ a triangle.stroked.tr b $
+$ a triangle.stroked.small.t b $
+$ a triangle.stroked.small.b b $
+$ a triangle.stroked.small.r b $
+$ a triangle.stroked.small.l b $
+$ a triangle.stroked.rounded b $
+$ a triangle.stroked.nested b $
+$ a triangle.stroked.dot b $
+$ a triangle.filled.t b $
+$ a triangle.filled.b b $
+$ a triangle.filled.r b $
+$ a triangle.filled.l b $
+$ a triangle.filled.bl b $
+$ a triangle.filled.br b $
+$ a triangle.filled.tl b $
+$ a triangle.filled.tr b $
+$ a triangle.filled.small.t b $
+$ a triangle.filled.small.b b $
+$ a triangle.filled.small.r b $
+$ a triangle.filled.small.l b $
+$ a square.stroked b $
+$ a square.stroked.tiny b $
+$ a square.stroked.small b $
+$ a square.stroked.medium b $
+$ a square.stroked.big b $
+$ a square.stroked.dotted b $
+$ a square.stroked.rounded b $
+$ a square.filled b $
+$ a square.filled.tiny b $
+$ a square.filled.small b $
+$ a square.filled.medium b $
+$ a square.filled.big b $
+$ a rect.stroked.h b $
+$ a rect.stroked.v b $
+$ a rect.filled.h b $
+$ a rect.filled.v b $
+$ a penta.stroked b $
+$ a penta.filled b $
+$ a hexa.stroked b $
+$ a hexa.filled b $
+$ a diamond.stroked b $
+$ a diamond.stroked.small b $
+$ a diamond.stroked.medium b $
+$ a diamond.stroked.dot b $
+$ a diamond.filled b $
+$ a diamond.filled.medium b $
+$ a diamond.filled.small b $
+$ a lozenge.stroked b $
+$ a lozenge.stroked.small b $
+$ a lozenge.stroked.medium b $
+$ a lozenge.filled b $
+$ a lozenge.filled.small b $
+$ a lozenge.filled.medium b $
+$ a parallelogram.stroked b $
+$ a parallelogram.filled b $
+$ a star.op b $
+$ a star.stroked b $
+$ a star.filled b $
+$ a arrow.r b $
+$ a arrow.r.long.bar b $
+$ a arrow.r.bar b $
+$ a arrow.r.curve b $
+$ a arrow.r.turn b $
+$ a arrow.r.dashed b $
+$ a arrow.r.dotted b $
+$ a arrow.r.double b $
+$ a arrow.r.double.bar b $
+$ a arrow.r.double.long b $
+$ a arrow.r.double.long.bar b $
+$ a arrow.r.double.not b $
+$ a arrow.r.double.struck b $
+$ a arrow.r.filled b $
+$ a arrow.r.hook b $
+$ a arrow.r.long b $
+$ a arrow.r.long.squiggly b $
+$ a arrow.r.loop b $
+$ a arrow.r.not b $
+$ a arrow.r.quad b $
+$ a arrow.r.squiggly b $
+$ a arrow.r.stop b $
+$ a arrow.r.stroked b $
+$ a arrow.r.struck b $
+$ a arrow.r.dstruck b $
+$ a arrow.r.tail b $
+$ a arrow.r.tail.struck b $
+$ a arrow.r.tail.dstruck b $
+$ a arrow.r.tilde b $
+$ a arrow.r.triple b $
+$ a arrow.r.twohead b $
+$ a arrow.r.twohead.bar b $
+$ a arrow.r.twohead.struck b $
+$ a arrow.r.twohead.dstruck b $
+$ a arrow.r.twohead.tail b $
+$ a arrow.r.twohead.tail.struck b $
+$ a arrow.r.twohead.tail.dstruck b $
+$ a arrow.r.open b $
+$ a arrow.r.wave b $
+$ a arrow.l b $
+$ a arrow.l.bar b $
+$ a arrow.l.curve b $
+$ a arrow.l.turn b $
+$ a arrow.l.dashed b $
+$ a arrow.l.dotted b $
+$ a arrow.l.double b $
+$ a arrow.l.double.bar b $
+$ a arrow.l.double.long b $
+$ a arrow.l.double.long.bar b $
+$ a arrow.l.double.not b $
+$ a arrow.l.double.struck b $
+$ a arrow.l.filled b $
+$ a arrow.l.hook b $
+$ a arrow.l.long b $
+$ a arrow.l.long.bar b $
+$ a arrow.l.long.squiggly b $
+$ a arrow.l.loop b $
+$ a arrow.l.not b $
+$ a arrow.l.quad b $
+$ a arrow.l.squiggly b $
+$ a arrow.l.stop b $
+$ a arrow.l.stroked b $
+$ a arrow.l.struck b $
+$ a arrow.l.dstruck b $
+$ a arrow.l.tail b $
+$ a arrow.l.tail.struck b $
+$ a arrow.l.tail.dstruck b $
+$ a arrow.l.tilde b $
+$ a arrow.l.triple b $
+$ a arrow.l.twohead b $
+$ a arrow.l.twohead.bar b $
+$ a arrow.l.twohead.struck b $
+$ a arrow.l.twohead.dstruck b $
+$ a arrow.l.twohead.tail b $
+$ a arrow.l.twohead.tail.struck b $
+$ a arrow.l.twohead.tail.dstruck b $
+$ a arrow.l.open b $
+$ a arrow.l.wave b $
+$ a arrow.t b $
+$ a arrow.t.bar b $
+$ a arrow.t.curve b $
+$ a arrow.t.turn b $
+$ a arrow.t.dashed b $
+$ a arrow.t.double b $
+$ a arrow.t.filled b $
+$ a arrow.t.quad b $
+$ a arrow.t.stop b $
+$ a arrow.t.stroked b $
+$ a arrow.t.struck b $
+$ a arrow.t.dstruck b $
+$ a arrow.t.triple b $
+$ a arrow.t.twohead b $
+$ a arrow.b b $
+$ a arrow.b.bar b $
+$ a arrow.b.curve b $
+$ a arrow.b.turn b $
+$ a arrow.b.dashed b $
+$ a arrow.b.double b $
+$ a arrow.b.filled b $
+$ a arrow.b.quad b $
+$ a arrow.b.stop b $
+$ a arrow.b.stroked b $
+$ a arrow.b.struck b $
+$ a arrow.b.dstruck b $
+$ a arrow.b.triple b $
+$ a arrow.b.twohead b $
+$ a arrow.l.r b $
+$ a arrow.l.r.double b $
+$ a arrow.l.r.double.long b $
+$ a arrow.l.r.double.not b $
+$ a arrow.l.r.double.struck b $
+$ a arrow.l.r.filled b $
+$ a arrow.l.r.long b $
+$ a arrow.l.r.not b $
+$ a arrow.l.r.stroked b $
+$ a arrow.l.r.struck b $
+$ a arrow.l.r.dstruck b $
+$ a arrow.l.r.open b $
+$ a arrow.l.r.wave b $
+$ a arrow.t.b b $
+$ a arrow.t.b.double b $
+$ a arrow.t.b.filled b $
+$ a arrow.t.b.stroked b $
+$ a arrow.tr b $
+$ a arrow.tr.bar b $
+$ a arrow.tr.double b $
+$ a arrow.tr.filled b $
+$ a arrow.tr.hook b $
+$ a arrow.tr.stroked b $
+$ a arrow.br b $
+$ a arrow.br.bar b $
+$ a arrow.br.double b $
+$ a arrow.br.filled b $
+$ a arrow.br.hook b $
+$ a arrow.br.stroked b $
+$ a arrow.tl b $
+$ a arrow.tl.bar b $
+$ a arrow.tl.double b $
+$ a arrow.tl.filled b $
+$ a arrow.tl.hook b $
+$ a arrow.tl.stroked b $
+$ a arrow.bl b $
+$ a arrow.bl.bar b $
+$ a arrow.bl.double b $
+$ a arrow.bl.filled b $
+$ a arrow.bl.hook b $
+$ a arrow.bl.stroked b $
+$ a arrow.tl.br b $
+$ a arrow.tr.bl b $
+$ a arrow.ccw b $
+$ a arrow.ccw.half b $
+$ a arrow.cw b $
+$ a arrow.cw.half b $
+$ a arrow.zigzag b $
+$ a arrows.rr b $
+$ a arrows.ll b $
+$ a arrows.tt b $
+$ a arrows.bb b $
+$ a arrows.lr b $
+$ a arrows.lr.stop b $
+$ a arrows.rl b $
+$ a arrows.rl.long b $
+$ a arrows.tb b $
+$ a arrows.bt b $
+$ a arrows.rrr b $
+$ a arrows.lll b $
+$ a arrowhead.t b $
+$ a arrowhead.b b $
+$ a harpoon.rt b $
+$ a harpoon.rt.bar b $
+$ a harpoon.rt.stop b $
+$ a harpoon.rb b $
+$ a harpoon.rb.bar b $
+$ a harpoon.rb.stop b $
+$ a harpoon.lt b $
+$ a harpoon.lt.bar b $
+$ a harpoon.lt.stop b $
+$ a harpoon.lb b $
+$ a harpoon.lb.bar b $
+$ a harpoon.lb.stop b $
+$ a harpoon.tl b $
+$ a harpoon.tl.bar b $
+$ a harpoon.tl.stop b $
+$ a harpoon.tr b $
+$ a harpoon.tr.bar b $
+$ a harpoon.tr.stop b $
+$ a harpoon.bl b $
+$ a harpoon.bl.bar b $
+$ a harpoon.bl.stop b $
+$ a harpoon.br b $
+$ a harpoon.br.bar b $
+$ a harpoon.br.stop b $
+$ a harpoon.lt.rt b $
+$ a harpoon.lb.rb b $
+$ a harpoon.lb.rt b $
+$ a harpoon.lt.rb b $
+$ a harpoon.tl.bl b $
+$ a harpoon.tr.br b $
+$ a harpoon.tl.br b $
+$ a harpoon.tr.bl b $
+$ a harpoons.rtrb b $
+$ a harpoons.blbr b $
+$ a harpoons.bltr b $
+$ a harpoons.lbrb b $
+$ a harpoons.ltlb b $
+$ a harpoons.ltrb b $
+$ a harpoons.ltrt b $
+$ a harpoons.rblb b $
+$ a harpoons.rtlb b $
+$ a harpoons.rtlt b $
+$ a harpoons.tlbr b $
+$ a harpoons.tltr b $
+$ a tack.r b $
+$ a tack.r.not b $
+$ a tack.r.long b $
+$ a tack.r.short b $
+$ a tack.r.double b $
+$ a tack.rr b $
+$ a tack.r.double.not b $
+$ a tack.rr.not b $
+$ a tack.rrr b $
+$ a tack.l b $
+$ a tack.l.long b $
+$ a tack.l.short b $
+$ a tack.l.double b $
+$ a tack.ll b $
+$ a tack.t b $
+$ a tack.t.big b $
+$ a tack.t.double b $
+$ a tack.tt b $
+$ a tack.t.short b $
+$ a tack.b b $
+$ a tack.b.big b $
+$ a tack.b.double b $
+$ a tack.bb b $
+$ a tack.b.short b $
+$ a tack.l.r b $
+$ a zero b $
+$ a zero.slashed b $
+$ a alpha b $
+$ a beta b $
+$ a beta.alt b $
+$ a chi b $
+$ a delta b $
+$ a digamma b $
+$ a epsilon b $
+$ a epsilon.alt b $
+$ a epsilon.alt.rev b $
+$ a eta b $
+$ a gamma b $
+$ a iota b $
+$ a iota.inv b $
+$ a kappa b $
+$ a kappa.alt b $
+$ a lambda b $
+$ a mu b $
+$ a nu b $
+$ a omega b $
+$ a omicron b $
+$ a phi b $
+$ a phi.alt b $
+$ a pi b $
+$ a pi.alt b $
+$ a psi b $
+$ a rho b $
+$ a rho.alt b $
+$ a sigma b $
+$ a sigma.alt b $
+$ a tau b $
+$ a theta b $
+$ a theta.alt b $
+$ a upsilon b $
+$ a xi b $
+$ a zeta b $
+$ a Alpha b $
+$ a Beta b $
+$ a Chi b $
+$ a Delta b $
+$ a Digamma b $
+$ a Epsilon b $
+$ a Eta b $
+$ a Gamma b $
+$ a Iota b $
+$ a Kappa b $
+$ a Lambda b $
+$ a Mu b $
+$ a Nu b $
+$ a Omega b $
+$ a Omega.inv b $
+$ a Omicron b $
+$ a Phi b $
+$ a Pi b $
+$ a Psi b $
+$ a Rho b $
+$ a Sigma b $
+$ a Tau b $
+$ a Theta b $
+$ a Theta.alt b $
+$ a Upsilon b $
+$ a Xi b $
+$ a Zeta b $
+$ a sha b $
+$ a Sha b $
+$ a aleph b $
+$ a beth b $
+$ a gimel b $
+$ a daleth b $
+$ a AA b $
+$ a BB b $
+$ a CC b $
+$ a DD b $
+$ a EE b $
+$ a FF b $
+$ a GG b $
+$ a HH b $
+$ a II b $
+$ a JJ b $
+$ a KK b $
+$ a LL b $
+$ a MM b $
+$ a NN b $
+$ a OO b $
+$ a PP b $
+$ a QQ b $
+$ a RR b $
+$ a SS b $
+$ a TT b $
+$ a UU b $
+$ a VV b $
+$ a WW b $
+$ a XX b $
+$ a YY b $
+$ a ZZ b $
+$ a angstrom b $
+$ a ell b $
+$ a pee b $
+$ a planck b $
+$ a Re b $
+$ a Im b $
+$ a dotless.i b $
+$ a dotless.j b $
+$ a die.six b $
+$ a die.five b $
+$ a die.four b $
+$ a die.three b $
+$ a die.two b $
+$ a die.one b $
+$ a errorbar.square.stroked b $
+$ a errorbar.square.filled b $
+$ a errorbar.diamond.stroked b $
+$ a errorbar.diamond.filled b $
+$ a errorbar.circle.stroked b $
+$ a errorbar.circle.filled b $
+$ a spacebar b $
+$ a gender b $
+$ a gender.male b $
+$ a gender.female b $
+$ a control b $
+$ x^(wj) $
+$ x^(zwj) $
+$ x^(zwnj) $
+$ x^(zws) $
+$ x^(lrm) $
+$ x^(rlm) $
+$ x^(space) $
+$ x^(space.nobreak) $
+$ x^(space.nobreak.narrow) $
+$ x^(space.en) $
+$ x^(space.quad) $
+$ x^(space.third) $
+$ x^(space.quarter) $
+$ x^(space.sixth) $
+$ x^(space.med) $
+$ x^(space.fig) $
+$ x^(space.punct) $
+$ x^(space.thin) $
+$ x^(space.hair) $
+$ x^(paren.l) $
+$ x^(paren.l.flat) $
+$ x^(paren.l.closed) $
+$ x^(paren.l.stroked) $
+$ x^(paren.r) $
+$ x^(paren.r.flat) $
+$ x^(paren.r.closed) $
+$ x^(paren.r.stroked) $
+$ x^(paren.t) $
+$ x^(paren.b) $
+$ x^(brace.l) $
+$ x^(brace.l.stroked) $
+$ x^(brace.r) $
+$ x^(brace.r.stroked) $
+$ x^(brace.t) $
+$ x^(brace.b) $
+$ x^(bracket.l) $
+$ x^(bracket.l.tick.t) $
+$ x^(bracket.l.tick.b) $
+$ x^(bracket.l.stroked) $
+$ x^(bracket.r) $
+$ x^(bracket.r.tick.t) $
+$ x^(bracket.r.tick.b) $
+$ x^(bracket.r.stroked) $
+$ x^(bracket.t) $
+$ x^(bracket.b) $
+$ x^(shell.l) $
+$ x^(shell.l.stroked) $
+$ x^(shell.l.filled) $
+$ x^(shell.r) $
+$ x^(shell.r.stroked) $
+$ x^(shell.r.filled) $
+$ x^(shell.t) $
+$ x^(shell.b) $
+$ x^(bag.l) $
+$ x^(bag.r) $
+$ x^(mustache.l) $
+$ x^(mustache.r) $
+$ x^(bar.v) $
+$ x^(bar.v.double) $
+$ x^(bar.v.triple) $
+$ x^(bar.v.broken) $
+$ x^(bar.v.o) $
+$ x^(bar.h) $
+$ x^(fence.l) $
+$ x^(fence.l.double) $
+$ x^(fence.r) $
+$ x^(fence.r.double) $
+$ x^(fence.dotted) $
+$ x^(chevron.l) $
+$ x^(chevron.l.curly) $
+$ x^(chevron.l.dot) $
+$ x^(chevron.l.closed) $
+$ x^(chevron.l.double) $
+$ x^(chevron.r) $
+$ x^(chevron.r.curly) $
+$ x^(chevron.r.dot) $
+$ x^(chevron.r.closed) $
+$ x^(chevron.r.double) $
+$ x^(ceil.l) $
+$ x^(ceil.r) $
+$ x^(floor.l) $
+$ x^(floor.r) $
+$ x^(corner.l.t) $
+$ x^(corner.l.b) $
+$ x^(corner.r.t) $
+$ x^(corner.r.b) $
+$ x^(amp) $
+$ x^(amp.inv) $
+$ x^(ast.op) $
+$ x^(ast.op.o) $
+$ x^(ast.basic) $
+$ x^(ast.low) $
+$ x^(ast.double) $
+$ x^(ast.triple) $
+$ x^(ast.square) $
+$ x^(at) $
+$ x^(backslash) $
+$ x^(backslash.o) $
+$ x^(backslash.not) $
+$ x^(co) $
+$ x^(colon) $
+$ x^(colon.currency) $
+$ x^(colon.double) $
+$ x^(colon.tri) $
+$ x^(colon.tri.op) $
+$ x^(colon.eq) $
+$ x^(colon.double.eq) $
+$ x^(comma) $
+$ x^(comma.inv) $
+$ x^(comma.rev) $
+$ x^(dagger) $
+$ x^(dagger.double) $
+$ x^(dagger.triple) $
+$ x^(dagger.l) $
+$ x^(dagger.r) $
+$ x^(dagger.inv) $
+$ x^(dash.en) $
+$ x^(dash.em) $
+$ x^(dash.em.two) $
+$ x^(dash.em.three) $
+$ x^(dash.fig) $
+$ x^(dash.colon) $
+$ x^(dash.o) $
+$ x^(dash.wave) $
+$ x^(dash.wave.double) $
+$ x^(underscore) $
+$ x^(dot.op) $
+$ x^(dot.basic) $
+$ x^(dot.c) $
+$ x^(dot.o) $
+$ x^(dot.o.big) $
+$ x^(dot.square) $
+$ x^(dot.double) $
+$ x^(dot.triple) $
+$ x^(dot.quad) $
+$ x^(excl) $
+$ x^(excl.double) $
+$ x^(excl.inv) $
+$ x^(excl.quest) $
+$ x^(quest) $
+$ x^(quest.double) $
+$ x^(quest.excl) $
+$ x^(quest.inv) $
+$ x^(interrobang) $
+$ x^(interrobang.inv) $
+$ x^(hash) $
+$ x^(hyph) $
+$ x^(hyph.minus) $
+$ x^(hyph.nobreak) $
+$ x^(hyph.point) $
+$ x^(hyph.soft) $
+$ x^(numero) $
+$ x^(percent) $
+$ x^(permille) $
+$ x^(permyriad) $
+$ x^(pilcrow) $
+$ x^(pilcrow.rev) $
+$ x^(section) $
+$ x^(semi) $
+$ x^(semi.inv) $
+$ x^(semi.rev) $
+$ x^(slash) $
+$ x^(slash.o) $
+$ x^(slash.double) $
+$ x^(slash.triple) $
+$ x^(slash.big) $
+$ x^(dots.h.c) $
+$ x^(dots.h) $
+$ x^(dots.v) $
+$ x^(dots.down) $
+$ x^(dots.up) $
+$ x^(tilde.op) $
+$ x^(tilde.basic) $
+$ x^(tilde.dot) $
+$ x^(tilde.eq) $
+$ x^(tilde.eq.not) $
+$ x^(tilde.eq.rev) $
+$ x^(tilde.equiv) $
+$ x^(tilde.equiv.not) $
+$ x^(tilde.nequiv) $
+$ x^(tilde.not) $
+$ x^(tilde.rev) $
+$ x^(tilde.rev.equiv) $
+$ x^(tilde.triple) $
+$ x^(acute) $
+$ x^(acute.double) $
+$ x^(breve) $
+$ x^(caret) $
+$ x^(caron) $
+$ x^(hat) $
+$ x^(diaer) $
+$ x^(grave) $
+$ x^(macron) $
+$ x^(quote.double) $
+$ x^(quote.single) $
+$ x^(quote.l.double) $
+$ x^(quote.l.single) $
+$ x^(quote.r.double) $
+$ x^(quote.r.single) $
+$ x^(quote.chevron.l.double) $
+$ x^(quote.chevron.l.single) $
+$ x^(quote.chevron.r.double) $
+$ x^(quote.chevron.r.single) $
+$ x^(quote.high.double) $
+$ x^(quote.high.single) $
+$ x^(quote.low.double) $
+$ x^(quote.low.single) $
+$ x^(prime) $
+$ x^(prime.rev) $
+$ x^(prime.double) $
+$ x^(prime.double.rev) $
+$ x^(prime.triple) $
+$ x^(prime.triple.rev) $
+$ x^(prime.quad) $
+$ x^(plus) $
+$ x^(plus.o) $
+$ x^(plus.o.l) $
+$ x^(plus.o.r) $
+$ x^(plus.o.arrow) $
+$ x^(plus.o.big) $
+$ x^(plus.dot) $
+$ x^(plus.double) $
+$ x^(plus.minus) $
+$ x^(plus.square) $
+$ x^(plus.triangle) $
+$ x^(plus.triple) $
+$ x^(plus.hat) $
+$ x^(minus) $
+$ x^(minus.o) $
+$ x^(minus.dot) $
+$ x^(minus.plus) $
+$ x^(minus.square) $
+$ x^(minus.tilde) $
+$ x^(minus.triangle) $
+$ x^(div) $
+$ x^(div.o) $
+$ x^(div.slanted.o) $
+$ x^(times) $
+$ x^(times.big) $
+$ x^(times.o) $
+$ x^(times.o.l) $
+$ x^(times.o.r) $
+$ x^(times.o.hat) $
+$ x^(times.o.big) $
+$ x^(times.div) $
+$ x^(times.three.l) $
+$ x^(times.three.r) $
+$ x^(times.l) $
+$ x^(times.r) $
+$ x^(times.square) $
+$ x^(times.triangle) $
+$ x^(ratio) $
+$ x^(eq) $
+$ x^(eq.ast) $
+$ x^(eq.star) $
+$ x^(eq.o) $
+$ x^(eq.colon) $
+$ x^(eq.dot) $
+$ x^(eq.dots) $
+$ x^(eq.dots.down) $
+$ x^(eq.dots.up) $
+$ x^(eq.def) $
+$ x^(eq.delta) $
+$ x^(eq.equi) $
+$ x^(eq.est) $
+$ x^(eq.gt) $
+$ x^(eq.lt) $
+$ x^(eq.m) $
+$ x^(eq.not) $
+$ x^(eq.prec) $
+$ x^(eq.quest) $
+$ x^(eq.succ) $
+$ x^(eq.triple) $
+$ x^(eq.triple.not) $
+$ x^(eq.quad) $
+$ x^(gt) $
+$ x^(gt.o) $
+$ x^(gt.dot) $
+$ x^(gt.quest) $
+$ x^(gt.approx) $
+$ x^(gt.arc) $
+$ x^(gt.arc.eq) $
+$ x^(gt.closed) $
+$ x^(gt.closed.eq) $
+$ x^(gt.closed.eq.not) $
+$ x^(gt.closed.not) $
+$ x^(gt.double) $
+$ x^(gt.double.nested) $
+$ x^(gt.eq) $
+$ x^(gt.eq.slant) $
+$ x^(gt.eq.lt) $
+$ x^(gt.eq.not) $
+$ x^(gt.equiv) $
+$ x^(gt.lt) $
+$ x^(gt.lt.not) $
+$ x^(gt.neq) $
+$ x^(gt.napprox) $
+$ x^(gt.nequiv) $
+$ x^(gt.not) $
+$ x^(gt.ntilde) $
+$ x^(gt.tilde) $
+$ x^(gt.tilde.not) $
+$ x^(gt.tri) $
+$ x^(gt.tri.eq) $
+$ x^(gt.tri.eq.not) $
+$ x^(gt.tri.not) $
+$ x^(gt.triple) $
+$ x^(gt.triple.nested) $
+$ x^(lt) $
+$ x^(lt.o) $
+$ x^(lt.dot) $
+$ x^(lt.quest) $
+$ x^(lt.approx) $
+$ x^(lt.arc) $
+$ x^(lt.arc.eq) $
+$ x^(lt.closed) $
+$ x^(lt.closed.eq) $
+$ x^(lt.closed.eq.not) $
+$ x^(lt.closed.not) $
+$ x^(lt.double) $
+$ x^(lt.double.nested) $
+$ x^(lt.eq) $
+$ x^(lt.eq.slant) $
+$ x^(lt.eq.gt) $
+$ x^(lt.eq.not) $
+$ x^(lt.equiv) $
+$ x^(lt.gt) $
+$ x^(lt.gt.not) $
+$ x^(lt.neq) $
+$ x^(lt.napprox) $
+$ x^(lt.nequiv) $
+$ x^(lt.not) $
+$ x^(lt.ntilde) $
+$ x^(lt.tilde) $
+$ x^(lt.tilde.not) $
+$ x^(lt.tri) $
+$ x^(lt.tri.eq) $
+$ x^(lt.tri.eq.not) $
+$ x^(lt.tri.not) $
+$ x^(lt.triple) $
+$ x^(lt.triple.nested) $
+$ x^(approx) $
+$ x^(approx.eq) $
+$ x^(approx.not) $
+$ x^(approx.hat) $
+$ x^(prec) $
+$ x^(prec.approx) $
+$ x^(prec.curly.eq) $
+$ x^(prec.curly.eq.not) $
+$ x^(prec.double) $
+$ x^(prec.eq) $
+$ x^(prec.equiv) $
+$ x^(prec.napprox) $
+$ x^(prec.neq) $
+$ x^(prec.nequiv) $
+$ x^(prec.not) $
+$ x^(prec.ntilde) $
+$ x^(prec.tilde) $
+$ x^(succ) $
+$ x^(succ.approx) $
+$ x^(succ.curly.eq) $
+$ x^(succ.curly.eq.not) $
+$ x^(succ.double) $
+$ x^(succ.eq) $
+$ x^(succ.equiv) $
+$ x^(succ.napprox) $
+$ x^(succ.neq) $
+$ x^(succ.nequiv) $
+$ x^(succ.not) $
+$ x^(succ.ntilde) $
+$ x^(succ.tilde) $
+$ x^(equiv) $
+$ x^(equiv.not) $
+$ x^(smt) $
+$ x^(smt.eq) $
+$ x^(lat) $
+$ x^(lat.eq) $
+$ x^(prop) $
+$ x^(original) $
+$ x^(image) $
+$ x^(asymp) $
+$ x^(asymp.not) $
+$ x^(emptyset) $
+$ x^(emptyset.zero) $
+$ x^(emptyset.arrow.r) $
+$ x^(emptyset.arrow.l) $
+$ x^(emptyset.bar) $
+$ x^(emptyset.circle) $
+$ x^(emptyset.rev) $
+$ x^(nothing) $
+$ x^(nothing.zero) $
+$ x^(nothing.arrow.r) $
+$ x^(nothing.arrow.l) $
+$ x^(nothing.bar) $
+$ x^(nothing.circle) $
+$ x^(nothing.rev) $
+$ x^(without) $
+$ x^(complement) $
+$ x^(in) $
+$ x^(in.not) $
+$ x^(in.rev) $
+$ x^(in.rev.not) $
+$ x^(in.rev.small) $
+$ x^(in.small) $
+$ x^(subset) $
+$ x^(subset.approx) $
+$ x^(subset.closed) $
+$ x^(subset.closed.eq) $
+$ x^(subset.dot) $
+$ x^(subset.double) $
+$ x^(subset.eq) $
+$ x^(subset.eq.dot) $
+$ x^(subset.eq.not) $
+$ x^(subset.eq.sq) $
+$ x^(subset.eq.sq.not) $
+$ x^(subset.equiv) $
+$ x^(subset.neq) $
+$ x^(subset.nequiv) $
+$ x^(subset.not) $
+$ x^(subset.plus) $
+$ x^(subset.sq) $
+$ x^(subset.sq.neq) $
+$ x^(subset.tilde) $
+$ x^(subset.times) $
+$ x^(supset) $
+$ x^(supset.approx) $
+$ x^(supset.closed) $
+$ x^(supset.closed.eq) $
+$ x^(supset.dot) $
+$ x^(supset.double) $
+$ x^(supset.eq) $
+$ x^(supset.eq.dot) $
+$ x^(supset.eq.not) $
+$ x^(supset.eq.sq) $
+$ x^(supset.eq.sq.not) $
+$ x^(supset.equiv) $
+$ x^(supset.neq) $
+$ x^(supset.nequiv) $
+$ x^(supset.not) $
+$ x^(supset.plus) $
+$ x^(supset.sq) $
+$ x^(supset.sq.neq) $
+$ x^(supset.tilde) $
+$ x^(supset.times) $
+$ x^(union) $
+$ x^(union.serif) $
+$ x^(union.arrow) $
+$ x^(union.big) $
+$ x^(union.dot) $
+$ x^(union.dot.big) $
+$ x^(union.double) $
+$ x^(union.minus) $
+$ x^(union.or) $
+$ x^(union.plus) $
+$ x^(union.plus.big) $
+$ x^(union.sq) $
+$ x^(union.sq.serif) $
+$ x^(union.sq.big) $
+$ x^(union.sq.double) $
+$ x^(inter) $
+$ x^(inter.serif) $
+$ x^(inter.and) $
+$ x^(inter.big) $
+$ x^(inter.dot) $
+$ x^(inter.double) $
+$ x^(inter.sq) $
+$ x^(inter.sq.serif) $
+$ x^(inter.sq.big) $
+$ x^(inter.sq.double) $
+$ x^(infinity) $
+$ x^(infinity.bar) $
+$ x^(infinity.incomplete) $
+$ x^(infinity.tie) $
+$ x^(oo) $
+$ x^(partial) $
+$ x^(gradient) $
+$ x^(nabla) $
+$ x^(sum) $
+$ x^(sum.integral) $
+$ x^(product) $
+$ x^(product.co) $
+$ x^(integral) $
+$ x^(integral.arrow.hook) $
+$ x^(integral.ccw) $
+$ x^(integral.cont) $
+$ x^(integral.cont.ccw) $
+$ x^(integral.cont.cw) $
+$ x^(integral.cw) $
+$ x^(integral.dash) $
+$ x^(integral.dash.double) $
+$ x^(integral.double) $
+$ x^(integral.quad) $
+$ x^(integral.inter) $
+$ x^(integral.slash) $
+$ x^(integral.square) $
+$ x^(integral.surf) $
+$ x^(integral.times) $
+$ x^(integral.triple) $
+$ x^(integral.union) $
+$ x^(integral.vol) $
+$ x^(laplace) $
+$ x^(forall) $
+$ x^(exists) $
+$ x^(exists.not) $
+$ x^(top) $
+$ x^(bot) $
+$ x^(not) $
+$ x^(and) $
+$ x^(and.big) $
+$ x^(and.curly) $
+$ x^(and.dot) $
+$ x^(and.double) $
+$ x^(or) $
+$ x^(or.big) $
+$ x^(or.curly) $
+$ x^(or.dot) $
+$ x^(or.double) $
+$ x^(xor) $
+$ x^(xor.big) $
+$ x^(models) $
+$ x^(forces) $
+$ x^(forces.not) $
+$ x^(therefore) $
+$ x^(because) $
+$ x^(qed) $
+$ x^(mapsto) $
+$ x^(mapsto.long) $
+$ x^(mapsfrom) $
+$ x^(mapsfrom.long) $
+$ x^(compose) $
+$ x^(compose.o) $
+$ x^(convolve) $
+$ x^(convolve.o) $
+$ x^(multimap) $
+$ x^(multimap.double) $
+$ x^(tiny) $
+$ x^(miny) $
+$ x^(divides) $
+$ x^(divides.not) $
+$ x^(divides.not.rev) $
+$ x^(divides.struck) $
+$ x^(wreath) $
+$ x^(angle) $
+$ x^(angle.acute) $
+$ x^(angle.arc) $
+$ x^(angle.arc.rev) $
+$ x^(angle.azimuth) $
+$ x^(angle.obtuse) $
+$ x^(angle.rev) $
+$ x^(angle.right) $
+$ x^(angle.right.rev) $
+$ x^(angle.right.arc) $
+$ x^(angle.right.dot) $
+$ x^(angle.right.square) $
+$ x^(angle.s) $
+$ x^(angle.spatial) $
+$ x^(angle.spheric) $
+$ x^(angle.spheric.rev) $
+$ x^(angle.spheric.t) $
+$ x^(angzarr) $
+$ x^(parallel) $
+$ x^(parallel.struck) $
+$ x^(parallel.o) $
+$ x^(parallel.eq) $
+$ x^(parallel.equiv) $
+$ x^(parallel.not) $
+$ x^(parallel.slanted.eq) $
+$ x^(parallel.slanted.eq.tilde) $
+$ x^(parallel.slanted.equiv) $
+$ x^(parallel.tilde) $
+$ x^(perp) $
+$ x^(perp.o) $
+$ x^(earth) $
+$ x^(earth.alt) $
+$ x^(jupiter) $
+$ x^(mars) $
+$ x^(mercury) $
+$ x^(neptune) $
+$ x^(neptune.alt) $
+$ x^(saturn) $
+$ x^(sun) $
+$ x^(uranus) $
+$ x^(uranus.alt) $
+$ x^(venus) $
+$ x^(diameter) $
+$ x^(interleave) $
+$ x^(interleave.big) $
+$ x^(interleave.struck) $
+$ x^(join) $
+$ x^(join.r) $
+$ x^(join.l) $
+$ x^(join.l.r) $
+$ x^(bowtie.stroked) $
+$ x^(bowtie.stroked.big) $
+$ x^(bowtie.stroked.big.l) $
+$ x^(bowtie.stroked.big.r) $
+$ x^(bowtie.stroked.big.l.r) $
+$ x^(bowtie.filled) $
+$ x^(bowtie.filled.l) $
+$ x^(bowtie.filled.r) $
+$ x^(hourglass.stroked) $
+$ x^(hourglass.filled) $
+$ x^(degree) $
+$ x^(smash) $
+$ x^(power.standby) $
+$ x^(power.on) $
+$ x^(power.off) $
+$ x^(power.on.off) $
+$ x^(power.sleep) $
+$ x^(smile) $
+$ x^(frown) $
+$ x^(afghani) $
+$ x^(baht) $
+$ x^(bitcoin) $
+$ x^(cedi) $
+$ x^(cent) $
+$ x^(currency) $
+$ x^(dollar) $
+$ x^(dong) $
+$ x^(dorome) $
+$ x^(dram) $
+$ x^(euro) $
+$ x^(guarani) $
+$ x^(hryvnia) $
+$ x^(kip) $
+$ x^(lari) $
+$ x^(lira) $
+$ x^(manat) $
+$ x^(naira) $
+$ x^(pataca) $
+$ x^(peso) $
+$ x^(peso.philippine) $
+$ x^(pound) $
+$ x^(riel) $
+$ x^(riyal) $
+$ x^(ruble) $
+$ x^(rupee.indian) $
+$ x^(rupee.generic) $
+$ x^(rupee.tamil) $
+$ x^(rupee.wancho) $
+$ x^(shekel) $
+$ x^(som) $
+$ x^(taka) $
+$ x^(taman) $
+$ x^(tenge) $
+$ x^(togrog) $
+$ x^(won) $
+$ x^(yen) $
+$ x^(yuan) $
+$ x^(ballot) $
+$ x^(ballot.cross) $
+$ x^(ballot.check) $
+$ x^(ballot.check.heavy) $
+$ x^(checkmark) $
+$ x^(checkmark.light) $
+$ x^(checkmark.heavy) $
+$ x^(crossmark) $
+$ x^(crossmark.heavy) $
+$ x^(floral) $
+$ x^(floral.l) $
+$ x^(floral.r) $
+$ x^(refmark) $
+$ x^(cc) $
+$ x^(cc.by) $
+$ x^(cc.nc) $
+$ x^(cc.nd) $
+$ x^(cc.public) $
+$ x^(cc.sa) $
+$ x^(cc.zero) $
+$ x^(copyright) $
+$ x^(copyright.sound) $
+$ x^(copyleft) $
+$ x^(trademark) $
+$ x^(trademark.registered) $
+$ x^(trademark.service) $
+$ x^(maltese) $
+$ x^(suit.club.filled) $
+$ x^(suit.club.stroked) $
+$ x^(suit.diamond.filled) $
+$ x^(suit.diamond.stroked) $
+$ x^(suit.heart.filled) $
+$ x^(suit.heart.stroked) $
+$ x^(suit.spade.filled) $
+$ x^(suit.spade.stroked) $
+$ x^(note.up) $
+$ x^(note.down) $
+$ x^(note.whole) $
+$ x^(note.half) $
+$ x^(note.quarter) $
+$ x^(note.quarter.alt) $
+$ x^(note.eighth) $
+$ x^(note.eighth.alt) $
+$ x^(note.eighth.beamed) $
+$ x^(note.sixteenth) $
+$ x^(note.sixteenth.beamed) $
+$ x^(note.grace) $
+$ x^(note.grace.slash) $
+$ x^(rest.whole) $
+$ x^(rest.multiple) $
+$ x^(rest.multiple.measure) $
+$ x^(rest.half) $
+$ x^(rest.quarter) $
+$ x^(rest.eighth) $
+$ x^(rest.sixteenth) $
+$ x^(natural) $
+$ x^(natural.t) $
+$ x^(natural.b) $
+$ x^(flat) $
+$ x^(flat.t) $
+$ x^(flat.b) $
+$ x^(flat.double) $
+$ x^(flat.quarter) $
+$ x^(sharp) $
+$ x^(sharp.t) $
+$ x^(sharp.b) $
+$ x^(sharp.double) $
+$ x^(sharp.quarter) $
+$ x^(bullet) $
+$ x^(bullet.op) $
+$ x^(bullet.o) $
+$ x^(bullet.stroked) $
+$ x^(bullet.stroked.o) $
+$ x^(bullet.hole) $
+$ x^(bullet.hyph) $
+$ x^(bullet.tri) $
+$ x^(bullet.l) $
+$ x^(bullet.r) $
+$ x^(circle.stroked) $
+$ x^(circle.stroked.tiny) $
+$ x^(circle.stroked.small) $
+$ x^(circle.stroked.big) $
+$ x^(circle.filled) $
+$ x^(circle.filled.tiny) $
+$ x^(circle.filled.small) $
+$ x^(circle.filled.big) $
+$ x^(circle.dotted) $
+$ x^(ellipse.stroked.h) $
+$ x^(ellipse.stroked.v) $
+$ x^(ellipse.filled.h) $
+$ x^(ellipse.filled.v) $
+$ x^(triangle.stroked.t) $
+$ x^(triangle.stroked.b) $
+$ x^(triangle.stroked.r) $
+$ x^(triangle.stroked.l) $
+$ x^(triangle.stroked.bl) $
+$ x^(triangle.stroked.br) $
+$ x^(triangle.stroked.tl) $
+$ x^(triangle.stroked.tr) $
+$ x^(triangle.stroked.small.t) $
+$ x^(triangle.stroked.small.b) $
+$ x^(triangle.stroked.small.r) $
+$ x^(triangle.stroked.small.l) $
+$ x^(triangle.stroked.rounded) $
+$ x^(triangle.stroked.nested) $
+$ x^(triangle.stroked.dot) $
+$ x^(triangle.filled.t) $
+$ x^(triangle.filled.b) $
+$ x^(triangle.filled.r) $
+$ x^(triangle.filled.l) $
+$ x^(triangle.filled.bl) $
+$ x^(triangle.filled.br) $
+$ x^(triangle.filled.tl) $
+$ x^(triangle.filled.tr) $
+$ x^(triangle.filled.small.t) $
+$ x^(triangle.filled.small.b) $
+$ x^(triangle.filled.small.r) $
+$ x^(triangle.filled.small.l) $
+$ x^(square.stroked) $
+$ x^(square.stroked.tiny) $
+$ x^(square.stroked.small) $
+$ x^(square.stroked.medium) $
+$ x^(square.stroked.big) $
+$ x^(square.stroked.dotted) $
+$ x^(square.stroked.rounded) $
+$ x^(square.filled) $
+$ x^(square.filled.tiny) $
+$ x^(square.filled.small) $
+$ x^(square.filled.medium) $
+$ x^(square.filled.big) $
+$ x^(rect.stroked.h) $
+$ x^(rect.stroked.v) $
+$ x^(rect.filled.h) $
+$ x^(rect.filled.v) $
+$ x^(penta.stroked) $
+$ x^(penta.filled) $
+$ x^(hexa.stroked) $
+$ x^(hexa.filled) $
+$ x^(diamond.stroked) $
+$ x^(diamond.stroked.small) $
+$ x^(diamond.stroked.medium) $
+$ x^(diamond.stroked.dot) $
+$ x^(diamond.filled) $
+$ x^(diamond.filled.medium) $
+$ x^(diamond.filled.small) $
+$ x^(lozenge.stroked) $
+$ x^(lozenge.stroked.small) $
+$ x^(lozenge.stroked.medium) $
+$ x^(lozenge.filled) $
+$ x^(lozenge.filled.small) $
+$ x^(lozenge.filled.medium) $
+$ x^(parallelogram.stroked) $
+$ x^(parallelogram.filled) $
+$ x^(star.op) $
+$ x^(star.stroked) $
+$ x^(star.filled) $
+$ x^(arrow.r) $
+$ x^(arrow.r.long.bar) $
+$ x^(arrow.r.bar) $
+$ x^(arrow.r.curve) $
+$ x^(arrow.r.turn) $
+$ x^(arrow.r.dashed) $
+$ x^(arrow.r.dotted) $
+$ x^(arrow.r.double) $
+$ x^(arrow.r.double.bar) $
+$ x^(arrow.r.double.long) $
+$ x^(arrow.r.double.long.bar) $
+$ x^(arrow.r.double.not) $
+$ x^(arrow.r.double.struck) $
+$ x^(arrow.r.filled) $
+$ x^(arrow.r.hook) $
+$ x^(arrow.r.long) $
+$ x^(arrow.r.long.squiggly) $
+$ x^(arrow.r.loop) $
+$ x^(arrow.r.not) $
+$ x^(arrow.r.quad) $
+$ x^(arrow.r.squiggly) $
+$ x^(arrow.r.stop) $
+$ x^(arrow.r.stroked) $
+$ x^(arrow.r.struck) $
+$ x^(arrow.r.dstruck) $
+$ x^(arrow.r.tail) $
+$ x^(arrow.r.tail.struck) $
+$ x^(arrow.r.tail.dstruck) $
+$ x^(arrow.r.tilde) $
+$ x^(arrow.r.triple) $
+$ x^(arrow.r.twohead) $
+$ x^(arrow.r.twohead.bar) $
+$ x^(arrow.r.twohead.struck) $
+$ x^(arrow.r.twohead.dstruck) $
+$ x^(arrow.r.twohead.tail) $
+$ x^(arrow.r.twohead.tail.struck) $
+$ x^(arrow.r.twohead.tail.dstruck) $
+$ x^(arrow.r.open) $
+$ x^(arrow.r.wave) $
+$ x^(arrow.l) $
+$ x^(arrow.l.bar) $
+$ x^(arrow.l.curve) $
+$ x^(arrow.l.turn) $
+$ x^(arrow.l.dashed) $
+$ x^(arrow.l.dotted) $
+$ x^(arrow.l.double) $
+$ x^(arrow.l.double.bar) $
+$ x^(arrow.l.double.long) $
+$ x^(arrow.l.double.long.bar) $
+$ x^(arrow.l.double.not) $
+$ x^(arrow.l.double.struck) $
+$ x^(arrow.l.filled) $
+$ x^(arrow.l.hook) $
+$ x^(arrow.l.long) $
+$ x^(arrow.l.long.bar) $
+$ x^(arrow.l.long.squiggly) $
+$ x^(arrow.l.loop) $
+$ x^(arrow.l.not) $
+$ x^(arrow.l.quad) $
+$ x^(arrow.l.squiggly) $
+$ x^(arrow.l.stop) $
+$ x^(arrow.l.stroked) $
+$ x^(arrow.l.struck) $
+$ x^(arrow.l.dstruck) $
+$ x^(arrow.l.tail) $
+$ x^(arrow.l.tail.struck) $
+$ x^(arrow.l.tail.dstruck) $
+$ x^(arrow.l.tilde) $
+$ x^(arrow.l.triple) $
+$ x^(arrow.l.twohead) $
+$ x^(arrow.l.twohead.bar) $
+$ x^(arrow.l.twohead.struck) $
+$ x^(arrow.l.twohead.dstruck) $
+$ x^(arrow.l.twohead.tail) $
+$ x^(arrow.l.twohead.tail.struck) $
+$ x^(arrow.l.twohead.tail.dstruck) $
+$ x^(arrow.l.open) $
+$ x^(arrow.l.wave) $
+$ x^(arrow.t) $
+$ x^(arrow.t.bar) $
+$ x^(arrow.t.curve) $
+$ x^(arrow.t.turn) $
+$ x^(arrow.t.dashed) $
+$ x^(arrow.t.double) $
+$ x^(arrow.t.filled) $
+$ x^(arrow.t.quad) $
+$ x^(arrow.t.stop) $
+$ x^(arrow.t.stroked) $
+$ x^(arrow.t.struck) $
+$ x^(arrow.t.dstruck) $
+$ x^(arrow.t.triple) $
+$ x^(arrow.t.twohead) $
+$ x^(arrow.b) $
+$ x^(arrow.b.bar) $
+$ x^(arrow.b.curve) $
+$ x^(arrow.b.turn) $
+$ x^(arrow.b.dashed) $
+$ x^(arrow.b.double) $
+$ x^(arrow.b.filled) $
+$ x^(arrow.b.quad) $
+$ x^(arrow.b.stop) $
+$ x^(arrow.b.stroked) $
+$ x^(arrow.b.struck) $
+$ x^(arrow.b.dstruck) $
+$ x^(arrow.b.triple) $
+$ x^(arrow.b.twohead) $
+$ x^(arrow.l.r) $
+$ x^(arrow.l.r.double) $
+$ x^(arrow.l.r.double.long) $
+$ x^(arrow.l.r.double.not) $
+$ x^(arrow.l.r.double.struck) $
+$ x^(arrow.l.r.filled) $
+$ x^(arrow.l.r.long) $
+$ x^(arrow.l.r.not) $
+$ x^(arrow.l.r.stroked) $
+$ x^(arrow.l.r.struck) $
+$ x^(arrow.l.r.dstruck) $
+$ x^(arrow.l.r.open) $
+$ x^(arrow.l.r.wave) $
+$ x^(arrow.t.b) $
+$ x^(arrow.t.b.double) $
+$ x^(arrow.t.b.filled) $
+$ x^(arrow.t.b.stroked) $
+$ x^(arrow.tr) $
+$ x^(arrow.tr.bar) $
+$ x^(arrow.tr.double) $
+$ x^(arrow.tr.filled) $
+$ x^(arrow.tr.hook) $
+$ x^(arrow.tr.stroked) $
+$ x^(arrow.br) $
+$ x^(arrow.br.bar) $
+$ x^(arrow.br.double) $
+$ x^(arrow.br.filled) $
+$ x^(arrow.br.hook) $
+$ x^(arrow.br.stroked) $
+$ x^(arrow.tl) $
+$ x^(arrow.tl.bar) $
+$ x^(arrow.tl.double) $
+$ x^(arrow.tl.filled) $
+$ x^(arrow.tl.hook) $
+$ x^(arrow.tl.stroked) $
+$ x^(arrow.bl) $
+$ x^(arrow.bl.bar) $
+$ x^(arrow.bl.double) $
+$ x^(arrow.bl.filled) $
+$ x^(arrow.bl.hook) $
+$ x^(arrow.bl.stroked) $
+$ x^(arrow.tl.br) $
+$ x^(arrow.tr.bl) $
+$ x^(arrow.ccw) $
+$ x^(arrow.ccw.half) $
+$ x^(arrow.cw) $
+$ x^(arrow.cw.half) $
+$ x^(arrow.zigzag) $
+$ x^(arrows.rr) $
+$ x^(arrows.ll) $
+$ x^(arrows.tt) $
+$ x^(arrows.bb) $
+$ x^(arrows.lr) $
+$ x^(arrows.lr.stop) $
+$ x^(arrows.rl) $
+$ x^(arrows.rl.long) $
+$ x^(arrows.tb) $
+$ x^(arrows.bt) $
+$ x^(arrows.rrr) $
+$ x^(arrows.lll) $
+$ x^(arrowhead.t) $
+$ x^(arrowhead.b) $
+$ x^(harpoon.rt) $
+$ x^(harpoon.rt.bar) $
+$ x^(harpoon.rt.stop) $
+$ x^(harpoon.rb) $
+$ x^(harpoon.rb.bar) $
+$ x^(harpoon.rb.stop) $
+$ x^(harpoon.lt) $
+$ x^(harpoon.lt.bar) $
+$ x^(harpoon.lt.stop) $
+$ x^(harpoon.lb) $
+$ x^(harpoon.lb.bar) $
+$ x^(harpoon.lb.stop) $
+$ x^(harpoon.tl) $
+$ x^(harpoon.tl.bar) $
+$ x^(harpoon.tl.stop) $
+$ x^(harpoon.tr) $
+$ x^(harpoon.tr.bar) $
+$ x^(harpoon.tr.stop) $
+$ x^(harpoon.bl) $
+$ x^(harpoon.bl.bar) $
+$ x^(harpoon.bl.stop) $
+$ x^(harpoon.br) $
+$ x^(harpoon.br.bar) $
+$ x^(harpoon.br.stop) $
+$ x^(harpoon.lt.rt) $
+$ x^(harpoon.lb.rb) $
+$ x^(harpoon.lb.rt) $
+$ x^(harpoon.lt.rb) $
+$ x^(harpoon.tl.bl) $
+$ x^(harpoon.tr.br) $
+$ x^(harpoon.tl.br) $
+$ x^(harpoon.tr.bl) $
+$ x^(harpoons.rtrb) $
+$ x^(harpoons.blbr) $
+$ x^(harpoons.bltr) $
+$ x^(harpoons.lbrb) $
+$ x^(harpoons.ltlb) $
+$ x^(harpoons.ltrb) $
+$ x^(harpoons.ltrt) $
+$ x^(harpoons.rblb) $
+$ x^(harpoons.rtlb) $
+$ x^(harpoons.rtlt) $
+$ x^(harpoons.tlbr) $
+$ x^(harpoons.tltr) $
+$ x^(tack.r) $
+$ x^(tack.r.not) $
+$ x^(tack.r.long) $
+$ x^(tack.r.short) $
+$ x^(tack.r.double) $
+$ x^(tack.rr) $
+$ x^(tack.r.double.not) $
+$ x^(tack.rr.not) $
+$ x^(tack.rrr) $
+$ x^(tack.l) $
+$ x^(tack.l.long) $
+$ x^(tack.l.short) $
+$ x^(tack.l.double) $
+$ x^(tack.ll) $
+$ x^(tack.t) $
+$ x^(tack.t.big) $
+$ x^(tack.t.double) $
+$ x^(tack.tt) $
+$ x^(tack.t.short) $
+$ x^(tack.b) $
+$ x^(tack.b.big) $
+$ x^(tack.b.double) $
+$ x^(tack.bb) $
+$ x^(tack.b.short) $
+$ x^(tack.l.r) $
+$ x^(zero) $
+$ x^(zero.slashed) $
+$ x^(alpha) $
+$ x^(beta) $
+$ x^(beta.alt) $
+$ x^(chi) $
+$ x^(delta) $
+$ x^(digamma) $
+$ x^(epsilon) $
+$ x^(epsilon.alt) $
+$ x^(epsilon.alt.rev) $
+$ x^(eta) $
+$ x^(gamma) $
+$ x^(iota) $
+$ x^(iota.inv) $
+$ x^(kappa) $
+$ x^(kappa.alt) $
+$ x^(lambda) $
+$ x^(mu) $
+$ x^(nu) $
+$ x^(omega) $
+$ x^(omicron) $
+$ x^(phi) $
+$ x^(phi.alt) $
+$ x^(pi) $
+$ x^(pi.alt) $
+$ x^(psi) $
+$ x^(rho) $
+$ x^(rho.alt) $
+$ x^(sigma) $
+$ x^(sigma.alt) $
+$ x^(tau) $
+$ x^(theta) $
+$ x^(theta.alt) $
+$ x^(upsilon) $
+$ x^(xi) $
+$ x^(zeta) $
+$ x^(Alpha) $
+$ x^(Beta) $
+$ x^(Chi) $
+$ x^(Delta) $
+$ x^(Digamma) $
+$ x^(Epsilon) $
+$ x^(Eta) $
+$ x^(Gamma) $
+$ x^(Iota) $
+$ x^(Kappa) $
+$ x^(Lambda) $
+$ x^(Mu) $
+$ x^(Nu) $
+$ x^(Omega) $
+$ x^(Omega.inv) $
+$ x^(Omicron) $
+$ x^(Phi) $
+$ x^(Pi) $
+$ x^(Psi) $
+$ x^(Rho) $
+$ x^(Sigma) $
+$ x^(Tau) $
+$ x^(Theta) $
+$ x^(Theta.alt) $
+$ x^(Upsilon) $
+$ x^(Xi) $
+$ x^(Zeta) $
+$ x^(sha) $
+$ x^(Sha) $
+$ x^(aleph) $
+$ x^(beth) $
+$ x^(gimel) $
+$ x^(daleth) $
+$ x^(AA) $
+$ x^(BB) $
+$ x^(CC) $
+$ x^(DD) $
+$ x^(EE) $
+$ x^(FF) $
+$ x^(GG) $
+$ x^(HH) $
+$ x^(II) $
+$ x^(JJ) $
+$ x^(KK) $
+$ x^(LL) $
+$ x^(MM) $
+$ x^(NN) $
+$ x^(OO) $
+$ x^(PP) $
+$ x^(QQ) $
+$ x^(RR) $
+$ x^(SS) $
+$ x^(TT) $
+$ x^(UU) $
+$ x^(VV) $
+$ x^(WW) $
+$ x^(XX) $
+$ x^(YY) $
+$ x^(ZZ) $
+$ x^(angstrom) $
+$ x^(ell) $
+$ x^(pee) $
+$ x^(planck) $
+$ x^(Re) $
+$ x^(Im) $
+$ x^(dotless.i) $
+$ x^(dotless.j) $
+$ x^(die.six) $
+$ x^(die.five) $
+$ x^(die.four) $
+$ x^(die.three) $
+$ x^(die.two) $
+$ x^(die.one) $
+$ x^(errorbar.square.stroked) $
+$ x^(errorbar.square.filled) $
+$ x^(errorbar.diamond.stroked) $
+$ x^(errorbar.diamond.filled) $
+$ x^(errorbar.circle.stroked) $
+$ x^(errorbar.circle.filled) $
+$ x^(spacebar) $
+$ x^(gender) $
+$ x^(gender.male) $
+$ x^(gender.female) $
+$ x^(control) $
+$ arccos $
+$ arccos x $
+$ arccos_(n -> oo) x $
+$ a arccos b $
+$ x^arccos $
+$ arccos(x) $
+$ arccos^2 x $
+$ arcsin $
+$ arcsin x $
+$ arcsin_(n -> oo) x $
+$ a arcsin b $
+$ x^arcsin $
+$ arcsin(x) $
+$ arcsin^2 x $
+$ arctan $
+$ arctan x $
+$ arctan_(n -> oo) x $
+$ a arctan b $
+$ x^arctan $
+$ arctan(x) $
+$ arctan^2 x $
+$ arg $
+$ arg x $
+$ arg_(n -> oo) x $
+$ a arg b $
+$ x^arg $
+$ arg(x) $
+$ arg^2 x $
+$ cos $
+$ cos x $
+$ cos_(n -> oo) x $
+$ a cos b $
+$ x^cos $
+$ cos(x) $
+$ cos^2 x $
+$ cosh $
+$ cosh x $
+$ cosh_(n -> oo) x $
+$ a cosh b $
+$ x^cosh $
+$ cosh(x) $
+$ cosh^2 x $
+$ cot $
+$ cot x $
+$ cot_(n -> oo) x $
+$ a cot b $
+$ x^cot $
+$ cot(x) $
+$ cot^2 x $
+$ coth $
+$ coth x $
+$ coth_(n -> oo) x $
+$ a coth b $
+$ x^coth $
+$ coth(x) $
+$ coth^2 x $
+$ csc $
+$ csc x $
+$ csc_(n -> oo) x $
+$ a csc b $
+$ x^csc $
+$ csc(x) $
+$ csc^2 x $
+$ csch $
+$ csch x $
+$ csch_(n -> oo) x $
+$ a csch b $
+$ x^csch $
+$ csch(x) $
+$ csch^2 x $
+$ ctg $
+$ ctg x $
+$ ctg_(n -> oo) x $
+$ a ctg b $
+$ x^ctg $
+$ ctg(x) $
+$ ctg^2 x $
+$ deg $
+$ deg x $
+$ deg_(n -> oo) x $
+$ a deg b $
+$ x^deg $
+$ deg(x) $
+$ deg^2 x $
+$ det $
+$ det x $
+$ det_(n -> oo) x $
+$ a det b $
+$ x^det $
+$ det(x) $
+$ det^2 x $
+$ dim $
+$ dim x $
+$ dim_(n -> oo) x $
+$ a dim b $
+$ x^dim $
+$ dim(x) $
+$ dim^2 x $
+$ exp $
+$ exp x $
+$ exp_(n -> oo) x $
+$ a exp b $
+$ x^exp $
+$ exp(x) $
+$ exp^2 x $
+$ gcd $
+$ gcd x $
+$ gcd_(n -> oo) x $
+$ a gcd b $
+$ x^gcd $
+$ gcd(x) $
+$ gcd^2 x $
+$ lcm $
+$ lcm x $
+$ lcm_(n -> oo) x $
+$ a lcm b $
+$ x^lcm $
+$ lcm(x) $
+$ lcm^2 x $
+$ hom $
+$ hom x $
+$ hom_(n -> oo) x $
+$ a hom b $
+$ x^hom $
+$ hom(x) $
+$ hom^2 x $
+$ id $
+$ id x $
+$ id_(n -> oo) x $
+$ a id b $
+$ x^id $
+$ id(x) $
+$ id^2 x $
+$ im $
+$ im x $
+$ im_(n -> oo) x $
+$ a im b $
+$ x^im $
+$ im(x) $
+$ im^2 x $
+$ inf $
+$ inf x $
+$ inf_(n -> oo) x $
+$ a inf b $
+$ x^inf $
+$ inf(x) $
+$ inf^2 x $
+$ ker $
+$ ker x $
+$ ker_(n -> oo) x $
+$ a ker b $
+$ x^ker $
+$ ker(x) $
+$ ker^2 x $
+$ lg $
+$ lg x $
+$ lg_(n -> oo) x $
+$ a lg b $
+$ x^lg $
+$ lg(x) $
+$ lg^2 x $
+$ lim $
+$ lim x $
+$ lim_(n -> oo) x $
+$ a lim b $
+$ x^lim $
+$ lim(x) $
+$ lim^2 x $
+$ liminf $
+$ liminf x $
+$ liminf_(n -> oo) x $
+$ a liminf b $
+$ x^liminf $
+$ liminf(x) $
+$ liminf^2 x $
+$ limsup $
+$ limsup x $
+$ limsup_(n -> oo) x $
+$ a limsup b $
+$ x^limsup $
+$ limsup(x) $
+$ limsup^2 x $
+$ ln $
+$ ln x $
+$ ln_(n -> oo) x $
+$ a ln b $
+$ x^ln $
+$ ln(x) $
+$ ln^2 x $
+$ log $
+$ log x $
+$ log_(n -> oo) x $
+$ a log b $
+$ x^log $
+$ log(x) $
+$ log^2 x $
+$ max $
+$ max x $
+$ max_(n -> oo) x $
+$ a max b $
+$ x^max $
+$ max(x) $
+$ max^2 x $
+$ min $
+$ min x $
+$ min_(n -> oo) x $
+$ a min b $
+$ x^min $
+$ min(x) $
+$ min^2 x $
+$ mod $
+$ mod x $
+$ mod_(n -> oo) x $
+$ a mod b $
+$ x^mod $
+$ mod(x) $
+$ mod^2 x $
+$ Pr $
+$ Pr x $
+$ Pr_(n -> oo) x $
+$ a Pr b $
+$ x^Pr $
+$ Pr(x) $
+$ Pr^2 x $
+$ sec $
+$ sec x $
+$ sec_(n -> oo) x $
+$ a sec b $
+$ x^sec $
+$ sec(x) $
+$ sec^2 x $
+$ sech $
+$ sech x $
+$ sech_(n -> oo) x $
+$ a sech b $
+$ x^sech $
+$ sech(x) $
+$ sech^2 x $
+$ sin $
+$ sin x $
+$ sin_(n -> oo) x $
+$ a sin b $
+$ x^sin $
+$ sin(x) $
+$ sin^2 x $
+$ sinc $
+$ sinc x $
+$ sinc_(n -> oo) x $
+$ a sinc b $
+$ x^sinc $
+$ sinc(x) $
+$ sinc^2 x $
+$ sinh $
+$ sinh x $
+$ sinh_(n -> oo) x $
+$ a sinh b $
+$ x^sinh $
+$ sinh(x) $
+$ sinh^2 x $
+$ sup $
+$ sup x $
+$ sup_(n -> oo) x $
+$ a sup b $
+$ x^sup $
+$ sup(x) $
+$ sup^2 x $
+$ tan $
+$ tan x $
+$ tan_(n -> oo) x $
+$ a tan b $
+$ x^tan $
+$ tan(x) $
+$ tan^2 x $
+$ tanh $
+$ tanh x $
+$ tanh_(n -> oo) x $
+$ a tanh b $
+$ x^tanh $
+$ tanh(x) $
+$ tanh^2 x $
+$ tg $
+$ tg x $
+$ tg_(n -> oo) x $
+$ a tg b $
+$ x^tg $
+$ tg(x) $
+$ tg^2 x $
+$ tr $
+$ tr x $
+$ tr_(n -> oo) x $
+$ a tr b $
+$ x^tr $
+$ tr(x) $
+$ tr^2 x $
+$ dif $
+$ dif x $
+$ dif_(n -> oo) x $
+$ a dif b $
+$ x^dif $
+$ dif(x) $
+$ dif^2 x $
+$ Dif $
+$ Dif x $
+$ Dif_(n -> oo) x $
+$ a Dif b $
+$ x^Dif $
+$ Dif(x) $
+$ Dif^2 x $
+$ thin $
+$ thin x $
+$ thin_(n -> oo) x $
+$ a thin b $
+$ x^thin $
+$ thin(x) $
+$ thin^2 x $
+$ med $
+$ med x $
+$ med_(n -> oo) x $
+$ a med b $
+$ x^med $
+$ med(x) $
+$ med^2 x $
+$ thick $
+$ thick x $
+$ thick_(n -> oo) x $
+$ a thick b $
+$ x^thick $
+$ thick(x) $
+$ thick^2 x $
+$ quad $
+$ quad x $
+$ quad_(n -> oo) x $
+$ a quad b $
+$ x^quad $
+$ quad(x) $
+$ quad^2 x $
+$ wide $
+$ wide x $
+$ wide_(n -> oo) x $
+$ a wide b $
+$ x^wide $
+$ wide(x) $
+$ wide^2 x $
+$ hat(x) $
+$ hat(i) $
+$ hat(j) $
+$ hat(x y z) $
+$ hat(A) $
+$ hat(f(x)) $
+$ hat(bold(v)) $
+$ hat(x, size: #150%) $
+$ hat(x, size: #50%) $
+$ hat(i, dotless: #false) $
+$ hat(i, dotless: #true) $
+$ hat(x)^2_1 $
+$ tilde(x) $
+$ tilde(i) $
+$ tilde(j) $
+$ tilde(x y z) $
+$ tilde(A) $
+$ tilde(f(x)) $
+$ tilde(bold(v)) $
+$ tilde(x, size: #150%) $
+$ tilde(x, size: #50%) $
+$ tilde(i, dotless: #false) $
+$ tilde(i, dotless: #true) $
+$ tilde(x)^2_1 $
+$ macron(x) $
+$ macron(i) $
+$ macron(j) $
+$ macron(x y z) $
+$ macron(A) $
+$ macron(f(x)) $
+$ macron(bold(v)) $
+$ macron(x, size: #150%) $
+$ macron(x, size: #50%) $
+$ macron(i, dotless: #false) $
+$ macron(i, dotless: #true) $
+$ macron(x)^2_1 $
+$ dash(x) $
+$ dash(i) $
+$ dash(j) $
+$ dash(x y z) $
+$ dash(A) $
+$ dash(f(x)) $
+$ dash(bold(v)) $
+$ dash(x, size: #150%) $
+$ dash(x, size: #50%) $
+$ dash(i, dotless: #false) $
+$ dash(i, dotless: #true) $
+$ dash(x)^2_1 $
+$ breve(x) $
+$ breve(i) $
+$ breve(j) $
+$ breve(x y z) $
+$ breve(A) $
+$ breve(f(x)) $
+$ breve(bold(v)) $
+$ breve(x, size: #150%) $
+$ breve(x, size: #50%) $
+$ breve(i, dotless: #false) $
+$ breve(i, dotless: #true) $
+$ breve(x)^2_1 $
+$ dot(x) $
+$ dot(i) $
+$ dot(j) $
+$ dot(x y z) $
+$ dot(A) $
+$ dot(f(x)) $
+$ dot(bold(v)) $
+$ dot(x, size: #150%) $
+$ dot(x, size: #50%) $
+$ dot(i, dotless: #false) $
+$ dot(i, dotless: #true) $
+$ dot(x)^2_1 $
+$ dot.double(x) $
+$ dot.double(i) $
+$ dot.double(j) $
+$ dot.double(x y z) $
+$ dot.double(A) $
+$ dot.double(f(x)) $
+$ dot.double(bold(v)) $
+$ dot.double(x, size: #150%) $
+$ dot.double(x, size: #50%) $
+$ dot.double(i, dotless: #false) $
+$ dot.double(i, dotless: #true) $
+$ dot.double(x)^2_1 $
+$ dot.triple(x) $
+$ dot.triple(i) $
+$ dot.triple(j) $
+$ dot.triple(x y z) $
+$ dot.triple(A) $
+$ dot.triple(f(x)) $
+$ dot.triple(bold(v)) $
+$ dot.triple(x, size: #150%) $
+$ dot.triple(x, size: #50%) $
+$ dot.triple(i, dotless: #false) $
+$ dot.triple(i, dotless: #true) $
+$ dot.triple(x)^2_1 $
+$ dot.quad(x) $
+$ dot.quad(i) $
+$ dot.quad(j) $
+$ dot.quad(x y z) $
+$ dot.quad(A) $
+$ dot.quad(f(x)) $
+$ dot.quad(bold(v)) $
+$ dot.quad(x, size: #150%) $
+$ dot.quad(x, size: #50%) $
+$ dot.quad(i, dotless: #false) $
+$ dot.quad(i, dotless: #true) $
+$ dot.quad(x)^2_1 $
+$ acute(x) $
+$ acute(i) $
+$ acute(j) $
+$ acute(x y z) $
+$ acute(A) $
+$ acute(f(x)) $
+$ acute(bold(v)) $
+$ acute(x, size: #150%) $
+$ acute(x, size: #50%) $
+$ acute(i, dotless: #false) $
+$ acute(i, dotless: #true) $
+$ acute(x)^2_1 $
+$ grave(x) $
+$ grave(i) $
+$ grave(j) $
+$ grave(x y z) $
+$ grave(A) $
+$ grave(f(x)) $
+$ grave(bold(v)) $
+$ grave(x, size: #150%) $
+$ grave(x, size: #50%) $
+$ grave(i, dotless: #false) $
+$ grave(i, dotless: #true) $
+$ grave(x)^2_1 $
+$ caron(x) $
+$ caron(i) $
+$ caron(j) $
+$ caron(x y z) $
+$ caron(A) $
+$ caron(f(x)) $
+$ caron(bold(v)) $
+$ caron(x, size: #150%) $
+$ caron(x, size: #50%) $
+$ caron(i, dotless: #false) $
+$ caron(i, dotless: #true) $
+$ caron(x)^2_1 $
+$ circle(x) $
+$ circle(i) $
+$ circle(j) $
+$ circle(x y z) $
+$ circle(A) $
+$ circle(f(x)) $
+$ circle(bold(v)) $
+$ circle(x, size: #150%) $
+$ circle(x, size: #50%) $
+$ circle(i, dotless: #false) $
+$ circle(i, dotless: #true) $
+$ circle(x)^2_1 $
+$ arrow(x) $
+$ arrow(i) $
+$ arrow(j) $
+$ arrow(x y z) $
+$ arrow(A) $
+$ arrow(f(x)) $
+$ arrow(bold(v)) $
+$ arrow(x, size: #150%) $
+$ arrow(x, size: #50%) $
+$ arrow(i, dotless: #false) $
+$ arrow(i, dotless: #true) $
+$ arrow(x)^2_1 $
+$ arrow.l(x) $
+$ arrow.l(i) $
+$ arrow.l(j) $
+$ arrow.l(x y z) $
+$ arrow.l(A) $
+$ arrow.l(f(x)) $
+$ arrow.l(bold(v)) $
+$ arrow.l(x, size: #150%) $
+$ arrow.l(x, size: #50%) $
+$ arrow.l(i, dotless: #false) $
+$ arrow.l(i, dotless: #true) $
+$ arrow.l(x)^2_1 $
+$ arrow.l.r(x) $
+$ arrow.l.r(i) $
+$ arrow.l.r(j) $
+$ arrow.l.r(x y z) $
+$ arrow.l.r(A) $
+$ arrow.l.r(f(x)) $
+$ arrow.l.r(bold(v)) $
+$ arrow.l.r(x, size: #150%) $
+$ arrow.l.r(x, size: #50%) $
+$ arrow.l.r(i, dotless: #false) $
+$ arrow.l.r(i, dotless: #true) $
+$ arrow.l.r(x)^2_1 $
+$ harpoon(x) $
+$ harpoon(i) $
+$ harpoon(j) $
+$ harpoon(x y z) $
+$ harpoon(A) $
+$ harpoon(f(x)) $
+$ harpoon(bold(v)) $
+$ harpoon(x, size: #150%) $
+$ harpoon(x, size: #50%) $
+$ harpoon(i, dotless: #false) $
+$ harpoon(i, dotless: #true) $
+$ harpoon(x)^2_1 $
+$ harpoon.lt(x) $
+$ harpoon.lt(i) $
+$ harpoon.lt(j) $
+$ harpoon.lt(x y z) $
+$ harpoon.lt(A) $
+$ harpoon.lt(f(x)) $
+$ harpoon.lt(bold(v)) $
+$ harpoon.lt(x, size: #150%) $
+$ harpoon.lt(x, size: #50%) $
+$ harpoon.lt(i, dotless: #false) $
+$ harpoon.lt(i, dotless: #true) $
+$ harpoon.lt(x)^2_1 $
+$ diaer(x) $
+$ diaer(i) $
+$ diaer(j) $
+$ diaer(x y z) $
+$ diaer(A) $
+$ diaer(f(x)) $
+$ diaer(bold(v)) $
+$ diaer(x, size: #150%) $
+$ diaer(x, size: #50%) $
+$ diaer(i, dotless: #false) $
+$ diaer(i, dotless: #true) $
+$ diaer(x)^2_1 $
+$ acute.double(x) $
+$ acute.double(i) $
+$ acute.double(j) $
+$ acute.double(x y z) $
+$ acute.double(A) $
+$ acute.double(f(x)) $
+$ acute.double(bold(v)) $
+$ acute.double(x, size: #150%) $
+$ acute.double(x, size: #50%) $
+$ acute.double(i, dotless: #false) $
+$ acute.double(i, dotless: #true) $
+$ acute.double(x)^2_1 $
+$ overline(x) $
+$ overline(i) $
+$ overline(j) $
+$ overline(x y z) $
+$ overline(A) $
+$ overline(f(x)) $
+$ overline(bold(v)) $
+$ overline(x)^2_1 $
+$ underline(x) $
+$ underline(i) $
+$ underline(j) $
+$ underline(x y z) $
+$ underline(A) $
+$ underline(f(x)) $
+$ underline(bold(v)) $
+$ underline(x)^2_1 $
+$ accent(x, hat) $
+$ accent(x + y, hat, size: #200%) $
+$ accent(j, hat, dotless: #false) $
+$ accent(x, tilde) $
+$ accent(x + y, tilde, size: #200%) $
+$ accent(j, tilde, dotless: #false) $
+$ accent(x, arrow) $
+$ accent(x + y, arrow, size: #200%) $
+$ accent(j, arrow, dotless: #false) $
+$ accent(x, dot) $
+$ accent(x + y, dot, size: #200%) $
+$ accent(j, dot, dotless: #false) $
+$ accent(x, "→") $
+$ accent(x + y, "→", size: #200%) $
+$ accent(j, "→", dotless: #false) $
+$ accent(x, "^") $
+$ accent(x + y, "^", size: #200%) $
+$ accent(j, "^", dotless: #false) $
+$ accent(x, "~") $
+$ accent(x + y, "~", size: #200%) $
+$ accent(j, "~", dotless: #false) $
+$ accent(x, arrow.l) $
+$ accent(x + y, arrow.l, size: #200%) $
+$ accent(j, arrow.l, dotless: #false) $
+$ accent(x, "⃗") $
+$ accent(x + y, "⃗", size: #200%) $
+$ accent(j, "⃗", dotless: #false) $
+$ accent(x, "̃") $
+$ accent(x + y, "̃", size: #200%) $
+$ accent(j, "̃", dotless: #false) $
+$ attach(x, t: a) $
+$ attach(sum, t: a) $
+$ attach(limits(x), t: a) $
+$ attach(x + y, t: a + b) $
+$ attach(x, b: a) $
+$ attach(sum, b: a) $
+$ attach(limits(x), b: a) $
+$ attach(x + y, b: a + b) $
+$ attach(x, tl: a) $
+$ attach(sum, tl: a) $
+$ attach(limits(x), tl: a) $
+$ attach(x + y, tl: a + b) $
+$ attach(x, bl: a) $
+$ attach(sum, bl: a) $
+$ attach(limits(x), bl: a) $
+$ attach(x + y, bl: a + b) $
+$ attach(x, tr: a) $
+$ attach(sum, tr: a) $
+$ attach(limits(x), tr: a) $
+$ attach(x + y, tr: a + b) $
+$ attach(x, br: a) $
+$ attach(sum, br: a) $
+$ attach(limits(x), br: a) $
+$ attach(x + y, br: a + b) $
+$ attach(x, t: a, b: b) $
+$ attach(x, tl: a, tr: b, bl: c, br: d, t: e, b: f) $
+$ attach(x) $
+$ attach(x, t: #none) $
+$ attach(attach(x, t: a), b: b) $
+$ attach(sum, t: n, b: i=1, tl: p, br: q) $
+$ scripts(sum)_a^b $
+$ limits(x)_a^b $
+$ limits(integral)_0^1 $
+$ limits(sum, inline: #false)_a^b $
+$ limits(sum, inline: #true)_a^b $
+$ limits(x y)^z $
+$ scripts(limits(x))_a $
+$ f' g'' h''' k'''' $
+$ x'^2 $
+$ x'_1 $
+$ x_1' $
+$ x^2' $
+$ x'_1^2 $
+$ (a + b)' $
+$ sum' $
+$ stretch(->, size: #50%) $
+$ stretch(=, size: #50%) $
+$ stretch(arrow.l.r, size: #50%) $
+$ stretch(brace.l, size: #50%) $
+$ stretch(paren.r, size: #50%) $
+$ stretch(bar.v, size: #50%) $
+$ stretch(x, size: #50%) $
+$ stretch(tilde.op, size: #50%) $
+$ stretch(harpoons.rtlb, size: #50%) $
+$ A stretch(->, size: #50%)^"over" B $
+$ A stretch(=, size: #50%)_"under"^"over" B $
+$ lr((a/b), size: #50%) $
+$ abs(a/b, size: #50%) $
+$ norm(a/b, size: #50%) $
+$ floor(a/b, size: #50%) $
+$ ceil(a/b, size: #50%) $
+$ round(a/b, size: #50%) $
+$ lr([ sum_i x_i mid(|) y ], size: #50%) $
+$ stretch(->, size: #150%) $
+$ stretch(=, size: #150%) $
+$ stretch(arrow.l.r, size: #150%) $
+$ stretch(brace.l, size: #150%) $
+$ stretch(paren.r, size: #150%) $
+$ stretch(bar.v, size: #150%) $
+$ stretch(x, size: #150%) $
+$ stretch(tilde.op, size: #150%) $
+$ stretch(harpoons.rtlb, size: #150%) $
+$ A stretch(->, size: #150%)^"over" B $
+$ A stretch(=, size: #150%)_"under"^"over" B $
+$ lr((a/b), size: #150%) $
+$ abs(a/b, size: #150%) $
+$ norm(a/b, size: #150%) $
+$ floor(a/b, size: #150%) $
+$ ceil(a/b, size: #150%) $
+$ round(a/b, size: #150%) $
+$ lr([ sum_i x_i mid(|) y ], size: #150%) $
+$ stretch(->, size: #2em) $
+$ stretch(=, size: #2em) $
+$ stretch(arrow.l.r, size: #2em) $
+$ stretch(brace.l, size: #2em) $
+$ stretch(paren.r, size: #2em) $
+$ stretch(bar.v, size: #2em) $
+$ stretch(x, size: #2em) $
+$ stretch(tilde.op, size: #2em) $
+$ stretch(harpoons.rtlb, size: #2em) $
+$ A stretch(->, size: #2em)^"over" B $
+$ A stretch(=, size: #2em)_"under"^"over" B $
+$ lr((a/b), size: #2em) $
+$ abs(a/b, size: #2em) $
+$ norm(a/b, size: #2em) $
+$ floor(a/b, size: #2em) $
+$ ceil(a/b, size: #2em) $
+$ round(a/b, size: #2em) $
+$ lr([ sum_i x_i mid(|) y ], size: #2em) $
+$ stretch(->, size: #12pt) $
+$ stretch(=, size: #12pt) $
+$ stretch(arrow.l.r, size: #12pt) $
+$ stretch(brace.l, size: #12pt) $
+$ stretch(paren.r, size: #12pt) $
+$ stretch(bar.v, size: #12pt) $
+$ stretch(x, size: #12pt) $
+$ stretch(tilde.op, size: #12pt) $
+$ stretch(harpoons.rtlb, size: #12pt) $
+$ A stretch(->, size: #12pt)^"over" B $
+$ A stretch(=, size: #12pt)_"under"^"over" B $
+$ lr((a/b), size: #12pt) $
+$ abs(a/b, size: #12pt) $
+$ norm(a/b, size: #12pt) $
+$ floor(a/b, size: #12pt) $
+$ ceil(a/b, size: #12pt) $
+$ round(a/b, size: #12pt) $
+$ lr([ sum_i x_i mid(|) y ], size: #12pt) $
+$ stretch(->, size: #(1em + 50%)) $
+$ stretch(=, size: #(1em + 50%)) $
+$ stretch(arrow.l.r, size: #(1em + 50%)) $
+$ stretch(brace.l, size: #(1em + 50%)) $
+$ stretch(paren.r, size: #(1em + 50%)) $
+$ stretch(bar.v, size: #(1em + 50%)) $
+$ stretch(x, size: #(1em + 50%)) $
+$ stretch(tilde.op, size: #(1em + 50%)) $
+$ stretch(harpoons.rtlb, size: #(1em + 50%)) $
+$ A stretch(->, size: #(1em + 50%))^"over" B $
+$ A stretch(=, size: #(1em + 50%))_"under"^"over" B $
+$ lr((a/b), size: #(1em + 50%)) $
+$ abs(a/b, size: #(1em + 50%)) $
+$ norm(a/b, size: #(1em + 50%)) $
+$ floor(a/b, size: #(1em + 50%)) $
+$ ceil(a/b, size: #(1em + 50%)) $
+$ round(a/b, size: #(1em + 50%)) $
+$ lr([ sum_i x_i mid(|) y ], size: #(1em + 50%)) $
+$ stretch(->) $
+$ stretch(->)^a $
+$ stretch(x + y) $
+$ lr(( a mid(|) b mid(||) c )) $
+$ mid(|) $
+$ mid(x) $
+$ lr(a) $
+$ lr(( )) $
+$ lr((]) $
+$ lr(( a ) + ( b )) $
+$ abs(-x) $
+$ norm(v)_2 $
+$ floor(x) + ceil(y) + round(z) $
+$ abs(abs(x)) $
+$ norm(a/b)^2 $
+$ cancel(x) $
+$ cancel(x, length: #150%) $
+$ cancel(x, inverted: #true) $
+$ cancel(x, cross: #true) $
+$ cancel(x, angle: #45deg) $
+$ cancel(x, angle: #(a => a + 10deg)) $
+$ cancel(x, stroke: #red) $
+$ cancel(x, stroke: #(2pt + red)) $
+$ cancel(x, inverted: #true, cross: #true) $
+$ cancel(x + y) $
+$ cancel(x + y, length: #150%) $
+$ cancel(x + y, inverted: #true) $
+$ cancel(x + y, cross: #true) $
+$ cancel(x + y, angle: #45deg) $
+$ cancel(x + y, angle: #(a => a + 10deg)) $
+$ cancel(x + y, stroke: #red) $
+$ cancel(x + y, stroke: #(2pt + red)) $
+$ cancel(x + y, inverted: #true, cross: #true) $
+$ cancel(a/b) $
+$ cancel(a/b, length: #150%) $
+$ cancel(a/b, inverted: #true) $
+$ cancel(a/b, cross: #true) $
+$ cancel(a/b, angle: #45deg) $
+$ cancel(a/b, angle: #(a => a + 10deg)) $
+$ cancel(a/b, stroke: #red) $
+$ cancel(a/b, stroke: #(2pt + red)) $
+$ cancel(a/b, inverted: #true, cross: #true) $
+$ #math.equation($x$) $
+$ #math.equation(block: true, $x$) $
+$ #math.equation(block: false, $x + y$) $
+$ #math.equation(alt: "ex", $x$) $
+$ #math.equation(numbering: none, $x$) $
+$ #math.equation(supplement: [Eq], $x$) $
+$ #math.equation(number-align: end, $x$) $
+$ a + #math.equation($b/c$) + d $
+$ a + #math.equation(block: true, $b/c$) + d $
+$ frac(a, b, style: "vertical") $
+$ frac(a + b, c + d, style: "vertical") $
+$ frac((a + b), (c), style: "vertical") $
+$ frac(frac(a, b, style: "vertical"), c, style: "vertical") $
+$ x^frac(a, b, style: "vertical") $
+$ frac(a, b, style: "horizontal") $
+$ frac(a + b, c + d, style: "horizontal") $
+$ frac((a + b), (c), style: "horizontal") $
+$ frac(frac(a, b, style: "horizontal"), c, style: "horizontal") $
+$ x^frac(a, b, style: "horizontal") $
+$ frac(a, b, style: "skewed") $
+$ frac(a + b, c + d, style: "skewed") $
+$ frac((a + b), (c), style: "skewed") $
+$ frac(frac(a, b, style: "skewed"), c, style: "skewed") $
+$ x^frac(a, b, style: "skewed") $
+$ frac(a, b) $
+$ frac(1, frac(1, frac(1, x))) $
+$ a/b/c $
+$ (a)/(b) $
+$ (a + b)/c $
+$ a/(b + c) $
+$ a_1/b^2 $
+$ 1/2 x $
+$ x/y z $
+$ sin x/y $
+$ f(x)/g(x) $
+$ a b/c d $
+$ -a/b $
+$ a!/b! $
+$ binom(n, k_1, k_2, k_3) $
+$ binom(n + 1, k - 1)^2 $
+$ binom(a/b, c) $
+$ mat(delim: "(", a, b; c, d) $
+$ vec(delim: "(", a, b) $
+$ cases(delim: "(", a, b) $
+$ mat(delim: "[", a, b; c, d) $
+$ vec(delim: "[", a, b) $
+$ mat(delim: "{", a, b; c, d) $
+$ vec(delim: "{", a, b) $
+$ cases(delim: "{", a, b) $
+$ vec(delim: "|", a, b) $
+$ cases(delim: "|", a, b) $
+$ mat(delim: #none, a, b; c, d) $
+$ vec(delim: #none, a, b) $
+$ cases(delim: #none, a, b) $
+$ mat(delim: #("[", ")"), a, b; c, d) $
+$ vec(delim: #("[", ")"), a, b) $
+$ cases(delim: #("[", ")"), a, b) $
+$ mat(delim: #("|", none), a, b; c, d) $
+$ vec(delim: #("|", none), a, b) $
+$ cases(delim: #("|", none), a, b) $
+$ mat(delim: #(none, "]"), a, b; c, d) $
+$ vec(delim: #(none, "]"), a, b) $
+$ cases(delim: #(none, "]"), a, b) $
+$ mat(delim: bar.v, a, b; c, d) $
+$ vec(delim: bar.v, a, b) $
+$ cases(delim: bar.v, a, b) $
+$ mat(delim: bracket.l, a, b; c, d) $
+$ vec(delim: bracket.l, a, b) $
+$ cases(delim: bracket.l, a, b) $
+$ mat(delim: chevron.l, a, b; c, d) $
+$ vec(delim: chevron.l, a, b) $
+$ cases(delim: chevron.l, a, b) $
+$ mat(delim: #("⟨", "⟩"), a, b; c, d) $
+$ vec(delim: #("⟨", "⟩"), a, b) $
+$ cases(delim: #("⟨", "⟩"), a, b) $
+$ mat(delim: "⌊", a, b; c, d) $
+$ vec(delim: "⌊", a, b) $
+$ cases(delim: "⌊", a, b) $
+$ mat(delim: "⌈", a, b; c, d) $
+$ vec(delim: "⌈", a, b) $
+$ cases(delim: "⌈", a, b) $
+$ mat(align: #left, 1, -10; 100, x) $
+$ vec(align: #left, 1, -10, 100) $
+$ mat(align: #center, 1, -10; 100, x) $
+$ vec(align: #center, 1, -10, 100) $
+$ mat(align: #right, 1, -10; 100, x) $
+$ vec(align: #right, 1, -10, 100) $
+$ mat(align: #start, 1, -10; 100, x) $
+$ vec(align: #start, 1, -10, 100) $
+$ mat(align: #end, 1, -10; 100, x) $
+$ vec(align: #end, 1, -10, 100) $
+$ mat(gap: #0pt, 1, 2; 3, 4) $
+$ mat(row-gap: #0pt, 1, 2; 3, 4) $
+$ mat(column-gap: #0pt, 1, 2; 3, 4) $
+$ vec(gap: #0pt, 1, 2) $
+$ cases(gap: #0pt, 1, 2) $
+$ mat(row-gap: #1em, 1, 2; 3, 4) $
+$ mat(column-gap: #1em, 1, 2; 3, 4) $
+$ cases(gap: #1em, 1, 2) $
+$ mat(gap: #0.2em, 1, 2; 3, 4) $
+$ mat(row-gap: #0.2em, 1, 2; 3, 4) $
+$ mat(column-gap: #0.2em, 1, 2; 3, 4) $
+$ vec(gap: #0.2em, 1, 2) $
+$ cases(gap: #0.2em, 1, 2) $
+$ mat(gap: #50%, 1, 2; 3, 4) $
+$ mat(row-gap: #50%, 1, 2; 3, 4) $
+$ mat(column-gap: #50%, 1, 2; 3, 4) $
+$ vec(gap: #50%, 1, 2) $
+$ cases(gap: #50%, 1, 2) $
+$ mat(gap: #(1em + 10%), 1, 2; 3, 4) $
+$ mat(row-gap: #(1em + 10%), 1, 2; 3, 4) $
+$ mat(column-gap: #(1em + 10%), 1, 2; 3, 4) $
+$ vec(gap: #(1em + 10%), 1, 2) $
+$ cases(gap: #(1em + 10%), 1, 2) $
+$ mat(augment: #1, 1, 2, 3; 4, 5, 6; 7, 8, 9) $
+$ mat(augment: #(-1), 1, 2, 3; 4, 5, 6; 7, 8, 9) $
+$ mat(augment: #2, 1, 2, 3; 4, 5, 6; 7, 8, 9) $
+$ mat(augment: #(hline: 1), 1, 2, 3; 4, 5, 6; 7, 8, 9) $
+$ mat(augment: #(vline: 1), 1, 2, 3; 4, 5, 6; 7, 8, 9) $
+$ mat(augment: #(hline: 1, vline: 1), 1, 2, 3; 4, 5, 6; 7, 8, 9) $
+$ mat(augment: #(hline: (1, 2), vline: (1, -1)), 1, 2, 3; 4, 5, 6; 7, 8, 9) $
+$ mat(augment: #(vline: 1, stroke: red), 1, 2, 3; 4, 5, 6; 7, 8, 9) $
+$ mat(augment: #(hline: -1, stroke: 2pt + blue), 1, 2, 3; 4, 5, 6; 7, 8, 9) $
+$ mat(augment: #none, 1, 2, 3; 4, 5, 6; 7, 8, 9) $
+$ mat(augment: #0, 1, 2, 3; 4, 5, 6; 7, 8, 9) $
+$ mat(augment: #3, 1, 2, 3; 4, 5, 6; 7, 8, 9) $
+$ mat(1) $
+$ mat(1, 2) $
+$ mat(1; 2) $
+$ mat(1, 2; 3, 4; 5) $
+$ mat(,) $
+$ mat(;) $
+$ mat(a, , c) $
+$ mat(1, 2; , 4) $
+$ mat(#(1, 2), #(3, 4)) $
+$ mat(..#((1, 2), (3, 4))) $
+$ mat(x \ y, z) $
+$ vec(1) $
+$ vec() $
+$ vec(a &= b, c &= d e) $
+$ vec(1, 2, 3)^top $
+$ cases(a) $
+$ cases(a &"if" b, c &"else") $
+$ cases(a "if" b, c) $
+$ cases(reverse: #false, a &= 1, b b &= 2) $
+$ cases(x &= 1 &"a", y y &= 22 &"b") $
+$ mat(mat(1, 2; 3, 4), vec(5, 6); cases(a, b), binom(n, k)) $
+$ a class("normal", x) b $
+$ class("normal", x) $
+$ a class("normal", +) b $
+$ class("normal", x)_1^2 $
+$ a class("normal", x y) b $
+$ a class("punctuation", x) b $
+$ class("punctuation", x) $
+$ a class("punctuation", +) b $
+$ class("punctuation", x)_1^2 $
+$ a class("punctuation", x y) b $
+$ a class("opening", x) b $
+$ class("opening", x) $
+$ a class("opening", +) b $
+$ class("opening", x)_1^2 $
+$ a class("opening", x y) b $
+$ a class("closing", x) b $
+$ class("closing", x) $
+$ a class("closing", +) b $
+$ class("closing", x)_1^2 $
+$ a class("closing", x y) b $
+$ a class("fence", x) b $
+$ class("fence", x) $
+$ a class("fence", +) b $
+$ class("fence", x)_1^2 $
+$ a class("fence", x y) b $
+$ a class("large", x) b $
+$ class("large", x) $
+$ a class("large", +) b $
+$ class("large", x)_1^2 $
+$ a class("large", x y) b $
+$ a class("relation", x) b $
+$ class("relation", x) $
+$ a class("relation", +) b $
+$ class("relation", x)_1^2 $
+$ a class("relation", x y) b $
+$ a class("unary", x) b $
+$ class("unary", x) $
+$ a class("unary", +) b $
+$ class("unary", x)_1^2 $
+$ a class("unary", x y) b $
+$ a class("binary", x) b $
+$ class("binary", x) $
+$ a class("binary", +) b $
+$ class("binary", x)_1^2 $
+$ a class("binary", x y) b $
+$ a class("vary", x) b $
+$ class("vary", x) $
+$ a class("vary", +) b $
+$ class("vary", x)_1^2 $
+$ a class("vary", x y) b $
+$ op("abc") $
+$ op("abc") x $
+$ op("abc")_a^b $
+$ op("abc", limits: #true)_a^b $
+$ op("abc", limits: #false)_a^b $
+$ op(x) $
+$ op(x + y, limits: #true)_n $
+$ op("a b") c $
+$ op("") $
+$ a op("x") b $
+$ op("lim sup", limits: #true)_(n -> oo) $
+$ sqrt(x) $
+$ sqrt(x + y) $
+$ sqrt(sqrt(x)) $
+$ sqrt("") $
+$ root(3, x) $
+$ root(n, x + y) $
+$ root(a/b, c) $
+$ root(, x) $
+$ root(3, root(4, x)) $
+$ root(#none, x) $
+$ √x $
+$ ∛x $
+$ ∜x $
+$ √(x + y) $
+$ sqrt(x)^2 $
+$ sqrt(x)_1 $
+$ 2 sqrt(x) y $
+$ underbrace(x) $
+$ underbrace(x + y, n) $
+$ underbrace(a + b + c, "text" + 1) $
+$ underbrace(underbrace(x, a), b) $
+$ underbrace(x)^2 $
+$ underbrace(sum_i x_i, i in I) $
+$ underbrace(, a) $
+$ overbrace(x) $
+$ overbrace(x + y, n) $
+$ overbrace(a + b + c, "text" + 1) $
+$ overbrace(overbrace(x, a), b) $
+$ overbrace(x)^2 $
+$ overbrace(sum_i x_i, i in I) $
+$ overbrace(, a) $
+$ underbracket(x) $
+$ underbracket(x + y, n) $
+$ underbracket(a + b + c, "text" + 1) $
+$ underbracket(underbracket(x, a), b) $
+$ underbracket(x)^2 $
+$ underbracket(sum_i x_i, i in I) $
+$ underbracket(, a) $
+$ overbracket(x) $
+$ overbracket(x + y, n) $
+$ overbracket(a + b + c, "text" + 1) $
+$ overbracket(overbracket(x, a), b) $
+$ overbracket(x)^2 $
+$ overbracket(sum_i x_i, i in I) $
+$ overbracket(, a) $
+$ underparen(x) $
+$ underparen(x + y, n) $
+$ underparen(a + b + c, "text" + 1) $
+$ underparen(underparen(x, a), b) $
+$ underparen(x)^2 $
+$ underparen(sum_i x_i, i in I) $
+$ underparen(, a) $
+$ overparen(x) $
+$ overparen(x + y, n) $
+$ overparen(a + b + c, "text" + 1) $
+$ overparen(overparen(x, a), b) $
+$ overparen(x)^2 $
+$ overparen(sum_i x_i, i in I) $
+$ overparen(, a) $
+$ undershell(x) $
+$ undershell(x + y, n) $
+$ undershell(a + b + c, "text" + 1) $
+$ undershell(undershell(x, a), b) $
+$ undershell(x)^2 $
+$ undershell(sum_i x_i, i in I) $
+$ undershell(, a) $
+$ overshell(x) $
+$ overshell(x + y, n) $
+$ overshell(a + b + c, "text" + 1) $
+$ overshell(overshell(x, a), b) $
+$ overshell(x)^2 $
+$ overshell(sum_i x_i, i in I) $
+$ overshell(, a) $
+$ overline(x + y) $
+$ overline(overline(x)) $
+$ underline(overline(x)) $
+$ overline(x)^2 $
+$ bold(a B c) $
+$ bold(1 2 3) $
+$ bold(alpha Gamma) $
+$ bold("text") $
+$ bold(x + y = z) $
+$ bold(sum_i a_i) $
+$ bold(nabla partial) $
+$ bold(i j) $
+$ bold(h) $
+$ bold(bold(a B 1 alpha)) $
+$ bold(italic(a B 1 alpha)) $
+$ bold(upright(a B 1 alpha)) $
+$ bold(serif(a B 1 alpha)) $
+$ bold(sans(a B 1 alpha)) $
+$ bold(frak(a B 1 alpha)) $
+$ bold(mono(a B 1 alpha)) $
+$ bold(bb(a B 1 alpha)) $
+$ bold(cal(a B 1 alpha)) $
+$ bold(scr(a B 1 alpha)) $
+$ italic(a B c) $
+$ italic(1 2 3) $
+$ italic(alpha Gamma) $
+$ italic("text") $
+$ italic(x + y = z) $
+$ italic(sum_i a_i) $
+$ italic(nabla partial) $
+$ italic(i j) $
+$ italic(h) $
+$ italic(bold(a B 1 alpha)) $
+$ italic(italic(a B 1 alpha)) $
+$ italic(upright(a B 1 alpha)) $
+$ italic(serif(a B 1 alpha)) $
+$ italic(sans(a B 1 alpha)) $
+$ italic(frak(a B 1 alpha)) $
+$ italic(mono(a B 1 alpha)) $
+$ italic(bb(a B 1 alpha)) $
+$ italic(cal(a B 1 alpha)) $
+$ italic(scr(a B 1 alpha)) $
+$ upright(a B c) $
+$ upright(1 2 3) $
+$ upright(alpha Gamma) $
+$ upright("text") $
+$ upright(x + y = z) $
+$ upright(sum_i a_i) $
+$ upright(nabla partial) $
+$ upright(i j) $
+$ upright(h) $
+$ upright(bold(a B 1 alpha)) $
+$ upright(italic(a B 1 alpha)) $
+$ upright(upright(a B 1 alpha)) $
+$ upright(serif(a B 1 alpha)) $
+$ upright(sans(a B 1 alpha)) $
+$ upright(frak(a B 1 alpha)) $
+$ upright(mono(a B 1 alpha)) $
+$ upright(bb(a B 1 alpha)) $
+$ upright(cal(a B 1 alpha)) $
+$ upright(scr(a B 1 alpha)) $
+$ serif(a B c) $
+$ serif(1 2 3) $
+$ serif(alpha Gamma) $
+$ serif("text") $
+$ serif(x + y = z) $
+$ serif(sum_i a_i) $
+$ serif(nabla partial) $
+$ serif(i j) $
+$ serif(h) $
+$ serif(bold(a B 1 alpha)) $
+$ serif(italic(a B 1 alpha)) $
+$ serif(upright(a B 1 alpha)) $
+$ serif(serif(a B 1 alpha)) $
+$ serif(sans(a B 1 alpha)) $
+$ serif(frak(a B 1 alpha)) $
+$ serif(mono(a B 1 alpha)) $
+$ serif(bb(a B 1 alpha)) $
+$ serif(cal(a B 1 alpha)) $
+$ serif(scr(a B 1 alpha)) $
+$ sans(a B c) $
+$ sans(1 2 3) $
+$ sans(alpha Gamma) $
+$ sans("text") $
+$ sans(x + y = z) $
+$ sans(sum_i a_i) $
+$ sans(nabla partial) $
+$ sans(i j) $
+$ sans(h) $
+$ sans(bold(a B 1 alpha)) $
+$ sans(italic(a B 1 alpha)) $
+$ sans(upright(a B 1 alpha)) $
+$ sans(serif(a B 1 alpha)) $
+$ sans(sans(a B 1 alpha)) $
+$ sans(frak(a B 1 alpha)) $
+$ sans(mono(a B 1 alpha)) $
+$ sans(bb(a B 1 alpha)) $
+$ sans(cal(a B 1 alpha)) $
+$ sans(scr(a B 1 alpha)) $
+$ frak(a B c) $
+$ frak(1 2 3) $
+$ frak(alpha Gamma) $
+$ frak("text") $
+$ frak(x + y = z) $
+$ frak(sum_i a_i) $
+$ frak(nabla partial) $
+$ frak(i j) $
+$ frak(h) $
+$ frak(bold(a B 1 alpha)) $
+$ frak(italic(a B 1 alpha)) $
+$ frak(upright(a B 1 alpha)) $
+$ frak(serif(a B 1 alpha)) $
+$ frak(sans(a B 1 alpha)) $
+$ frak(frak(a B 1 alpha)) $
+$ frak(mono(a B 1 alpha)) $
+$ frak(bb(a B 1 alpha)) $
+$ frak(cal(a B 1 alpha)) $
+$ frak(scr(a B 1 alpha)) $
+$ mono(a B c) $
+$ mono(1 2 3) $
+$ mono(alpha Gamma) $
+$ mono("text") $
+$ mono(x + y = z) $
+$ mono(sum_i a_i) $
+$ mono(nabla partial) $
+$ mono(i j) $
+$ mono(h) $
+$ mono(bold(a B 1 alpha)) $
+$ mono(italic(a B 1 alpha)) $
+$ mono(upright(a B 1 alpha)) $
+$ mono(serif(a B 1 alpha)) $
+$ mono(sans(a B 1 alpha)) $
+$ mono(frak(a B 1 alpha)) $
+$ mono(mono(a B 1 alpha)) $
+$ mono(bb(a B 1 alpha)) $
+$ mono(cal(a B 1 alpha)) $
+$ mono(scr(a B 1 alpha)) $
+$ bb(a B c) $
+$ bb(1 2 3) $
+$ bb(alpha Gamma) $
+$ bb("text") $
+$ bb(x + y = z) $
+$ bb(sum_i a_i) $
+$ bb(nabla partial) $
+$ bb(i j) $
+$ bb(h) $
+$ bb(bold(a B 1 alpha)) $
+$ bb(italic(a B 1 alpha)) $
+$ bb(upright(a B 1 alpha)) $
+$ bb(serif(a B 1 alpha)) $
+$ bb(sans(a B 1 alpha)) $
+$ bb(frak(a B 1 alpha)) $
+$ bb(mono(a B 1 alpha)) $
+$ bb(bb(a B 1 alpha)) $
+$ bb(cal(a B 1 alpha)) $
+$ bb(scr(a B 1 alpha)) $
+$ cal(a B c) $
+$ cal(1 2 3) $
+$ cal(alpha Gamma) $
+$ cal("text") $
+$ cal(x + y = z) $
+$ cal(sum_i a_i) $
+$ cal(nabla partial) $
+$ cal(i j) $
+$ cal(h) $
+$ cal(bold(a B 1 alpha)) $
+$ cal(italic(a B 1 alpha)) $
+$ cal(upright(a B 1 alpha)) $
+$ cal(serif(a B 1 alpha)) $
+$ cal(sans(a B 1 alpha)) $
+$ cal(frak(a B 1 alpha)) $
+$ cal(mono(a B 1 alpha)) $
+$ cal(bb(a B 1 alpha)) $
+$ cal(cal(a B 1 alpha)) $
+$ cal(scr(a B 1 alpha)) $
+$ scr(a B c) $
+$ scr(1 2 3) $
+$ scr(alpha Gamma) $
+$ scr("text") $
+$ scr(x + y = z) $
+$ scr(sum_i a_i) $
+$ scr(nabla partial) $
+$ scr(i j) $
+$ scr(h) $
+$ scr(bold(a B 1 alpha)) $
+$ scr(italic(a B 1 alpha)) $
+$ scr(upright(a B 1 alpha)) $
+$ scr(serif(a B 1 alpha)) $
+$ scr(sans(a B 1 alpha)) $
+$ scr(frak(a B 1 alpha)) $
+$ scr(mono(a B 1 alpha)) $
+$ scr(bb(a B 1 alpha)) $
+$ scr(cal(a B 1 alpha)) $
+$ scr(scr(a B 1 alpha)) $
+$ display(sum_i x_i) $
+$ display(a/b) $
+$ display(x^2) $
+$ display(sum_i x_i, cramped: #true) $
+$ display(x^2, cramped: #false) $
+$ a^display(b^c) $
+$ display(mat(1, 2; 3, 4)) $
+$ display(binom(n, k)) $
+$ display(sqrt(x)) + display(integral_0^1 f) $
+$ inline(a/b) $
+$ inline(x^2) $
+$ inline(sum_i x_i, cramped: #true) $
+$ inline(x^2, cramped: #false) $
+$ a^inline(b^c) $
+$ inline(mat(1, 2; 3, 4)) $
+$ inline(binom(n, k)) $
+$ inline(sqrt(x)) + inline(integral_0^1 f) $
+$ script(sum_i x_i) $
+$ script(x^2) $
+$ script(sum_i x_i, cramped: #true) $
+$ script(x^2, cramped: #false) $
+$ a^script(b^c) $
+$ script(mat(1, 2; 3, 4)) $
+$ script(binom(n, k)) $
+$ script(sqrt(x)) + script(integral_0^1 f) $
+$ sscript(sum_i x_i) $
+$ sscript(a/b) $
+$ sscript(x^2) $
+$ sscript(sum_i x_i, cramped: #true) $
+$ sscript(x^2, cramped: #false) $
+$ a^sscript(b^c) $
+$ sscript(mat(1, 2; 3, 4)) $
+$ sscript(binom(n, k)) $
+$ sscript(sqrt(x)) + sscript(integral_0^1 f) $
+$ text("abc") $
+$ text(fill: #red, "a") $
+$ text(size: #2em, "a") $
+$ text(weight: "bold", "a") $
+$ text(style: "italic", "a") $
+$ #text(fill: blue)[$x + y$] $
+$ upright("d") x $
+$ "single" $
+$ "two words" $
+$ x "and" y $
+$ equation(x) $
+$ text(x) $
+$ lr() $
+$ lr(x) $
+$ lr(x, y) $
+$ lr(x, y, z) $
+$ stretch(x) $
+$ scripts(x) $
+$ limits(x) $
+$ accent(x, y) $
+$ underbrace(x, y) $
+$ overbrace(x, y) $
+$ underbracket(x, y) $
+$ overbracket(x, y) $
+$ underparen(x, y) $
+$ overparen(x, y) $
+$ undershell(x, y) $
+$ overshell(x, y) $
+$ frac(x, y) $
+$ binom(x, y) $
+$ binom(x, y, z) $
+$ vec(x, y) $
+$ vec(x, y, z) $
+$ mat() $
+$ mat(x) $
+$ mat(x, y) $
+$ mat(x, y, z) $
+$ cases() $
+$ cases(x) $
+$ cases(x, y) $
+$ cases(x, y, z) $
+$ root(x, y) $
+$ abs(x) $
+$ norm(x) $
+$ round(x) $
+$ upright(x) $
+$ bold(x) $
+$ italic(x) $
+$ serif(x) $
+$ sans(x) $
+$ scr(x) $
+$ cal(x) $
+$ frak(x) $
+$ mono(x) $
+$ bb(x) $
+$ display(x) $
+$ inline(x) $
+$ script(x) $
+$ sscript(x) $
+$ integral_(RR^n) exp(-1/2 bold(x)^top bold(A) bold(x) + bold(b)^top bold(x)) dif^n x = sqrt((2 pi)^n / (det bold(A))) exp(1/2 bold(b)^top bold(A)^(-1) bold(b)) $
+$ i planck partial / (partial t) Psi(bold(r), t) = [ - planck^2 / (2 m) nabla^2 + V(bold(r), t) ] Psi(bold(r), t) $
+$ R_(mu nu) - 1/2 R g_(mu nu) + Lambda g_(mu nu) = (8 pi G) / c^4 T_(mu nu) $
+$ attach(R, tr: rho, br: sigma mu nu) = partial_mu Gamma^rho_(nu sigma) - partial_nu Gamma^rho_(mu sigma) + Gamma^rho_(mu lambda) Gamma^lambda_(nu sigma) - Gamma^rho_(nu lambda) Gamma^lambda_(mu sigma) $
+$ phi = 1 + 1/(1 + 1/(1 + 1/(1 + 1/(1 + 1/(1 + dots.down))))) $
+$ det mat(1, x_1, x_1^2, dots.c, x_1^(n-1); 1, x_2, x_2^2, dots.c, x_2^(n-1); dots.v, dots.v, dots.v, dots.down, dots.v; 1, x_n, x_n^2, dots.c, x_n^(n-1)) = product_(1 <= i < j <= n) (x_j - x_i) $
+$ zeta(s) = cases(sum_(n=1)^oo 1/n^s &"if" op("Re")(s) > 1, 2^s pi^(s-1) sin((pi s)/2) Gamma(1 - s) zeta(1 - s) &"otherwise") $
+$ underbrace(integral_(-oo)^oo f(x) e^(-2 pi i x xi) dif x, hat(f)(xi)) quad <==> quad overbrace(integral_(-oo)^oo hat(f)(xi) e^(2 pi i x xi) dif xi, f(x)) $
+$ lr(chevron.l x_f, t_f mid(|) x_i, t_i chevron.r) = integral cal(D)[x(t)] exp(i / planck integral_(t_i)^(t_f) L(x, dot(x), t) dif t) $
+$ sum_(k=0)^n binom(n, k) x^k y^(n-k) = (x + y)^n, quad binom(n, k) = n! / (k! (n-k)!) $
+$ lim_(x -> a) f(x) = L <==> forall epsilon > 0, exists delta > 0 : 0 < |x - a| < delta ==> |f(x) - L| < epsilon $
+$ rho ((partial bold(u)) / (partial t) + (bold(u) dot nabla) bold(u)) = - nabla p + mu nabla^2 bold(u) + 1/3 mu nabla (nabla dot bold(u)) + rho bold(g) $
+$ cal(L)(theta) = - 1/N sum_(i=1)^N sum_(c=1)^C y_(i c) log (exp(z_(i c)(theta))) / (sum_(c'=1)^C exp(z_(i c')(theta))) $
+$ sqrt(1 + sqrt(1 + sqrt(1 + sqrt(1 + dots.c)))) = (1 + sqrt(5)) / 2, quad root(3, x^3 + root(5, y^2 + root(7, z))) $
+$ mat(bold(A), bold(B); bold(C), bold(D); delim: "[")^(-1) = mat(bold(S)^(-1), -bold(S)^(-1) bold(B) bold(D)^(-1); -bold(D)^(-1) bold(C) bold(S)^(-1), bold(D)^(-1) + bold(D)^(-1) bold(C) bold(S)^(-1) bold(B) bold(D)^(-1); delim: "["), quad bold(S) = bold(A) - bold(B) bold(D)^(-1) bold(C) $
+$ #let n = 4; Lambda = mat(..#range(n).map(i => range(n).map(j => if i == j { math.attach(sym.lambda, b: [#(i + 1)]) } else { 0 }))) $
+$ integral.surf_(partial Omega) bold(F) dot dif bold(S) = integral.triple_Omega (nabla dot bold(F)) dif V, quad integral.cont_(partial Sigma) bold(F) dot dif bold(r) = integral.double_Sigma (nabla times bold(F)) dot dif bold(S) $
+$ P(A_k | B) = (P(B | A_k) P(A_k)) / (sum_(i=1)^n P(B | A_i) P(A_i)) $
+$ hat(bold(x))_(k|k) = hat(bold(x))_(k|k-1) + bold(K)_k (bold(z)_k - bold(H)_k hat(bold(x))_(k|k-1)), quad tilde(y) = arrow(v) dot.op dot.double(q) + macron(z) + frak(g) + bb(E)[X] + cal(F) + mono(x) + sans(A) $
+$ (i gamma^mu partial_mu - m) psi = 0, quad cal(L) = macron(psi) (i gamma^mu D_mu - m) psi - 1/4 F_(mu nu) F^(mu nu) $
+$ e^x = sum_(n=0)^oo x^n / n! = 1 + x + x^2 / 2! + x^3 / 3! + dots.c, quad sin x = sum_(n=0)^oo ((-1)^n x^(2n+1)) / ((2n+1)!) $
+$ attach(limits(sum), t: n, b: i = 1) attach(limits(product), t: m, b: j = 1) a_(i j), quad scripts(sum)_(i=1)^n i, quad limits(integral)_0^1 x dif x, quad attach(X, tl: a, bl: b, tr: c, br: d) $
+$ #let ket(x) = math.lr(sym.bar.v + x + sym.chevron.r); #let bra(x) = math.lr(sym.chevron.l + x + sym.bar.v); sum_(n=0)^oo ket(n) bra(n) = bb(1), quad #{ range(1, 5).map(k => math.frac(math.attach(sym.xi, t: [#k]), [#k])).join(sym.plus) } + dots.c $
+$sum_(i=1)^n i^2 = (n(n+1)(2n+1))/6$
+$lim_(n -> oo) (1 + 1/n)^n = e$
+$A = mat(1, 2; 3, 4)$
+$x in {y in RR | y^2 < 2}$

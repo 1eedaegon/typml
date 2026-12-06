@@ -12,3 +12,5 @@ $#import "nested/../helpers.typ": norm; norm(q)$
 $#include "shown.typ"; + mat(3, 4)$
 $#import calc: pow; #pow(2, 5)$
 $#import "helpers.typ": norm; #let norm(x) = $chevron.l #x chevron.r$; norm(x)$
+$#import "shown.typ" as s; #s + #s.hidden$
+$#import "helpers.typ" as h; a #h b$

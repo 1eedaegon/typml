@@ -79,6 +79,8 @@ impl Value {
             Self::None => Content::empty(),
             Self::Int(value) => Content::Text(format_int(value)),
             Self::Float(value) => Content::Text(format_float(value)),
+            Self::Module(Module::File(file)) => file.content.clone(),
+            Self::Module(_) => Content::empty(),
             // Typst shows any other value as code.
             other => {
                 crate::library::inline_html("raw", Content::Text(crate::library::repr(&other)?))?
@@ -273,8 +275,14 @@ pub enum Module {
     Calc,
     /// Everything that is in scope in code.
     Std,
-    /// What a file defines.
-    File(Rc<Vec<(String, Value)>>),
+    /// A file that was imported.
+    File(Rc<FileModule>),
+}
+
+pub struct FileModule {
+    pub definitions: Vec<(String, Value)>,
+    /// What the file shows, which is what the module shows.
+    pub content: Content,
 }
 
 /// The arguments of a call.

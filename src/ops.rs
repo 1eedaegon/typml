@@ -63,6 +63,10 @@ pub fn add(a: Value, b: Value) -> Result<Value> {
         (Float(a), Float(b)) => Float(a + b),
         (Rel(a), Rel(b)) => Rel(a.zip(b, |a, b| a + b)),
         (Fraction(a), Fraction(b)) => Fraction(a + b),
+        // A thickness and a paint make a stroke, and an alignment along
+        // each axis makes one for both.
+        (Rel(_), Opaque("color")) | (Opaque("color"), Rel(_)) => Opaque("stroke"),
+        (Align(_), Opaque("alignment")) | (Opaque("alignment"), Align(_)) => Opaque("alignment"),
         (a @ (Int(_) | Float(_) | Rel(_) | Fraction(_) | Bool(_)), b) => {
             return Err(mismatch("add", &a, "and", &b));
         }

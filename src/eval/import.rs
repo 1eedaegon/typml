@@ -11,7 +11,7 @@ use typst_syntax::ast;
 
 use super::Vm;
 use crate::content::Content;
-use crate::value::{Module, Result, Value};
+use crate::value::{FileModule, Module, Result, Value};
 use crate::{Error, MAX_DEPTH, MAX_IMPORT_LEN};
 
 /// Resolves a path written in a file in `directory`. Both are relative to
@@ -121,10 +121,13 @@ impl Vm {
     fn module(&mut self, source: ast::Expr) -> Result<Module> {
         match self.eval(source)? {
             Value::Str(path) => {
-                // What the file shows and its rules stay in the file.
-                let ((), definitions) =
-                    self.in_file(&path, |vm, markup| vm.eval_preamble(markup).map(|_| ()))?;
-                Ok(Module::File(Rc::new(definitions)))
+                // The rules of the file stay in the file.
+                let (content, definitions) =
+                    self.in_file(&path, |vm, markup| vm.eval_markup(markup))?;
+                Ok(Module::File(Rc::new(FileModule {
+                    definitions,
+                    content,
+                })))
             }
             Value::Module(module) => Ok(module),
             other => Err(Error::new(format!(
@@ -151,8 +154,8 @@ impl Vm {
             }
             None => {}
             Some(ast::Imports::Wildcard) => match module {
-                Module::File(definitions) => {
-                    for (name, value) in definitions.iter() {
+                Module::File(file) => {
+                    for (name, value) in file.definitions.iter() {
                         self.define(name, value.clone());
                     }
                 }

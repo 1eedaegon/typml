@@ -221,7 +221,8 @@ pub fn member(module: Module, name: &str) -> Result<Value> {
         Module::Calc => calc::member(name),
         Module::Std => std(name),
         // A later definition of a name replaces an earlier one.
-        Module::File(definitions) => definitions
+        Module::File(file) => file
+            .definitions
             .iter()
             .rev()
             .find(|(defined, _)| defined == name)
@@ -466,9 +467,13 @@ impl Native {
                 radicand: boxed(args.expect("radicand")?),
             },
             Self::Root => {
-                let index = args.expect("index")?;
+                // Without an index it is a square root.
+                let index = match args.expect_value("index")? {
+                    Value::None => None,
+                    index => Some(boxed(index.content()?)),
+                };
                 Content::Root {
-                    index: Some(boxed(index)),
+                    index,
                     radicand: boxed(args.expect("radicand")?),
                 }
             }

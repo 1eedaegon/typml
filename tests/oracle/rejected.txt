@@ -164,3 +164,212 @@ $mat(align: "x", 1)$
 $mat(delim: #("[",), 1)$
 $mat(augment: "a", 1)$
 $mat(augment: #(hline: "a"), 1)$
+$ gender.double $
+$ gender.stroke $
+$ gender.stroke.t $
+$ gender.stroke.r $
+$ control.one $
+$ control.two $
+$ control.three $
+$ control.four $
+$ a gender.double b $
+$ a gender.stroke b $
+$ a gender.stroke.t b $
+$ a gender.stroke.r b $
+$ a control.one b $
+$ a control.two b $
+$ a control.three b $
+$ a control.four b $
+$ x^(gender.double) $
+$ x^(gender.stroke) $
+$ x^(gender.stroke.t) $
+$ x^(gender.stroke.r) $
+$ x^(control.one) $
+$ x^(control.two) $
+$ x^(control.three) $
+$ x^(control.four) $
+$ hat() $
+$ tilde() $
+$ macron() $
+$ dash() $
+$ breve() $
+$ dot() $
+$ dot.double() $
+$ dot.triple() $
+$ dot.quad() $
+$ acute() $
+$ grave() $
+$ caron() $
+$ circle() $
+$ arrow() $
+$ arrow.l() $
+$ arrow.l.r() $
+$ harpoon() $
+$ harpoon.lt() $
+$ diaer() $
+$ acute.double() $
+$ overline() $
+$ overline(x, size: #150%) $
+$ overline(x, size: #50%) $
+$ overline(i, dotless: #false) $
+$ overline(i, dotless: #true) $
+$ underline() $
+$ underline(x, size: #150%) $
+$ underline(x, size: #50%) $
+$ underline(i, dotless: #false) $
+$ underline(i, dotless: #true) $
+$ accent(x, sym.macron) $
+$ accent(x + y, sym.macron, size: #200%) $
+$ accent(j, sym.macron, dotless: #false) $
+$ primes(count: #1) $
+$ primes(count: #2) $
+$ primes(count: #3) $
+$ primes(count: #4) $
+$ primes(count: #5) $
+$ primes(count: #0) $
+$ stretch(->, size: #auto) $
+$ stretch(=, size: #auto) $
+$ stretch(arrow.l.r, size: #auto) $
+$ stretch(brace.l, size: #auto) $
+$ stretch(paren.r, size: #auto) $
+$ stretch(bar.v, size: #auto) $
+$ stretch(x, size: #auto) $
+$ stretch(tilde.op, size: #auto) $
+$ stretch(harpoons.rtlb, size: #auto) $
+$ A stretch(->, size: #auto)^"over" B $
+$ A stretch(=, size: #auto)_"under"^"over" B $
+$ lr((a/b), size: #auto) $
+$ abs(a/b, size: #auto) $
+$ norm(a/b, size: #auto) $
+$ floor(a/b, size: #auto) $
+$ ceil(a/b, size: #auto) $
+$ round(a/b, size: #auto) $
+$ lr([ sum_i x_i mid(|) y ], size: #auto) $
+$ frac(,) $
+$ binom(n,) $
+$ mat(delim: "||", a, b; c, d) $
+$ vec(delim: "||", a, b) $
+$ cases(delim: "||", a, b) $
+$ op($a/b$) $
+$ text(font: "X")[a] $
+$ "a" + text(lang: "ko")[가] $
+$ equation() $
+$ equation(x, y) $
+$ equation(x, y, z) $
+$ text() $
+$ text(x, y) $
+$ text(x, y, z) $
+$ mid() $
+$ mid(x, y) $
+$ mid(x, y, z) $
+$ attach() $
+$ attach(x, y) $
+$ attach(x, y, z) $
+$ stretch() $
+$ stretch(x, y) $
+$ stretch(x, y, z) $
+$ scripts() $
+$ scripts(x, y) $
+$ scripts(x, y, z) $
+$ limits() $
+$ limits(x, y) $
+$ limits(x, y, z) $
+$ accent() $
+$ accent(x) $
+$ accent(x, y, z) $
+$ underline(x, y) $
+$ underline(x, y, z) $
+$ overline(x, y) $
+$ overline(x, y, z) $
+$ underbrace() $
+$ underbrace(x, y, z) $
+$ overbrace() $
+$ overbrace(x, y, z) $
+$ underbracket() $
+$ underbracket(x, y, z) $
+$ overbracket() $
+$ overbracket(x, y, z) $
+$ underparen() $
+$ underparen(x, y, z) $
+$ overparen() $
+$ overparen(x, y, z) $
+$ undershell() $
+$ undershell(x, y, z) $
+$ overshell() $
+$ overshell(x, y, z) $
+$ cancel() $
+$ cancel(x, y) $
+$ cancel(x, y, z) $
+$ frac() $
+$ frac(x) $
+$ frac(x, y, z) $
+$ binom() $
+$ binom(x) $
+$ root() $
+$ root(x) $
+$ root(x, y, z) $
+$ class() $
+$ class(x) $
+$ class(x, y) $
+$ class(x, y, z) $
+$ op() $
+$ op(x, y) $
+$ op(x, y, z) $
+$ primes() $
+$ primes(x) $
+$ primes(x, y) $
+$ primes(x, y, z) $
+$ abs() $
+$ abs(x, y) $
+$ abs(x, y, z) $
+$ norm() $
+$ norm(x, y) $
+$ norm(x, y, z) $
+$ round() $
+$ round(x, y) $
+$ round(x, y, z) $
+$ sqrt() $
+$ sqrt(x, y) $
+$ sqrt(x, y, z) $
+$ upright() $
+$ upright(x, y) $
+$ upright(x, y, z) $
+$ bold() $
+$ bold(x, y) $
+$ bold(x, y, z) $
+$ italic() $
+$ italic(x, y) $
+$ italic(x, y, z) $
+$ serif() $
+$ serif(x, y) $
+$ serif(x, y, z) $
+$ sans() $
+$ sans(x, y) $
+$ sans(x, y, z) $
+$ scr() $
+$ scr(x, y) $
+$ scr(x, y, z) $
+$ cal() $
+$ cal(x, y) $
+$ cal(x, y, z) $
+$ frak() $
+$ frak(x, y) $
+$ frak(x, y, z) $
+$ mono() $
+$ mono(x, y) $
+$ mono(x, y, z) $
+$ bb() $
+$ bb(x, y) $
+$ bb(x, y, z) $
+$ display() $
+$ display(x, y) $
+$ display(x, y, z) $
+$ inline() $
+$ inline(x, y) $
+$ inline(x, y, z) $
+$ script() $
+$ script(x, y) $
+$ script(x, y, z) $
+$ sscript() $
+$ sscript(x, y) $
+$ sscript(x, y, z) $
