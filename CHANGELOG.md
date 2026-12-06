@@ -2,6 +2,11 @@
 
 ## Unreleased
 
+## 0.3.0 - 2026-12-06
+
+- ci: poll the CI run of a version commit, so one failed API call does not stop a release (`ac06f72`)
+- feat: import and include read files below a root (`364b3c3`)
+
 ## 0.2.0 - 2026-12-05
 
 - chore: crates.io badge address that GitHub has not cached (`f0186dc`)
