@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+## 0.3.1 - 2026-12-06
+
+- fix: root without an index, strokes with a thickness, and modules shown in an equation (`edaa87d`)
+
 ## 0.3.0 - 2026-12-06
 
 - ci: poll the CI run of a version commit, so one failed API call does not stop a release (`ac06f72`)
