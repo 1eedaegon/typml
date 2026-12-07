@@ -1,0 +1,23 @@
+[package]
+name = "typml-js"
+version = "0.0.0"
+edition = "2024"
+publish = false
+description = "typml as a WebAssembly module for JavaScript"
+
+[lib]
+crate-type = ["cdylib"]
+path = "src/lib.rs"
+
+[dependencies]
+typml = { path = "../.." }
+
+[profile.release]
+opt-level = "s"
+lto = true
+codegen-units = 1
+panic = "abort"
+strip = true
+
+# A crate of its own, outside of typml's.
+[workspace]

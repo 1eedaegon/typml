@@ -239,7 +239,11 @@ fn convert_with(
     }
 
     // An imported file is parsed while the equation is being evaluated.
-    let imported = converter.root.as_ref().map_or(0, |_| MAX_IMPORT_LEN);
+    // WebAssembly has no file system to import from.
+    let imported = match converter.root {
+        Some(_) if cfg!(not(target_family = "wasm")) => MAX_IMPORT_LEN,
+        _ => 0,
+    };
     let stack = STACK_BASE
         + (preamble.len() + source.len() + imported) * STACK_PER_BYTE
         + 2 * MAX_DEPTH * STACK_PER_LEVEL;
@@ -343,13 +347,21 @@ fn on_large_stack(
     })
 }
 
-/// There are no threads to give a larger stack to.
+/// The stack a WebAssembly module that uses this crate has to be linked
+/// with, for example with `-C link-arg=-zstack-size=33554432`. WebAssembly
+/// has no threads to give a larger stack to, so the conversion runs on this
+/// one, and an equation that could need more is an error.
+pub const WASM_STACK_SIZE: usize = 32 * 1024 * 1024;
+
 #[cfg(target_family = "wasm")]
 fn on_large_stack(
-    _stack: usize,
-    _convert: impl FnOnce() -> Result<Output, Error> + Send,
+    stack: usize,
+    convert: impl FnOnce() -> Result<Output, Error> + Send,
 ) -> Result<Output, Error> {
-    Err(Error::unsupported(
-        "equations with code, and equations this long or deeply nested, on this platform",
-    ))
+    if stack > WASM_STACK_SIZE {
+        return Err(Error::unsupported(
+            "an equation this long on WebAssembly, where the stack cannot grow",
+        ));
+    }
+    convert()
 }

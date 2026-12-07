@@ -54,6 +54,36 @@ jobs:
       - run: rustup toolchain install "$MSRV" --profile minimal && rustup default "$MSRV"
       - run: cargo check --locked
 
+  # The JavaScript module and the Typst plugin run the whole corpus too.
+  bindings:
+    name: WebAssembly bindings
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - run: rustup toolchain install "$TOOLCHAIN" --profile minimal --component rustfmt,clippy --target wasm32-unknown-unknown && rustup default "$TOOLCHAIN"
+      - name: Format and lint
+        run: |
+          set -eu
+          for binding in js typst; do
+            (cd "bindings/$binding" && cargo fmt --check && cargo clippy --target wasm32-unknown-unknown -- -D warnings)
+          done
+      # The lock files of the bindings name typml's version, which each release raises: no --locked.
+      - run: cd bindings/typst && cargo test
+      - run: scripts/build-bindings.sh
+      - run: node --test bindings/js/test.mjs
+      - name: Install the Typst compiler
+        run: |
+          set -eu
+          curl -sSfL -o "$RUNNER_TEMP/typst.tar.xz" \
+            "https://github.com/typst/typst/releases/download/v$TYPST_VERSION/typst-x86_64-unknown-linux-musl.tar.xz"
+          echo "$TYPST_SHA256  $RUNNER_TEMP/typst.tar.xz" | sha256sum --check
+          tar -xJf "$RUNNER_TEMP/typst.tar.xz" -C "$RUNNER_TEMP"
+          echo "$RUNNER_TEMP/typst-x86_64-unknown-linux-musl" >> "$GITHUB_PATH"
+      - run: typst compile --root . bindings/typst/test.typ "$RUNNER_TEMP/plugin.pdf"
+
   # The stored output has to be what the Typst compiler writes today, not what it wrote once.
   oracle:
     name: Expected output is Typst's

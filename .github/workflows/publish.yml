@@ -83,7 +83,7 @@ jobs:
     name: Create the GitHub release
     needs: validate
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 15
     permissions:
       contents: write
     steps:
@@ -91,19 +91,34 @@ jobs:
         with:
           ref: ${{ needs.validate.outputs.sha }}
           persist-credentials: false
+      - run: rustup toolchain install "$TOOLCHAIN" --profile minimal --target wasm32-unknown-unknown && rustup default "$TOOLCHAIN"
+      # The npm package and the Typst package, as archives of the release. Their names have no version,
+      # so that releases/latest/download/ always finds them.
+      - name: Build the WebAssembly bindings
+        env:
+          VERSION: ${{ needs.validate.outputs.version }}
+        run: |
+          set -eu
+          scripts/build-bindings.sh
+          # npm installs a package from the archive that `npm pack` makes.
+          (cd bindings/js/dist && npm pack --pack-destination "$RUNNER_TEMP")
+          mv "$RUNNER_TEMP/typml-$VERSION.tgz" "$RUNNER_TEMP/typml-js.tgz"
+          tar -czf "$RUNNER_TEMP/typml-typst.tar.gz" -C bindings/typst/dist .
       - env:
           GH_TOKEN: ${{ github.token }}
           TAG: ${{ inputs.tag || github.ref_name }}
           VERSION: ${{ needs.validate.outputs.version }}
         run: |
           set -eu
+          assets=("$RUNNER_TEMP/typml-js.tgz" "$RUNNER_TEMP/typml-typst.tar.gz")
           if gh release view "$TAG" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
             echo "the release of $TAG exists"
+            gh release upload "$TAG" --repo "$GITHUB_REPOSITORY" --clobber "${assets[@]}"
             exit 0
           fi
           tools/release.sh notes "$VERSION" > "$RUNNER_TEMP/release-notes.md"
           gh release create "$TAG" --repo "$GITHUB_REPOSITORY" --verify-tag --title "$TAG" \
-            --notes-file "$RUNNER_TEMP/release-notes.md"
+            --notes-file "$RUNNER_TEMP/release-notes.md" "${assets[@]}"
 
   crates-io:
     name: Publish to crates.io

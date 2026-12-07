@@ -1,1 +1,3 @@
 target/
+bindings/*/dist/
+bindings/*/target/

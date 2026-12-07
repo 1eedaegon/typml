@@ -1,0 +1,10 @@
+[package]
+name = "typml"
+version = "0.0.0"
+entrypoint = "typml.typ"
+authors = ["1eedaegon"]
+license = "Apache-2.0"
+description = "Typst math to MathML as a string, through the typml library."
+repository = "https://github.com/1eedaegon/typml"
+compiler = "0.15.0"
+exclude = ["test.typ", "Cargo.toml", "build.rs", "src"]

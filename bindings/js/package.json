@@ -1,0 +1,11 @@
+{
+  "name": "typml",
+  "version": "0.0.0",
+  "description": "Typst math to MathML Core, without the Typst compiler",
+  "license": "Apache-2.0",
+  "repository": { "type": "git", "url": "git+https://github.com/1eedaegon/typml.git", "directory": "bindings/js" },
+  "keywords": ["typst", "mathml", "math"],
+  "type": "module",
+  "exports": { ".": { "types": "./typml.d.ts", "default": "./typml.js" } },
+  "files": ["typml.js", "typml.d.ts", "typml.wasm"]
+}

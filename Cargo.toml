@@ -9,7 +9,7 @@ repository = "https://github.com/1eedaegon/typml"
 readme = "README.md"
 keywords = ["typst", "mathml", "math", "html"]
 categories = ["mathematics", "text-processing"]
-exclude = ["/.github", "/scripts", "/tests", "/tools"]
+exclude = ["/.github", "/bindings", "/scripts", "/tests", "/tools"]
 
 # The output is checked against one version of Typst, so its crates are pinned.
 [dependencies]
