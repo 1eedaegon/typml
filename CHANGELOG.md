@@ -2,6 +2,15 @@
 
 ## Unreleased
 
+## 0.5.0 - 2026-12-07
+
+- feat: numbering and lorem (`7364d70`)
+- feat: regular expressions behind the regex feature, and the rest of the string methods (`1f8a890`)
+- feat: import packages from package directories (`7f8f8f6`)
+- feat: equation numbers, function.with and type (`a8b2f0a`)
+- feat: lorem behind a feature, and the docs for packages, numbers and features (`3269cdc`)
+- docs: a short readme: why, how to use it, performance (`590f368`)
+
 ## 0.4.1 - 2026-12-07
 
 - docs: typst eval in place of the deprecated typst query (`660d946`)
