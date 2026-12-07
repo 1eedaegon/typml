@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+## 0.4.1 - 2026-12-07
+
+- docs: typst eval in place of the deprecated typst query (`660d946`)
+
 ## 0.4.0 - 2026-12-07
 
 - feat: command line, with a batch mode for many equations in one process (`e3f6a26`)
