@@ -555,8 +555,40 @@ impl Vm {
 
     pub(crate) fn call(&mut self, function: Func, args: Args) -> Result<Value> {
         match function {
+            Func::Native(Native::Numbering) => self.numbering(args),
             Func::Native(native) => native.call(args),
             Func::Closure(closure) => self.call_closure(closure, args),
+        }
+    }
+
+    /// `numbering(pattern, ..numbers)`: a string from a pattern, or what a
+    /// function returns for the numbers.
+    fn numbering(&mut self, mut args: Args) -> Result<Value> {
+        let pattern = args.expect_value("numbering")?;
+        let numbers = std::mem::take(&mut args.positional)
+            .into_iter()
+            .map(|value| {
+                u64::try_from(value.int()?).map_err(|_| Error::new("number must be at least zero"))
+            })
+            .collect::<Result<Vec<u64>>>()?;
+        args.finish()?;
+        match pattern {
+            Value::Str(pattern) => {
+                crate::numbering::apply(&pattern, &numbers, &mut self.warnings).map(Value::Str)
+            }
+            Value::Func(function) => {
+                let positional = numbers.iter().map(|&n| Value::Int(n as i64)).collect();
+                let args = Args {
+                    callee: "numbering".into(),
+                    positional,
+                    named: Vec::new(),
+                };
+                self.call(function, args)
+            }
+            other => Err(Error::new(format!(
+                "expected string or function, found {}",
+                other.kind()
+            ))),
         }
     }
 

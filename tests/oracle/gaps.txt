@@ -1,3 +1,1 @@
-$#lorem(3)$
-$#numbering("1", 2)$
 $#[#show regex("x"): [y]; $x$]$

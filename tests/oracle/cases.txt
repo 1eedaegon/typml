@@ -7363,3 +7363,260 @@ $sum_(i=1)^n i^2 = (n(n+1)(2n+1))/6$
 $lim_(n -> oo) (1 + 1/n)^n = e$
 $A = mat(1, 2; 3, 4)$
 $x in {y in RR | y^2 < 2}$
+$#numbering("1", 1)$
+$#numbering("1", 2)$
+$#numbering("1", 3)$
+$#numbering("1", 10)$
+$#numbering("1", 27)$
+$#numbering("1", 100)$
+$#numbering("1", 1999)$
+$#numbering("1", 0)$
+$#numbering("①", 1)$
+$#numbering("①", 2)$
+$#numbering("①", 3)$
+$#numbering("①", 10)$
+$#numbering("①", 27)$
+$#numbering("①", 100)$
+$#numbering("①", 1999)$
+$#numbering("①", 0)$
+$#numbering("⓵", 1)$
+$#numbering("⓵", 2)$
+$#numbering("⓵", 3)$
+$#numbering("⓵", 10)$
+$#numbering("⓵", 27)$
+$#numbering("⓵", 100)$
+$#numbering("⓵", 1999)$
+$#numbering("⓵", 0)$
+$#numbering("a", 1)$
+$#numbering("a", 2)$
+$#numbering("a", 3)$
+$#numbering("a", 10)$
+$#numbering("a", 27)$
+$#numbering("a", 100)$
+$#numbering("a", 1999)$
+$#numbering("a", 0)$
+$#numbering("A", 1)$
+$#numbering("A", 2)$
+$#numbering("A", 3)$
+$#numbering("A", 10)$
+$#numbering("A", 27)$
+$#numbering("A", 100)$
+$#numbering("A", 1999)$
+$#numbering("A", 0)$
+$#numbering("i", 1)$
+$#numbering("i", 2)$
+$#numbering("i", 3)$
+$#numbering("i", 10)$
+$#numbering("i", 27)$
+$#numbering("i", 100)$
+$#numbering("i", 1999)$
+$#numbering("i", 0)$
+$#numbering("I", 1)$
+$#numbering("I", 2)$
+$#numbering("I", 3)$
+$#numbering("I", 10)$
+$#numbering("I", 27)$
+$#numbering("I", 100)$
+$#numbering("I", 1999)$
+$#numbering("I", 0)$
+$#numbering("α", 1)$
+$#numbering("α", 2)$
+$#numbering("α", 3)$
+$#numbering("α", 10)$
+$#numbering("α", 27)$
+$#numbering("α", 100)$
+$#numbering("α", 1999)$
+$#numbering("α", 0)$
+$#numbering("Α", 1)$
+$#numbering("Α", 2)$
+$#numbering("Α", 3)$
+$#numbering("Α", 10)$
+$#numbering("Α", 27)$
+$#numbering("Α", 100)$
+$#numbering("Α", 1999)$
+$#numbering("Α", 0)$
+$#numbering("ա", 1)$
+$#numbering("ա", 2)$
+$#numbering("ա", 3)$
+$#numbering("ա", 10)$
+$#numbering("ա", 27)$
+$#numbering("ա", 100)$
+$#numbering("ա", 1999)$
+$#numbering("ա", 0)$
+$#numbering("Ա", 1)$
+$#numbering("Ա", 2)$
+$#numbering("Ա", 3)$
+$#numbering("Ա", 10)$
+$#numbering("Ա", 27)$
+$#numbering("Ա", 100)$
+$#numbering("Ա", 1999)$
+$#numbering("Ա", 0)$
+$#numbering("א", 1)$
+$#numbering("א", 2)$
+$#numbering("א", 3)$
+$#numbering("א", 10)$
+$#numbering("א", 27)$
+$#numbering("א", 100)$
+$#numbering("א", 1999)$
+$#numbering("א", 0)$
+$#numbering("一", 1)$
+$#numbering("一", 2)$
+$#numbering("一", 3)$
+$#numbering("一", 10)$
+$#numbering("一", 27)$
+$#numbering("一", 100)$
+$#numbering("一", 1999)$
+$#numbering("一", 0)$
+$#numbering("壹", 1)$
+$#numbering("壹", 2)$
+$#numbering("壹", 3)$
+$#numbering("壹", 10)$
+$#numbering("壹", 27)$
+$#numbering("壹", 100)$
+$#numbering("壹", 1999)$
+$#numbering("壹", 0)$
+$#numbering("あ", 1)$
+$#numbering("あ", 2)$
+$#numbering("あ", 3)$
+$#numbering("あ", 10)$
+$#numbering("あ", 27)$
+$#numbering("あ", 100)$
+$#numbering("あ", 1999)$
+$#numbering("あ", 0)$
+$#numbering("い", 1)$
+$#numbering("い", 2)$
+$#numbering("い", 3)$
+$#numbering("い", 10)$
+$#numbering("い", 27)$
+$#numbering("い", 100)$
+$#numbering("い", 1999)$
+$#numbering("い", 0)$
+$#numbering("ア", 1)$
+$#numbering("ア", 2)$
+$#numbering("ア", 3)$
+$#numbering("ア", 10)$
+$#numbering("ア", 27)$
+$#numbering("ア", 100)$
+$#numbering("ア", 1999)$
+$#numbering("ア", 0)$
+$#numbering("イ", 1)$
+$#numbering("イ", 2)$
+$#numbering("イ", 3)$
+$#numbering("イ", 10)$
+$#numbering("イ", 27)$
+$#numbering("イ", 100)$
+$#numbering("イ", 1999)$
+$#numbering("イ", 0)$
+$#numbering("ㄱ", 1)$
+$#numbering("ㄱ", 2)$
+$#numbering("ㄱ", 3)$
+$#numbering("ㄱ", 10)$
+$#numbering("ㄱ", 27)$
+$#numbering("ㄱ", 100)$
+$#numbering("ㄱ", 1999)$
+$#numbering("ㄱ", 0)$
+$#numbering("가", 1)$
+$#numbering("가", 2)$
+$#numbering("가", 3)$
+$#numbering("가", 10)$
+$#numbering("가", 27)$
+$#numbering("가", 100)$
+$#numbering("가", 1999)$
+$#numbering("가", 0)$
+$#numbering("١", 1)$
+$#numbering("١", 2)$
+$#numbering("١", 3)$
+$#numbering("١", 10)$
+$#numbering("١", 27)$
+$#numbering("١", 100)$
+$#numbering("١", 1999)$
+$#numbering("١", 0)$
+$#numbering("أ", 1)$
+$#numbering("أ", 2)$
+$#numbering("أ", 3)$
+$#numbering("أ", 10)$
+$#numbering("أ", 27)$
+$#numbering("أ", 100)$
+$#numbering("أ", 1999)$
+$#numbering("أ", 0)$
+$#numbering("۱", 1)$
+$#numbering("۱", 2)$
+$#numbering("۱", 3)$
+$#numbering("۱", 10)$
+$#numbering("۱", 27)$
+$#numbering("۱", 100)$
+$#numbering("۱", 1999)$
+$#numbering("۱", 0)$
+$#numbering("१", 1)$
+$#numbering("१", 2)$
+$#numbering("१", 3)$
+$#numbering("१", 10)$
+$#numbering("१", 27)$
+$#numbering("१", 100)$
+$#numbering("१", 1999)$
+$#numbering("१", 0)$
+$#numbering("༡", 1)$
+$#numbering("༡", 2)$
+$#numbering("༡", 3)$
+$#numbering("༡", 10)$
+$#numbering("༡", 27)$
+$#numbering("༡", 100)$
+$#numbering("༡", 1999)$
+$#numbering("༡", 0)$
+$#numbering("১", 1)$
+$#numbering("১", 2)$
+$#numbering("১", 3)$
+$#numbering("১", 10)$
+$#numbering("১", 27)$
+$#numbering("১", 100)$
+$#numbering("১", 1999)$
+$#numbering("১", 0)$
+$#numbering("ক", 1)$
+$#numbering("ক", 2)$
+$#numbering("ক", 3)$
+$#numbering("ক", 10)$
+$#numbering("ক", 27)$
+$#numbering("ক", 100)$
+$#numbering("ক", 1999)$
+$#numbering("ক", 0)$
+$#numbering("*", 1)$
+$#numbering("*", 2)$
+$#numbering("*", 3)$
+$#numbering("*", 10)$
+$#numbering("*", 27)$
+$#numbering("*", 100)$
+$#numbering("*", 1999)$
+$#numbering("*", 0)$
+$#numbering("1.a.i", 1, 2, 3)$
+$#numbering("1.a.i", 1, 2, 3, 4, 5)$
+$#numbering("(1)", 7)$
+$#numbering("1)", 3)$
+$#numbering("Chapter 1.", 4)$
+$#numbering("A.1", 2, 3, 4)$
+$#numbering("1-1", 1, 2, 3)$
+$#numbering("I:", 4, 5)$
+$#numbering("[a]", 26, 27, 28)$
+$#numbering("1", 1, 2)$
+$#numbering("1.", 1, 2, 3)$
+$#numbering("x1y", 5)$
+$#numbering("1")$
+$#numbering("①", 20, 21)$
+$#numbering(n => n * 2, 3)$
+$#numbering((..n) => n.pos().len(), 1, 2, 3)$
+$#numbering(n => [#n], 4) + 1$
+$x_#numbering("a", 2)$
+$#numbering("I", 4000)$
+$#numbering("a", 0) + b$
+$#lorem(0)$
+$#lorem(1)$
+$#lorem(2)$
+$#lorem(3)$
+$#lorem(5)$
+$#lorem(10)$
+$#lorem(20)$
+$#lorem(50)$
+$#lorem(100)$
+$#lorem(200)$
+$ #lorem(4) $
+$x = #lorem(3).len()$
+$#upper(lorem(2))$

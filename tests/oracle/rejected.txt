@@ -373,3 +373,14 @@ $ script(x, y, z) $
 $ sscript() $
 $ sscript(x, y) $
 $ sscript(x, y, z) $
+$#numbering("1", 18446744073709551615)$
+$#numbering("x", 1)$
+$#numbering("1", -1)$
+$#numbering(1, 2)$
+$#numbering("1", 1.5)$
+$#numbering()$
+$#numbering("1", foo: 1)$
+$#lorem(-1)$
+$#lorem(1.5)$
+$#lorem()$
+$#lorem(3, 4)$

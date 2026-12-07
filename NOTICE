@@ -16,5 +16,7 @@ strings instead of HTML elements.
 | src/ops.rs | crates/typst-eval/src/ops.rs (behavior) |
 | src/tables.rs | crates/typst-library/src/math/accent.rs, lr.rs, op.rs (tables) |
 | src/style.css | the stylesheet of crates/typst-html/src/mathml.rs |
+| src/numbering.rs | crates/typst-library/src/model/numbering.rs |
+| src/lorem.rs | crates/typst-library/src/text/lorem.rs, which is based on the lipsum crate (MIT, Copyright (c) 2017 Martin Geisler) |
 
 The files under tests/oracle are output of the Typst compiler.

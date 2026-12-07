@@ -56,6 +56,8 @@ pub enum Native {
     Range,
     Linebreak,
     Upper,
+    Lorem,
+    Numbering,
     Lower,
     Assert,
     Repr,
@@ -191,6 +193,8 @@ pub fn std(name: &str) -> Option<Value> {
         "dictionary" => native(Native::Type("dictionary")),
         "linebreak" => native(Native::Linebreak),
         "upper" => native(Native::Upper),
+        "lorem" => native(Native::Lorem),
+        "numbering" => native(Native::Numbering),
         "lower" => native(Native::Lower),
         "assert" => native(Native::Assert),
         "repr" => native(Native::Repr),
@@ -438,6 +442,13 @@ impl Native {
                 Value::None
             }
             Self::Repr => Value::Str(repr(&args.expect_value("value")?)?),
+            Self::Lorem => {
+                let words = usize::try_from(args.expect_value("words")?.int()?)
+                    .map_err(|_| Error::new("number must be at least zero"))?;
+                Value::Str(crate::lorem::lorem(words))
+            }
+            // The evaluator calls it, as its pattern can be a function.
+            Self::Numbering => unreachable!("handled by the evaluator"),
             Self::Absent(name, spaced) => {
                 args.positional.clear();
                 args.named.clear();
@@ -654,6 +665,8 @@ impl Native {
             | Self::Linebreak
             | Self::Upper
             | Self::Lower
+            | Self::Lorem
+            | Self::Numbering
             | Self::Assert
             | Self::Repr
             | Self::Absent(..)

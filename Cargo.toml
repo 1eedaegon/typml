@@ -14,7 +14,8 @@ exclude = ["/.github", "/bindings", "/scripts", "/tests", "/tools"]
 # The output is checked against one version of Typst, so its crates are pinned.
 [dependencies]
 libm = "0.2"
-codex = { version = "=0.3.0", default-features = false, features = ["styling"] }
+lipsum = "=0.9.1"
+codex = { version = "=0.3.0", default-features = false, features = ["numeral-systems", "styling"] }
 typst-assets = { version = "=0.15.1", default-features = false }
 typst-syntax = "=0.15.1"
 typst-utils = "=0.15.1"
