@@ -98,7 +98,7 @@ typml.toMathml("a^2 + b^2 = c^2", { block: true });
 
 ## Typst 플러그인
 
-릴리스에는 같은 WebAssembly를 쓰는 Typst 패키지 `typml-typst.tar.gz`도 있습니다. Typst는 자기 수식을 이미 MathML로 씁니다. 이 플러그인은 typml의 MathML을 문서 안에서 문자열로 받아, 비교하거나 `typst query`로 내보내는 용도입니다.
+릴리스에는 같은 WebAssembly를 쓰는 Typst 패키지 `typml-typst.tar.gz`도 있습니다. Typst는 자기 수식을 이미 MathML로 씁니다. 이 플러그인은 typml의 MathML을 문서 안에서 문자열로 받아, 비교하거나 `typst eval`로 내보내는 용도입니다.
 
 ```typ
 #import "typml.typ": to-mathml

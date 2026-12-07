@@ -105,7 +105,7 @@ typml.toMathml("a^2 + b^2 = c^2", { block: true });
 
 ## Typst plugin
 
-Each release also has `typml-typst.tar.gz`, a Typst package with the same WebAssembly. Typst already writes MathML for its own equations. The plugin gives typml's MathML as a string inside a document, to compare it or to pass it on with `typst query`.
+Each release also has `typml-typst.tar.gz`, a Typst package with the same WebAssembly. Typst already writes MathML for its own equations. The plugin gives typml's MathML as a string inside a document, to compare it or to pass it on with `typst eval`.
 
 ```typ
 #import "typml.typ": to-mathml
