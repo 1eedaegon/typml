@@ -1,0 +1,7 @@
+<math><mrow><mo>‖</mo><mi>𝑣</mi><mo>‖</mo></mrow></math>
+<math><mfrac><mrow><mo lspace="0em" rspace="0em">d</mo><mi>𝑓</mi></mrow><mrow><mo lspace="0em" rspace="0em">d</mo><mi>𝑥</mi></mrow></mfrac><mo>+</mo><mfrac><mrow><msup><mo lspace="0em" rspace="0em">d</mo><mn>2</mn></msup><mi>𝑓</mi></mrow><mrow><mo lspace="0em" rspace="0em">d</mo><msup><mi>𝑥</mi><mn>2</mn></msup></mrow></mfrac></math>
+<math><mi>𝑎</mi><mi>𝑎</mi><mo>+</mo><mn>1</mn></math>
+<math><mrow><mo>‖</mo><mi>𝑥</mi><mo>‖</mo></mrow></math>
+<math><mi>𝑛</mi><mrow><mo>(</mo><mi>𝑥</mi><mo>)</mo></mrow></math>
+<math><mrow><mo>‖</mo><mi>𝑢</mi><mo>‖</mo></mrow><mo>=</mo><mn>1</mn></math>
+<math><mi>𝑥</mi><mi>𝑥</mi><mo>+</mo><mi>𝑥</mi></math>

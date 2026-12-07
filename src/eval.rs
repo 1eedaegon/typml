@@ -50,15 +50,18 @@ pub struct Vm {
     shows: Vec<show::ShowRule>,
     /// The directory that `import` and `include` read from.
     root: Option<PathBuf>,
-    /// The files being evaluated, relative to the root, innermost last.
-    files: Vec<PathBuf>,
+    /// The directories that `import "@namespace/name:version"` reads from.
+    packages: Vec<PathBuf>,
+    /// The files being evaluated, innermost last.
+    files: Vec<import::SourceFile>,
     pub warnings: Vec<String>,
 }
 
 impl Vm {
-    pub fn new(root: Option<&Path>) -> Self {
+    pub fn new(root: Option<&Path>, packages: &[PathBuf]) -> Self {
         Self {
             root: root.map(Path::to_path_buf),
+            packages: packages.to_vec(),
             files: Vec::new(),
             scopes: vec![Vec::new()],
             captured: 0,

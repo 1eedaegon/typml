@@ -1,7 +1,9 @@
-//! `import` and `include`: files under the root the converter was given.
+//! `import` and `include`: files under the root the converter was given, and
+//! packages in its package directories.
 //!
-//! A path that starts with `/` is relative to the root, any other path to
-//! the directory of the file it is written in. No path leaves the root.
+//! A path that starts with `/` is relative to the root, or to the package
+//! the file is in, and any other path to the directory of the file it is
+//! written in. No path leaves its root or its package.
 
 use std::path::{Component, Path, PathBuf};
 use std::rc::Rc;
@@ -41,36 +43,160 @@ fn resolve(directory: &Path, path: &str) -> Result<PathBuf> {
     Ok(resolved)
 }
 
+/// A file being evaluated: the directory its paths start from, its path
+/// in there, and the package it belongs to, if any.
+#[derive(Clone, PartialEq)]
+pub(super) struct SourceFile {
+    base: PathBuf,
+    path: PathBuf,
+    package: Option<String>,
+}
+
+impl SourceFile {
+    /// How errors name the file.
+    fn name(&self) -> String {
+        match &self.package {
+            Some(spec) => format!("{spec}/{}", self.path.display()),
+            None => self.path.display().to_string(),
+        }
+    }
+}
+
 /// Puts the name of the file in front of an error from inside it.
-fn within(file: &Path, error: Error) -> Error {
-    Error::new(format!("in \"{}\": {error}", file.display()))
+fn within(file: &SourceFile, error: Error) -> Error {
+    Error::new(format!("in \"{}\": {error}", file.name()))
+}
+
+/// `@namespace/name:version`, split and checked.
+fn parse_spec(spec: &str) -> Result<(&str, &str, &str)> {
+    let invalid = |why: &str| Error::new(format!("invalid package specification `{spec}`: {why}"));
+    let rest = spec
+        .strip_prefix('@')
+        .ok_or_else(|| invalid("it must start with `@`"))?;
+    let (namespace, rest) = rest
+        .split_once('/')
+        .ok_or_else(|| invalid("it has no name"))?;
+    let (name, version) = rest
+        .split_once(':')
+        .ok_or_else(|| invalid("it has no version"))?;
+    let identifier = |part: &str| typst_syntax::is_ident(part);
+    if !identifier(namespace) || !identifier(name) {
+        return Err(invalid("the namespace and the name must be identifiers"));
+    }
+    let numbers: Vec<&str> = version.split('.').collect();
+    if numbers.len() != 3 || numbers.iter().any(|n| n.parse::<u32>().is_err()) {
+        return Err(invalid("the version must be major.minor.patch"));
+    }
+    Ok((namespace, name, version))
+}
+
+/// The value of a key in a table of a TOML manifest, for the plain strings
+/// that `typst.toml` holds.
+fn manifest_value(manifest: &str, table: &str, key: &str) -> Option<String> {
+    let mut current = "";
+    for line in manifest.lines() {
+        let line = line.trim();
+        if let Some(header) = line
+            .strip_prefix('[')
+            .and_then(|line| line.strip_suffix(']'))
+        {
+            current = header.trim();
+            continue;
+        }
+        if current != table {
+            continue;
+        }
+        let Some((name, value)) = line.split_once('=') else {
+            continue;
+        };
+        if name.trim() == key {
+            let value = value.trim();
+            let value = value
+                .split_once(" #")
+                .map_or(value, |(value, _)| value)
+                .trim();
+            return value
+                .strip_prefix('"')
+                .and_then(|value| value.strip_suffix('"'))
+                .map(|value| value.replace("\\\"", "\"").replace("\\\\", "\\"));
+        }
+    }
+    None
 }
 
 impl Vm {
-    /// Reads and parses the file a path names.
-    fn load(&mut self, path: &str) -> Result<(PathBuf, SyntaxNode)> {
-        if path.starts_with('@') {
-            return Err(Error::unsupported(format!("the package `{path}`")));
-        }
-        let Some(root) = &self.root else {
+    /// The entrypoint of a package, from the first package directory that
+    /// has it.
+    fn package(&self, spec: &str) -> Result<SourceFile> {
+        let (namespace, name, version) = parse_spec(spec)?;
+        if self.packages.is_empty() {
             return Err(Error::new(format!(
-                "cannot read \"{path}\": the converter was given no root"
-            )));
-        };
-        let directory = match self.files.last() {
-            Some(file) => file.parent().unwrap_or(Path::new("")).to_path_buf(),
-            None => PathBuf::new(),
-        };
-        let file = resolve(&directory, path)?;
-        if self.files.contains(&file) {
-            return Err(Error::new(format!(
-                "cyclic import of \"{}\"",
-                file.display()
+                "cannot import the package `{spec}`: the converter was given no package directories"
             )));
         }
+        let base = self
+            .packages
+            .iter()
+            .map(|directory| directory.join(namespace).join(name).join(version))
+            .find(|directory| directory.join("typst.toml").is_file())
+            .ok_or_else(|| {
+                Error::new(format!(
+                    "package `{spec}` was not found in the package directories"
+                ))
+            })?;
+        let manifest = std::fs::read_to_string(base.join("typst.toml")).map_err(|error| {
+            Error::new(format!("cannot read the manifest of `{spec}`: {error}"))
+        })?;
+        let field = |key: &str| manifest_value(&manifest, "package", key);
+        if field("name").as_deref() != Some(name) || field("version").as_deref() != Some(version) {
+            return Err(Error::new(format!(
+                "the manifest of `{spec}` names another package or version"
+            )));
+        }
+        let entrypoint = field("entrypoint")
+            .ok_or_else(|| Error::new(format!("the manifest of `{spec}` has no entrypoint")))?;
+        Ok(SourceFile {
+            path: resolve(Path::new(""), &entrypoint)?,
+            package: Some(spec.to_string()),
+            base,
+        })
+    }
 
-        let text = std::fs::read_to_string(root.join(&file))
-            .map_err(|error| Error::new(format!("cannot read \"{}\": {error}", file.display())))?;
+    /// The file a path names, from the file it is written in.
+    fn locate(&self, path: &str) -> Result<SourceFile> {
+        if path.starts_with('@') {
+            return self.package(path);
+        }
+        let (base, directory, package) = match self.files.last() {
+            Some(file) => (
+                file.base.clone(),
+                file.path.parent().unwrap_or(Path::new("")).to_path_buf(),
+                file.package.clone(),
+            ),
+            None => {
+                let root = self.root.clone().ok_or_else(|| {
+                    Error::new(format!(
+                        "cannot read \"{path}\": the converter was given no root"
+                    ))
+                })?;
+                (root, PathBuf::new(), None)
+            }
+        };
+        Ok(SourceFile {
+            path: resolve(&directory, path)?,
+            package,
+            base,
+        })
+    }
+
+    /// Reads and parses the file a path names.
+    fn load(&mut self, path: &str) -> Result<(SourceFile, SyntaxNode)> {
+        let file = self.locate(path)?;
+        if self.files.contains(&file) {
+            return Err(Error::new(format!("cyclic import of \"{}\"", file.name())));
+        }
+        let text = std::fs::read_to_string(file.base.join(&file.path))
+            .map_err(|error| Error::new(format!("cannot read \"{}\": {error}", file.name())))?;
         if text.len() > MAX_IMPORT_LEN {
             return Err(within(
                 &file,

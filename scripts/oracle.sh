@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Regenerates tests/oracle/expected.txt, tests/oracle/style.css,
-# tests/oracle/import/expected.txt and tests/oracle/regex/expected.txt from the
-# official Typst compiler.
+# tests/oracle/import/expected.txt, tests/oracle/packages/expected.txt and
+# tests/oracle/regex/expected.txt from the official Typst compiler.
 #
 # Each line of tests/oracle/cases.txt is one equation, with its dollar signs.
 # Equations listed in tests/oracle/gaps.txt are taken out of the cases
@@ -100,6 +100,26 @@ if [ "$(grep -c '' tests/oracle/import/cases.txt)" != "$(grep -c '' tests/oracle
   echo "the equations that read files do not each give one equation" >&2
   exit 1
 fi
+
+# Equations that import packages from tests/oracle/packages, which Typst finds
+# there first. Its cache is empty, so nothing comes from the network.
+mkdir -p "$work/cache"
+awk '{ print "#[" $0 "]"; print "" }' tests/oracle/packages/cases.txt > "$work/packages.typ"
+"$TYPST" compile --features html --format html --package-path tests/oracle/packages \
+  --package-cache-path "$work/cache" "$work/packages.typ" "$work/packages.html" 2> "$work/log" || { cat "$work/log" >&2; exit 1; }
+perl -0777 -ne 'print "$1\n" while /(<math.*?<\/math>)/gs' "$work/packages.html" > tests/oracle/packages/expected.txt
+if [ "$(grep -c '' tests/oracle/packages/cases.txt)" != "$(grep -c '' tests/oracle/packages/expected.txt)" ]; then
+  echo "the equations that import packages do not each give one equation" >&2
+  exit 1
+fi
+while IFS= read -r line; do
+  printf '#[%s]\n' "$line" > "$work/rejected.typ"
+  if "$TYPST" compile --features html --format html --package-path tests/oracle/packages \
+    --package-cache-path "$work/cache" "$work/rejected.typ" "$work/rejected.html" 2>/dev/null; then
+    echo "Typst accepts a case of tests/oracle/packages/rejected.txt: $line" >&2
+    exit 1
+  fi
+done < tests/oracle/packages/rejected.txt
 
 # Equations with regular expressions, which typml has with its `regex` feature.
 awk '{ print "#[" $0 "]"; print "" }' tests/oracle/regex/cases.txt > "$work/regex.typ"

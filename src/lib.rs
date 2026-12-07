@@ -164,6 +164,12 @@ pub struct Config {
     /// An equation can read any file below the root, so the root should
     /// hold nothing that its authors may not see.
     pub root: Option<PathBuf>,
+    /// The directories that `import "@namespace/name:version"` reads
+    /// packages from, laid out as Typst lays them out:
+    /// `namespace/name/version/typst.toml`. typml downloads nothing: a
+    /// directory where the Typst compiler keeps the packages it downloaded
+    /// works. Without one, importing a package is an error.
+    pub packages: Vec<PathBuf>,
 }
 
 /// Converts equations with a [`Config`].
@@ -176,6 +182,7 @@ pub struct Converter {
     preamble: String,
     extensions: bool,
     root: Option<PathBuf>,
+    packages: Vec<PathBuf>,
 }
 
 impl Converter {
@@ -185,6 +192,7 @@ impl Converter {
             preamble: config.preamble.trim().to_string(),
             extensions: config.extensions,
             root: config.root,
+            packages: config.packages,
         };
         converter.convert("", MathDisplay::Inline)?;
         Ok(converter)
@@ -244,9 +252,11 @@ fn convert_with(
 
     // An imported file is parsed while the equation is being evaluated.
     // WebAssembly has no file system to import from.
-    let imported = match converter.root {
-        Some(_) if cfg!(not(target_family = "wasm")) => MAX_IMPORT_LEN,
-        _ => 0,
+    let reads_files = converter.root.is_some() || !converter.packages.is_empty();
+    let imported = if reads_files && cfg!(not(target_family = "wasm")) {
+        MAX_IMPORT_LEN
+    } else {
+        0
     };
     let stack = STACK_BASE
         + (preamble.len() + source.len() + imported) * STACK_PER_BYTE
@@ -274,7 +284,7 @@ fn convert_tree(
     block: bool,
 ) -> Result<Output, Error> {
     let extensions = converter.extensions;
-    let mut vm = eval::Vm::new(converter.root.as_deref());
+    let mut vm = eval::Vm::new(converter.root.as_deref(), &converter.packages);
     let rules = match preamble {
         Some(preamble) => eval_preamble(&mut vm, preamble)
             .map_err(|error| Error::new(format!("in the preamble: {error}")))?,

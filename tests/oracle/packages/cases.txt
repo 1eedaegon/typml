@@ -1,0 +1,7 @@
+$#import "@preview/demo:0.1.0": norm; norm(v)$
+$#import "@preview/demo:0.1.0": *; dv(f, x) + dv(f, x, deg: 2)$
+$#import "@preview/demo:0.1.0"; #demo.pair($a$) + #demo.one$
+$#import "@preview/demo:0.1.0" as d; #d.norm($x$)$
+$#import "@preview/demo:0.1.0": norm as n; n(x)$
+$#import "@local/helper:1.0.0": unitnorm; unitnorm(u)$
+$#import "@preview/demo:0.1.0": pair; pair(x) + x$

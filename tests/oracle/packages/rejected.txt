@@ -1,0 +1,6 @@
+$#import "@preview/nothing:0.1.0": x$
+$#import "@preview/demo:9.9.9": x$
+$#import "@preview/demo": x$
+$#import "@preview/demo:0.1": x$
+$#import "@Preview demo:0.1.0": x$
+$#import "@preview/demo:0.1.0": missing$

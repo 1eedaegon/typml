@@ -21,6 +21,9 @@ Options:
       --extensions     Write what Typst's MathML leaves out
       --preamble FILE  Typst markup that comes before every equation
       --root DIR       The directory that `import` and `include` read from
+      --packages DIR   A directory of packages for `import \"@ns/name:1.0.0\"`,
+                       laid out as ns/name/1.0.0. Can be given more than once.
+                       Typst's own package directories are searched after.
       --batch          Read JSON lines from standard input and write one per
                        equation (see below)
       --css            Print the stylesheet that MathML from typml needs
@@ -112,6 +115,10 @@ fn parse_options(mut args: impl Iterator<Item = String>) -> Result<Option<Option
                     .map_err(|error| format!("cannot read {path}: {error}"))?;
             }
             "--root" => options.config.root = Some(PathBuf::from(value(&mut args, "--root")?)),
+            "--packages" => options
+                .config
+                .packages
+                .push(PathBuf::from(value(&mut args, "--packages")?)),
             "--css" => {
                 print!("{}", typml::CSS);
                 return Ok(None);
@@ -135,10 +142,47 @@ fn parse_options(mut args: impl Iterator<Item = String>) -> Result<Option<Option
             _ => options.equations.push(arg),
         }
     }
+    options.config.packages.extend(typst_package_directories());
     if options.batch && !options.equations.is_empty() {
         return Err("--batch reads the equations from standard input".into());
     }
     Ok(Some(options))
+}
+
+/// Where the Typst compiler keeps packages: its data directory for local
+/// ones and its cache for downloaded ones, or the directories that
+/// `TYPST_PACKAGE_PATH` and `TYPST_PACKAGE_CACHE_PATH` name.
+fn typst_package_directories() -> Vec<PathBuf> {
+    let env = |name: &str| {
+        std::env::var_os(name)
+            .filter(|value| !value.is_empty())
+            .map(PathBuf::from)
+    };
+    let home = env("HOME");
+    let (data, cache) = if cfg!(target_os = "macos") {
+        let library = home.map(|home| home.join("Library"));
+        (
+            library
+                .as_ref()
+                .map(|library| library.join("Application Support")),
+            library.map(|library| library.join("Caches")),
+        )
+    } else if cfg!(windows) {
+        (env("APPDATA"), env("LOCALAPPDATA"))
+    } else {
+        (
+            env("XDG_DATA_HOME").or_else(|| home.as_ref().map(|home| home.join(".local/share"))),
+            env("XDG_CACHE_HOME").or_else(|| home.map(|home| home.join(".cache"))),
+        )
+    };
+    let data = env("TYPST_PACKAGE_PATH").or_else(|| data.map(|dir| dir.join("typst/packages")));
+    let cache =
+        env("TYPST_PACKAGE_CACHE_PATH").or_else(|| cache.map(|dir| dir.join("typst/packages")));
+    [data, cache]
+        .into_iter()
+        .flatten()
+        .filter(|dir| dir.is_dir())
+        .collect()
 }
 
 /// Converts the equations of JSON lines, one line of output for each.

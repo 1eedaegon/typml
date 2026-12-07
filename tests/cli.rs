@@ -210,3 +210,18 @@ fn a_wrong_preamble_stops_before_any_equation() {
     assert_eq!(stdout(&output), "");
     std::fs::remove_dir_all(&directory).unwrap();
 }
+
+#[test]
+fn packages_come_from_the_given_directory() {
+    let packages = concat!(env!("CARGO_MANIFEST_DIR"), "/tests/oracle/packages");
+    let output = typml(
+        &[
+            "--packages",
+            packages,
+            "#import \"@local/helper:1.0.0\": unitnorm; unitnorm(u)",
+        ],
+        "",
+    );
+    assert!(output.status.success(), "{}", stderr(&output));
+    assert!(stdout(&output).contains("<mo>‖</mo>"));
+}
