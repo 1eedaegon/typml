@@ -7639,3 +7639,233 @@ $#repr(("key with space": 1, "1st": 2, ok: 3))$
 $#repr("quote \" and 'single' and \\ and tab	end")$
 $#[#show "ab": [ab]; $"xabx"$]$
 $#[#show "a": [aa]; $"a"$]$
+$#repr($x$.body.func())$
+$#repr($x$.body.fields())$
+$#repr($x$.body)$
+$#if ($x$.body).has("body") [yes] else [no]$
+$#($x$.body).at("nothing", default: [none])$
+$#repr($12$.body.func())$
+$#repr($12$.body.fields())$
+$#repr($12$.body)$
+$#if ($12$.body).has("body") [yes] else [no]$
+$#($12$.body).at("nothing", default: [none])$
+$#repr($"ab"$.body.func())$
+$#repr($"ab"$.body.fields())$
+$#repr($"ab"$.body)$
+$#if ($"ab"$.body).has("body") [yes] else [no]$
+$#($"ab"$.body).at("nothing", default: [none])$
+$#repr($a b$.body.func())$
+$#repr($a b$.body.fields())$
+$#repr($a b$.body)$
+$#if ($a b$.body).has("body") [yes] else [no]$
+$#($a b$.body).at("nothing", default: [none])$
+$#repr($a b$.body.children.at(1).func())$
+$#repr($a b$.body.children.at(1).fields())$
+$#repr($a b$.body.children.at(1))$
+$#if ($a b$.body.children.at(1)).has("body") [yes] else [no]$
+$#($a b$.body.children.at(1)).at("nothing", default: [none])$
+$#repr($x^2_1$.body.func())$
+$#repr($x^2_1$.body.fields())$
+$#repr($x^2_1$.body)$
+$#if ($x^2_1$.body).has("body") [yes] else [no]$
+$#($x^2_1$.body).at("nothing", default: [none])$
+$#repr($x^2$.body.func())$
+$#repr($x^2$.body.fields())$
+$#repr($x^2$.body)$
+$#if ($x^2$.body).has("body") [yes] else [no]$
+$#($x^2$.body).at("nothing", default: [none])$
+$#repr($x'$.body.func())$
+$#repr($x'$.body.fields())$
+$#repr($x'$.body)$
+$#if ($x'$.body).has("body") [yes] else [no]$
+$#($x'$.body).at("nothing", default: [none])$
+$#repr($a/b$.body.func())$
+$#repr($a/b$.body.fields())$
+$#repr($a/b$.body)$
+$#if ($a/b$.body).has("body") [yes] else [no]$
+$#($a/b$.body).at("nothing", default: [none])$
+$#repr($frac(a, b)$.body.func())$
+$#repr($frac(a, b)$.body.fields())$
+$#repr($frac(a, b)$.body)$
+$#if ($frac(a, b)$.body).has("body") [yes] else [no]$
+$#($frac(a, b)$.body).at("nothing", default: [none])$
+$#repr($binom(n, k)$.body.func())$
+$#repr($binom(n, k)$.body.fields())$
+$#repr($binom(n, k)$.body)$
+$#if ($binom(n, k)$.body).has("body") [yes] else [no]$
+$#($binom(n, k)$.body).at("nothing", default: [none])$
+$#repr($root(3, x)$.body.func())$
+$#repr($root(3, x)$.body.fields())$
+$#repr($root(3, x)$.body)$
+$#if ($root(3, x)$.body).has("body") [yes] else [no]$
+$#($root(3, x)$.body).at("nothing", default: [none])$
+$#repr($sqrt(x)$.body.func())$
+$#repr($sqrt(x)$.body.fields())$
+$#repr($sqrt(x)$.body)$
+$#if ($sqrt(x)$.body).has("body") [yes] else [no]$
+$#($sqrt(x)$.body).at("nothing", default: [none])$
+$#repr($(a)$.body.func())$
+$#repr($(a)$.body.fields())$
+$#repr($(a)$.body)$
+$#if ($(a)$.body).has("body") [yes] else [no]$
+$#($(a)$.body).at("nothing", default: [none])$
+$#repr($lr(( a ), size: #150%)$.body.func())$
+$#repr($lr(( a ), size: #150%)$.body.fields())$
+$#repr($lr(( a ), size: #150%)$.body)$
+$#if ($lr(( a ), size: #150%)$.body).has("body") [yes] else [no]$
+$#($lr(( a ), size: #150%)$.body).at("nothing", default: [none])$
+$#repr($lr(a mid(|) b)$.body.func())$
+$#repr($lr(a mid(|) b)$.body.fields())$
+$#repr($lr(a mid(|) b)$.body)$
+$#if ($lr(a mid(|) b)$.body).has("body") [yes] else [no]$
+$#($lr(a mid(|) b)$.body).at("nothing", default: [none])$
+$#repr($abs(x)$.body.func())$
+$#repr($abs(x)$.body.fields())$
+$#repr($abs(x)$.body)$
+$#if ($abs(x)$.body).has("body") [yes] else [no]$
+$#($abs(x)$.body).at("nothing", default: [none])$
+$#repr($hat(x)$.body.func())$
+$#repr($hat(x)$.body.fields())$
+$#repr($hat(x)$.body)$
+$#if ($hat(x)$.body).has("body") [yes] else [no]$
+$#($hat(x)$.body).at("nothing", default: [none])$
+$#repr($overline(x)$.body.func())$
+$#repr($overline(x)$.body.fields())$
+$#repr($overline(x)$.body)$
+$#if ($overline(x)$.body).has("body") [yes] else [no]$
+$#($overline(x)$.body).at("nothing", default: [none])$
+$#repr($underbrace(x, y)$.body.func())$
+$#repr($underbrace(x, y)$.body.fields())$
+$#repr($underbrace(x, y)$.body)$
+$#if ($underbrace(x, y)$.body).has("body") [yes] else [no]$
+$#($underbrace(x, y)$.body).at("nothing", default: [none])$
+$#repr($cancel(x)$.body.func())$
+$#repr($cancel(x)$.body.fields())$
+$#repr($cancel(x)$.body)$
+$#if ($cancel(x)$.body).has("body") [yes] else [no]$
+$#($cancel(x)$.body).at("nothing", default: [none])$
+$#repr($vec(1, 2)$.body.func())$
+$#repr($vec(1, 2)$.body.fields())$
+$#repr($vec(1, 2)$.body)$
+$#if ($vec(1, 2)$.body).has("body") [yes] else [no]$
+$#($vec(1, 2)$.body).at("nothing", default: [none])$
+$#repr($mat(1, 2; 3, 4)$.body.func())$
+$#repr($mat(1, 2; 3, 4)$.body.fields())$
+$#repr($mat(1, 2; 3, 4)$.body)$
+$#if ($mat(1, 2; 3, 4)$.body).has("body") [yes] else [no]$
+$#($mat(1, 2; 3, 4)$.body).at("nothing", default: [none])$
+$#repr($cases(a, b)$.body.func())$
+$#repr($cases(a, b)$.body.fields())$
+$#repr($cases(a, b)$.body)$
+$#if ($cases(a, b)$.body).has("body") [yes] else [no]$
+$#($cases(a, b)$.body).at("nothing", default: [none])$
+$#repr($op("tr")$.body.func())$
+$#repr($op("tr")$.body.fields())$
+$#repr($op("tr")$.body)$
+$#if ($op("tr")$.body).has("body") [yes] else [no]$
+$#($op("tr")$.body).at("nothing", default: [none])$
+$#repr($sin$.body.func())$
+$#repr($sin$.body.fields())$
+$#repr($sin$.body)$
+$#if ($sin$.body).has("body") [yes] else [no]$
+$#($sin$.body).at("nothing", default: [none])$
+$#repr($class("relation", x)$.body.func())$
+$#repr($class("relation", x)$.body.fields())$
+$#repr($class("relation", x)$.body)$
+$#if ($class("relation", x)$.body).has("body") [yes] else [no]$
+$#($class("relation", x)$.body).at("nothing", default: [none])$
+$#repr($limits(x)$.body.func())$
+$#repr($limits(x)$.body.fields())$
+$#repr($limits(x)$.body)$
+$#if ($limits(x)$.body).has("body") [yes] else [no]$
+$#($limits(x)$.body).at("nothing", default: [none])$
+$#repr($scripts(x)$.body.func())$
+$#repr($scripts(x)$.body.fields())$
+$#repr($scripts(x)$.body)$
+$#if ($scripts(x)$.body).has("body") [yes] else [no]$
+$#($scripts(x)$.body).at("nothing", default: [none])$
+$#repr($stretch(->)$.body.func())$
+$#repr($stretch(->)$.body.fields())$
+$#repr($stretch(->)$.body)$
+$#if ($stretch(->)$.body).has("body") [yes] else [no]$
+$#($stretch(->)$.body).at("nothing", default: [none])$
+$#repr($bold(x)$.body.func())$
+$#repr($bold(x)$.body.fields())$
+$#repr($bold(x)$.body)$
+$#if ($bold(x)$.body).has("body") [yes] else [no]$
+$#($bold(x)$.body).at("nothing", default: [none])$
+$#repr($upright(x)$.body.func())$
+$#repr($upright(x)$.body.fields())$
+$#repr($upright(x)$.body)$
+$#if ($upright(x)$.body).has("body") [yes] else [no]$
+$#($upright(x)$.body).at("nothing", default: [none])$
+$#repr($display(x)$.body.func())$
+$#repr($display(x)$.body.fields())$
+$#repr($display(x)$.body)$
+$#if ($display(x)$.body).has("body") [yes] else [no]$
+$#($display(x)$.body).at("nothing", default: [none])$
+$#repr($x #h(1em) y$.body.children.at(1).func())$
+$#repr($x #h(1em) y$.body.children.at(1).fields())$
+$#repr($x #h(1em) y$.body.children.at(1))$
+$#if ($x #h(1em) y$.body.children.at(1)).has("body") [yes] else [no]$
+$#($x #h(1em) y$.body.children.at(1)).at("nothing", default: [none])$
+$#repr($quad$.body.func())$
+$#repr($quad$.body.fields())$
+$#repr($quad$.body)$
+$#if ($quad$.body).has("body") [yes] else [no]$
+$#($quad$.body).at("nothing", default: [none])$
+$#repr($a & b$.body.children.at(1).func())$
+$#repr($a & b$.body.children.at(1).fields())$
+$#repr($a & b$.body.children.at(1))$
+$#if ($a & b$.body.children.at(1)).has("body") [yes] else [no]$
+$#($a & b$.body.children.at(1)).at("nothing", default: [none])$
+$#repr($a \ b$.body.children.at(1).func())$
+$#repr($a \ b$.body.children.at(1).fields())$
+$#repr($a \ b$.body.children.at(1))$
+$#if ($a \ b$.body.children.at(1)).has("body") [yes] else [no]$
+$#($a \ b$.body.children.at(1)).at("nothing", default: [none])$
+$#repr($x$.func())$
+$#repr($x$.fields())$
+$#repr($x$)$
+$#if ($x$).has("body") [yes] else [no]$
+$#($x$).at("nothing", default: [none])$
+$#repr($+$.body.func())$
+$#repr($+$.body.fields())$
+$#repr($+$.body)$
+$#if ($+$.body).has("body") [yes] else [no]$
+$#($+$.body).at("nothing", default: [none])$
+$#repr($[a]$.body.func())$
+$#repr($[a]$.body.fields())$
+$#repr($[a]$.body)$
+$#if ($[a]$.body).has("body") [yes] else [no]$
+$#($[a]$.body).at("nothing", default: [none])$
+$#repr($x^2$.body.base)$
+$#repr($x^2$.body.t)$
+$#repr($(a + b)$.body.body.children)$
+$#if $x^2$.body.func() == math.attach [yes] else [no]$
+$#if $x$.body.func() == math.attach [yes] else [no]$
+$#if $a/b$.body.func() == math.frac [yes] else [no]$
+$#if [#math.plus] == $+$.body [yes] else [no]$
+$#if $x$ == $x$ [yes] else [no]$
+$#if $x$.body == $y$.body [yes] else [no]$
+$#if [a] == [a] [yes] else [no]$
+$#repr(math.frac) #repr(math.attach) #repr(math.sqrt) #repr([].func()) #repr($x$.func())$
+$#let ff(..a) = repr(a.pos()); ff(T, +a, -b)$
+$#let it = $x_1$.body; #math.attach(it.base, t: $2$, b: it.b)$
+$#let parts(c) = if c.has("children") { c.children.len() } else { 1 }; #parts($a b c$.body) #parts($a$.body)$
+$#repr($x$.body.text) #repr($12$.body.text)$
+$#repr((3, 1, 2).sorted())$
+$#repr((3, 1, 2).sorted(key: x => -x))$
+$#repr(("b", "a", "c").sorted(by: (x, y) => x > y))$
+$#repr((1, 2, 3, 4).find(x => x > 2)) #repr((1, 2).find(x => x > 5))$
+$#repr((1, 2, 3, 4).position(x => x > 2))$
+$#repr((1, 2, 1, 3, 2).dedup())$
+$#repr((1, -1, 2).dedup(key: calc.abs))$
+$#repr((1, 2, 3).reduce((a, b) => a + b)) #repr(().reduce((a, b) => a))$
+$#repr((1, 2, 3).intersperse(0))$
+$#repr((1, 2, 3, 4, 5).chunks(2)) #repr((1, 2, 3, 4, 5).chunks(2, exact: true))$
+$#repr((1, 2, 3, 4).windows(3))$
+$#repr((("a", 1), ("b", 2)).to-dict())$
+$#"hello".slice(1, 3) #"hello".slice(-2) #"hello".slice(1, count: 2) #"héllo".at(1)$
+$#repr(math.attach($x$, t: $2$).fields())$
+$#repr($lr(( a ), size: #150%)$.body.size)$

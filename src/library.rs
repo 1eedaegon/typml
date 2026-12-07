@@ -76,6 +76,9 @@ pub enum Native {
     /// A constructor of a value without effect on MathML.
     Opaque(&'static str),
     Calc(Calc),
+    /// The function of an element that typml has no other function for,
+    /// such as `sequence`, as `func()` returns it.
+    Element(&'static str),
 }
 
 fn native(native: Native) -> Value {
@@ -273,6 +276,94 @@ impl Native {
         })
     }
 
+    /// The name the function has in Typst, as `repr` writes it.
+    pub fn name(self) -> Option<&'static str> {
+        if let Some(element) = self.element() {
+            return Some(element);
+        }
+        if let Some(kind) = self.type_name() {
+            return Some(type_repr(kind));
+        }
+        Some(match self {
+            Self::Sqrt => "sqrt",
+            Self::Style(StyleChange::Italic(false)) => "upright",
+            Self::Style(StyleChange::Italic(true)) => "italic",
+            Self::Style(StyleChange::Bold(_)) => "bold",
+            Self::Style(StyleChange::Variant(variant)) => match variant {
+                MathVariant::Plain => "serif",
+                MathVariant::SansSerif => "sans",
+                MathVariant::Chancery => "cal",
+                MathVariant::Roundhand => "scr",
+                MathVariant::Fraktur => "frak",
+                MathVariant::Monospace => "mono",
+                MathVariant::DoubleStruck => "bb",
+                _ => return None,
+            },
+            Self::Size(MathSize::Display, _) => "display",
+            Self::Size(MathSize::Text, _) => "inline",
+            Self::Size(MathSize::Script, _) => "script",
+            Self::Size(MathSize::ScriptScript, _) => "sscript",
+            Self::Delimited('|', _) => "abs",
+            Self::Delimited('‖', _) => "norm",
+            Self::Delimited('⌊', '⌋') => "floor",
+            Self::Delimited('⌈', _) => "ceil",
+            Self::Delimited('⌊', _) => "round",
+            Self::Range => "range",
+            Self::Upper => "upper",
+            Self::Lower => "lower",
+            Self::Lorem => "lorem",
+            Self::Numbering => "numbering",
+            Self::Assert => "assert",
+            Self::Repr => "repr",
+            Self::Metadata => "metadata",
+            Self::Opaque(name) => name,
+            Self::Calc(function) => function.name(),
+            _ => return None,
+        })
+    }
+
+    /// The element this function makes, if it makes one: `frac` for
+    /// `math.frac`, but none for `math.sqrt`, which makes a `root`.
+    pub fn element(self) -> Option<&'static str> {
+        Some(match self {
+            Self::Frac => "frac",
+            Self::Binom => "binom",
+            Self::Root => "root",
+            Self::Vector => "vec",
+            Self::Matrix => "mat",
+            Self::Cases => "cases",
+            Self::Lr => "lr",
+            Self::Mid => "mid",
+            Self::Attach => "attach",
+            Self::Scripts => "scripts",
+            Self::Limits => "limits",
+            Self::Op => "op",
+            Self::Class => "class",
+            Self::Stretch => "stretch",
+            Self::Cancel => "cancel",
+            Self::Line { below: true } => "underline",
+            Self::Line { below: false } => "overline",
+            Self::Spreader(c, below) => {
+                return Content::Spreader {
+                    body: Box::new(Content::empty()),
+                    annotation: None,
+                    c,
+                    below,
+                }
+                .element()
+                .into();
+            }
+            Self::Primes => "primes",
+            Self::Text => "text",
+            Self::AnyAccent => "accent",
+            Self::H => "h",
+            Self::Linebreak => "linebreak",
+            Self::Equation => "equation",
+            Self::Html(name) | Self::Absent(name, _) | Self::Element(name) => name,
+            _ => return None,
+        })
+    }
+
     /// The type whose methods this constructor gives access to.
     pub fn type_name(self) -> Option<&'static str> {
         match self {
@@ -421,6 +512,9 @@ impl Native {
                 return Err(Error::unsupported(format!("converting a value to {kind}")));
             }
             Self::Html(name) => Value::Content(html_element(name, &mut args)?),
+            Self::Element(name) => {
+                return Err(Error::unsupported(format!("calling the `{name}` element")));
+            }
             Self::Linebreak => {
                 args.ignore(&["justify"]);
                 Value::Content(Content::Linebreak)
@@ -582,8 +676,7 @@ impl Native {
             Self::Size(size, cramped) => {
                 let cramped = args.named_bool("cramped", cramped)?;
                 args.expect("body")?
-                    .styled(StyleChange::Size(size))
-                    .styled(StyleChange::Cramped(cramped))
+                    .styled(StyleChange::SizeCramped(size, cramped))
             }
             Self::Lr => {
                 let size = args.named_size()?;
@@ -700,7 +793,8 @@ impl Native {
             | Self::Absent(..)
             | Self::Metadata
             | Self::Opaque(_)
-            | Self::Calc(_) => unreachable!("handled by `call`"),
+            | Self::Calc(_)
+            | Self::Element(_) => unreachable!("handled by `call`"),
         })
     }
 }
@@ -741,7 +835,7 @@ const REPR_MAX_ITEMS: usize = 40;
 const REPR_MAX_WIDTH: usize = 50;
 
 /// A string as Typst writes it in code.
-fn repr_str(text: &str) -> String {
+pub fn repr_str(text: &str) -> String {
     let mut out = String::with_capacity(text.len() + 2);
     out.push('"');
     for c in text.chars() {
@@ -778,7 +872,7 @@ fn pretty_comma_list(parts: &[String], trailing_comma: bool) -> String {
 
 /// A list in parentheses, indented when it takes several lines. Ported from
 /// `pretty_array_like` in the same file.
-fn pretty_array_like(parts: &[String], trailing_comma: bool) -> String {
+pub fn pretty_array_like(parts: &[String], trailing_comma: bool) -> String {
     let list = pretty_comma_list(parts, trailing_comma);
     let mut out = String::from("(");
     if list.contains('\n') {
@@ -812,6 +906,10 @@ pub fn repr(value: &Value) -> Result<String> {
         Value::Func(Func::Native(native)) if native.type_name().is_some() => {
             type_repr(native.type_name().expect("checked above")).into()
         }
+        Value::Func(Func::Native(native)) if native.name().is_some() => {
+            native.name().expect("checked above").into()
+        }
+        Value::Content(content) => content.repr()?,
         Value::Rel(size) => {
             let mut parts = Vec::new();
             let rounded = |value: f64| typst_utils::round_with_precision(value, 2);
@@ -826,6 +924,22 @@ pub fn repr(value: &Value) -> Result<String> {
             }
             parts.join(" + ")
         }
+        Value::Relative(size) => {
+            let rounded = |value: f64| typst_utils::round_with_precision(value, 2);
+            let mut absolute = Vec::new();
+            if size.pt != 0.0 || size.em == 0.0 {
+                absolute.push(format!("{}pt", rounded(size.pt)));
+            }
+            if size.em != 0.0 {
+                absolute.push(format!("{}em", rounded(size.em)));
+            }
+            format!(
+                "{}% + {}",
+                rounded(size.ratio * 100.0),
+                absolute.join(" + ")
+            )
+        }
+        Value::Opaque("styles") => "styles(..)".into(),
         Value::Angle(radians) => {
             let degrees = radians / (std::f64::consts::PI / 180.0);
             format!("{}deg", typst_utils::round_with_precision(degrees, 2))

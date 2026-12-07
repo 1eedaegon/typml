@@ -49,6 +49,45 @@ pub enum Calc {
 }
 
 /// A member of the `calc` module.
+impl Calc {
+    /// The name of the function in `calc`.
+    pub fn name(self) -> &'static str {
+        match self {
+            Self::Abs => "abs",
+            Self::Pow => "pow",
+            Self::Sqrt => "sqrt",
+            Self::Floor => "floor",
+            Self::Ceil => "ceil",
+            Self::Round => "round",
+            Self::Trunc => "trunc",
+            Self::Min => "min",
+            Self::Max => "max",
+            Self::Rem => "rem",
+            Self::Quo => "quo",
+            Self::Even => "even",
+            Self::Odd => "odd",
+            Self::Sin => "sin",
+            Self::Cos => "cos",
+            Self::Tan => "tan",
+            Self::Asin => "asin",
+            Self::Acos => "acos",
+            Self::Atan => "atan",
+            Self::Exp => "exp",
+            Self::Ln => "ln",
+            Self::Log => "log",
+            Self::Fact => "fact",
+            Self::Binom => "binom",
+            Self::Gcd => "gcd",
+            Self::Lcm => "lcm",
+            Self::Clamp => "clamp",
+            Self::Norm => "norm",
+            Self::Sinh => "sinh",
+            Self::Cosh => "cosh",
+            Self::Tanh => "tanh",
+        }
+    }
+}
+
 pub fn member(name: &str) -> Option<Value> {
     Some(match name {
         "pi" => Value::Float(std::f64::consts::PI),

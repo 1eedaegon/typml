@@ -25,6 +25,7 @@
 mod calc;
 mod content;
 mod eval;
+mod fields;
 mod ir;
 mod library;
 mod lorem;

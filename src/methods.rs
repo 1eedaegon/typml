@@ -43,6 +43,34 @@ impl Vm {
             Value::Array(values) => self.array_method(values, name, &mut args)?,
             Value::Str(text) => self.string_method(&text, name, &mut args)?,
             Value::Dict(pairs) => dict_method(pairs, name, &mut args)?,
+            Value::Content(content) => match name {
+                "func" => Some(content.element_func()),
+                "fields" => Some(Value::Dict(
+                    content
+                        .fields()
+                        .into_iter()
+                        .map(|(name, value)| (name.to_string(), value))
+                        .collect(),
+                )),
+                "has" => {
+                    let field = args.expect_value("field")?.text()?;
+                    Some(Value::Bool(content.field(&field).is_some()))
+                }
+                "at" => {
+                    let field = args.expect_value("field")?.text()?;
+                    let default = args.named("default");
+                    Some(match (content.field(&field), default) {
+                        (Some(value), _) => value,
+                        (None, Some(default)) => default,
+                        (None, None) => {
+                            return Err(Error::new(format!(
+                                "content does not contain field \"{field}\" and no default value was specified"
+                            )));
+                        }
+                    })
+                }
+                _ => None,
+            },
             Value::Func(function) if name == "with" => {
                 let ahead = std::mem::replace(
                     &mut args,
@@ -233,6 +261,117 @@ impl Vm {
                         .collect(),
                 )
             }
+            "find" | "position" => {
+                let test = function(args.expect_value("searcher")?)?;
+                let mut found = Value::None;
+                for (i, value) in values.into_iter().enumerate() {
+                    if self.apply(&test, vec![value.clone()])?.bool()? {
+                        found = if name == "find" {
+                            value
+                        } else {
+                            Value::Int(i as i64)
+                        };
+                        break;
+                    }
+                }
+                found
+            }
+            "sorted" => {
+                let key = args.named("key").map(function).transpose()?;
+                let by = args.named("by").map(function).transpose()?;
+                let keyed = match &key {
+                    Some(key) => values
+                        .into_iter()
+                        .map(|value| Ok((self.apply(key, vec![value.clone()])?, value)))
+                        .collect::<Result<Vec<_>>>()?,
+                    None => values
+                        .into_iter()
+                        .map(|value| (value.clone(), value))
+                        .collect(),
+                };
+                let sorted = match by {
+                    Some(by) => merge_sort(keyed, &mut |a, b| {
+                        self.apply(&by, vec![a.0.clone(), b.0.clone()])?.bool()
+                    })?,
+                    None => merge_sort(keyed, &mut |a, b| {
+                        Ok(ops::compare(&a.0, &b.0)? != std::cmp::Ordering::Greater)
+                    })?,
+                };
+                Value::Array(sorted.into_iter().map(|(_, value)| value).collect())
+            }
+            "dedup" => {
+                let key = args.named("key").map(function).transpose()?;
+                let mut kept: Vec<(Value, Value)> = Vec::new();
+                for value in values {
+                    let id = match &key {
+                        Some(key) => self.apply(key, vec![value.clone()])?,
+                        None => value.clone(),
+                    };
+                    if !kept.iter().any(|(seen, _)| ops::equal(seen, &id)) {
+                        kept.push((id, value));
+                    }
+                }
+                Value::Array(kept.into_iter().map(|(_, value)| value).collect())
+            }
+            "reduce" => {
+                let reducer = function(args.expect_value("reducer")?)?;
+                let mut values = values.into_iter();
+                let mut accumulator = values.next().unwrap_or(Value::None);
+                for value in values {
+                    accumulator = self.apply(&reducer, vec![accumulator, value])?;
+                }
+                accumulator
+            }
+            "intersperse" => {
+                let separator = args.expect_value("separator")?;
+                let mut out = Vec::with_capacity(values.len() * 2);
+                for (i, value) in values.into_iter().enumerate() {
+                    if i > 0 {
+                        out.push(separator.clone());
+                    }
+                    out.push(value);
+                }
+                Value::Array(out)
+            }
+            "chunks" | "windows" => {
+                let size = usize::try_from(args.expect_value("size")?.int()?)
+                    .ok()
+                    .filter(|&size| size > 0)
+                    .ok_or_else(|| Error::new("number must be positive"))?;
+                let exact = name == "chunks" && args.named_flag("exact")?.unwrap_or(false);
+                let pieces: Vec<Value> = match (name, exact) {
+                    ("windows", _) => values
+                        .windows(size)
+                        .map(|w| Value::Array(w.to_vec()))
+                        .collect(),
+                    (_, true) => values
+                        .chunks_exact(size)
+                        .map(|c| Value::Array(c.to_vec()))
+                        .collect(),
+                    _ => values
+                        .chunks(size)
+                        .map(|c| Value::Array(c.to_vec()))
+                        .collect(),
+                };
+                Value::Array(pieces)
+            }
+            "to-dict" => {
+                let mut pairs: Vec<(String, Value)> = Vec::new();
+                for value in values {
+                    let pair = value
+                        .array()
+                        .map_err(|_| Error::new("expected (str, any) pairs"))?;
+                    let [key, value]: [Value; 2] = pair
+                        .try_into()
+                        .map_err(|_| Error::new("expected pairs of length 2"))?;
+                    let key = key.text()?;
+                    match pairs.iter_mut().find(|(existing, _)| *existing == key) {
+                        Some(pair) => pair.1 = value,
+                        None => pairs.push((key, value)),
+                    }
+                }
+                Value::Dict(pairs)
+            }
             "flatten" => {
                 fn flatten(values: Vec<Value>, out: &mut Vec<Value>) {
                     for value in values {
@@ -278,4 +417,32 @@ fn dict_method(
         ),
         _ => return Ok(None),
     }))
+}
+
+/// A stable merge sort whose comparison can fail, and which never panics on
+/// an order that is not total. `in_order(a, b)` says whether `a` may stay
+/// before `b`.
+fn merge_sort<T>(
+    items: Vec<T>,
+    in_order: &mut dyn FnMut(&T, &T) -> Result<bool>,
+) -> Result<Vec<T>> {
+    if items.len() <= 1 {
+        return Ok(items);
+    }
+    let mut items = items;
+    let right = items.split_off(items.len() / 2);
+    let left = merge_sort(items, in_order)?;
+    let right = merge_sort(right, in_order)?;
+    let mut out = Vec::with_capacity(left.len() + right.len());
+    let (mut left, mut right) = (left.into_iter().peekable(), right.into_iter().peekable());
+    while let (Some(a), Some(b)) = (left.peek(), right.peek()) {
+        if in_order(a, b)? {
+            out.push(left.next().expect("peeked"));
+        } else {
+            out.push(right.next().expect("peeked"));
+        }
+    }
+    out.extend(left);
+    out.extend(right);
+    Ok(out)
 }

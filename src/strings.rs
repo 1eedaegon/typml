@@ -1,5 +1,7 @@
 //! Methods on strings, following `typst-library/src/foundations/str.rs`.
 
+use unicode_segmentation::UnicodeSegmentation;
+
 use crate::Error;
 use crate::eval::Vm;
 use crate::ir::Align;
@@ -124,6 +126,46 @@ impl Vm {
                 Value::Str(c.ok_or_else(|| Error::new("string is empty"))?.to_string())
             }
             "rev" => Value::Str(text.chars().rev().collect()),
+            "at" | "slice" => {
+                let len = text.len() as i64;
+                let locate = |index: i64| -> Result<usize> {
+                    let resolved = if index < 0 { len + index } else { index };
+                    if !(0..=len).contains(&resolved) {
+                        return Err(Error::new(format!(
+                            "string index out of bounds (index: {index}, len: {len})"
+                        )));
+                    }
+                    let at = resolved as usize;
+                    if !text.is_char_boundary(at) {
+                        return Err(Error::new(format!(
+                            "string index {index} is not a character boundary"
+                        )));
+                    }
+                    Ok(at)
+                };
+                let start = locate(args.expect_value("start")?.int()?)?;
+                if name == "at" {
+                    let default = args.named("default");
+                    match text[start..].graphemes(true).next() {
+                        Some(cluster) => Value::Str(cluster.to_string()),
+                        None => default.ok_or_else(|| {
+                            Error::new(format!(
+                                "string index out of bounds (index: {start}, len: {len})"
+                            ))
+                        })?,
+                    }
+                } else {
+                    let end = match (args.next(), args.named("count")) {
+                        (Some(Value::None) | None, None) => text.len(),
+                        (Some(end), None) => locate(end.int()?)?,
+                        (None, Some(count)) => locate(start as i64 + count.int()?)?,
+                        (Some(_), Some(_)) => {
+                            return Err(Error::new("`end` and `count` are mutually exclusive"));
+                        }
+                    };
+                    Value::Str(text[start..end.max(start)].to_string())
+                }
+            }
             "clusters" | "codepoints" => {
                 Value::Array(text.chars().map(|c| Value::Str(c.to_string())).collect())
             }

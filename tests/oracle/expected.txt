@@ -7639,3 +7639,233 @@
 <math><mtext>"quote \" and 'single' and \\ and tab\tend"</mtext></math>
 <math><mtext>x</mtext><mtext>ab</mtext><mtext>x</mtext></math>
 <math><mtext>aa</mtext></math>
+<math><mtext>symbol</mtext></math>
+<math><mtext>(text: "x")</mtext></math>
+<math><mtext>[x]</mtext></math>
+<math><mtext>no</mtext></math>
+<math><mtext>none</mtext></math>
+<math><mtext>text</mtext></math>
+<math><mtext>(text: "12")</mtext></math>
+<math><mtext>[12]</mtext></math>
+<math><mtext>no</mtext></math>
+<math><mtext>none</mtext></math>
+<math><mtext>text</mtext></math>
+<math><mtext>(text: "ab")</mtext></math>
+<math><mtext>[ab]</mtext></math>
+<math><mtext>no</mtext></math>
+<math><mtext>none</mtext></math>
+<math><mtext>sequence</mtext></math>
+<math><mtext>(children: ([a], [ ], [b]))</mtext></math>
+<math><mtext>sequence([a], [ ], [b])</mtext></math>
+<math><mtext>no</mtext></math>
+<math><mtext>none</mtext></math>
+<math><mtext>space</mtext></math>
+<math><mtext>(:)</mtext></math>
+<math><mtext>[ ]</mtext></math>
+<math><mtext>no</mtext></math>
+<math><mtext>none</mtext></math>
+<math><mtext>attach</mtext></math>
+<math><mtext>(base: [x], t: [2], b: [1])</mtext></math>
+<math><mtext>attach(base: [x], t: [2], b: [1])</mtext></math>
+<math><mtext>no</mtext></math>
+<math><mtext>none</mtext></math>
+<math><mtext>attach</mtext></math>
+<math><mtext>(base: [x], t: [2])</mtext></math>
+<math><mtext>attach(base: [x], t: [2])</mtext></math>
+<math><mtext>no</mtext></math>
+<math><mtext>none</mtext></math>
+<math><mtext>attach</mtext></math>
+<math><mtext>(base: [x], tr: primes(count: 1))</mtext></math>
+<math><mtext>attach(base: [x], tr: primes(count: 1))</mtext></math>
+<math><mtext>no</mtext></math>
+<math><mtext>none</mtext></math>
+<math><mtext>frac</mtext></math>
+<math><mtext>(num: [a], denom: [b])</mtext></math>
+<math><mtext>frac(num: [a], denom: [b])</mtext></math>
+<math><mtext>no</mtext></math>
+<math><mtext>none</mtext></math>
+<math><mtext>frac</mtext></math>
+<math><mtext>(num: [a], denom: [b])</mtext></math>
+<math><mtext>frac(num: [a], denom: [b])</mtext></math>
+<math><mtext>no</mtext></math>
+<math><mtext>none</mtext></math>
+<math><mtext>binom</mtext></math>
+<math><mtext>(upper: [n], lower: ([k],))</mtext></math>
+<math><mtext>binom(upper: [n], lower: ([k],))</mtext></math>
+<math><mtext>no</mtext></math>
+<math><mtext>none</mtext></math>
+<math><mtext>root</mtext></math>
+<math><mtext>(index: [3], radicand: [x])</mtext></math>
+<math><mtext>root(index: [3], radicand: [x])</mtext></math>
+<math><mtext>no</mtext></math>
+<math><mtext>none</mtext></math>
+<math><mtext>root</mtext></math>
+<math><mtext>(radicand: [x])</mtext></math>
+<math><mtext>root(radicand: [x])</mtext></math>
+<math><mtext>no</mtext></math>
+<math><mtext>none</mtext></math>
+<math><mtext>lr</mtext></math>
+<math><mtext>(body: sequence([(], [a], [)]))</mtext></math>
+<math><mtext>lr(body: sequence([(], [a], [)]))</mtext></math>
+<math><mtext>yes</mtext></math>
+<math><mtext>none</mtext></math>
+<math><mtext>lr</mtext></math>
+<math><mtable class="multiline-equation"><mtr><mtd><mtext>(</mtext></mtd></mtr><mtr><mtd><mtext><span style="white-space: pre-wrap">&#x20;&#x20;</span>size: 150% + 0pt,</mtext></mtd></mtr><mtr><mtd><mtext><span style="white-space: pre-wrap">&#x20;&#x20;</span>body: lr(body: sequence([(], [a], [)])),</mtext></mtd></mtr><mtr><mtd><mtext>)</mtext></mtd></mtr></mtable></math>
+<math><mtable class="multiline-equation"><mtr><mtd><mtext>lr(</mtext></mtd></mtr><mtr><mtd><mtext><span style="white-space: pre-wrap">&#x20;&#x20;</span>size: 150% + 0pt,</mtext></mtd></mtr><mtr><mtd><mtext><span style="white-space: pre-wrap">&#x20;&#x20;</span>body: lr(body: sequence([(], [a], [)])),</mtext></mtd></mtr><mtr><mtd><mtext>)</mtext></mtd></mtr></mtable></math>
+<math><mtext>yes</mtext></math>
+<math><mtext>none</mtext></math>
+<math><mtext>lr</mtext></math>
+<math><mtext>(body: sequence([a], [ ], mid(body: [|]), [ ], [b]))</mtext></math>
+<math><mtext>lr(body: sequence([a], [ ], mid(body: [|]), [ ], [b]))</mtext></math>
+<math><mtext>yes</mtext></math>
+<math><mtext>none</mtext></math>
+<math><mtext>lr</mtext></math>
+<math><mtext>(body: sequence([|], [x], [|]))</mtext></math>
+<math><mtext>lr(body: sequence([|], [x], [|]))</mtext></math>
+<math><mtext>yes</mtext></math>
+<math><mtext>none</mtext></math>
+<math><mtext>accent</mtext></math>
+<math><mtext>(base: [x], accent: "\u{302}")</mtext></math>
+<math><mtext>accent(base: [x], accent: "\u{302}")</mtext></math>
+<math><mtext>no</mtext></math>
+<math><mtext>none</mtext></math>
+<math><mtext>overline</mtext></math>
+<math><mtext>(body: [x])</mtext></math>
+<math><mtext>overline(body: [x])</mtext></math>
+<math><mtext>yes</mtext></math>
+<math><mtext>none</mtext></math>
+<math><mtext>underbrace</mtext></math>
+<math><mtext>(body: [x], annotation: [y])</mtext></math>
+<math><mtext>underbrace(body: [x], annotation: [y])</mtext></math>
+<math><mtext>yes</mtext></math>
+<math><mtext>none</mtext></math>
+<math><mtext>cancel</mtext></math>
+<math><mtext>(body: [x])</mtext></math>
+<math><mtext>cancel(body: [x])</mtext></math>
+<math><mtext>yes</mtext></math>
+<math><mtext>none</mtext></math>
+<math><mtext>vec</mtext></math>
+<math><mtext>(children: ([1], [2]))</mtext></math>
+<math><mtext>vec(children: ([1], [2]))</mtext></math>
+<math><mtext>no</mtext></math>
+<math><mtext>none</mtext></math>
+<math><mtext>mat</mtext></math>
+<math><mtext>(rows: (([1], [2]), ([3], [4])))</mtext></math>
+<math><mtext>mat(rows: (([1], [2]), ([3], [4])))</mtext></math>
+<math><mtext>no</mtext></math>
+<math><mtext>none</mtext></math>
+<math><mtext>cases</mtext></math>
+<math><mtext>(children: ([a], [b]))</mtext></math>
+<math><mtext>cases(children: ([a], [b]))</mtext></math>
+<math><mtext>no</mtext></math>
+<math><mtext>none</mtext></math>
+<math><mtext>op</mtext></math>
+<math><mtext>(text: [tr])</mtext></math>
+<math><mtext>op(text: [tr])</mtext></math>
+<math><mtext>no</mtext></math>
+<math><mtext>none</mtext></math>
+<math><mtext>op</mtext></math>
+<math><mtext>(text: [sin], limits: false)</mtext></math>
+<math><mtext>op(text: [sin], limits: false)</mtext></math>
+<math><mtext>no</mtext></math>
+<math><mtext>none</mtext></math>
+<math><mtext>class</mtext></math>
+<math><mtext>(class: "relation", body: [x])</mtext></math>
+<math><mtext>class(class: "relation", body: [x])</mtext></math>
+<math><mtext>yes</mtext></math>
+<math><mtext>none</mtext></math>
+<math><mtext>limits</mtext></math>
+<math><mtext>(body: [x])</mtext></math>
+<math><mtext>limits(body: [x])</mtext></math>
+<math><mtext>yes</mtext></math>
+<math><mtext>none</mtext></math>
+<math><mtext>scripts</mtext></math>
+<math><mtext>(body: [x])</mtext></math>
+<math><mtext>scripts(body: [x])</mtext></math>
+<math><mtext>yes</mtext></math>
+<math><mtext>none</mtext></math>
+<math><mtext>stretch</mtext></math>
+<math><mtext>(body: [→])</mtext></math>
+<math><mtext>stretch(body: [→])</mtext></math>
+<math><mtext>yes</mtext></math>
+<math><mtext>none</mtext></math>
+<math><mtext>styled</mtext></math>
+<math><mtext>(child: [x], styles: styles(..))</mtext></math>
+<math><mtext>styled(child: [x], ..)</mtext></math>
+<math><mtext>no</mtext></math>
+<math><mtext>none</mtext></math>
+<math><mtext>styled</mtext></math>
+<math><mtext>(child: [x], styles: styles(..))</mtext></math>
+<math><mtext>styled(child: [x], ..)</mtext></math>
+<math><mtext>no</mtext></math>
+<math><mtext>none</mtext></math>
+<math><mtext>styled</mtext></math>
+<math><mtext>(child: [x], styles: styles(..))</mtext></math>
+<math><mtext>styled(child: [x], ..)</mtext></math>
+<math><mtext>no</mtext></math>
+<math><mtext>none</mtext></math>
+<math><mtext>space</mtext></math>
+<math><mtext>(:)</mtext></math>
+<math><mtext>[ ]</mtext></math>
+<math><mtext>no</mtext></math>
+<math><mtext>none</mtext></math>
+<math><mtext>h</mtext></math>
+<math><mtext>(amount: 1em)</mtext></math>
+<math><mtext>h(amount: 1em)</mtext></math>
+<math><mtext>no</mtext></math>
+<math><mtext>none</mtext></math>
+<math><mtext>space</mtext></math>
+<math><mtext>(:)</mtext></math>
+<math><mtext>[ ]</mtext></math>
+<math><mtext>no</mtext></math>
+<math><mtext>none</mtext></math>
+<math><mtext>space</mtext></math>
+<math><mtext>(:)</mtext></math>
+<math><mtext>[ ]</mtext></math>
+<math><mtext>no</mtext></math>
+<math><mtext>none</mtext></math>
+<math><mtext>equation</mtext></math>
+<math><mtext>(block: false, body: [x])</mtext></math>
+<math><mtext>equation(block: false, body: [x])</mtext></math>
+<math><mtext>yes</mtext></math>
+<math><mtext>none</mtext></math>
+<math><mtext>symbol</mtext></math>
+<math><mtext>(text: "+")</mtext></math>
+<math><mtext>[+]</mtext></math>
+<math><mtext>no</mtext></math>
+<math><mtext>none</mtext></math>
+<math><mtext>lr</mtext></math>
+<math><mtext>(body: sequence([[], [a], []]))</mtext></math>
+<math><mtext>lr(body: sequence([[], [a], []]))</mtext></math>
+<math><mtext>yes</mtext></math>
+<math><mtext>none</mtext></math>
+<math><mtext>[x]</mtext></math>
+<math><mtext>[2]</mtext></math>
+<math><mtext>([(], [a], [ ], [+], [ ], [b], [)])</mtext></math>
+<math><mtext>yes</mtext></math>
+<math><mtext>no</mtext></math>
+<math><mtext>yes</mtext></math>
+<math><mtext>yes</mtext></math>
+<math><mtext>yes</mtext></math>
+<math><mtext>no</mtext></math>
+<math><mtext>yes</mtext></math>
+<math><mtext>frac</mtext><mspace width="0.2222em"/><mtext>attach</mtext><mspace width="0.2222em"/><mtext>sqrt</mtext><mspace width="0.2222em"/><mtext>sequence</mtext><mspace width="0.2222em"/><mtext>equation</mtext></math>
+<math><mtext>([T], sequence([+], [a]), sequence([−], [b]))</mtext></math>
+<math><msubsup><mi>𝑥</mi><mn>1</mn><mn>2</mn></msubsup></math>
+<math><mn>5</mn><mn>1</mn></math>
+<math><mtext>"x"</mtext><mspace width="0.2222em"/><mtext>"12"</mtext></math>
+<math><mtext>(1, 2, 3)</mtext></math>
+<math><mtext>(3, 2, 1)</mtext></math>
+<math><mtext>("c", "b", "a")</mtext></math>
+<math><mn>3</mn><mspace width="0.2222em"/><mtext>none</mtext></math>
+<math><mn>2</mn></math>
+<math><mtext>(1, 2, 3)</mtext></math>
+<math><mtext>(1, 2)</mtext></math>
+<math><mn>6</mn><mspace width="0.2222em"/><mtext>none</mtext></math>
+<math><mtext>(1, 0, 2, 0, 3)</mtext></math>
+<math><mtext>((1, 2), (3, 4), (5,))</mtext><mspace width="0.2222em"/><mtext>((1, 2), (3, 4))</mtext></math>
+<math><mtext>((1, 2, 3), (2, 3, 4))</mtext></math>
+<math><mtext>(a: 1, b: 2)</mtext></math>
+<math><mtext>el</mtext><mspace width="0.2222em"/><mtext>lo</mtext><mspace width="0.2222em"/><mtext>el</mtext><mspace width="0.2222em"/><mtext>é</mtext></math>
+<math><mtable class="multiline-equation"><mtr><mtd><mtext>(</mtext></mtd></mtr><mtr><mtd><mtext><span style="white-space: pre-wrap">&#x20;&#x20;</span>base: equation(block: false, body: [x]),</mtext></mtd></mtr><mtr><mtd><mtext><span style="white-space: pre-wrap">&#x20;&#x20;</span>t: equation(block: false, body: [2]),</mtext></mtd></mtr><mtr><mtd><mtext>)</mtext></mtd></mtr></mtable></math>
+<math><mtext>150% + 0pt</mtext></math>

@@ -162,7 +162,10 @@ impl Vm {
             ast::Expr::Space(_) => Content::Space,
             ast::Expr::Linebreak(_) => Content::Linebreak,
             ast::Expr::Escape(escape) => Content::symbol(escape.get()),
-            ast::Expr::Equation(equation) => self.eval_math(equation.body())?,
+            ast::Expr::Equation(equation) => Content::Equation {
+                block: equation.block(),
+                body: Box::new(self.eval_math(equation.body())?),
+            },
 
             // Markup.
             ast::Expr::Text(text) => Content::Text(text.get().to_string()),
@@ -411,6 +414,9 @@ impl Vm {
                 .find(|(key, _)| key == name)
                 .map(|(_, value)| value)
                 .ok_or_else(|| Error::new(format!("dictionary does not contain key \"{name}\""))),
+            Value::Content(content) => content
+                .field(name)
+                .ok_or_else(|| Error::new(format!("content does not contain field \"{name}\""))),
             other => Err(Error::new(format!(
                 "cannot access `{name}` on {}",
                 other.kind()

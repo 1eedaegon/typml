@@ -51,7 +51,16 @@ fn merge(mut a: Vec<(String, Value)>, b: Vec<(String, Value)>) -> Vec<(String, V
     a
 }
 
+/// A relative length from a field computes like any other.
+fn plain(value: Value) -> Value {
+    match value {
+        Value::Relative(size) => Value::Rel(size),
+        other => other,
+    }
+}
+
 pub fn add(a: Value, b: Value) -> Result<Value> {
+    let (a, b) = (plain(a), plain(b));
     use Value::*;
     Ok(match (a, b) {
         (a, None) => a,
@@ -79,6 +88,7 @@ pub fn add(a: Value, b: Value) -> Result<Value> {
 }
 
 pub fn sub(a: Value, b: Value) -> Result<Value> {
+    let (a, b) = (plain(a), plain(b));
     use Value::*;
     Ok(match (a, b) {
         (Int(a), Int(b)) => Int(a.checked_sub(b).ok_or_else(too_large)?),
@@ -93,6 +103,7 @@ pub fn sub(a: Value, b: Value) -> Result<Value> {
 }
 
 pub fn mul(a: Value, b: Value) -> Result<Value> {
+    let (a, b) = (plain(a), plain(b));
     use Value::*;
     Ok(match (a, b) {
         (Int(a), Int(b)) => Int(a.checked_mul(b).ok_or_else(too_large)?),
@@ -129,6 +140,7 @@ fn repetitions(times: i64, len: usize) -> Result<usize> {
 }
 
 pub fn div(a: Value, b: Value) -> Result<Value> {
+    let (a, b) = (plain(a), plain(b));
     use Value::*;
     let zero = matches!(b, Int(0)) || matches!(b, Float(by) if by == 0.0);
     if zero {
@@ -151,6 +163,7 @@ pub fn div(a: Value, b: Value) -> Result<Value> {
 }
 
 pub fn neg(value: Value) -> Result<Value> {
+    let value = plain(value);
     use Value::*;
     Ok(match value {
         Int(value) => Int(value.checked_neg().ok_or_else(too_large)?),
@@ -190,6 +203,9 @@ pub fn not(value: Value) -> Result<Value> {
 }
 
 pub fn equal(a: &Value, b: &Value) -> bool {
+    if let (Value::Relative(a) | Value::Rel(a), Value::Relative(b) | Value::Rel(b)) = (a, b) {
+        return a == b;
+    }
     use Value::*;
     match (a, b) {
         (None, None) | (Auto, Auto) => true,
@@ -216,7 +232,8 @@ pub fn equal(a: &Value, b: &Value) -> bool {
         (Func(self::Func::With(a)), Func(self::Func::With(b))) => std::rc::Rc::ptr_eq(a, b),
         // Types compare as types, so that `type(x) == int` holds.
         (Func(self::Func::Native(a)), Func(self::Func::Native(b))) => {
-            a.type_name().is_some() && a.type_name() == b.type_name()
+            (a.type_name().is_some() && a.type_name() == b.type_name())
+                || (a.element().is_some() && a.element() == b.element())
         }
         (Opaque(a), Opaque(b)) => a == b,
         (Regex(a), Regex(b)) => a == b,
@@ -254,6 +271,8 @@ pub fn contains(a: &Value, b: &Value) -> Result<bool> {
     use Value::*;
     Ok(match (a, b) {
         (Str(a), Str(b)) => b.contains(a.as_str()),
+        #[allow(unreachable_code, unused_variables)]
+        (Regex(a), Str(b)) => crate::pattern::Pattern::Regex(a.clone()).find(b).is_some(),
         (Str(a), Dict(b)) => b.iter().any(|(key, _)| key == a),
         (a, Array(b)) => b.iter().any(|value| equal(a, value)),
         (a, b) => {

@@ -226,18 +226,24 @@ impl Vm {
         &mut self,
         mut exprs: impl Iterator<Item = ast::Expr<'a>>,
     ) -> Result<Content> {
-        let mut output = Content::empty();
+        // As in Typst, markup of one element is that element, not a
+        // sequence of one.
+        let mut parts = Vec::new();
         while let Some(expr) = exprs.next() {
             if let Some(rule) = self.eval_rule(expr)? {
                 let rest = self.deeper(|vm| vm.eval_markup_exprs(exprs))?;
-                return Ok(output.join(self.apply_rule(rule, rest)?));
+                parts.push(self.apply_rule(rule, rest)?);
+                break;
             }
-            output = output.join(self.eval_display(expr)?);
+            match self.eval_display(expr)? {
+                Content::Seq(children) => parts.extend(children),
+                part => parts.push(part),
+            }
             if self.flow.is_some() {
                 break;
             }
         }
-        Ok(output)
+        Ok(Content::sequence(parts))
     }
 
     /// Evaluates a set rule into the changes it makes.

@@ -90,8 +90,10 @@ impl Style {
             StyleChange::Italic(v) => self.italic = Some(v),
             StyleChange::Bold(v) => self.bold = v,
             StyleChange::Variant(v) => self.variant = Some(v),
-            StyleChange::Size(v) => self.size = v,
-            StyleChange::Cramped(v) => self.cramped = v,
+            StyleChange::SizeCramped(size, cramped) => {
+                self.size = size;
+                self.cramped = cramped;
+            }
             StyleChange::MatDelim(v) => self.defaults.mat_delim = v,
             StyleChange::MatAlign(v) => self.defaults.mat_align = v,
             StyleChange::VecDelim(v) => self.defaults.vec_delim = v,

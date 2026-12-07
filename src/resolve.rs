@@ -108,6 +108,7 @@ impl Resolver {
             | Content::Styled(..)
             | Content::Shown(..)
             | Content::Guarded(..)
+            | Content::Equation { .. }
             | Content::Text(_)
             | Content::Space
             | Content::Quote(_)
@@ -877,7 +878,10 @@ fn flatten<'a>(content: &'a Content, style: Style, leaves: &mut Vec<(&'a Content
         }
         Content::Styled(change, body) => flatten(body, style.with(*change), leaves),
         // Show rules were applied before the content got here.
-        Content::Shown(_, body) | Content::Guarded(_, body) => flatten(body, style, leaves),
+        // An equation in math is its body, as in Typst.
+        Content::Shown(_, body) | Content::Guarded(_, body) | Content::Equation { body, .. } => {
+            flatten(body, style, leaves)
+        }
         leaf => leaves.push((leaf, style)),
     }
 }

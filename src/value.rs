@@ -36,6 +36,9 @@ pub enum Value {
     Module(Module),
     /// The arguments a function collected with `..name`.
     Args(Vec<Value>, Vec<(String, Value)>),
+    /// A relative length from a field whose type is relative, such as the
+    /// `size` of `lr`. Typst writes it with both parts: `150% + 0pt`.
+    Relative(Rel),
     /// A regular expression, with the `regex` feature.
     Regex(crate::pattern::Regex),
     /// A value that cannot change the MathML, such as a color. Only its
@@ -66,6 +69,7 @@ impl Value {
             Self::Module(_) => "module",
             Self::Args(..) => "arguments",
             Self::Regex(_) => "regex",
+            Self::Relative(_) => "relative length",
             Self::Opaque(kind) => kind,
         }
     }
@@ -124,7 +128,7 @@ impl Value {
 
     pub fn rel(self) -> Result<Rel> {
         match self {
-            Self::Rel(value) => Ok(value),
+            Self::Rel(value) | Self::Relative(value) => Ok(value),
             other => Err(Error::new(format!(
                 "expected relative length, found {}",
                 other.kind()

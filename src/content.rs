@@ -123,6 +123,11 @@ pub enum Content {
         size: Option<Rel>,
     },
     Styled(StyleChange, Box<Content>),
+    /// An equation written in code, `$x$`. In math it is its body.
+    Equation {
+        block: bool,
+        body: Box<Content>,
+    },
     /// Content that a show rule applies to, by the index of the rule. The
     /// rule is applied when the equation is complete.
     Shown(usize, Box<Content>),
@@ -182,8 +187,8 @@ pub enum StyleChange {
     Italic(bool),
     Bold(bool),
     Variant(MathVariant),
-    Size(MathSize),
-    Cramped(bool),
+    /// A size and whether it is cramped, set by one call such as `display`.
+    SizeCramped(MathSize, bool),
     // What a set rule changes: the value an element uses for a field that
     // was not given.
     MatDelim(Delimiters),
@@ -251,6 +256,7 @@ impl Content {
             | Self::Limits { body, .. }
             | Self::Stretch { body, .. }
             | Self::Styled(_, body)
+            | Self::Equation { body, .. }
             | Self::Shown(_, body)
             | Self::Guarded(_, body) => out.push(body),
         }
@@ -315,6 +321,7 @@ impl Content {
             | Self::Limits { body, .. }
             | Self::Stretch { body, .. }
             | Self::Styled(_, body)
+            | Self::Equation { body, .. }
             | Self::Shown(_, body)
             | Self::Guarded(_, body) => f(body),
         }
@@ -363,9 +370,10 @@ impl Content {
                 Self::Text(text) | Self::Symbol(text) => out.push_str(text),
                 Self::Space => out.push(' '),
                 Self::Seq(children) => pending.extend(children.iter().rev()),
-                Self::Styled(_, body) | Self::Shown(_, body) | Self::Guarded(_, body) => {
-                    pending.push(body)
-                }
+                Self::Styled(_, body)
+                | Self::Equation { body, .. }
+                | Self::Shown(_, body)
+                | Self::Guarded(_, body) => pending.push(body),
                 _ => return None,
             }
         }

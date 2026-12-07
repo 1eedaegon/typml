@@ -58,7 +58,8 @@ fn selects(native: Native, node: &Content) -> bool {
         | (Native::Stretch, Content::Stretch { .. })
         | (Native::Cancel, Content::Cancel { .. })
         | (Native::AnyAccent, Content::Accent { .. })
-        | (Native::Primes, Content::Primes(_)) => true,
+        | (Native::Primes, Content::Primes(_))
+        | (Native::Equation, Content::Equation { .. }) => true,
         (Native::Line { below }, Content::Line { below: found, .. }) => below == *found,
         (Native::Spreader(c, _), Content::Spreader { c: found, .. }) => c == *found,
         _ => false,
