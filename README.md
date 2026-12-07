@@ -31,7 +31,7 @@ The output is what `typst compile --format html` writes for the same equation.
 
 ```toml
 [dependencies]
-typml = "0.3.1"
+typml = "0.4.0"
 ```
 
 ```rust

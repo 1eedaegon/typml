@@ -2,6 +2,12 @@
 
 ## Unreleased
 
+## 0.4.0 - 2026-12-07
+
+- feat: command line, with a batch mode for many equations in one process (`e3f6a26`)
+- feat: WebAssembly builds for JavaScript and for Typst plugins (`edb0f3e`)
+- docs: comparison table, and the command line, JavaScript and Typst plugin (`e6794b5`)
+
 ## 0.3.1 - 2026-12-06
 
 - fix: root without an index, strokes with a thickness, and modules shown in an equation (`edaa87d`)
