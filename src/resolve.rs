@@ -137,6 +137,21 @@ impl Resolver {
                     self.push(Item::Tag);
                 }
             }
+            Content::Mathml(element) => {
+                let body = element
+                    .body
+                    .as_ref()
+                    .map(|body| Box::new(self.resolve_into_item(body, style)));
+                let kind = Kind::Mathml {
+                    tag: element.tag,
+                    attrs: element.attrs.clone(),
+                    body,
+                };
+                let mut props = Props::new(style, None);
+                // `none` comes from outside math, like a box.
+                props.spaced = element.tag == "none";
+                self.push(Item::component(kind, props));
+            }
             Content::Linebreak => self.push(Raw::Linebreak),
             Content::Align => self.push(Raw::Align),
             Content::H { amount, weak } => self.push(Item::Spacing(*amount, *weak)),

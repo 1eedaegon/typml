@@ -380,3 +380,5 @@ $#numbering(1, 2)$
 $#numbering("1", 1.5)$
 $#numbering()$
 $#numbering("1", foo: 1)$
+$#html.elem("annotation-xml")[x]$
+$#html.elem("")[x]$

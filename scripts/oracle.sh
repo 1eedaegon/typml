@@ -62,7 +62,7 @@ perl -0777 -ne 'print "$1\n" if /<style>(.*?)<\/style>/s' "$work/cases.html" > t
 
 # Output with elements other than those of MathML Core is HTML, which this
 # library does not write.
-mathml='math|mi|mo|mn|mtext|mspace|mrow|mfrac|msqrt|mroot|msub|msup|msubsup|munder|mover|munderover|mmultiscripts|mprescripts|mtable|mtr|mtd'
+mathml='math|mi|mo|mn|ms|mtext|mspace|mrow|mfrac|msqrt|mroot|msub|msup|msubsup|munder|mover|munderover|mmultiscripts|mprescripts|none|mtable|mtr|mtd|mpadded|mphantom|mstyle|merror|maction|semantics|annotation'
 foreign=$(perl -ne "
   # A span that keeps whitespace is allowed inside a token element.
   s{<span style=\"white-space: pre-wrap\">[^<]*</span>}{}g;

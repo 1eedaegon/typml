@@ -33,6 +33,7 @@ let page = format!("<style>{}</style>{mathml}", typml::CSS);
 | Put `#set`, `#show` and `#let` before every equation | `Converter::new(Config { preamble, .. })` |
 | Import files, read `json`, `csv` and text files | `root` in the `Config` |
 | Import packages, such as `@preview/physica:0.9.8` | `packages` in the `Config`: directories, nothing is downloaded |
+| Write any MathML Core element, such as `mphantom`, `mpadded` or `semantics` | `#html.elem("mphantom", $x$)`, as in Typst |
 | Draw what Typst's MathML leaves out: `overline`, `cancel`, matrix lines, equation numbers | `extensions: true` |
 | Number the equations of a page and keep `state` from one to the next | `converter.convert_in(source, display, &mut document)` with one `Document` per page |
 | Regular expressions, blind text | the `regex` and `lorem` features, off by default |
@@ -47,7 +48,7 @@ let page = format!("<style>{}</style>{mathml}", typml::CSS);
 | Clean build | 18 s | 242 s |
 | Per equation | 41 µs | 188 µs |
 | Peak memory | 4.5 MB | 31.4 MB |
-| Same MathML as `typst compile` | 7,873 of 7,873 | reference |
+| Same MathML as `typst compile` | 7,995 of 7,995 | reference |
 
 aarch64-apple-darwin, rustc 1.99.1, `opt-level = "s"`, LTO, median of 5 runs.
 

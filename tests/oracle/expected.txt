@@ -7934,3 +7934,62 @@
 <math><mi>𝑎</mi><mo>=</mo><mi>𝑏</mi></math>
 <math><mo lspace="0em">∑</mo><mi>𝑥</mi></math>
 <math><mrow><mo>(</mo><mrow><mi>𝑎</mi></mrow><mo>)</mo></mrow></math>
+<math><mi>𝑎</mi><mphantom><mi>𝑏</mi></mphantom><mi>𝑐</mi></math>
+<math><msup><mi>𝑥</mi><mphantom><mi>𝑏</mi></mphantom></msup></math>
+<math><msup><mi><mtext>x</mtext></mi><mn>2</mn></msup></math>
+<math><mi>𝑎</mi><mo>+</mo><mi><mtext>x</mtext></mi><mo>+</mo><mi>𝑏</mi></math>
+<math><mspace width="1em"/></math>
+<math><none></none></math>
+<math><mi>𝑎</mi><mspace width="0.2222em"/><none></none><mspace width="0.2222em"/><mi>𝑏</mi></math>
+<math><mrow class="c" id="i"><mi>𝑎</mi><mo>+</mo><mi>𝑏</mi></mrow></math>
+<math><msub><mo lspace="0em">∑</mo><mrow><mi>𝑖</mi></mrow></msub><mi>𝑥</mi></math>
+<math><mstyle displaystyle="true"><msub><mo lspace="0em">∑</mo><mi>𝑖</mi></msub><mi>𝑥</mi></mstyle></math>
+<math><mtext><mtext>x y</mtext></mtext></math>
+<math><mn><mn>12</mn></mn></math>
+<math><mo><mtext>+</mtext></mo></math>
+<math><mi>𝑎</mi><mo><mtext>+</mtext></mo><mi>𝑏</mi></math>
+<math><mfrac><mi>𝑎</mi><mi>𝑏</mi></mfrac></math>
+<math><msqrt><mi>𝑥</mi></msqrt></math>
+<math><mpadded lspace="1em" voffset="-0.2em"><mi>𝑥</mi></mpadded></math>
+<math><semantics><mi><mtext>x</mtext></mi><annotation encoding="application/x-tex"><mtext>x</mtext></annotation></semantics></math>
+<math><maction actiontype="toggle"><mi>𝑥</mi><mi>𝑦</mi></maction></math>
+<math><merror><mfrac><mn>1</mn><mn>0</mn></mfrac></merror></math>
+<math><mtable><mtr><mtd><mi>𝑎</mi></mtd></mtr></mtable></math>
+<math><mfrac><mphantom><mi>𝑏</mi></mphantom><mn>2</mn></mfrac></math>
+<math><mphantom><mi>𝑏</mi></mphantom><mo>+</mo><mi>𝑐</mi></math>
+<math><mrow></mrow></math>
+<math><mphantom></mphantom></math>
+<math><mrow><mi>𝑎</mi><mi>𝑏</mi></mrow></math>
+<math><mrow><mi>𝑎</mi><mo>,</mo><mi>𝑏</mi></mrow></math>
+<math><mrow style="color: red"><mi>𝑥</mi></mrow></math>
+<math><mi mathvariant="normal"><mtext>x</mtext></mi></math>
+<math><mtext>elem(tag: "mi", body: [x])</mtext></math>
+<math><mtext>(tag: "mi", attrs: (a: "1"), body: [x])</mtext></math>
+<math><mi><mi>𝑥</mi></mi></math>
+<math><mrow displaystyle="true"><munder><mo form="prefix" lspace="0em" rspace="0em">∑</mo><mi>𝑖</mi></munder></mrow></math>
+<math><munderover><mo lspace="0em">∑</mo><mi>𝑖</mi><mi>𝑛</mi></munderover></math>
+<math><mrow hidden><mi>𝑥</mi></mrow></math>
+<math><mtd><mi>𝑎</mi></mtd></math>
+<math><msub><mi>𝑥</mi><mrow><mi>𝑎</mi><mo lspace="0em" rspace="0em">+</mo><mi>𝑏</mi></mrow></msub></math>
+<math><msup><mrow><mi>𝑎</mi></mrow><mn>2</mn></msup></math>
+<math><mphantom><mi>𝑥</mi></mphantom><mphantom><mi>𝑦</mi></mphantom></math>
+<math><mo stretchy="true"><mtext>|</mtext></mo><mi>𝑥</mi><mo stretchy="true"><mtext>|</mtext></mo></math>
+<math><mrow><mo>(</mo><mphantom><mi>𝑥</mi></mphantom><mo>)</mo></mrow></math>
+<math><mrow><mo>(</mo><mtable><mtr><mtd><mphantom><mi>𝑎</mi></mphantom></mtd><mtd><mi>𝑏</mi></mtd></mtr><mtr><mtd><mi>𝑐</mi></mtd><mtd><mi>𝑑</mi></mtd></mtr></mtable><mo>)</mo></mrow></math>
+<math><mspace width="1em" height="2em" depth="0.5em"/></math>
+<math><mroot><mi>𝑥</mi><mn>3</mn></mroot></math>
+<math><msubsup><mi>𝑥</mi><mn>1</mn><mn>2</mn></msubsup></math>
+<math><mmultiscripts><mi>𝑥</mi><mn>1</mn><mn>2</mn><mprescripts/><mn>3</mn><mn>4</mn></mmultiscripts></math>
+<math><mrow scriptlevel="1" style="math-shift: compact"><mi>𝑥</mi></mrow></math>
+<math><mrow class="a"><mrow class="b"><mi>𝑥</mi></mrow></mrow></math>
+<math><mstyle mathcolor="red" mathbackground="yellow"><mi>𝐸</mi><mo>=</mo><mi>𝑚</mi><msup><mi>𝑐</mi><mn>2</mn></msup></mstyle></math>
+<math><mpadded width="+1em" lspace="0.5em"><mi>𝑥</mi></mpadded></math>
+<math><maction actiontype="statusline"><mi>𝑥</mi><mtext>hint</mtext></maction></math>
+<math><mmultiscripts><mi>𝑥</mi><none></none><mn>2</mn><mprescripts/><mn>3</mn><none></none></mmultiscripts></math>
+<math><mi>𝑎</mi><mo>+</mo><none></none><mo>+</mo><mi>𝑏</mi></math>
+<math><msup><mi>𝑥</mi><none></none></msup></math>
+<math><msub><mi>𝑥</mi><mrow style="color: red"><mi>𝑎</mi></mrow></msub></math>
+<math><mrow displaystyle="false" displaystyle="true"><munder><mo form="prefix" lspace="0em" rspace="0em">∑</mo><mi>𝑖</mi></munder></mrow></math>
+<math><msup><mi>𝑥</mi><mrow scriptlevel="0"><mi>𝑎</mi></mrow></msup></math>
+<math><mfrac><mrow style="color: red"><mi>𝑎</mi></mrow><mi>𝑏</mi></mfrac></math>
+<math><mrow title="a'b&amp;c&quot;d"><mi>𝑥</mi></mrow></math>

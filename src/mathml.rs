@@ -2,6 +2,7 @@
 //!
 //! Ported from `typst-html/src/mathml.rs` (Typst 0.15.1, Apache-2.0).
 
+use std::borrow::Cow;
 use typst_assets::mathml::{
     Form, OperatorInfo, Properties, is_fence, is_separator, is_stretch_axis_inline,
     will_auto_transform,
@@ -101,7 +102,7 @@ enum Node {
 
 struct Element {
     tag: &'static str,
-    attrs: Vec<(&'static str, String)>,
+    attrs: Vec<(Cow<'static, str>, String)>,
     /// The `style` attribute, which is replaced as a whole.
     style: Option<String>,
     /// A CSS declaration of the element's own, which stays when the style
@@ -147,7 +148,7 @@ impl Element {
     }
 
     fn attr(&mut self, name: &'static str, value: impl Into<String>) {
-        self.attrs.push((name, value.into()));
+        self.attrs.push((Cow::Borrowed(name), value.into()));
     }
 
     fn with_attr(mut self, name: &'static str, value: impl Into<String>) -> Self {
@@ -182,9 +183,12 @@ impl Element {
         for (name, value) in &self.attrs {
             out.push(' ');
             out.push_str(name);
-            out.push_str("=\"");
-            escape(value, true, out);
-            out.push('"');
+            // An empty value is written as the name alone, as Typst does.
+            if !value.is_empty() {
+                out.push_str("=\"");
+                escape(value, true, out);
+                out.push('"');
+            }
         }
         let declarations: Vec<&str> = [&self.decoration, &self.style]
             .into_iter()
@@ -216,7 +220,7 @@ fn escape(text: &str, attribute: bool, out: &mut String) {
     for c in text.chars() {
         match c {
             '&' => out.push_str("&amp;"),
-            '<' => out.push_str("&lt;"),
+            '<' if !attribute => out.push_str("&lt;"),
             '"' if attribute => out.push_str("&quot;"),
             c => out.push(c),
         }
@@ -590,6 +594,18 @@ fn handle_item(item: &Item, ctx: &mut Context, position: NodePosition) {
             handle_fenced(open.as_deref(), close.as_deref(), body, ctx)
         }
         Kind::Group(_) => ctx.handle_into_node(item),
+        Kind::Mathml { tag, attrs, body } => {
+            let children = body
+                .as_deref()
+                .map(|body| ctx.handle_into_nodes(body))
+                .unwrap_or_default();
+            let mut element = Element::new(tag).with_children(children);
+            element.attrs = attrs
+                .iter()
+                .map(|(name, value)| (Cow::Owned(name.clone()), value.clone()))
+                .collect();
+            element.pack()
+        }
         Kind::Absent(_) => unreachable!("returned above"),
     });
 
@@ -1159,7 +1175,7 @@ fn strip_inert_mo_attrs(mut node: Node) -> Node {
     {
         element
             .attrs
-            .retain(|(name, _)| !matches!(*name, "form" | "lspace" | "rspace"));
+            .retain(|(name, _)| !matches!(name.as_ref(), "form" | "lspace" | "rspace"));
     }
     node
 }

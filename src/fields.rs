@@ -95,6 +95,7 @@ impl Content {
             Self::Cancel { .. } => "cancel",
             Self::Quote(_) => "smartquote",
             Self::Html { open, .. } => html_element(open),
+            Self::Mathml(_) => "elem",
             Self::Vector { .. } => "vec",
             Self::Matrix { .. } => "mat",
             Self::Cases { .. } => "cases",
@@ -116,6 +117,7 @@ impl Content {
             Self::Spreader { c, below, .. } => Native::Spreader(*c, *below),
             Self::Line { below, .. } => Native::Line { below: *below },
             Self::Html { open, .. } => Native::Html(html_element(open)),
+            Self::Mathml(_) => Native::HtmlElem,
             Self::Guarded(_, body) => return body.element_func(),
             other => match other.element() {
                 "attach" => Native::Attach,
@@ -249,6 +251,19 @@ impl Content {
             }
             Self::Quote(double) => set("double", Some(Value::Bool(*double))),
             Self::Html { body, .. } => set("body", Some(content(body))),
+            Self::Mathml(element) => {
+                set("tag", Some(Value::Str(element.tag.into())));
+                let attrs = element
+                    .attrs
+                    .iter()
+                    .map(|(name, value)| (name.clone(), Value::Str(value.clone())))
+                    .collect();
+                set(
+                    "attrs",
+                    (!element.attrs.is_empty()).then_some(Value::Dict(attrs)),
+                );
+                set("body", element.body.as_ref().map(content));
+            }
             Self::Vector {
                 children,
                 delim,

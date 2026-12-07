@@ -7934,3 +7934,62 @@ $x^(#place[a] #hide[b])$
 $a = #place[b] b$
 $sum #place[b] x$
 $(#place[b] a)$
+$a #html.elem("mphantom", $b$) c$
+$x^#html.elem("mphantom", $b$)$
+$#html.elem("mi")[x]^2$
+$a + #html.elem("mi")[x] + b$
+$#html.elem("mspace", attrs: (width: "1em"))$
+$#html.elem("none")$
+$a #html.elem("none") b$
+$#html.elem("mrow", attrs: (class: "c", id: "i"), $a + b$)$
+$sum_#html.elem("mrow", $i$) x$
+$#html.elem("mstyle", attrs: (displaystyle: "true"), $sum_i x$)$
+$#html.elem("mtext")[x y]$
+$#html.elem("mn")[12]$
+$#html.elem("mo")[+]$
+$a #html.elem("mo")[+] b$
+$#html.elem("mfrac", $a$ + $b$)$
+$#html.elem("msqrt", $x$)$
+$#html.elem("mpadded", attrs: (lspace: "1em", voffset: "-0.2em"), $x$)$
+$#html.elem("semantics", html.elem("mi")[x] + html.elem("annotation", attrs: (encoding: "application/x-tex"))[x])$
+$#html.elem("maction", attrs: (actiontype: "toggle"), $x$ + $y$)$
+$#html.elem("merror", $1/0$)$
+$#html.elem("mtable", html.elem("mtr", html.elem("mtd", $a$)))$
+$frac(#html.elem("mphantom", $b$), 2)$
+$#html.elem("mphantom", $b$) + c$
+$#html.elem("mrow")$
+$#html.elem("mphantom")[]$
+$#html.elem("mrow", $a$ + [ ] + $b$)$
+$#html.elem("mrow", $a, b$)$
+$#html.elem("mrow", attrs: (style: "color: red"), $x$)$
+$#html.elem("mi", attrs: (mathvariant: "normal"))[x]$
+$#repr(html.elem("mi")[x])$
+$#repr(html.elem("mi", attrs: (a: "1"))[x].fields())$
+$#html.elem("mi", $x$)$
+$display(#html.elem("mrow", $sum_i$))$
+$#html.elem("munderover", $sum$ + $i$ + $n$)$
+$#html.elem("mrow", attrs: (hidden: ""), $x$)$
+$#html.elem("mtd", $a$)$
+$x_#html.elem("mrow", $a + b$)$
+$#html.elem("mrow", $a$)^2$
+$#html.elem("mphantom", $x$) #html.elem("mphantom", $y$)$
+$#html.elem("mo", attrs: (stretchy: "true"))[|] x #html.elem("mo", attrs: (stretchy: "true"))[|]$
+$lr(( #html.elem("mphantom", $x$) ))$
+$mat(#html.elem("mphantom", $a$), b; c, d)$
+$#html.elem("mspace", attrs: (width: "1em", height: "2em", depth: "0.5em"))$
+$#html.elem("mroot", $x$ + $3$)$
+$#html.elem("msubsup", $x$ + $1$ + $2$)$
+$#html.elem("mmultiscripts", $x$ + $1$ + $2$ + html.elem("mprescripts") + $3$ + $4$)$
+$script(#html.elem("mrow", $x$))$
+$#html.elem("mrow", attrs: (class: "a"), html.elem("mrow", attrs: (class: "b"), $x$))$
+$#html.elem("mstyle", attrs: (mathcolor: "red", mathbackground: "yellow"), $E = m c^2$)$
+$#html.elem("mpadded", attrs: (width: "+1em", lspace: "0.5em"), $x$)$
+$#html.elem("maction", attrs: (actiontype: "statusline"), $x$ + [hint])$
+$#html.elem("mmultiscripts", $x$ + html.elem("none") + $2$ + html.elem("mprescripts") + $3$ + html.elem("none"))$
+$a + #html.elem("none") + b$
+$x^#html.elem("none")$
+$x_#html.elem("mrow", attrs: (style: "color: red"), $a$)$
+$display(#html.elem("mrow", attrs: (displaystyle: "false"), $sum_i$))$
+$x^#html.elem("mrow", attrs: (scriptlevel: "0"), $a$)$
+$frac(#html.elem("mrow", attrs: (style: "color: red"), $a$), b)$
+$#html.elem("mrow", attrs: (title: "a'b&c\"d"), $x$)$

@@ -73,6 +73,8 @@ pub enum Native {
     /// it stay.
     Absent(&'static str, bool),
     Metadata,
+    /// `html.elem`, for the MathML Core elements.
+    HtmlElem,
     /// An element Typst writes as HTML. It cannot be used, but a set rule
     /// for it is harmless.
     Html(&'static str),
@@ -191,6 +193,7 @@ pub fn std(name: &str) -> Option<Value> {
         "math" => Value::Module(Module::Math),
         "sym" => Value::Module(Module::Sym(codex::SYM)),
         "calc" => Value::Module(Module::Calc),
+        "html" => Value::Module(Module::Html),
         "std" => Value::Module(Module::Std),
         "h" => native(Native::H),
         "text" => native(Native::Text),
@@ -253,6 +256,7 @@ pub fn member(module: Module, name: &str) -> Result<Value> {
         Module::Sym(symbols) => symbols.get(name).map(|binding| from_def(binding.def)),
         Module::Calc => calc::member(name),
         Module::Std => std(name),
+        Module::Html => (name == "elem").then(|| native(Native::HtmlElem)),
         // A later definition of a name replaces an earlier one.
         Module::File(file) => file
             .definitions
@@ -330,6 +334,7 @@ impl Native {
             Self::Assert => "assert",
             Self::Repr => "repr",
             Self::Metadata => "metadata",
+            Self::HtmlElem => "elem",
             Self::Opaque(name) => name,
             Self::Calc(function) => function.name(),
             _ => return None,
@@ -609,6 +614,7 @@ impl Native {
                 args.positional.clear();
                 Value::Content(Content::empty())
             }
+            Self::HtmlElem => Value::Content(crate::elem::elem(&mut args)?),
             Self::Opaque(kind) => {
                 args.positional.clear();
                 args.named.clear();
@@ -827,6 +833,7 @@ impl Native {
             | Self::Repr
             | Self::Absent(..)
             | Self::Metadata
+            | Self::HtmlElem
             | Self::Opaque(_)
             | Self::Calc(_)
             | Self::Element(_) => unreachable!("handled by `call`"),

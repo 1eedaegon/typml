@@ -287,6 +287,8 @@ pub enum Module {
     Calc,
     /// Everything that is in scope in code.
     Std,
+    /// HTML elements, of which `elem` makes the MathML ones.
+    Html,
     /// A file that was imported.
     File(Rc<FileModule>),
 }

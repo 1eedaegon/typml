@@ -88,6 +88,9 @@ pub enum Content {
         close: &'static str,
         body: Box<Content>,
     },
+    /// A MathML element from `html.elem`, such as `mphantom`. Typst writes
+    /// it with its attributes around its body, which is math.
+    Mathml(Box<Mathml>),
     Vector {
         children: Vec<Content>,
         delim: Option<Delimiters>,
@@ -168,6 +171,16 @@ pub enum FracStyle {
     Horizontal,
 }
 
+/// A MathML element written with `html.elem`.
+#[derive(Debug, Clone, PartialEq)]
+pub struct Mathml {
+    /// One of the MathML Core elements.
+    pub tag: &'static str,
+    /// The attributes in the order they were given.
+    pub attrs: Vec<(String, String)>,
+    pub body: Option<Content>,
+}
+
 #[derive(Debug, Clone, PartialEq)]
 pub struct Attach {
     pub base: Content,
@@ -234,6 +247,7 @@ impl Content {
                 out.extend(children)
             }
             Self::Matrix { rows, .. } => out.extend(rows.iter().flatten()),
+            Self::Mathml(element) => out.extend(element.body.as_ref()),
             Self::Attach(attach) => {
                 out.push(&attach.base);
                 let scripts = [
@@ -291,6 +305,7 @@ impl Content {
                 children.iter_mut().for_each(f)
             }
             Self::Matrix { rows, .. } => rows.iter_mut().flatten().for_each(f),
+            Self::Mathml(element) => element.body.iter_mut().for_each(f),
             Self::Attach(attach) => {
                 f(&mut attach.base);
                 let Attach {

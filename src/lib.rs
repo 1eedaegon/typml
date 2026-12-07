@@ -28,6 +28,7 @@ mod calc;
 mod carry;
 mod content;
 mod data;
+mod elem;
 mod eval;
 mod fields;
 mod ir;

@@ -447,6 +447,12 @@ pub enum Kind {
         numerator: Box<Item>,
         denominator: Box<Item>,
     },
+    /// A MathML element from `html.elem`, around its body.
+    Mathml {
+        tag: &'static str,
+        attrs: Vec<(String, String)>,
+        body: Option<Box<Item>>,
+    },
     /// An element that is not written at all.
     Absent(&'static str),
     /// A decoration MathML Core cannot express, written as its base alone.

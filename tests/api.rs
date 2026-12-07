@@ -134,3 +134,36 @@ fn conversions_on_many_threads_give_the_same_output() {
         }
     });
 }
+
+#[test]
+fn a_mathml_element_cannot_run_a_script() {
+    for source in [
+        "#html.elem(\"mi\", attrs: (onclick: \"alert(1)\"))[x]",
+        "#html.elem(\"mrow\", attrs: (OnMouseOver: \"alert(1)\"), $x$)",
+        "#html.elem(\"mrow\", attrs: (href: \"javascript:alert(1)\"), $x$)",
+        "#html.elem(\"mrow\", attrs: (\"xlink:href\": \"data:text/html,x\"), $x$)",
+    ] {
+        let error = typml::to_mathml(source, Inline).unwrap_err();
+        assert!(
+            error.to_string().starts_with("not supported"),
+            "{source}: {error}"
+        );
+    }
+    let linked = "#html.elem(\"mrow\", attrs: (href: \"https://example.com\"), $x$)";
+    assert!(typml::to_mathml(linked, Inline).is_ok());
+}
+
+#[test]
+fn an_html_element_that_is_not_mathml_is_an_error() {
+    for source in [
+        "#html.elem(\"script\")[alert(1)]",
+        "#html.elem(\"div\")[x]",
+        "#html.elem(\"MI\")[x]",
+    ] {
+        let error = typml::to_mathml(source, Inline).unwrap_err();
+        assert!(
+            error.to_string().starts_with("not supported"),
+            "{source}: {error}"
+        );
+    }
+}
