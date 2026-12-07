@@ -39,6 +39,7 @@ mod mathml;
 mod methods;
 mod numbering;
 mod ops;
+mod padded;
 mod pattern;
 mod process;
 mod quotes;

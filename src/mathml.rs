@@ -249,7 +249,7 @@ fn css_em(value: f64) -> String {
 }
 
 /// Formats a relative size as a CSS length, a percentage or a sum of both.
-fn css_rel(size: Rel) -> String {
+pub(crate) fn css_rel(size: Rel) -> String {
     let parts = [
         (size.ratio * 100.0, 2, "%"),
         (size.em, 4, "em"),
@@ -594,7 +594,12 @@ fn handle_item(item: &Item, ctx: &mut Context, position: NodePosition) {
             handle_fenced(open.as_deref(), close.as_deref(), body, ctx)
         }
         Kind::Group(_) => ctx.handle_into_node(item),
-        Kind::Mathml { tag, attrs, body } => {
+        Kind::Mathml {
+            tag,
+            attrs,
+            body,
+            css,
+        } => {
             let children = body
                 .as_deref()
                 .map(|body| ctx.handle_into_nodes(body))
@@ -604,6 +609,7 @@ fn handle_item(item: &Item, ctx: &mut Context, position: NodePosition) {
                 .iter()
                 .map(|(name, value)| (Cow::Owned(name.clone()), value.clone()))
                 .collect();
+            element.decoration = css.clone();
             element.pack()
         }
         Kind::Absent(_) => unreachable!("returned above"),

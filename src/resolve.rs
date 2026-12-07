@@ -143,6 +143,7 @@ impl Resolver {
                         tag: "mphantom",
                         attrs: Vec::new(),
                         body,
+                        css: None,
                     };
                     self.push(Item::Tag);
                     self.push(Item::component(kind, props));
@@ -170,12 +171,14 @@ impl Resolver {
                     tag: element.tag,
                     attrs: element.attrs.clone(),
                     body,
+                    css: None,
                 };
                 let mut props = Props::new(style, None);
                 // `none` comes from outside math, like a box.
                 props.spaced = element.tag == "none";
                 self.push(Item::component(kind, props));
             }
+            Content::Padded(padded) => self.resolve_padded(padded, style),
             Content::Linebreak => self.push(Raw::Linebreak),
             Content::Align => self.push(Raw::Align),
             Content::H { amount, weak } => self.push(Item::Spacing(*amount, *weak)),
@@ -397,6 +400,54 @@ impl Resolver {
                 out.push_str(&mathml);
             }
         }
+    }
+
+    /// A `box`, `pad` or `move`: an `mpadded` with the extensions, and
+    /// left out like Typst does without them.
+    fn resolve_padded(&mut self, padded: &crate::padded::Padded, style: Style) {
+        if !self.extensions {
+            let absent = Content::Absent {
+                name: padded.name,
+                spaced: true,
+                hidden: None,
+            };
+            self.resolve_leaf(&absent, style);
+            return;
+        }
+        let body = Some(Box::new(self.resolve_into_item(&padded.body, style)));
+        let attrs = padded
+            .attrs
+            .iter()
+            .map(|(name, size)| (name.to_string(), crate::mathml::css_rel(*size)))
+            .collect();
+        let mut css = Vec::new();
+        if padded.padding.iter().any(|side| *side != Rel::em(0.0)) {
+            let sides: Vec<String> = padded
+                .padding
+                .iter()
+                .map(|side| crate::mathml::css_rel(*side))
+                .collect();
+            css.push(format!("padding: {}", sides.join(" ")));
+        }
+        if let Some(left) = padded.left {
+            css.push(format!(
+                "position: relative; left: {}",
+                crate::mathml::css_rel(left)
+            ));
+        }
+        if let Some(fill) = padded.fill {
+            css.push(format!("background-color: {}", crate::color::css(fill)));
+        }
+        let kind = Kind::Mathml {
+            tag: "mpadded",
+            attrs,
+            body,
+            css: (!css.is_empty()).then(|| css.join("; ")),
+        };
+        // Content from outside math is spaced, as a box is in Typst.
+        let mut props = Props::new(style, None);
+        props.spaced = true;
+        self.push(Item::component(kind, props));
     }
 
     /// Pushes an item in a row of its own with a CSS declaration, with the

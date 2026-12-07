@@ -612,6 +612,8 @@ impl Native {
             Self::Numbering | Self::Json | Self::Csv | Self::Read | Self::Eval => {
                 unreachable!("handled by the evaluator")
             }
+            Self::Absent("pad", _) => Value::Content(crate::padded::pad(&mut args)?),
+            Self::Absent("move", _) => Value::Content(crate::padded::moved(&mut args)?),
             Self::Absent(name, spaced) => {
                 let hidden = if name == "hide" {
                     args.eat()?.map(Box::new)
@@ -1329,6 +1331,9 @@ fn html_element(name: &'static str, args: &mut Args) -> Result<Content> {
         };
         let body = args.next().map(text).transpose()?;
         return link(&destination, body);
+    }
+    if name == "box" {
+        return crate::padded::boxed(args);
     }
     if !INLINE_HTML.iter().any(|(element, ..)| *element == name) {
         return Err(Error::unsupported(format!(

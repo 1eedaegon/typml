@@ -8007,3 +8007,8 @@
 <math><mo maxsize="2em" stretchy="true"><mtext>(</mtext></mo></math>
 <math><mrow dir="rtl" mathsize="2em" id="e"><mi>𝑎</mi><mo>+</mo><mi>𝑏</mi></mrow></math>
 <math><mrow alttext="x"><mi>𝑥</mi></mrow></math>
+<math><mi>𝑎</mi><mspace width="0.2222em"/><mspace width="0.2222em"/><mi>𝑐</mi></math>
+<math><msup><mi>𝑥</mi></msup></math>
+<math><mi>𝑎</mi><mspace width="0.2222em"/><mspace width="0.2222em"/><mi>𝑐</mi></math>
+<math><mi>𝑎</mi><mspace width="0.2222em"/><mspace width="0.2222em"/><mi>𝑏</mi></math>
+<math><mtext>pad</mtext><mspace width="0.2222em"/><mtext>move</mtext></math>

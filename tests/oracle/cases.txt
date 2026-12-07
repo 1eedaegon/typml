@@ -8007,3 +8007,8 @@ $#html.elem("maction", attrs: (actiontype: "toggle", selection: "1"), $x$ + $y$)
 $#html.elem("mo", attrs: (maxsize: "2em", stretchy: "true"))[(]$
 $#html.elem("mrow", attrs: (dir: "rtl", mathsize: "2em", id: "e"), $a + b$)$
 $#html.elem("mrow", attrs: (alttext: "x"), $x$)$
+$a #pad(left: 1em)[$b$] c$
+$x^#pad(x: 1em, $b$)$
+$a #move(dx: 1em, dy: 2pt)[$b$] c$
+$a #pad(rest: 2pt, y: 1em)[x] b$
+$#repr(pad(x: 1em)[x].func()) #repr(move(dx: 1em)[x].func())$

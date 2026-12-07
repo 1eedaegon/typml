@@ -452,6 +452,8 @@ pub enum Kind {
         tag: &'static str,
         attrs: Vec<(String, String)>,
         body: Option<Box<Item>>,
+        /// CSS declarations of the element's own.
+        css: Option<String>,
     },
     /// An element that is not written at all.
     Absent(&'static str),

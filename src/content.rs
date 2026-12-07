@@ -92,6 +92,10 @@ pub enum Content {
         close: &'static str,
         body: Box<Content>,
     },
+    /// `box`, `pad` or `move`. Only the extensions write it, as an
+    /// `mpadded`: Typst leaves out a `pad` and a `move`, and writes a `box`
+    /// as HTML.
+    Padded(Box<crate::padded::Padded>),
     /// A MathML element from `html.elem`, such as `mphantom`. Typst writes
     /// it with its attributes around its body, which is math.
     Mathml(Box<Mathml>),
@@ -255,6 +259,9 @@ impl Content {
             }
             Self::Matrix { rows, .. } => out.extend(rows.iter().flatten()),
             Self::Mathml(element) => out.extend(element.body.as_ref()),
+            // What a `pad` or a `move` holds is not part of the equation.
+            Self::Padded(padded) if padded.name == "box" => out.push(&padded.body),
+            Self::Padded(_) => {}
             Self::Attach(attach) => {
                 out.push(&attach.base);
                 let scripts = [
@@ -314,6 +321,8 @@ impl Content {
             }
             Self::Matrix { rows, .. } => rows.iter_mut().flatten().for_each(f),
             Self::Mathml(element) => element.body.iter_mut().for_each(f),
+            Self::Padded(padded) if padded.name == "box" => f(&mut padded.body),
+            Self::Padded(_) => {}
             Self::Attach(attach) => {
                 f(&mut attach.base);
                 let Attach {
@@ -429,6 +438,9 @@ impl Content {
                 }
                 Self::Html { open, .. } => {
                     return Some(format!("`{open}`, which Typst writes as HTML"));
+                }
+                Self::Padded(padded) if padded.name == "box" => {
+                    return Some("`box`, which Typst writes as HTML".into());
                 }
                 _ => node.push_children(&mut pending),
             }

@@ -34,7 +34,7 @@ let page = format!("<style>{}</style>{mathml}", typml::CSS);
 | Import files, read `json`, `csv` and text files | `root` in the `Config` |
 | Import packages, such as `@preview/physica:0.9.8` | `packages` in the `Config`: directories, nothing is downloaded |
 | Write MathML Core that Typst has no function for: `ms`, `maction`, `mstyle`, cell spans | `#html.elem("ms")[x]`, as in Typst |
-| Draw what Typst's MathML leaves out: `overline`, `cancel`, `hide`, text colors, matrix lines, equation numbers | `extensions: true` |
+| Draw what Typst's MathML leaves out: `overline`, `cancel`, `hide`, `box`, `pad`, `move`, text colors, matrix lines, equation numbers | `extensions: true` |
 | Number the equations of a page and keep `state` from one to the next | `converter.convert_in(source, display, &mut document)` with one `Document` per page |
 | Regular expressions, blind text | the `regex` and `lorem` features, off by default |
 | Convert from a shell | `cargo install typml`, then `typml --block 'x^2'` |
@@ -48,7 +48,7 @@ let page = format!("<style>{}</style>{mathml}", typml::CSS);
 | Clean build | 18 s | 242 s |
 | Per equation | 41 µs | 188 µs |
 | Peak memory | 4.5 MB | 31.4 MB |
-| Same MathML as `typst compile` | 8,009 of 8,009 | reference |
+| Same MathML as `typst compile` | 8,014 of 8,014 | reference |
 
 aarch64-apple-darwin, rustc 1.99.1, `opt-level = "s"`, LTO, median of 5 runs.
 

@@ -144,3 +144,4 @@ $#"abcab".ends-with("ab")$
 $#"abc".starts-with("")$
 $#html.elem("ms")[a "b" <c>]$
 $#hide($x$).has("body")$
+$a #box(width: 2em)[b] c$

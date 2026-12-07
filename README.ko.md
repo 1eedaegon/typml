@@ -27,7 +27,7 @@ let page = format!("<style>{}</style>{mathml}", typml::CSS);
 | 파일 가져오기, `json`·`csv`·텍스트 파일 읽기 | `Config`의 `root` |
 | `@preview/physica:0.9.8` 같은 패키지 가져오기 | `Config`의 `packages`: 폴더만 읽고 내려받지 않음 |
 | Typst에 함수가 없는 MathML Core 쓰기: `ms`, `maction`, `mstyle`, 셀 병합 | Typst처럼 `#html.elem("ms")[x]` |
-| Typst MathML이 빼는 것 그리기: `overline`, `cancel`, `hide`, 글자 색, 행렬 선, 수식 번호 | `extensions: true` |
+| Typst MathML이 빼는 것 그리기: `overline`, `cancel`, `hide`, `box`, `pad`, `move`, 글자 색, 행렬 선, 수식 번호 | `extensions: true` |
 | 한 페이지의 수식에 번호를 매기고 `state`를 다음 수식으로 넘기기 | 페이지마다 `Document` 하나로 `converter.convert_in(source, display, &mut document)` |
 | 정규식, 자리 채우기 글 | `regex`, `lorem` 기능 (기본으로 꺼짐) |
 | 터미널에서 변환 | `cargo install typml` 후 `typml --block 'x^2'` |
@@ -41,7 +41,7 @@ let page = format!("<style>{}</style>{mathml}", typml::CSS);
 | 처음부터 빌드 | 18초 | 242초 |
 | 수식당 시간 | 41 µs | 188 µs |
 | 최대 메모리 | 4.5 MB | 31.4 MB |
-| `typst compile`과 같은 MathML | 8,009개 중 8,009개 | 기준 |
+| `typst compile`과 같은 MathML | 8,014개 중 8,014개 | 기준 |
 
 aarch64-apple-darwin, rustc 1.99.1, `opt-level = "s"`, LTO, 5회 중앙값.
 

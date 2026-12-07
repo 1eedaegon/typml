@@ -248,7 +248,7 @@ fn quotes_follow_what_is_before_them() {
 
 #[test]
 fn elements_that_make_a_block_stay_errors() {
-    for source in ["#box[x]", "#heading[x]", "#[= Title]", "#[```\ncode\n```]"] {
+    for source in ["#heading[x]", "#[= Title]", "#[```\ncode\n```]"] {
         assert!(
             converter().to_mathml(source, MathDisplay::Inline).is_err(),
             "{source}"
@@ -388,4 +388,38 @@ fn a_fill_colors_its_body() {
         extended("#text(fill: cmyk(10%, 0%, 0%, 0%), $x$)"),
         "<math><mi>𝑥</mi></math>"
     );
+}
+
+#[test]
+fn box_pad_and_move_are_an_mpadded() {
+    assert_eq!(
+        extended("a #pad(x: 1em)[$b$] c"),
+        "<math><mi>𝑎</mi><mspace width=\"0.2222em\"/>\
+         <mpadded style=\"padding: 0 1em 0 1em\"><mi>𝑏</mi></mpadded>\
+         <mspace width=\"0.2222em\"/><mi>𝑐</mi></math>"
+    );
+    // A move keeps the room the body takes: right and down by attributes,
+    // left by CSS, since browsers ignore a negative lspace.
+    assert_eq!(
+        extended("#move(dx: 1em, dy: 2pt)[$b$]"),
+        "<math><mpadded lspace=\"1em\" voffset=\"-2pt\"><mi>𝑏</mi></mpadded></math>"
+    );
+    assert_eq!(
+        extended("#move(dx: -0.5em)[$b$]"),
+        "<math><mpadded style=\"position: relative; left: -0.5em\"><mi>𝑏</mi></mpadded></math>"
+    );
+    assert_eq!(
+        extended("#box(width: 3em, baseline: 0.3em, fill: yellow, inset: (x: 2pt), $b$)"),
+        "<math><mpadded width=\"3em\" voffset=\"-0.3em\" \
+         style=\"padding: 0 2pt 0 2pt; background-color: #ffdc00\"><mi>𝑏</mi></mpadded></math>"
+    );
+}
+
+#[test]
+fn without_extensions_box_pad_and_move_are_typsts() {
+    let plain = Converter::new(Config::default()).unwrap();
+    let pad = plain.to_mathml("x^#pad(x: 1em, $b$)", MathDisplay::Inline);
+    assert_eq!(pad.unwrap(), "<math><msup><mi>𝑥</mi></msup></math>");
+    let boxed = plain.to_mathml("#box[b]", MathDisplay::Inline).unwrap_err();
+    assert!(boxed.to_string().contains("`box`"), "{boxed}");
 }

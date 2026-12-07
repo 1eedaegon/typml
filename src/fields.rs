@@ -96,6 +96,7 @@ impl Content {
             Self::Quote(_) => "smartquote",
             Self::Html { open, .. } => html_element(open),
             Self::Mathml(_) => "elem",
+            Self::Padded(padded) => padded.name,
             Self::Vector { .. } => "vec",
             Self::Matrix { .. } => "mat",
             Self::Cases { .. } => "cases",
@@ -118,6 +119,8 @@ impl Content {
             Self::Line { below, .. } => Native::Line { below: *below },
             Self::Html { open, .. } => Native::Html(html_element(open)),
             Self::Mathml(_) => Native::HtmlElem,
+            Self::Padded(padded) if padded.name == "box" => Native::Html("box"),
+            Self::Padded(padded) => Native::Absent(padded.name, true),
             Self::Guarded(_, body) => return body.element_func(),
             other => match other.element() {
                 "attach" => Native::Attach,
@@ -254,6 +257,10 @@ impl Content {
             }
             Self::Quote(double) => set("double", Some(Value::Bool(*double))),
             Self::Html { body, .. } => set("body", Some(content(body))),
+            Self::Padded(padded) if padded.name == "box" => {
+                set("body", Some(content(&padded.body)));
+            }
+            Self::Padded(_) => {}
             Self::Mathml(element) => {
                 set("tag", Some(Value::Str(element.tag.into())));
                 let attrs = element
