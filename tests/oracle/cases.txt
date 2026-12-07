@@ -7607,19 +7607,6 @@ $#numbering(n => [#n], 4) + 1$
 $x_#numbering("a", 2)$
 $#numbering("I", 4000)$
 $#numbering("a", 0) + b$
-$#lorem(0)$
-$#lorem(1)$
-$#lorem(2)$
-$#lorem(3)$
-$#lorem(5)$
-$#lorem(10)$
-$#lorem(20)$
-$#lorem(50)$
-$#lorem(100)$
-$#lorem(200)$
-$ #lorem(4) $
-$x = #lorem(3).len()$
-$#upper(lorem(2))$
 $#"hello world".find("o")$
 $#repr("hello".find("z"))$
 $#"hello".position("l")$

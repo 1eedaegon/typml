@@ -1,10 +1,17 @@
 //! Blind text, ported from `typst-library/src/text/lorem.rs`, which is based
 //! on the `lipsum` crate (MIT, Copyright (c) 2017 Martin Geisler).
 
+#[cfg(feature = "lorem")]
 use std::sync::LazyLock;
 
+#[cfg(feature = "lorem")]
 use lipsum::{LIBER_PRIMUS, LOREM_IPSUM, MarkovChain};
 
+#[cfg(not(feature = "lorem"))]
+use crate::Error;
+use crate::value::Result;
+
+#[cfg(feature = "lorem")]
 static CHAIN: LazyLock<MarkovChain<'static>> = LazyLock::new(|| {
     let mut chain = MarkovChain::new();
     chain.learn(LOREM_IPSUM);
@@ -13,14 +20,24 @@ static CHAIN: LazyLock<MarkovChain<'static>> = LazyLock::new(|| {
 });
 
 /// The punctuation that ends a sentence.
+#[cfg(feature = "lorem")]
 const PUNCTUATION: [char; 3] = ['.', '!', '?'];
+
+/// Without the `lorem` feature there is no blind text.
+#[cfg(not(feature = "lorem"))]
+pub fn lorem(_n: usize) -> Result<String> {
+    Err(Error::unsupported(
+        "lorem, which needs typml's `lorem` feature",
+    ))
+}
 
 /// `n` words of Lorem Ipsum, always the same ones. `--` in the chain is an
 /// en dash that does not count as a word.
-pub fn lorem(n: usize) -> String {
+#[cfg(feature = "lorem")]
+pub fn lorem(n: usize) -> Result<String> {
     let mut text = String::new();
     if n == 0 {
-        return text;
+        return Ok(text);
     }
     let mut words = CHAIN.iter_from(("Lorem", "ipsum"));
     let mut count = 0;
@@ -52,5 +69,5 @@ pub fn lorem(n: usize) -> String {
         text.truncate(end);
         text.push('.');
     }
-    text
+    Ok(text)
 }

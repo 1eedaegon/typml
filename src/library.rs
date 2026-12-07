@@ -472,7 +472,7 @@ impl Native {
             Self::Lorem => {
                 let words = usize::try_from(args.expect_value("words")?.int()?)
                     .map_err(|_| Error::new("number must be at least zero"))?;
-                Value::Str(crate::lorem::lorem(words))
+                Value::Str(crate::lorem::lorem(words)?)
             }
             // The evaluator calls it, as its pattern can be a function.
             Self::Numbering => unreachable!("handled by the evaluator"),

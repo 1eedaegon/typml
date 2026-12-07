@@ -1,0 +1,4 @@
+$#lorem(-1)$
+$#lorem(1.5)$
+$#lorem()$
+$#lorem(3, 4)$

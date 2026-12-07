@@ -17,6 +17,10 @@
 //!
 //! No input makes a conversion panic or run without bound. [`convert`] lists
 //! the limits past which it returns an error.
+//!
+//! Two features are off by default to keep the crate small: `regex` for
+//! regular expressions and `lorem` for blind text. Without them, an equation
+//! that uses either is an error that names the feature.
 
 mod calc;
 mod content;

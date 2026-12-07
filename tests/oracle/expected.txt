@@ -7607,19 +7607,6 @@
 <math><msub><mi>𝑥</mi><mtext>b</mtext></msub></math>
 <math><mtext>I̅V̅</mtext></math>
 <math><mn>0</mn><mo>+</mo><mi>𝑏</mi></math>
-<math><mtable class="multiline-equation"></mtable></math>
-<math><mtext>Lorem.</mtext></math>
-<math><mtext>Lorem ipsum.</mtext></math>
-<math><mtext>Lorem ipsum dolor.</mtext></math>
-<math><mtext>Lorem ipsum dolor sit amet.</mtext></math>
-<math><mtext>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do.</mtext></math>
-<math><mtext>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magnam aliquam quaerat.</mtext></math>
-<math><mtext>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magnam aliquam quaerat voluptatem. Ut enim aeque doleamus animo, cum corpore dolemus, fieri tamen permagna accessio potest, si aliquod aeternum et infinitum impendere malum nobis opinemur. Quod idem licet transferre in voluptatem, ut.</mtext></math>
-<math><mtext>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magnam aliquam quaerat voluptatem. Ut enim aeque doleamus animo, cum corpore dolemus, fieri tamen permagna accessio potest, si aliquod aeternum et infinitum impendere malum nobis opinemur. Quod idem licet transferre in voluptatem, ut postea variari voluptas distinguique possit, augeri amplificarique non possit. At etiam Athenis, ut e patre audiebam facete et urbane Stoicos irridente, statua est in quo a nobis philosophia defensa et collaudata est, cum id, quod maxime placeat, facere possimus, omnis voluptas assumenda est, omnis dolor repellendus. Temporibus autem quibusdam et.</mtext></math>
-<math><mtext>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magnam aliquam quaerat voluptatem. Ut enim aeque doleamus animo, cum corpore dolemus, fieri tamen permagna accessio potest, si aliquod aeternum et infinitum impendere malum nobis opinemur. Quod idem licet transferre in voluptatem, ut postea variari voluptas distinguique possit, augeri amplificarique non possit. At etiam Athenis, ut e patre audiebam facete et urbane Stoicos irridente, statua est in quo a nobis philosophia defensa et collaudata est, cum id, quod maxime placeat, facere possimus, omnis voluptas assumenda est, omnis dolor repellendus. Temporibus autem quibusdam et aut officiis debitis aut rerum necessitatibus saepe eveniet, ut et voluptates repudiandae sint et molestiae non recusandae. Itaque earum rerum defuturum, quas natura non depravata desiderat. Et quem ad me accedis, saluto: 'chaere,' inquam, 'Tite!' lictores, turma omnis chorusque: 'chaere, Tite!' hinc hostis mi Albucius, hinc inimicus. Sed iure Mucius. Ego autem mirari satis non queo unde hoc sit tam insolens domesticarum rerum fastidium. Non est omnino hic docendi locus; sed ita prorsus existimo, neque eum Torquatum, qui hoc primus cognomen invenerit, aut torquem illum hosti detraxisse, ut aliquam ex eo est consecutus? – Laudem et caritatem, quae sunt vitae sine.</mtext></math>
-<math display="block"><mtext>Lorem ipsum dolor sit.</mtext></math>
-<math><mi>𝑥</mi><mo>=</mo><mn>18</mn></math>
-<math><mtext>LOREM IPSUM.</mtext></math>
 <math><mtext>o</mtext></math>
 <math><mtext>none</mtext></math>
 <math><mn>2</mn></math>
