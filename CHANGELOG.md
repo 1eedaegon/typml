@@ -2,6 +2,12 @@
 
 ## Unreleased
 
+## 0.6.0 - 2026-12-07
+
+- feat: look inside content: func, fields, has, at and field access (`e6a1d07`)
+- feat: read data files with json, csv and read, and evaluate strings with eval (`e2c1f56`)
+- feat: state and context, carried across the equations of a document (`2dc8329`)
+
 ## 0.5.0 - 2026-12-07
 
 - feat: numbering and lorem (`7364d70`)
