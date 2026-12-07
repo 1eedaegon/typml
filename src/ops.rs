@@ -213,6 +213,11 @@ pub fn equal(a: &Value, b: &Value) -> bool {
                 })
         }
         (Func(self::Func::Closure(a)), Func(self::Func::Closure(b))) => std::rc::Rc::ptr_eq(a, b),
+        (Func(self::Func::With(a)), Func(self::Func::With(b))) => std::rc::Rc::ptr_eq(a, b),
+        // Types compare as types, so that `type(x) == int` holds.
+        (Func(self::Func::Native(a)), Func(self::Func::Native(b))) => {
+            a.type_name().is_some() && a.type_name() == b.type_name()
+        }
         (Opaque(a), Opaque(b)) => a == b,
         (Regex(a), Regex(b)) => a == b,
         _ => false,

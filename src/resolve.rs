@@ -333,7 +333,7 @@ impl Resolver {
                 quotes.object();
                 let (item, warnings) = resolve_equation(math, Style::new(false), true);
                 self.warnings.extend(warnings);
-                let (mathml, warnings) = crate::mathml::write_equation(&item, false);
+                let (mathml, warnings) = crate::mathml::write_equation(&item, false, None);
                 self.warnings.extend(warnings);
                 out.push_str(&mathml);
             }

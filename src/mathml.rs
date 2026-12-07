@@ -16,8 +16,9 @@ use crate::ir::{
 const SPACE_WIDTH: f64 = 4.0 / 18.0;
 const PRIME_CHAR: char = '′';
 
-/// Writes the `<math>` element for a resolved equation.
-pub fn write_equation(item: &Item, block: bool) -> (String, Vec<String>) {
+/// Writes the `<math>` element for a resolved equation, with its number at
+/// the end of the line when it has one.
+pub fn write_equation(item: &Item, block: bool, number: Option<&str>) -> (String, Vec<String>) {
     let mut ctx = Context {
         nodes: Vec::new(),
         embellishment: None,
@@ -29,6 +30,9 @@ pub fn write_equation(item: &Item, block: bool) -> (String, Vec<String>) {
         math.attr("display", "block");
     }
     math.children = ctx.handle_into_nodes(item);
+    if let Some(number) = number {
+        math.children = vec![numbered(std::mem::take(&mut math.children), number)];
+    }
 
     let math = math.pack();
     let mut flow = TextFlow {
@@ -704,6 +708,53 @@ fn handle_glyph(glyph: &Glyph, ctx: &mut Context, props: &Props, position: NodeP
     }
 
     make_mo(text, ctx, props, position, form, flags, Some(glyph.stretch))
+}
+
+/// An equation in the middle cell of a row as wide as the line, with its
+/// number in the last cell and the same number, invisible, in the first, so
+/// that the equation stays in the middle. The middle cell takes the style of
+/// the equation back from Typst's stylesheet, which makes cells compact.
+fn numbered(mut equation: Vec<Node>, number: &str) -> Node {
+    // The space between the rows of a multi-line equation comes from a rule
+    // for a table right in the `math` element. This one is one level deeper.
+    if let [Node::Element(table)] = equation.as_mut_slice()
+        && table.tag == "mtable"
+        && table
+            .attrs
+            .iter()
+            .any(|(name, value)| *name == "class" && value.starts_with("multiline-equation"))
+    {
+        let rows = table.children.len();
+        for row in table.children.iter_mut().take(rows.saturating_sub(1)) {
+            if let Node::Element(row) = row {
+                for cell in &mut row.children {
+                    if let Node::Element(cell) = cell {
+                        cell.decoration = Some("padding-bottom: 0.5em".into());
+                    }
+                }
+            }
+        }
+    }
+    let text = || Element::new("mtext").with_text(number).pack();
+    let cell = |css: &str, children: Vec<Node>| {
+        let mut cell = Element::new("mtd").with_children(children);
+        cell.decoration = Some(css.into());
+        cell.pack()
+    };
+    let row = Element::new("mtr").with_children(vec![
+        cell(
+            "padding: 0; text-align: left; justify-items: start",
+            vec![Element::new("mphantom").with_children(vec![text()]).pack()],
+        ),
+        cell(
+            "padding: 0; width: 100%; math-depth: inherit; math-style: inherit; math-shift: inherit",
+            equation,
+        ),
+        cell("padding: 0; text-align: right; justify-items: end", vec![text()]),
+    ]);
+    let mut table = Element::new("mtable").with_children(vec![row.pack()]);
+    table.decoration = Some("width: 100%".into());
+    table.pack()
 }
 
 fn handle_multiline(rows: &[Vec<Item>], ctx: &mut Context) -> Node {

@@ -192,6 +192,20 @@ pub fn std(name: &str) -> Option<Value> {
         "range" => native(Native::Range),
         "array" => native(Native::Type("array")),
         "dictionary" => native(Native::Type("dictionary")),
+        // Types whose values cannot be made by calling them here.
+        "type" => native(Native::Type("type")),
+        "bool" => native(Native::Type("boolean")),
+        "content" => native(Native::Type("content")),
+        "function" => native(Native::Type("function")),
+        "length" => native(Native::Type("length")),
+        "ratio" => native(Native::Type("ratio")),
+        "relative" => native(Native::Type("relative length")),
+        "fraction" => native(Native::Type("fraction")),
+        "angle" => native(Native::Type("angle")),
+        "alignment" => native(Native::Type("alignment")),
+        "symbol" => native(Native::Type("symbol")),
+        "module" => native(Native::Type("module")),
+        "arguments" => native(Native::Type("arguments")),
         "linebreak" => native(Native::Linebreak),
         "upper" => native(Native::Upper),
         "regex" => native(Native::Regex),
@@ -265,6 +279,7 @@ impl Native {
             Self::Str => Some("string"),
             Self::Int => Some("integer"),
             Self::Float => Some("float"),
+            Self::Regex => Some("regex"),
             Self::Type(kind) => Some(kind),
             _ => None,
         }
@@ -401,6 +416,7 @@ impl Native {
                 }
             }),
             Self::Range => range(&mut args)?,
+            Self::Type("type") => type_of(&args.expect_value("value")?),
             Self::Type(kind) => {
                 return Err(Error::unsupported(format!("converting a value to {kind}")));
             }
@@ -689,6 +705,35 @@ impl Native {
     }
 }
 
+/// The type of a value, as the value that names it: `int` for an integer.
+fn type_of(value: &Value) -> Value {
+    if let Value::Func(Func::Native(native)) = value
+        && native.type_name().is_some()
+    {
+        return self::native(Native::Type("type"));
+    }
+    self::native(match value.kind() {
+        "integer" => Native::Int,
+        "float" => Native::Float,
+        "string" => Native::Str,
+        "regex" => Native::Regex,
+        kind => Native::Type(kind),
+    })
+}
+
+/// How Typst writes a type in code: `int` for integers.
+pub fn type_repr(kind: &'static str) -> &'static str {
+    match kind {
+        "integer" => "int",
+        "string" => "str",
+        "boolean" => "bool",
+        "relative length" => "relative",
+        "none" => "type(none)",
+        "auto" => "type(auto)",
+        kind => kind,
+    }
+}
+
 /// How many items of an array or a dictionary a representation shows.
 const REPR_MAX_ITEMS: usize = 40;
 
@@ -764,6 +809,9 @@ pub fn repr(value: &Value) -> Result<String> {
         Value::Float(value) => value.to_string(),
         Value::Str(text) => repr_str(text),
         Value::Regex(regex) => format!("regex({})", repr_str(regex.as_str())),
+        Value::Func(Func::Native(native)) if native.type_name().is_some() => {
+            type_repr(native.type_name().expect("checked above")).into()
+        }
         Value::Rel(size) => {
             let mut parts = Vec::new();
             let rounded = |value: f64| typst_utils::round_with_precision(value, 2);

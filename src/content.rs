@@ -354,6 +354,24 @@ impl Content {
         (count, deepest)
     }
 
+    /// The text of content that is only text, symbols and spaces.
+    pub fn plain_text(&self) -> Option<String> {
+        let mut out = String::new();
+        let mut pending = vec![self];
+        while let Some(node) = pending.pop() {
+            match node {
+                Self::Text(text) | Self::Symbol(text) => out.push_str(text),
+                Self::Space => out.push(' '),
+                Self::Seq(children) => pending.extend(children.iter().rev()),
+                Self::Styled(_, body) | Self::Shown(_, body) | Self::Guarded(_, body) => {
+                    pending.push(body)
+                }
+                _ => return None,
+            }
+        }
+        Some(out)
+    }
+
     /// What in this content Typst does not write as MathML, if anything.
     pub fn foreign(&self) -> Option<String> {
         let mut pending = vec![self];

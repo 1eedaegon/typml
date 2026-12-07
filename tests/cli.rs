@@ -225,3 +225,24 @@ fn packages_come_from_the_given_directory() {
     assert!(output.status.success(), "{}", stderr(&output));
     assert!(stdout(&output).contains("<mo>‖</mo>"));
 }
+
+#[test]
+fn a_run_numbers_its_block_equations_in_order() {
+    let directory = std::env::temp_dir().join(format!("typml-cli-numbers-{}", std::process::id()));
+    std::fs::create_dir_all(&directory).unwrap();
+    std::fs::write(
+        directory.join("math.typ"),
+        "#set math.equation(numbering: \"(1)\")",
+    )
+    .unwrap();
+    let preamble = directory.join("math.typ");
+    let output = typml(
+        &["--batch", "--preamble", preamble.to_str().unwrap()],
+        "{\"source\": \"x\", \"block\": true}\n\"y\"\n{\"source\": \"z\", \"block\": true}\n",
+    );
+    let lines: Vec<String> = stdout(&output).lines().map(String::from).collect();
+    assert!(lines[0].ends_with(",\"number\":\"(1)\"}"), "{}", lines[0]);
+    assert!(!lines[1].contains("number"), "{}", lines[1]);
+    assert!(lines[2].ends_with(",\"number\":\"(2)\"}"), "{}", lines[2]);
+    std::fs::remove_dir_all(&directory).unwrap();
+}

@@ -258,6 +258,8 @@ impl Symbol {
 pub enum Func {
     Native(Native),
     Closure(Rc<Closure>),
+    /// A function with arguments given ahead of the call, from `.with()`.
+    With(Rc<(Func, Args)>),
 }
 
 /// A function defined in the equation.
@@ -289,6 +291,7 @@ pub struct FileModule {
 }
 
 /// The arguments of a call.
+#[derive(Clone)]
 pub struct Args {
     pub callee: String,
     pub positional: VecDeque<Value>,

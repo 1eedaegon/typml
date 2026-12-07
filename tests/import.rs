@@ -145,7 +145,7 @@ fn without_a_root_reading_a_file_is_an_error() {
 fn a_file_that_is_too_long_or_wrong_is_an_error() {
     let directory = std::env::temp_dir().join(format!("typml-import-{}", std::process::id()));
     std::fs::create_dir_all(&directory).unwrap();
-    std::fs::write(directory.join("long.typ"), "x".repeat(64 * 1024 + 1)).unwrap();
+    std::fs::write(directory.join("long.typ"), "x".repeat(256 * 1024 + 1)).unwrap();
     std::fs::write(directory.join("wrong.typ"), "#let x = (").unwrap();
     std::fs::write(
         directory.join("deep.typ"),
@@ -163,7 +163,7 @@ fn a_file_that_is_too_long_or_wrong_is_an_error() {
             .unwrap_err()
             .to_string()
     };
-    assert!(error("long.typ").contains("longer than 65536 bytes"));
+    assert!(error("long.typ").contains("longer than 262144 bytes"));
     assert!(error("wrong.typ").starts_with("in \"wrong.typ\": "));
     assert!(error("deep.typ").contains("maximum parsing depth exceeded"));
     std::fs::remove_dir_all(&directory).unwrap();

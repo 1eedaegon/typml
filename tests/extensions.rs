@@ -255,3 +255,100 @@ fn elements_that_make_a_block_stay_errors() {
         );
     }
 }
+
+fn numbered(preamble: &str, extensions: bool) -> Converter {
+    Converter::new(Config {
+        preamble: preamble.into(),
+        extensions,
+        ..Config::default()
+    })
+    .unwrap()
+}
+
+#[test]
+fn block_equations_are_numbered_in_order_when_the_preamble_asks() {
+    let converter = numbered("#set math.equation(numbering: \"(1)\")", true);
+    let mut counter = typml::EquationCounter::default();
+    let mut next = |source: &str, display| {
+        converter
+            .convert_numbered(source, display, &mut counter)
+            .unwrap()
+    };
+    let first = next("x", MathDisplay::Block);
+    let inline = next("y", MathDisplay::Inline);
+    let second = next("z", MathDisplay::Block);
+    assert_eq!(first.number.as_deref(), Some("(1)"));
+    assert_eq!(inline.number, None);
+    assert_eq!(second.number.as_deref(), Some("(2)"));
+    assert_eq!(inline.mathml, "<math><mi>𝑦</mi></math>");
+    assert_eq!(
+        first.mathml,
+        "<math display=\"block\"><mtable style=\"width: 100%\"><mtr>\
+         <mtd style=\"padding: 0; text-align: left; justify-items: start\">\
+         <mphantom><mtext>(1)</mtext></mphantom></mtd>\
+         <mtd style=\"padding: 0; width: 100%; math-depth: inherit; math-style: inherit; \
+         math-shift: inherit\"><mi>𝑥</mi></mtd>\
+         <mtd style=\"padding: 0; text-align: right; justify-items: end\"><mtext>(1)</mtext></mtd>\
+         </mtr></mtable></math>"
+    );
+    assert_eq!(counter.count(), 2);
+}
+
+#[test]
+fn without_extensions_the_number_is_returned_and_the_mathml_is_typsts() {
+    let converter = numbered("#set math.equation(numbering: \"1.a\")", false);
+    let mut counter = typml::EquationCounter::default();
+    let output = converter
+        .convert_numbered("x", MathDisplay::Block, &mut counter)
+        .unwrap();
+    assert_eq!(output.number.as_deref(), Some("1"));
+    assert_eq!(output.mathml, "<math display=\"block\"><mi>𝑥</mi></math>");
+}
+
+#[test]
+fn nothing_is_numbered_without_numbering_or_through_convert() {
+    let mut counter = typml::EquationCounter::default();
+    let output = numbered("", true)
+        .convert_numbered("x", MathDisplay::Block, &mut counter)
+        .unwrap();
+    assert_eq!(output.number, None);
+    assert_eq!(counter.count(), 0);
+    let output = numbered("#set math.equation(numbering: \"(1)\")", true)
+        .convert("x", MathDisplay::Block)
+        .unwrap();
+    assert_eq!(output.number, None);
+    assert!(!output.mathml.contains("mtext"));
+}
+
+#[test]
+fn numbering_can_be_a_function_and_turned_off_again() {
+    let converter = numbered("#set math.equation(numbering: n => [Eq. #(n * 10)])", true);
+    let mut counter = typml::EquationCounter::default();
+    let output = converter
+        .convert_numbered("x", MathDisplay::Block, &mut counter)
+        .unwrap();
+    assert_eq!(output.number.as_deref(), Some("Eq. 10"));
+    let converter = numbered(
+        "#set math.equation(numbering: \"(1)\")\n#set math.equation(numbering: none)",
+        true,
+    );
+    let output = converter
+        .convert_numbered("x", MathDisplay::Block, &mut counter)
+        .unwrap();
+    assert_eq!(output.number, None);
+}
+
+#[test]
+fn a_numbered_multi_line_equation_keeps_its_row_gaps() {
+    let converter = numbered("#set math.equation(numbering: \"(1)\")", true);
+    let mut counter = typml::EquationCounter::default();
+    let mathml = converter
+        .convert_numbered("a &= b \\ c &= d", MathDisplay::Block, &mut counter)
+        .unwrap()
+        .mathml;
+    assert_eq!(
+        mathml.matches("padding-bottom: 0.5em").count(),
+        2,
+        "{mathml}"
+    );
+}

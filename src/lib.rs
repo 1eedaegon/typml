@@ -50,7 +50,7 @@ const MAX_LEN: usize = 256 * 1024;
 /// Deeper syntax trees, evaluations and values are rejected.
 const MAX_DEPTH: usize = 512;
 /// Longer imported files are rejected.
-const MAX_IMPORT_LEN: usize = 64 * 1024;
+const MAX_IMPORT_LEN: usize = 256 * 1024;
 
 /// Stack reserved per byte of source, for parsing and for dropping the tree.
 /// Parsing was measured to use at most 0.1 KB per byte.
@@ -113,6 +113,24 @@ pub struct Output {
     /// What was left out or is deprecated, in the words of the Typst
     /// compiler where it has a warning for the same thing.
     pub warnings: Vec<String>,
+    /// The number of the equation, from [`Converter::convert_numbered`],
+    /// formatted as `set math.equation(numbering: ..)` asks: `(1)` for the
+    /// pattern `"(1)"`. `None` for an equation that is not numbered.
+    pub number: Option<String>,
+}
+
+/// Counts the numbered equations of a document, for
+/// [`Converter::convert_numbered`]. Start a new one for each document.
+#[derive(Debug, Clone, Copy, Default, PartialEq, Eq)]
+pub struct EquationCounter {
+    numbered: u64,
+}
+
+impl EquationCounter {
+    /// How many equations it numbered so far.
+    pub fn count(&self) -> u64 {
+        self.numbered
+    }
 }
 
 /// Settings that apply to every equation a [`Converter`] converts.
@@ -205,7 +223,28 @@ impl Converter {
 
     /// Converts an equation like [`convert`], after the preamble.
     pub fn convert(&self, source: &str, display: MathDisplay) -> Result<Output, Error> {
-        convert_with(self, source, display)
+        convert_with(self, source, display, None)
+    }
+
+    /// Converts the next equation of a document. When the preamble sets
+    /// `math.equation(numbering: ..)`, a block equation takes the next
+    /// number of the counter, in [`Output::number`].
+    ///
+    /// Typst's MathML has no equation numbers, so the MathML stays Typst's
+    /// unless extensions are on: then the number is written at the end of
+    /// the line.
+    pub fn convert_numbered(
+        &self,
+        source: &str,
+        display: MathDisplay,
+        counter: &mut EquationCounter,
+    ) -> Result<Output, Error> {
+        let next = counter.numbered + 1;
+        let output = convert_with(self, source, display, Some(next))?;
+        if output.number.is_some() {
+            counter.numbered = next;
+        }
+        Ok(output)
     }
 }
 
@@ -225,13 +264,15 @@ pub fn to_mathml(source: &str, display: MathDisplay) -> Result<String, Error> {
 /// large enough. One beyond 256 KiB or 512 levels of nesting is an error, and
 /// so is code that runs for too long or builds values that are too large.
 pub fn convert(source: &str, display: MathDisplay) -> Result<Output, Error> {
-    convert_with(&Converter::default(), source, display)
+    convert_with(&Converter::default(), source, display, None)
 }
 
+/// Converts an equation. `number` is the number it takes if it is numbered.
 fn convert_with(
     converter: &Converter,
     source: &str,
     display: MathDisplay,
+    number: Option<u64>,
 ) -> Result<Output, Error> {
     let preamble = converter.preamble.as_str();
     let block = display == MathDisplay::Block;
@@ -246,7 +287,7 @@ fn convert_with(
     if preamble.is_empty() && source.len() <= INLINE_LEN && !source.contains('#') {
         let root = typst_syntax::parse_math(source);
         if depth(&root) <= INLINE_DEPTH {
-            return convert_tree(converter, None, &root, block);
+            return convert_tree(converter, None, &root, block, number);
         }
     }
 
@@ -267,7 +308,7 @@ fn convert_with(
         if depth(&root) > MAX_DEPTH || preamble.as_ref().is_some_and(|p| depth(p) > MAX_DEPTH) {
             return Err(too_deep());
         }
-        convert_tree(converter, preamble.as_ref(), &root, block)
+        convert_tree(converter, preamble.as_ref(), &root, block, number)
     })
 }
 
@@ -282,6 +323,7 @@ fn convert_tree(
     preamble: Option<&SyntaxNode>,
     root: &SyntaxNode,
     block: bool,
+    number: Option<u64>,
 ) -> Result<Output, Error> {
     let extensions = converter.extensions;
     let mut vm = eval::Vm::new(converter.root.as_deref(), &converter.packages);
@@ -289,6 +331,13 @@ fn convert_tree(
         Some(preamble) => eval_preamble(&mut vm, preamble)
             .map_err(|error| Error::new(format!("in the preamble: {error}")))?,
         None => Vec::new(),
+    };
+    // Only block equations are numbered, as set by the preamble.
+    let number = match number {
+        Some(n) if block => vm
+            .equation_number(n)
+            .map_err(|error| Error::new(format!("in the equation numbering: {error}")))?,
+        _ => None,
     };
 
     if let Some(error) = root.errors_and_warnings().0.into_iter().next() {
@@ -311,11 +360,16 @@ fn convert_tree(
     }
 
     let (item, resolved) = resolve::resolve_equation(&content, ir::Style::new(block), extensions);
-    let (mathml, written) = mathml::write_equation(&item, block);
+    let shown = number.as_deref().filter(|_| extensions);
+    let (mathml, written) = mathml::write_equation(&item, block, shown);
     let mut warnings = vm.warnings;
     warnings.extend(resolved);
     warnings.extend(written);
-    Ok(Output { mathml, warnings })
+    Ok(Output {
+        mathml,
+        warnings,
+        number,
+    })
 }
 
 /// Runs the preamble for its definitions and returns its rules.

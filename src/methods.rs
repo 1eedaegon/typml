@@ -43,6 +43,17 @@ impl Vm {
             Value::Array(values) => self.array_method(values, name, &mut args)?,
             Value::Str(text) => self.string_method(&text, name, &mut args)?,
             Value::Dict(pairs) => dict_method(pairs, name, &mut args)?,
+            Value::Func(function) if name == "with" => {
+                let ahead = std::mem::replace(
+                    &mut args,
+                    Args {
+                        callee: String::new(),
+                        positional: Default::default(),
+                        named: Vec::new(),
+                    },
+                );
+                Some(Value::Func(Func::With(std::rc::Rc::new((function, ahead)))))
+            }
             Value::Args(positional, named) => match name {
                 "pos" => Some(Value::Array(positional)),
                 "named" => Some(Value::Dict(named)),

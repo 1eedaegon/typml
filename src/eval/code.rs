@@ -249,9 +249,16 @@ impl Vm {
         }
         let target = set.target();
         let name = target.to_untyped().full_text().to_string();
-        let args = self.eval_args(set.args(), name)?;
+        let mut args = self.eval_args(set.args(), name)?;
         match self.eval(target)? {
-            Value::Func(Func::Native(native)) => native.set_rule(args),
+            Value::Func(Func::Native(native)) => {
+                if matches!(native, Native::Equation)
+                    && let Some(numbering) = args.named("numbering")
+                {
+                    self.equation_numbering = numbering;
+                }
+                native.set_rule(args)
+            }
             other => Err(Error::new(format!(
                 "expected function, found {}",
                 other.kind()

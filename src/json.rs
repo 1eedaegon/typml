@@ -21,10 +21,13 @@ pub fn request(line: &str, display: MathDisplay) -> Result<(String, MathDisplay)
     Ok(request)
 }
 
-pub fn output(mathml: &str, warnings: &[String]) -> String {
+pub fn output(mathml: &str, warnings: &[String], number: Option<&str>) -> String {
     let warnings: Vec<String> = warnings.iter().map(|warning| quote(warning)).collect();
+    let number = number.map_or(String::new(), |number| {
+        format!(",\"number\":{}", quote(number))
+    });
     format!(
-        "{{\"mathml\":{},\"warnings\":[{}]}}",
+        "{{\"mathml\":{},\"warnings\":[{}]{number}}}",
         quote(mathml),
         warnings.join(",")
     )

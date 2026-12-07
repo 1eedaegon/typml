@@ -55,6 +55,9 @@ pub struct Vm {
     /// The files being evaluated, innermost last.
     files: Vec<import::SourceFile>,
     pub warnings: Vec<String>,
+    /// How `set math.equation(numbering: ..)` asked to number block
+    /// equations: a pattern, a function or none.
+    pub equation_numbering: Value,
 }
 
 impl Vm {
@@ -63,6 +66,7 @@ impl Vm {
             root: root.map(Path::to_path_buf),
             packages: packages.to_vec(),
             files: Vec::new(),
+            equation_numbering: Value::None,
             scopes: vec![Vec::new()],
             captured: 0,
             flow: None,
@@ -561,7 +565,52 @@ impl Vm {
             Func::Native(Native::Numbering) => self.numbering(args),
             Func::Native(native) => native.call(args),
             Func::Closure(closure) => self.call_closure(closure, args),
+            // The arguments given ahead come first, so a later named one wins.
+            Func::With(with) => {
+                let (function, ahead) = &*with;
+                let mut merged = ahead.clone();
+                merged.callee = args.callee;
+                merged.positional.extend(args.positional);
+                merged.named.extend(args.named);
+                self.call(function.clone(), merged)
+            }
         }
+    }
+
+    /// The number of the `n`th numbered equation, as text, if equations
+    /// are numbered.
+    pub fn equation_number(&mut self, n: u64) -> Result<Option<String>> {
+        let text = match self.equation_numbering.clone() {
+            Value::None => return Ok(None),
+            Value::Str(pattern) => crate::numbering::apply(&pattern, &[n], &mut self.warnings)?,
+            Value::Func(function) => {
+                let args = Args {
+                    callee: "numbering".into(),
+                    positional: vec![Value::Int(n as i64)].into(),
+                    named: Vec::new(),
+                };
+                match self.call(function, args)? {
+                    Value::Str(text) => text,
+                    Value::Int(n) => crate::value::format_int(n),
+                    Value::Content(content) => content
+                        .plain_text()
+                        .ok_or_else(|| Error::unsupported("an equation number that is not text"))?,
+                    other => {
+                        return Err(Error::new(format!(
+                            "expected string or content, found {}",
+                            other.kind()
+                        )));
+                    }
+                }
+            }
+            other => {
+                return Err(Error::new(format!(
+                    "expected none, string or function, found {}",
+                    other.kind()
+                )));
+            }
+        };
+        Ok(Some(text))
     }
 
     /// `numbering(pattern, ..numbers)`: a string from a pattern, or what a
