@@ -36,7 +36,11 @@ fn the_lists_are_filled_and_do_not_overlap() {
     ];
     let mut seen = std::collections::HashMap::new();
     for (name, list) in lists {
-        assert!(list.lines().count() > 0, "{name} is empty");
+        // Gaps are what is left to implement, which can be nothing.
+        assert!(
+            name == "gaps" || list.lines().count() > 0,
+            "{name} is empty"
+        );
         for case in list.lines() {
             if let Some(other) = seen.insert(case, name) {
                 panic!("{case} is in {other} and in {name}");

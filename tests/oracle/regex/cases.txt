@@ -1,0 +1,42 @@
+$#[#show regex("x"): [y]; $x$]$
+$#[#show regex("[a-c]"): it => $bold(#it)$; $a + b + d$]$
+$#[#show regex("\d"): it => [(#it)]; $12 + x_3$]$
+$#[#show regex("[ab]"): [X]; #show "b": [B]; $"abc" + b$]$
+$#[#show "b": [B]; #show regex("[ab]"): [X]; $"abc" + b$]$
+$#[#show regex("bc"): [Q]; #show regex("ab"): [P]; $"abcd"$]$
+$#[#show regex("π"): [p]; $pi r^2$]$
+$#[#show regex("\p{Greek}"): it => $upright(#it)$; $alpha + beta + x$]$
+$#[#show regex("(?i)AB"): [ab]; $"xAbx"$]$
+$#"a1b22c333".matches(regex("\d+")).map(m => m.text).join(",")$
+$#"a1b22c333".matches(regex("(\w)(\d+)")).map(m => m.captures.join("")).join(" ")$
+$#"x=1, y=22".match(regex("(\w)=(\d+)(z)?")).captures.len()$
+$#repr("x=1".match(regex("(\w)=(\d+)(z)?")))$
+$#repr("hello".match(regex("l+")))$
+$#repr("hello".match(regex("q")))$
+$#if "hello world".contains(regex("o\sw")) [yes] else [no]$
+$#if "hello".starts-with(regex("h.l")) [yes] else [no]$
+$#if "hello".starts-with(regex("e")) [yes] else [no]$
+$#if "aab".ends-with(regex("a*b")) [yes] else [no]$
+$#if "abcab".ends-with(regex("ab")) [yes] else [no]$
+$#if "abc".ends-with(regex("a")) [yes] else [no]$
+$#"phone: 555-1234".find(regex("\d+-\d+"))$
+$#repr("abc".find(regex("z")))$
+$#"phone: 555-1234".position(regex("\d"))$
+$#repr("abc".position(regex("z")))$
+$#"a1b2c3".replace(regex("\d"), "#")$
+$#"a1b2c3".replace(regex("\d"), "#", count: 2)$
+$#"a1b22".replace(regex("\d+"), m => str(int(m.text) * 2))$
+$#"John Smith".replace(regex("(\w+) (\w+)"), m => m.captures.at(1) + ", " + m.captures.at(0))$
+$#"x1".replace(regex("(\d)"), "$1$1")$
+$#"a, b;c  d".split(regex("[,; ]+")).join("|")$
+$#"a1b2".split(regex("\d")).len()$
+$#"xxhixx".trim(regex("x"))$
+$#"xxhixx".trim(regex("x"), repeat: false)$
+$#"xxhixx".trim(regex("x"), at: start)$
+$#"xxhixx".trim(regex("x"), at: end, repeat: false)$
+$#"  hi  ".trim(regex("\s"))$
+$#"abab".trim(regex("ab"))$
+$#repr(regex("a+"))$
+$#if (regex("a") == regex("a")) [yes] else [no]$
+$#if (regex("a") == regex("b")) [yes] else [no]$
+$#{ let r = regex("\d"); if "a1".contains(r) [yes] else [no] }$

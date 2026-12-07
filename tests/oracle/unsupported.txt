@@ -140,3 +140,5 @@ $ #math.script $
 $ script $
 $ #math.sscript $
 $ sscript $
+$#"abcab".ends-with("ab")$
+$#"abc".starts-with("")$

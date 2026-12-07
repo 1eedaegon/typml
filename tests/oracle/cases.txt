@@ -7620,3 +7620,35 @@ $#lorem(200)$
 $ #lorem(4) $
 $x = #lorem(3).len()$
 $#upper(lorem(2))$
+$#"hello world".find("o")$
+$#repr("hello".find("z"))$
+$#"hello".position("l")$
+$#repr("hello".position("z"))$
+$#repr("hello".match("l"))$
+$#repr("hello".match("z"))$
+$#repr("hello".matches("l"))$
+$#"a-b-c".replace("-", m => str(m.start))$
+$#"a-b-c".replace("-", "+", count: 1)$
+$#"abc".replace("", "-")$
+$#"a, b, c".split(", ").join("|")$
+$#"  hi  ".trim(at: start) + "|"$
+$#"  hi  ".trim(at: end) + "|"$
+$#"xxhixx".trim("x", at: start)$
+$#"xxhixx".trim("x", at: end, repeat: false)$
+$#"xxhixx".trim("x", repeat: false)$
+$#[#show "a": [X]; #show "b": [Y]; $"abab"$]$
+$#[#show "b": [Y]; #show "ab": [Z]; $"abab"$]$
+$#[#show "ab": [Z]; #show "b": [Y]; $"abab"$]$
+$#[#show "x": [y]; #show "y": [z]; $x$]$
+$#[#show "y": [z]; #show "x": [y]; $x$]$
+$#if "abcab".ends-with("ab") [yes] else [no]$
+$#if "abc".starts-with("") [yes] else [no]$
+$#repr(((a: 1, b: (1, 2, 3)), "a long string that goes on and on", 3))$
+$#repr((("x" * 30, "y" * 30),))$
+$#repr(range(45))$
+$#repr(range(3))$
+$#repr((a: range(30)))$
+$#repr(("key with space": 1, "1st": 2, ok: 3))$
+$#repr("quote \" and 'single' and \\ and tab	end")$
+$#[#show "ab": [ab]; $"xabx"$]$
+$#[#show "a": [aa]; $"a"$]$

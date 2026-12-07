@@ -56,6 +56,7 @@ pub enum Native {
     Range,
     Linebreak,
     Upper,
+    Regex,
     Lorem,
     Numbering,
     Lower,
@@ -193,6 +194,7 @@ pub fn std(name: &str) -> Option<Value> {
         "dictionary" => native(Native::Type("dictionary")),
         "linebreak" => native(Native::Linebreak),
         "upper" => native(Native::Upper),
+        "regex" => native(Native::Regex),
         "lorem" => native(Native::Lorem),
         "numbering" => native(Native::Numbering),
         "lower" => native(Native::Lower),
@@ -442,6 +444,15 @@ impl Native {
                 Value::None
             }
             Self::Repr => Value::Str(repr(&args.expect_value("value")?)?),
+            Self::Regex => match args.expect_value("regex")? {
+                Value::Str(pattern) => Value::Regex(crate::pattern::Regex::new(&pattern)?),
+                other => {
+                    return Err(Error::new(format!(
+                        "expected string, found {}",
+                        other.kind()
+                    )));
+                }
+            },
             Self::Lorem => {
                 let words = usize::try_from(args.expect_value("words")?.int()?)
                     .map_err(|_| Error::new("number must be at least zero"))?;
@@ -665,6 +676,7 @@ impl Native {
             | Self::Linebreak
             | Self::Upper
             | Self::Lower
+            | Self::Regex
             | Self::Lorem
             | Self::Numbering
             | Self::Assert
@@ -677,6 +689,70 @@ impl Native {
     }
 }
 
+/// How many items of an array or a dictionary a representation shows.
+const REPR_MAX_ITEMS: usize = 40;
+
+/// The longest representation of a list that stays on one line.
+const REPR_MAX_WIDTH: usize = 50;
+
+/// A string as Typst writes it in code.
+fn repr_str(text: &str) -> String {
+    let mut out = String::with_capacity(text.len() + 2);
+    out.push('"');
+    for c in text.chars() {
+        match c {
+            '\0' => out.push_str("\\u{0}"),
+            '\'' => out.push('\''),
+            '"' => out.push_str("\\\""),
+            c => out.extend(c.escape_debug()),
+        }
+    }
+    out.push('"');
+    out
+}
+
+/// Items separated by commas, on one line if they fit and one per line if
+/// not. Ported from `pretty_comma_list` in
+/// `typst-library/src/foundations/repr.rs`.
+fn pretty_comma_list(parts: &[String], trailing_comma: bool) -> String {
+    let width = parts.iter().map(String::len).sum::<usize>() + 2 * parts.len().saturating_sub(1);
+    let mut out = String::new();
+    if width <= REPR_MAX_WIDTH {
+        out.push_str(&parts.join(", "));
+        if trailing_comma {
+            out.push(',');
+        }
+    } else {
+        for part in parts {
+            out.push_str(part.trim());
+            out.push_str(",\n");
+        }
+    }
+    out
+}
+
+/// A list in parentheses, indented when it takes several lines. Ported from
+/// `pretty_array_like` in the same file.
+fn pretty_array_like(parts: &[String], trailing_comma: bool) -> String {
+    let list = pretty_comma_list(parts, trailing_comma);
+    let mut out = String::from("(");
+    if list.contains('\n') {
+        out.push('\n');
+        for (i, line) in list.lines().enumerate() {
+            if i > 0 {
+                out.push('\n');
+            }
+            out.push_str("  ");
+            out.push_str(line);
+        }
+        out.push('\n');
+    } else {
+        out.push_str(&list);
+    }
+    out.push(')');
+    out
+}
+
 /// The representation of a value as code.
 pub fn repr(value: &Value) -> Result<String> {
     Ok(match value {
@@ -686,7 +762,8 @@ pub fn repr(value: &Value) -> Result<String> {
         Value::Int(value) => value.to_string(),
         Value::Float(value) if value.fract() == 0.0 && value.is_finite() => format!("{value:.1}"),
         Value::Float(value) => value.to_string(),
-        Value::Str(text) => format!("{text:?}"),
+        Value::Str(text) => repr_str(text),
+        Value::Regex(regex) => format!("regex({})", repr_str(regex.as_str())),
         Value::Rel(size) => {
             let mut parts = Vec::new();
             let rounded = |value: f64| typst_utils::round_with_precision(value, 2);
@@ -706,19 +783,40 @@ pub fn repr(value: &Value) -> Result<String> {
             format!("{}deg", typst_utils::round_with_precision(degrees, 2))
         }
         Value::Array(values) => {
-            let parts = values.iter().map(repr).collect::<Result<Vec<_>>>()?;
-            match parts.as_slice() {
-                [one] => format!("({one},)"),
-                parts => format!("({})", parts.join(", ")),
+            let mut parts = values
+                .iter()
+                .take(REPR_MAX_ITEMS)
+                .map(repr)
+                .collect::<Result<Vec<_>>>()?;
+            if values.len() > REPR_MAX_ITEMS {
+                parts.push(format!(
+                    ".. ({} items omitted)",
+                    values.len() - REPR_MAX_ITEMS
+                ));
             }
+            pretty_array_like(&parts, values.len() == 1)
         }
         Value::Dict(pairs) if pairs.is_empty() => "(:)".into(),
         Value::Dict(pairs) => {
-            let parts = pairs
+            let mut parts = pairs
                 .iter()
-                .map(|(key, value)| repr(value).map(|value| format!("{key}: {value}")))
+                .take(REPR_MAX_ITEMS)
+                .map(|(key, value)| {
+                    let key = if typst_syntax::is_ident(key) {
+                        key.clone()
+                    } else {
+                        repr_str(key)
+                    };
+                    repr(value).map(|value| format!("{key}: {value}"))
+                })
                 .collect::<Result<Vec<_>>>()?;
-            format!("({})", parts.join(", "))
+            if pairs.len() > REPR_MAX_ITEMS {
+                parts.push(format!(
+                    ".. ({} pairs omitted)",
+                    pairs.len() - REPR_MAX_ITEMS
+                ));
+            }
+            pretty_array_like(&parts, false)
         }
         other => {
             return Err(Error::unsupported(format!(

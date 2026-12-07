@@ -1,0 +1,42 @@
+<math><mtext>y</mtext></math>
+<math><mi>𝒂</mi><mo>+</mo><mi>𝒃</mi><mo>+</mo><mi>𝑑</mi></math>
+<math><mtext>(</mtext><mn>1</mn><mtext>)</mtext><mtext>(</mtext><mn>2</mn><mtext>)</mtext><mo>+</mo><msub><mi>𝑥</mi><mrow><mtext>(</mtext><mn>3</mn><mtext>)</mtext></mrow></msub></math>
+<math><mtext>X</mtext><mtext>B</mtext><mtext>c</mtext><mo>+</mo><mtext>B</mtext></math>
+<math><mtext>X</mtext><mtext>X</mtext><mtext>c</mtext><mo>+</mo><mtext>X</mtext></math>
+<math><mtext>P</mtext><mtext>cd</mtext></math>
+<math><mtext>p</mtext><mspace width="0.2222em"/><msup><mi>𝑟</mi><mn>2</mn></msup></math>
+<math><mi mathvariant="normal">α</mi><mo>+</mo><mi mathvariant="normal">β</mi><mo>+</mo><mi>𝑥</mi></math>
+<math><mtext>x</mtext><mtext>ab</mtext><mtext>x</mtext></math>
+<math><mtext>1,22,333</mtext></math>
+<math><mtext>a1 b22 c333</mtext></math>
+<math><mn>3</mn></math>
+<math><mtable class="multiline-equation"><mtr><mtd><mtext>(</mtext></mtd></mtr><mtr><mtd><mtext><span style="white-space: pre-wrap">&#x20;&#x20;</span>start: 0,</mtext></mtd></mtr><mtr><mtd><mtext><span style="white-space: pre-wrap">&#x20;&#x20;</span>end: 3,</mtext></mtd></mtr><mtr><mtd><mtext><span style="white-space: pre-wrap">&#x20;&#x20;</span>text: "x=1",</mtext></mtd></mtr><mtr><mtd><mtext><span style="white-space: pre-wrap">&#x20;&#x20;</span>captures: ("x", "1", none),</mtext></mtd></mtr><mtr><mtd><mtext>)</mtext></mtd></mtr></mtable></math>
+<math><mtext>(start: 2, end: 4, text: "ll", captures: ())</mtext></math>
+<math><mtext>none</mtext></math>
+<math><mtext>yes</mtext></math>
+<math><mtext>yes</mtext></math>
+<math><mtext>no</mtext></math>
+<math><mtext>yes</mtext></math>
+<math><mtext>yes</mtext></math>
+<math><mtext>no</mtext></math>
+<math><mtext>555-1234</mtext></math>
+<math><mtext>none</mtext></math>
+<math><mn>7</mn></math>
+<math><mtext>none</mtext></math>
+<math><mtext>a#b#c#</mtext></math>
+<math><mtext>a#b#c3</mtext></math>
+<math><mtext>a2b44</mtext></math>
+<math><mtext>Smith, John</mtext></math>
+<math><mtext>x$1$1</mtext></math>
+<math><mtext>a|b|c|d</mtext></math>
+<math><mn>3</mn></math>
+<math><mtext>hi</mtext></math>
+<math><mtext>xhix</mtext></math>
+<math><mtext>hixx</mtext></math>
+<math><mtext>xxhix</mtext></math>
+<math><mtext>hi</mtext></math>
+<math><mtable class="multiline-equation"></mtable></math>
+<math><mtext>regex("a+")</mtext></math>
+<math><mtext>yes</mtext></math>
+<math><mtext>no</mtext></math>
+<math><mtext>yes</mtext></math>

@@ -1,0 +1,8 @@
+$#regex("(")$
+$#regex(1)$
+$#"a".contains(1)$
+$#"a".replace(regex("a"), 1)$
+$#"a".replace(regex("a"), m => 1)$
+$#[#show regex(""): [x]; $a$]$
+$#"a".trim(regex("a"), at: center)$
+$#[#show regex("x*"): [E]; $"axb"$]$

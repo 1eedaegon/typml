@@ -12,6 +12,7 @@ use super::Vm;
 use crate::Error;
 use crate::content::{Content, StyleChange};
 use crate::library::Native;
+use crate::pattern::Pattern;
 use crate::value::{Args, Func, Result, Value};
 
 /// A rule that applies to the rest of its block.
@@ -26,8 +27,9 @@ pub enum Rule {
 
 /// What a show rule replaces.
 enum Selector {
-    /// Text, matched within one symbol or one piece of text at a time.
-    Text(String),
+    /// Text or a regular expression, matched within one symbol or one piece
+    /// of text at a time, as Typst does in math.
+    Text(Pattern),
     /// Every element of one kind.
     Element(Native),
 }
@@ -87,7 +89,17 @@ impl Vm {
             Value::Str(text) if text.is_empty() => {
                 return Err(Error::new("text selector is empty"));
             }
-            Value::Str(text) => Selector::Text(text),
+            Value::Str(text) => Selector::Text(Pattern::Str(text)),
+            Value::Regex(regex) => {
+                if regex.as_str().is_empty() {
+                    return Err(Error::new("regex selector is empty"));
+                }
+                let pattern = Pattern::Regex(regex);
+                if pattern.find("").is_some() {
+                    return Err(Error::new("regex matches empty text"));
+                }
+                Selector::Text(pattern)
+            }
             Value::Func(Func::Native(native)) => Selector::Element(native),
             other => {
                 return Err(Error::unsupported(format!(
@@ -184,49 +196,71 @@ impl Vm {
             }
         }
 
+        // Text: the leftmost match of any rule, the innermost rule on a tie.
+        // A rule whose first match is empty does not apply.
+        if let Content::Symbol(text) | Content::Text(text) = &content {
+            let mut leftmost: Option<(usize, usize, usize)> = None;
+            for &id in active.iter().rev() {
+                if done.contains(&id) {
+                    continue;
+                }
+                let Selector::Text(pattern) = &self.shows[id].selector else {
+                    continue;
+                };
+                let Some((start, end)) = pattern.find(text) else {
+                    continue;
+                };
+                if start == end || leftmost.is_some_and(|(at, ..)| at <= start) {
+                    continue;
+                }
+                leftmost = Some((start, end, id));
+            }
+            if let Some((start, end, id)) = leftmost {
+                let symbol = matches!(content, Content::Symbol(_));
+                let piece = |text: &str| {
+                    if symbol {
+                        Content::Symbol(text.into())
+                    } else {
+                        Content::Text(text.into())
+                    }
+                };
+                let (before, matched, after) = (&text[..start], &text[start..end], &text[end..]);
+                let mut parts = Vec::new();
+                if !before.is_empty() {
+                    parts.push(self.show(piece(before), active)?);
+                }
+                let transform = self.shows[id].transform.clone();
+                let guarded = done.iter().fold(
+                    Content::Guarded(id, Box::new(piece(matched))),
+                    |content, &rule| Content::Guarded(rule, Box::new(content)),
+                );
+                let replaced = self.transform(&transform, guarded)?;
+                // The rule is revoked in what it produced, as in Typst.
+                let mut others: Vec<usize> = active.iter().copied().filter(|&r| r != id).collect();
+                parts.push(self.show(replaced, &mut others)?);
+                if !after.is_empty() {
+                    parts.push(self.show(piece(after), active)?);
+                }
+                return Ok(Content::sequence(parts));
+            }
+        }
+
         for &id in active.iter() {
             if done.contains(&id) {
                 continue;
             }
             let rule = &self.shows[id];
-            match (&rule.selector, &content) {
-                (Selector::Text(needle), Content::Symbol(text) | Content::Text(text))
-                    if text.contains(needle.as_str()) =>
-                {
-                    let needle = needle.clone();
-                    let transform = rule.transform.clone();
-                    let symbol = matches!(content, Content::Symbol(_));
-                    let piece = |text: &str| {
-                        if symbol {
-                            Content::Symbol(text.into())
-                        } else {
-                            Content::Text(text.into())
-                        }
-                    };
-                    let mut parts = Vec::new();
-                    for (i, rest) in text.split(needle.as_str()).enumerate() {
-                        if i > 0 {
-                            let matched = Content::Guarded(id, Box::new(piece(&needle)));
-                            let replaced = self.transform(&transform, matched)?;
-                            parts.push(self.show(replaced, active)?);
-                        }
-                        if !rest.is_empty() {
-                            parts.push(self.show(piece(rest), active)?);
-                        }
-                    }
-                    return Ok(Content::sequence(parts));
-                }
-                (Selector::Element(native), node) if selects(*native, node) => {
-                    let transform = rule.transform.clone();
-                    let guarded = done
-                        .iter()
-                        .fold(Content::Guarded(id, Box::new(content)), |content, &rule| {
-                            Content::Guarded(rule, Box::new(content))
-                        });
-                    let replaced = self.transform(&transform, guarded)?;
-                    return self.show(replaced, active);
-                }
-                _ => {}
+            if let (Selector::Element(native), node) = (&rule.selector, &content)
+                && selects(*native, node)
+            {
+                let transform = rule.transform.clone();
+                let guarded = done
+                    .iter()
+                    .fold(Content::Guarded(id, Box::new(content)), |content, &rule| {
+                        Content::Guarded(rule, Box::new(content))
+                    });
+                let replaced = self.transform(&transform, guarded)?;
+                return self.show(replaced, active);
             }
         }
 

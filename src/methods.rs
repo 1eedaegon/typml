@@ -41,7 +41,7 @@ impl Vm {
         let kind = target.kind();
         let value = match target {
             Value::Array(values) => self.array_method(values, name, &mut args)?,
-            Value::Str(text) => string_method(&text, name, &mut args)?,
+            Value::Str(text) => self.string_method(&text, name, &mut args)?,
             Value::Dict(pairs) => dict_method(pairs, name, &mut args)?,
             Value::Args(positional, named) => match name {
                 "pos" => Some(Value::Array(positional)),
@@ -238,80 +238,6 @@ impl Vm {
             _ => return Ok(None),
         }))
     }
-}
-
-fn string_method(text: &str, name: &str, args: &mut Args) -> Result<Option<Value>> {
-    let pattern = |args: &mut Args| match args.expect_value("pattern")? {
-        Value::Str(pattern) => Ok(pattern),
-        other => Err(Error::unsupported(format!(
-            "a pattern of type {}",
-            other.kind()
-        ))),
-    };
-    Ok(Some(match name {
-        "len" => Value::Int(text.len() as i64),
-        "first" | "last" => {
-            let c = if name == "first" {
-                text.chars().next()
-            } else {
-                text.chars().next_back()
-            };
-            Value::Str(c.ok_or_else(|| Error::new("string is empty"))?.to_string())
-        }
-        "contains" => Value::Bool(text.contains(pattern(args)?.as_str())),
-        "starts-with" => Value::Bool(text.starts_with(pattern(args)?.as_str())),
-        "ends-with" => Value::Bool(text.ends_with(pattern(args)?.as_str())),
-        "rev" => Value::Str(text.chars().rev().collect()),
-        "trim" => Value::Str(text.trim().to_string()),
-        "clusters" | "codepoints" => {
-            Value::Array(text.chars().map(|c| Value::Str(c.to_string())).collect())
-        }
-        "split" => {
-            let parts: Vec<&str> = match args.next() {
-                None | Some(Value::None) => text.split_whitespace().collect(),
-                Some(Value::Str(separator)) => {
-                    return Ok(Some(Value::Array(
-                        text.split(separator.as_str())
-                            .map(|part| Value::Str(part.to_string()))
-                            .collect(),
-                    )));
-                }
-                Some(other) => {
-                    return Err(Error::unsupported(format!(
-                        "a pattern of type {}",
-                        other.kind()
-                    )));
-                }
-            };
-            Value::Array(
-                parts
-                    .into_iter()
-                    .map(|part| Value::Str(part.to_string()))
-                    .collect(),
-            )
-        }
-        "replace" => {
-            let from = pattern(args)?;
-            let to = match args.expect_value("replacement")? {
-                Value::Str(to) => to,
-                other => {
-                    return Err(Error::unsupported(format!(
-                        "a replacement of type {}",
-                        other.kind()
-                    )));
-                }
-            };
-            match args.named("count") {
-                Some(count) => {
-                    let count = usize::try_from(count.int()?)
-                        .map_err(|_| Error::new("number must be at least zero"))?;
-                    Value::Str(text.replacen(from.as_str(), &to, count))
-                }
-                None => Value::Str(text.replace(from.as_str(), &to)),
-            }
-        }
-        _ => return Ok(None),
-    }))
 }
 
 fn dict_method(

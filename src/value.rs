@@ -36,6 +36,8 @@ pub enum Value {
     Module(Module),
     /// The arguments a function collected with `..name`.
     Args(Vec<Value>, Vec<(String, Value)>),
+    /// A regular expression, with the `regex` feature.
+    Regex(crate::pattern::Regex),
     /// A value that cannot change the MathML, such as a color. Only its
     /// kind is kept.
     Opaque(&'static str),
@@ -63,6 +65,7 @@ impl Value {
             Self::Func(_) => "function",
             Self::Module(_) => "module",
             Self::Args(..) => "arguments",
+            Self::Regex(_) => "regex",
             Self::Opaque(kind) => kind,
         }
     }

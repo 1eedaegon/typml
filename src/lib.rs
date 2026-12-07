@@ -28,9 +28,11 @@ mod mathml;
 mod methods;
 mod numbering;
 mod ops;
+mod pattern;
 mod process;
 mod quotes;
 mod resolve;
+mod strings;
 mod tables;
 mod value;
 

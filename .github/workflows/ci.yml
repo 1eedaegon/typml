@@ -39,7 +39,9 @@ jobs:
       - run: rustup toolchain install "$TOOLCHAIN" --profile minimal --component rustfmt,clippy && rustup default "$TOOLCHAIN"
       - run: cargo fmt --check
       - run: cargo clippy --locked --all-targets -- -D warnings
+      - run: cargo clippy --locked --all-targets --all-features -- -D warnings
       - run: cargo test --locked
+      - run: cargo test --locked --all-features
       # Builds the crate from its .crate file, as crates.io would get it.
       - run: cargo package --locked
 
@@ -52,7 +54,7 @@ jobs:
         with:
           persist-credentials: false
       - run: rustup toolchain install "$MSRV" --profile minimal && rustup default "$MSRV"
-      - run: cargo check --locked
+      - run: cargo check --locked --all-features
 
   # The JavaScript module and the Typst plugin run the whole corpus too.
   bindings:
