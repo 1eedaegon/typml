@@ -47,7 +47,7 @@ let page = format!("<style>{}</style>{mathml}", typml::CSS);
 | Clean build | 18 s | 242 s |
 | Per equation | 41 µs | 188 µs |
 | Peak memory | 4.5 MB | 31.4 MB |
-| Same MathML as `typst compile` | 8,003 of 8,003 | reference |
+| Same MathML as `typst compile` | 8,004 of 8,004 | reference |
 
 aarch64-apple-darwin, rustc 1.99.1, `opt-level = "s"`, LTO, median of 5 runs.
 

@@ -8001,3 +8001,4 @@
 <math><mi>𝑥</mi></math>
 <math><mtext>x</mtext><mspace width="0.2222em"/><mtext>y</mtext></math>
 <math><mtext>styled</mtext><mspace width="0.2222em"/><mtable class="multiline-equation"><mtr><mtd><mtext>(</mtext></mtd></mtr><mtr><mtd><mtext><span style="white-space: pre-wrap">&#x20;&#x20;</span>child: equation(block: false, body: [x]),</mtext></mtd></mtr><mtr><mtd><mtext><span style="white-space: pre-wrap">&#x20;&#x20;</span>styles: styles(..),</mtext></mtd></mtr><mtr><mtd><mtext>)</mtext></mtd></mtr></mtable></math>
+<math><ms><mtext>abc</mtext></ms></math>

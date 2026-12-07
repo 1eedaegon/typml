@@ -8001,3 +8001,4 @@ $x^#text(fill: rgb(10, 20, 30, 50%), $2$)$
 $#text(fill: luma(50%), size: 2em, $x$)$
 $#text(fill: rgb("#abc"))[x] #text(fill: cmyk(10%, 0%, 0%, 0%))[y]$
 $#repr(text(fill: red)[x].func()) #repr(text(fill: red, $x$).fields())$
+$#html.elem("ms")[abc]$

@@ -40,7 +40,7 @@ let page = format!("<style>{}</style>{mathml}", typml::CSS);
 | 처음부터 빌드 | 18초 | 242초 |
 | 수식당 시간 | 41 µs | 188 µs |
 | 최대 메모리 | 4.5 MB | 31.4 MB |
-| `typst compile`과 같은 MathML | 8,003개 중 8,003개 | 기준 |
+| `typst compile`과 같은 MathML | 8,004개 중 8,004개 | 기준 |
 
 aarch64-apple-darwin, rustc 1.99.1, `opt-level = "s"`, LTO, 5회 중앙값.
 
