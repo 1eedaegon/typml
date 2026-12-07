@@ -13,7 +13,8 @@ use typst_syntax::ast;
 
 use super::Vm;
 use crate::content::Content;
-use crate::value::{FileModule, Module, Result, Value};
+use crate::library::Native;
+use crate::value::{Args, FileModule, Func, Module, Result, Value};
 use crate::{Error, MAX_DEPTH, MAX_IMPORT_LEN};
 
 /// Resolves a path written in a file in `directory`. Both are relative to
@@ -211,6 +212,169 @@ impl Vm {
             return Err(within(&file, crate::too_deep()));
         }
         Ok((file, node))
+    }
+
+    /// `eval(source, mode: "code", scope: (:))`: evaluates a string with
+    /// only the standard library and the given scope in view, as Typst does.
+    pub(super) fn eval_string(&mut self, mut args: Args) -> Result<Value> {
+        let source = match args.expect_value("source")? {
+            Value::Str(source) => source,
+            other => {
+                return Err(Error::new(format!(
+                    "expected string, found {}",
+                    other.kind()
+                )));
+            }
+        };
+        let mode = match args.named("mode") {
+            None => "code".to_string(),
+            Some(Value::Str(mode)) if matches!(mode.as_str(), "code" | "markup" | "math") => mode,
+            Some(_) => return Err(Error::new("expected \"markup\", \"math\" or \"code\"")),
+        };
+        let scope = match args.named("scope") {
+            None => Vec::new(),
+            Some(Value::Dict(pairs)) => pairs,
+            Some(other) => {
+                return Err(Error::new(format!(
+                    "expected dictionary, found {}",
+                    other.kind()
+                )));
+            }
+        };
+        args.finish()?;
+        // Parsing is recursive, and the stack was sized for this much.
+        self.eval_left = self.eval_left.checked_sub(source.len()).ok_or_else(|| {
+            Error::unsupported(format!(
+                "eval of more than {} bytes in one equation",
+                crate::EVAL_LEN
+            ))
+        })?;
+        let root = match mode.as_str() {
+            "code" => typst_syntax::parse_code(&source),
+            "markup" => typst_syntax::parse(&source),
+            _ => typst_syntax::parse_math(&source),
+        };
+        if let Some(error) = root.errors_and_warnings().0.into_iter().next() {
+            return Err(Error::new(error.message.to_string()));
+        }
+
+        let outer_scopes = std::mem::replace(&mut self.scopes, vec![scope]);
+        let outer_captured = std::mem::replace(&mut self.captured, 0);
+        let outer_flow = self.flow.take();
+        let result = self.deeper(|vm| match mode.as_str() {
+            "code" => {
+                let code = root
+                    .cast::<ast::Code>()
+                    .ok_or_else(|| Error::new("expected code"))?;
+                vm.eval_block(code.exprs())
+            }
+            "markup" => {
+                let markup = root
+                    .cast::<ast::Markup>()
+                    .ok_or_else(|| Error::new("expected markup"))?;
+                vm.eval_markup(markup).map(Value::Content)
+            }
+            _ => {
+                let math = root
+                    .cast::<ast::Math>()
+                    .ok_or_else(|| Error::new("expected math"))?;
+                vm.eval_math(math).map(Value::Content)
+            }
+        });
+        self.scopes = outer_scopes;
+        self.captured = outer_captured;
+        self.flow = outer_flow;
+        result
+    }
+
+    /// `json(path)`, `csv(path, delimiter: ",", row-type: array)` and
+    /// `read(path)`: a data file, found as `import` finds files.
+    pub(super) fn load_data(&mut self, native: Native, mut args: Args) -> Result<Value> {
+        let path = match args.expect_value("source")? {
+            Value::Str(path) => path,
+            other => {
+                return Err(Error::unsupported(format!(
+                    "reading data from {}",
+                    other.kind()
+                )));
+            }
+        };
+        let delimiter = match args.named("delimiter") {
+            None => ',',
+            Some(Value::Str(text)) => {
+                let mut chars = text.chars();
+                match (chars.next(), chars.next()) {
+                    (Some(c), None) if c.is_ascii() => c,
+                    (Some(_), None) => {
+                        return Err(Error::new("delimiter must be an ASCII character"));
+                    }
+                    _ => return Err(Error::new("delimiter must be a single character")),
+                }
+            }
+            Some(other) => {
+                return Err(Error::new(format!(
+                    "expected string, found {}",
+                    other.kind()
+                )));
+            }
+        };
+        let dictionaries = match args.named("row-type") {
+            None => false,
+            Some(Value::Func(Func::Native(Native::Type("dictionary")))) => true,
+            Some(Value::Func(Func::Native(Native::Type("array")))) => false,
+            Some(_) => return Err(Error::new("expected `array` or `dictionary`")),
+        };
+        if matches!(native, Native::Read) {
+            match args.named("encoding") {
+                None | Some(Value::Str(_)) => {}
+                Some(Value::None) => return Err(Error::unsupported("reading bytes")),
+                Some(other) => {
+                    return Err(Error::new(format!(
+                        "expected string or none, found {}",
+                        other.kind()
+                    )));
+                }
+            }
+        }
+        args.finish()?;
+        let file = self.locate(&path)?;
+        let text = std::fs::read_to_string(file.base.join(&file.path))
+            .map_err(|error| Error::new(format!("cannot read \"{}\": {error}", file.name())))?;
+        if text.len() > MAX_IMPORT_LEN {
+            return Err(within(
+                &file,
+                Error::new(format!("the file is longer than {MAX_IMPORT_LEN} bytes")),
+            ));
+        }
+        let within = |error| within(&file, error);
+        Ok(match native {
+            Native::Json => crate::data::json(&text).map_err(within)?,
+            Native::Csv => {
+                let rows = crate::data::csv(&text, delimiter).map_err(within)?;
+                let mut rows = rows.into_iter();
+                if dictionaries {
+                    let header = rows.next().unwrap_or_default();
+                    Value::Array(
+                        rows.map(|row| {
+                            Value::Dict(
+                                header
+                                    .iter()
+                                    .cloned()
+                                    .zip(row.into_iter().map(Value::Str))
+                                    .collect(),
+                            )
+                        })
+                        .collect(),
+                    )
+                } else {
+                    Value::Array(
+                        rows.map(|row| Value::Array(row.into_iter().map(Value::Str).collect()))
+                            .collect(),
+                    )
+                }
+            }
+            _ => Value::Str(text),
+        })
     }
 
     /// Evaluates a file with variables of its own, as Typst does: it sees

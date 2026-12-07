@@ -7869,3 +7869,5 @@ $#repr((("a", 1), ("b", 2)).to-dict())$
 $#"hello".slice(1, 3) #"hello".slice(-2) #"hello".slice(1, count: 2) #"héllo".at(1)$
 $#repr(math.attach($x$, t: $2$).fields())$
 $#repr($lr(( a ), size: #150%)$.body.size)$
+$#repr(1e300) #repr(1.5e-7) #repr(-9.81) #repr(1000.0) #repr(6.62607015e-34) #repr(float.nan) #repr(-float.inf)$
+$#eval("1 + 2") #eval("x^2", mode: "math") #eval("a b", mode: "markup") #eval("a * 2", scope: (a: 3))$

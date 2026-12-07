@@ -24,6 +24,7 @@
 
 mod calc;
 mod content;
+mod data;
 mod eval;
 mod fields;
 mod ir;
@@ -52,6 +53,8 @@ const INLINE_LEN: usize = 4096;
 const INLINE_DEPTH: usize = 32;
 /// Longer sources are rejected.
 const MAX_LEN: usize = 256 * 1024;
+/// How many bytes `eval` may parse in one equation, all calls together.
+const EVAL_LEN: usize = 8 * 1024;
 /// Deeper syntax trees, evaluations and values are rejected.
 const MAX_DEPTH: usize = 512;
 /// Longer imported files are rejected.
@@ -304,8 +307,13 @@ fn convert_with(
     } else {
         0
     };
+    let evaluated = if reads_files || source.contains("eval") || preamble.contains("eval") {
+        EVAL_LEN
+    } else {
+        0
+    };
     let stack = STACK_BASE
-        + (preamble.len() + source.len() + imported) * STACK_PER_BYTE
+        + (preamble.len() + source.len() + imported + evaluated) * STACK_PER_BYTE
         + 2 * MAX_DEPTH * STACK_PER_LEVEL;
     on_large_stack(stack, || {
         let preamble = (!preamble.is_empty()).then(|| typst_syntax::parse(preamble));

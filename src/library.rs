@@ -59,6 +59,10 @@ pub enum Native {
     Regex,
     Lorem,
     Numbering,
+    Json,
+    Csv,
+    Read,
+    Eval,
     Lower,
     Assert,
     Repr,
@@ -214,6 +218,10 @@ pub fn std(name: &str) -> Option<Value> {
         "regex" => native(Native::Regex),
         "lorem" => native(Native::Lorem),
         "numbering" => native(Native::Numbering),
+        "json" => native(Native::Json),
+        "csv" => native(Native::Csv),
+        "read" => native(Native::Read),
+        "eval" => native(Native::Eval),
         "lower" => native(Native::Lower),
         "assert" => native(Native::Assert),
         "repr" => native(Native::Repr),
@@ -313,6 +321,10 @@ impl Native {
             Self::Lower => "lower",
             Self::Lorem => "lorem",
             Self::Numbering => "numbering",
+            Self::Json => "json",
+            Self::Csv => "csv",
+            Self::Read => "read",
+            Self::Eval => "eval",
             Self::Assert => "assert",
             Self::Repr => "repr",
             Self::Metadata => "metadata",
@@ -568,8 +580,11 @@ impl Native {
                     .map_err(|_| Error::new("number must be at least zero"))?;
                 Value::Str(crate::lorem::lorem(words)?)
             }
-            // The evaluator calls it, as its pattern can be a function.
-            Self::Numbering => unreachable!("handled by the evaluator"),
+            // The evaluator calls these: a pattern can be a function, and
+            // a data file is found from the file that is being evaluated.
+            Self::Numbering | Self::Json | Self::Csv | Self::Read | Self::Eval => {
+                unreachable!("handled by the evaluator")
+            }
             Self::Absent(name, spaced) => {
                 args.positional.clear();
                 args.named.clear();
@@ -788,6 +803,10 @@ impl Native {
             | Self::Regex
             | Self::Lorem
             | Self::Numbering
+            | Self::Json
+            | Self::Csv
+            | Self::Read
+            | Self::Eval
             | Self::Assert
             | Self::Repr
             | Self::Absent(..)
@@ -899,8 +918,14 @@ pub fn repr(value: &Value) -> Result<String> {
         Value::Auto => "auto".into(),
         Value::Bool(value) => value.to_string(),
         Value::Int(value) => value.to_string(),
-        Value::Float(value) if value.fract() == 0.0 && value.is_finite() => format!("{value:.1}"),
-        Value::Float(value) => value.to_string(),
+        Value::Float(value) if value.is_nan() => "float.nan".into(),
+        Value::Float(value) if value.is_infinite() => if *value < 0.0 {
+            "-float.inf"
+        } else {
+            "float.inf"
+        }
+        .into(),
+        Value::Float(value) => format!("{value:?}"),
         Value::Str(text) => repr_str(text),
         Value::Regex(regex) => format!("regex({})", repr_str(regex.as_str())),
         Value::Func(Func::Native(native)) if native.type_name().is_some() => {

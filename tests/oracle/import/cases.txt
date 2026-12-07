@@ -14,3 +14,14 @@ $#import calc: pow; #pow(2, 5)$
 $#import "helpers.typ": norm; #let norm(x) = $chevron.l #x chevron.r$; norm(x)$
 $#import "shown.typ" as s; #s + #s.hidden$
 $#import "helpers.typ" as h; a #h b$
+$#repr(json("data/values.json"))$
+$#json("data/values.json").constants.c$
+$#for s in json("data/values.json").symbols { math.attach(eval(s, mode: "math"), t: $2$) }$
+$#let v = json("data/values.json"); #repr(v.flags) #repr(type(v.constants.h)) #repr(type(v.big))$
+$#repr(csv("data/table.csv"))$
+$#repr(csv("data/table.csv", row-type: dictionary))$
+$#for row in csv("data/table.csv").slice(1) { $#row.at(0)^#row.at(1)$ }$
+$#repr(csv("data/semi.csv", delimiter: ";"))$
+$#repr(read("data/text.txt"))$
+$#eval(read("data/text.txt"), mode: "math")$
+$#repr(json("/data/values.json").zero)$

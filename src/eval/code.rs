@@ -201,7 +201,10 @@ impl Vm {
     }
 
     /// Evaluates statements and joins their values.
-    fn eval_block<'a>(&mut self, mut exprs: impl Iterator<Item = ast::Expr<'a>>) -> Result<Value> {
+    pub(super) fn eval_block<'a>(
+        &mut self,
+        mut exprs: impl Iterator<Item = ast::Expr<'a>>,
+    ) -> Result<Value> {
         let mut output = Value::None;
         while let Some(expr) = exprs.next() {
             // A set or show rule applies to what follows it in the block.

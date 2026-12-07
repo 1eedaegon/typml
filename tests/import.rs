@@ -168,3 +168,36 @@ fn a_file_that_is_too_long_or_wrong_is_an_error() {
     assert!(error("deep.typ").contains("maximum parsing depth exceeded"));
     std::fs::remove_dir_all(&directory).unwrap();
 }
+
+#[test]
+fn malformed_data_is_an_error_that_names_the_file() {
+    let message = error("#json(\"data/bad.json\")");
+    assert!(message.contains("failed to parse JSON"), "{message}");
+    assert!(message.contains("bad.json"), "{message}");
+    let message = error("#csv(\"data/ragged.csv\")");
+    assert!(message.contains("failed to parse CSV"), "{message}");
+    assert!(error("#csv(\"data/table.csv\", delimiter: \"ab\")").contains("single character"));
+    assert!(error("#csv(\"data/table.csv\", delimiter: \"é\")").contains("ASCII"));
+    assert!(error("#csv(\"data/table.csv\", row-type: str)").contains("`array` or `dictionary`"));
+    assert!(error("#json(\"data/missing.json\")").contains("cannot read"));
+    assert!(error("#json(\"../Cargo.toml\")").contains("root"));
+}
+
+#[test]
+fn eval_sees_only_the_standard_library_and_its_scope() {
+    assert_eq!(
+        convert("#let a = 1; #eval(\"a\")").unwrap_err().to_string(),
+        "unknown variable: a"
+    );
+    assert_eq!(
+        convert("#eval(\"a + 1\", scope: (a: 1))").unwrap(),
+        convert("2").unwrap()
+    );
+    assert_eq!(
+        convert("#eval(\"x^2\", mode: \"math\")").unwrap(),
+        convert("x^2").unwrap()
+    );
+    assert!(error("#eval(\"(\")").contains("unclosed"));
+    let long = format!("#eval(\"{}\")", "1+".repeat(5000) + "1");
+    assert!(error(&long).contains("eval of more than"));
+}

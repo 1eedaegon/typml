@@ -7869,3 +7869,5 @@
 <math><mtext>el</mtext><mspace width="0.2222em"/><mtext>lo</mtext><mspace width="0.2222em"/><mtext>el</mtext><mspace width="0.2222em"/><mtext>é</mtext></math>
 <math><mtable class="multiline-equation"><mtr><mtd><mtext>(</mtext></mtd></mtr><mtr><mtd><mtext><span style="white-space: pre-wrap">&#x20;&#x20;</span>base: equation(block: false, body: [x]),</mtext></mtd></mtr><mtr><mtd><mtext><span style="white-space: pre-wrap">&#x20;&#x20;</span>t: equation(block: false, body: [2]),</mtext></mtd></mtr><mtr><mtd><mtext>)</mtext></mtd></mtr></mtable></math>
 <math><mtext>150% + 0pt</mtext></math>
+<math><mtext>1e300</mtext><mspace width="0.2222em"/><mtext>1.5e-7</mtext><mspace width="0.2222em"/><mtext>-9.81</mtext><mspace width="0.2222em"/><mn>1000.0</mn><mspace width="0.2222em"/><mtext>6.62607015e-34</mtext><mspace width="0.2222em"/><mtext>float.nan</mtext><mspace width="0.2222em"/><mtext>-float.inf</mtext></math>
+<math><mn>3</mn><msup><mi>𝑥</mi><mn>2</mn></msup><mspace width="0.2222em"/><mtext>a b</mtext><mspace width="0.2222em"/><mn>6</mn></math>

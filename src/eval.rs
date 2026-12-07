@@ -58,6 +58,8 @@ pub struct Vm {
     /// How `set math.equation(numbering: ..)` asked to number block
     /// equations: a pattern, a function or none.
     pub equation_numbering: Value,
+    /// How many more bytes `eval` may parse, which the stack was sized for.
+    eval_left: usize,
 }
 
 impl Vm {
@@ -67,6 +69,7 @@ impl Vm {
             packages: packages.to_vec(),
             files: Vec::new(),
             equation_numbering: Value::None,
+            eval_left: crate::EVAL_LEN,
             scopes: vec![Vec::new()],
             captured: 0,
             flow: None,
@@ -569,6 +572,13 @@ impl Vm {
     pub(crate) fn call(&mut self, function: Func, args: Args) -> Result<Value> {
         match function {
             Func::Native(Native::Numbering) => self.numbering(args),
+            Func::Native(Native::Eval) => self.eval_string(args),
+            Func::Native(Native::Json | Native::Csv | Native::Read) => {
+                let Func::Native(native) = function else {
+                    unreachable!("matched above")
+                };
+                self.load_data(native, args)
+            }
             Func::Native(native) => native.call(args),
             Func::Closure(closure) => self.call_closure(closure, args),
             // The arguments given ahead come first, so a later named one wins.

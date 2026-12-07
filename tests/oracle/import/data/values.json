@@ -1,0 +1,11 @@
+{
+  "name": "physics",
+  "constants": {"c": 299792458, "h": 6.62607015e-34, "g": -9.81},
+  "symbols": ["alpha", "beta", "gamma"],
+  "flags": [true, false, null],
+  "escaped": "a\"b\\cé😀\n",
+  "empty": {}, "list": [],
+  "name": "later wins",
+  "big": 12345678901234567890,
+  "zero": 0, "neg": -0.5, "exp": 1E3
+}
