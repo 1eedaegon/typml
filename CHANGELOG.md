@@ -2,6 +2,17 @@
 
 ## Unreleased
 
+## 0.7.0 - 2026-12-07
+
+- docs: the size in the opening paragraph is 0.82 MB (`7ae8de8`)
+- fix: group dropped elements as Typst does (`f946452`)
+- feat: MathML Core elements with html.elem (`d5dd319`)
+- feat: hide keeps its room as an mphantom with the extensions (`c41170d`)
+- feat: text colors with the extensions (`befa111`)
+- test: an ms element from html.elem (`4cb5ff6`)
+- docs: html.elem for the MathML Core that Typst has no function for (`f393a25`)
+- fix: build with the oldest supported Rust (`ebd6772`)
+
 ## 0.6.0 - 2026-12-07
 
 - feat: look inside content: func, fields, has, at and field access (`e6a1d07`)
