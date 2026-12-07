@@ -8002,3 +8002,8 @@ $#text(fill: luma(50%), size: 2em, $x$)$
 $#text(fill: rgb("#abc"))[x] #text(fill: cmyk(10%, 0%, 0%, 0%))[y]$
 $#repr(text(fill: red)[x].func()) #repr(text(fill: red, $x$).fields())$
 $#html.elem("ms")[abc]$
+$#html.elem("mtable", html.elem("mtr", html.elem("mtd", attrs: (columnspan: "2", rowspan: "1"), $a$)))$
+$#html.elem("maction", attrs: (actiontype: "toggle", selection: "1"), $x$ + $y$)$
+$#html.elem("mo", attrs: (maxsize: "2em", stretchy: "true"))[(]$
+$#html.elem("mrow", attrs: (dir: "rtl", mathsize: "2em", id: "e"), $a + b$)$
+$#html.elem("mrow", attrs: (alttext: "x"), $x$)$

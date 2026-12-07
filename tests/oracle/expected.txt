@@ -8002,3 +8002,8 @@
 <math><mtext>x</mtext><mspace width="0.2222em"/><mtext>y</mtext></math>
 <math><mtext>styled</mtext><mspace width="0.2222em"/><mtable class="multiline-equation"><mtr><mtd><mtext>(</mtext></mtd></mtr><mtr><mtd><mtext><span style="white-space: pre-wrap">&#x20;&#x20;</span>child: equation(block: false, body: [x]),</mtext></mtd></mtr><mtr><mtd><mtext><span style="white-space: pre-wrap">&#x20;&#x20;</span>styles: styles(..),</mtext></mtd></mtr><mtr><mtd><mtext>)</mtext></mtd></mtr></mtable></math>
 <math><ms><mtext>abc</mtext></ms></math>
+<math><mtable><mtr><mtd columnspan="2" rowspan="1"><mi>𝑎</mi></mtd></mtr></mtable></math>
+<math><maction actiontype="toggle" selection="1"><mi>𝑥</mi><mi>𝑦</mi></maction></math>
+<math><mo maxsize="2em" stretchy="true"><mtext>(</mtext></mo></math>
+<math><mrow dir="rtl" mathsize="2em" id="e"><mi>𝑎</mi><mo>+</mo><mi>𝑏</mi></mrow></math>
+<math><mrow alttext="x"><mi>𝑥</mi></mrow></math>
