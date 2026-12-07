@@ -14,6 +14,18 @@ scripts/oracle.sh --prune
 
 `--prune` moves equations that Typst rejects to `rejected.txt` and equations for which Typst writes HTML into the equation to `unsupported.txt`. Equations that are valid in Typst and not implemented go to `gaps.txt` by hand. CI runs the script without `--prune` and fails if the stored output changes.
 
+## WebAssembly
+
+`bindings/js` and `bindings/typst` are crates of their own. With the `wasm32-unknown-unknown` target installed:
+
+```sh
+scripts/build-bindings.sh
+node --test bindings/js/test.mjs
+typst compile --root . bindings/typst/test.typ /tmp/typml-plugin.pdf
+```
+
+Both run the whole corpus. The modules are linked with a stack of `typml::WASM_STACK_SIZE` bytes, which `build.rs` of each sets.
+
 ## Commits and releases
 
 Commit subjects follow Conventional Commits: `feat: ...`, `fix: ...`, `docs: ...`, `test: ...`, `ci: ...`, `chore: ...`, `refactor: ...`, `perf: ...`.
