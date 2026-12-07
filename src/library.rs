@@ -241,9 +241,11 @@ pub fn std(name: &str) -> Option<Value> {
         "rgb" => native(Native::Color("rgb")),
         "luma" => native(Native::Color("luma")),
         "cmyk" | "oklab" | "oklch" | "color" => native(Native::Opaque("color")),
-        name if let Some(rgba) = crate::color::named(name) => Value::Color(rgba),
         "stroke" => native(Native::Opaque("stroke")),
         name => {
+            if let Some(rgba) = crate::color::named(name) {
+                return Some(Value::Color(rgba));
+            }
             if let Some(html) = HTML.iter().find(|html| **html == name) {
                 return Some(native(Native::Html(html)));
             }
