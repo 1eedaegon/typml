@@ -7993,3 +7993,5 @@
 <math><msup><mi>𝑥</mi><mrow scriptlevel="0"><mi>𝑎</mi></mrow></msup></math>
 <math><mfrac><mrow style="color: red"><mi>𝑎</mi></mrow><mi>𝑏</mi></mfrac></math>
 <math><mrow title="a'b&amp;c&quot;d"><mi>𝑥</mi></mrow></math>
+<math><mtext>hide(body: [x])</mtext></math>
+<math><mtext>(body: equation(block: false, body: [x]))</mtext></math>

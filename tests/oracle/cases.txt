@@ -7993,3 +7993,5 @@ $display(#html.elem("mrow", attrs: (displaystyle: "false"), $sum_i$))$
 $x^#html.elem("mrow", attrs: (scriptlevel: "0"), $a$)$
 $frac(#html.elem("mrow", attrs: (style: "color: red"), $a$), b)$
 $#html.elem("mrow", attrs: (title: "a'b&c\"d"), $x$)$
+$#repr(hide[x])$
+$#repr(hide($x$).fields())$

@@ -122,9 +122,28 @@ impl Resolver {
             Content::Tag | Content::Context(_) | Content::StateUpdate { .. } => {
                 self.push(Item::Tag)
             }
-            Content::Absent { name, spaced } => {
+            Content::Absent {
+                name,
+                spaced,
+                hidden,
+            } => {
                 let mut props = Props::new(style, None);
                 props.spaced = *spaced;
+                // The extensions keep the room of what is hidden.
+                if self.extensions
+                    && let Some(hidden) = hidden
+                {
+                    let body = Some(Box::new(self.resolve_into_item(hidden, style)));
+                    let kind = Kind::Mathml {
+                        tag: "mphantom",
+                        attrs: Vec::new(),
+                        body,
+                    };
+                    self.push(Item::Tag);
+                    self.push(Item::component(kind, props));
+                    self.push(Item::Tag);
+                    return;
+                }
                 // Spacing looks past a placed element, as in Typst.
                 props.ignorant = *name == "place";
                 // Typst tags the elements that are locatable or tagged.

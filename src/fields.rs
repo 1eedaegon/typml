@@ -113,7 +113,7 @@ impl Content {
     /// The function that makes this element, as `func()` returns it.
     pub fn element_func(&self) -> Value {
         let native = match self {
-            Self::Absent { name, spaced } => Native::Absent(name, *spaced),
+            Self::Absent { name, spaced, .. } => Native::Absent(name, *spaced),
             Self::Spreader { c, below, .. } => Native::Spreader(*c, *below),
             Self::Line { below, .. } => Native::Line { below: *below },
             Self::Html { open, .. } => Native::Html(html_element(open)),
@@ -164,6 +164,9 @@ impl Content {
                 Some(Value::Array(children.iter().map(content).collect())),
             ),
             Self::Symbol(text) | Self::Text(text) => set("text", Some(Value::Str(text.clone()))),
+            Self::Absent {
+                hidden: Some(body), ..
+            } => set("body", Some(content(body))),
             Self::Space
             | Self::Linebreak
             | Self::Align

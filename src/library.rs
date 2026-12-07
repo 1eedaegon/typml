@@ -606,9 +606,18 @@ impl Native {
                 unreachable!("handled by the evaluator")
             }
             Self::Absent(name, spaced) => {
+                let hidden = if name == "hide" {
+                    args.eat()?.map(Box::new)
+                } else {
+                    None
+                };
                 args.positional.clear();
                 args.named.clear();
-                Value::Content(Content::Absent { name, spaced })
+                Value::Content(Content::Absent {
+                    name,
+                    spaced,
+                    hidden,
+                })
             }
             Self::Metadata => {
                 args.positional.clear();

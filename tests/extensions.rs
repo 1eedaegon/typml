@@ -352,3 +352,18 @@ fn a_numbered_multi_line_equation_keeps_its_row_gaps() {
         "{mathml}"
     );
 }
+
+#[test]
+fn hidden_content_keeps_its_room_as_a_phantom() {
+    assert_eq!(
+        extended("T^(a #hide[$b$])"),
+        "<math><msup><mi>𝑇</mi><mrow><mi>𝑎</mi><mspace width=\"0.2222em\"/>\
+         <mphantom><mi>𝑏</mi></mphantom></mrow></msup></math>"
+    );
+    // Typst drops it, and so does the output without extensions.
+    assert_eq!(
+        typml::to_mathml("T^(a #hide[$b$])", MathDisplay::Inline).unwrap(),
+        "<math><msup><mi>𝑇</mi><mrow><mi>𝑎</mi><mspace width=\"0.2222em\"/>\
+         </mrow></msup></math>"
+    );
+}

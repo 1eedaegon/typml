@@ -189,6 +189,7 @@ impl Vm {
             ast::Expr::Text(text) => Content::Text(text.get().to_string()),
             ast::Expr::Shorthand(shorthand) => Content::symbol(shorthand.get()),
             ast::Expr::Parbreak(_) => Content::Absent {
+                hidden: None,
                 name: "parbreak",
                 spaced: true,
             },

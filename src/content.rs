@@ -24,6 +24,10 @@ pub enum Content {
     Absent {
         name: &'static str,
         spaced: bool,
+        /// What `hide` hides. Typst leaves it out, and so does everything
+        /// here but the extensions, which draw it as an `mphantom`: it is
+        /// not a child, so rules and introspection do not reach it.
+        hidden: Option<Box<Content>>,
     },
     /// Horizontal spacing.
     H {
