@@ -7871,3 +7871,66 @@ $#repr(math.attach($x$, t: $2$).fields())$
 $#repr($lr(( a ), size: #150%)$.body.size)$
 $#repr(1e300) #repr(1.5e-7) #repr(-9.81) #repr(1000.0) #repr(6.62607015e-34) #repr(float.nan) #repr(-float.inf)$
 $#eval("1 + 2") #eval("x^2", mode: "math") #eval("a b", mode: "markup") #eval("a * 2", scope: (a: 3))$
+$x^(a #hide[$b$])$
+$attach(T #hide[$b$], t: a)$
+$x^(a #rect())$
+$x^(a #place[b])$
+$x^(a #v(1em))$
+$x^(a #align(center)[b])$
+$x^(a #grid[b])$
+$x^(a #pad[b])$
+$x^(a #move[b])$
+$x^(a #scale(x: 50%)[b])$
+$x^(a #rotate(10deg)[b])$
+$x^(a #stack[b])$
+$x^(a #line())$
+$x^(a #circle())$
+$x^(a #square())$
+$x^(a #ellipse())$
+$x^(a #colbreak())$
+$x^(a #pagebreak())$
+$x^(a #parbreak())$
+$x^(#hide[$b$] #hide[$c$])$
+$x^(a #h(1em))$
+$(a #hide[$b$])/c$
+$sqrt(a #hide[$b$])$
+$x^(#hide[$b$]#hide[$c$])$
+$x^(#hide[$b$])$
+$x^(a #hide[$b$] #hide[$c$])$
+$x^(#rect() #rect())$
+$x^(#rect()#rect())$
+$x^(#hide[$b$] c)$
+$x^(c #hide[$b$])$
+$#let hp(s) = hide($#s$); #math.attach(($T$, hp(sym.zws)).join(), t: ($a$, hp($b$)).join(), b: (hp($a$), $b$).join())$
+$#let hp(s) = hide($#s$); #math.attach(($T$, hp(sym.zws)).join(), t: $a$)$
+$#let hp(s) = hide($#s$); x^#(($a$, hp($b$)).join())$
+$#let hp(s) = hide($#s$); x^#((hp($b$), $a$).join())$
+$#let hp(s) = hide($#s$); #math.attach(([T], hp(sym.zws)).join(), t: [a])$
+$#math.attach([T] + hide($b$), t: [a])$
+$#math.attach([T] + rect(), t: [a])$
+$#math.attach(hide($b$) + [T], t: [a])$
+$x^(#hide[b] #place[c])$
+$x^(a #place[b] c)$
+$x^(#place[b])$
+$x^#rect()$
+$x^#hide[b]$
+$x^#place[b]$
+$x^#grid[b]$
+$a #hide[c] b$
+$a #place[c] b$
+$(#rect())$
+$sqrt(#rect())$
+$frac(#hide[a], b)$
+$attach(#rect(), t: a)$
+$lr(( #hide[a] ))$
+$mat(#hide[a], b)$
+$x^(a #v(1em) b)$
+$x^(#parbreak())$
+$a #place[b] + c$
+$a + #place[b] c$
+$#place[b] a$
+$a #place[b]$
+$x^(#place[a] #hide[b])$
+$a = #place[b] b$
+$sum #place[b] x$
+$(#place[b] a)$

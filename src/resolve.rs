@@ -18,6 +18,10 @@ use crate::ir::{
 use crate::process::{GroupResult, pad_to, process_group, process_table_cell};
 use crate::quotes::Quotes;
 
+/// The elements Typst drops from MathML that are `Locatable` or `Tagged`, and
+/// so stand between start and end tags (`typst-library`, `#[elem(..)]`).
+const TAGGED_ABSENT: &[&str] = &["hide", "place", "grid"];
+
 /// Resolves the body of an equation.
 pub fn resolve_equation(body: &Content, style: Style, extensions: bool) -> (Item, Vec<String>) {
     let mut resolver = Resolver {
@@ -121,7 +125,17 @@ impl Resolver {
             Content::Absent { name, spaced } => {
                 let mut props = Props::new(style, None);
                 props.spaced = *spaced;
+                // Spacing looks past a placed element, as in Typst.
+                props.ignorant = *name == "place";
+                // Typst tags the elements that are locatable or tagged.
+                let tagged = TAGGED_ABSENT.contains(name);
+                if tagged {
+                    self.push(Item::Tag);
+                }
                 self.push(Item::component(Kind::Absent(name), props));
+                if tagged {
+                    self.push(Item::Tag);
+                }
             }
             Content::Linebreak => self.push(Raw::Linebreak),
             Content::Align => self.push(Raw::Align),

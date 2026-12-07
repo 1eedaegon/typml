@@ -477,6 +477,9 @@ fn handle_item(item: &Item, ctx: &mut Context, position: NodePosition) {
     if let Kind::Absent(name) = comp.kind {
         ctx.warnings
             .push(format!("{name} was ignored during HTML export"));
+        // Typst keeps the element as a node, which counts when nodes are
+        // grouped, and writes nothing for it.
+        ctx.push(Node::Tag);
         return;
     }
 
