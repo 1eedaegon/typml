@@ -9,7 +9,7 @@ use crate::Error;
 use crate::calc::{self, Calc};
 use crate::content::{Attach, Content, Delimiters, FracStyle, StyleChange, TableExtras};
 use crate::ir::{Align, MathSize, Rel, THIN};
-use crate::tables::{ABSENT, ACCENTS, COLORS, DELIMITERS, HTML, OPERATORS, SPACINGS};
+use crate::tables::{ABSENT, ACCENTS, DELIMITERS, HTML, OPERATORS, SPACINGS};
 use crate::value::{Args, Func, Module, Result, Symbol, Value, format_float, format_int};
 
 /// The longest array `range` may produce.
@@ -82,6 +82,8 @@ pub enum Native {
     Type(&'static str),
     /// A constructor of a value without effect on MathML.
     Opaque(&'static str),
+    /// `rgb` or `luma`, which make a color the extensions can write.
+    Color(&'static str),
     Calc(Calc),
     /// The function of an element that typml has no other function for,
     /// such as `sequence`, as `func()` returns it.
@@ -236,9 +238,11 @@ pub fn std(name: &str) -> Option<Value> {
         "center" => Value::Align(Align::Center),
         "right" | "end" => Value::Align(Align::End),
         "top" | "horizon" | "bottom" => Value::Opaque("alignment"),
-        "rgb" | "luma" | "cmyk" | "oklab" | "oklch" | "color" => native(Native::Opaque("color")),
+        "rgb" => native(Native::Color("rgb")),
+        "luma" => native(Native::Color("luma")),
+        "cmyk" | "oklab" | "oklch" | "color" => native(Native::Opaque("color")),
+        name if let Some(rgba) = crate::color::named(name) => Value::Color(rgba),
         "stroke" => native(Native::Opaque("stroke")),
-        name if COLORS.contains(&name) => Value::Opaque("color"),
         name => {
             if let Some(html) = HTML.iter().find(|html| **html == name) {
                 return Some(native(Native::Html(html)));
@@ -336,6 +340,7 @@ impl Native {
             Self::Metadata => "metadata",
             Self::HtmlElem => "elem",
             Self::Opaque(name) => name,
+            Self::Color(_) => "color",
             Self::Calc(function) => function.name(),
             _ => return None,
         })
@@ -624,6 +629,12 @@ impl Native {
                 Value::Content(Content::empty())
             }
             Self::HtmlElem => Value::Content(crate::elem::elem(&mut args)?),
+            // A color the extensions do not understand cannot be written,
+            // but it is a color all the same.
+            Self::Color(constructor) => match crate::color::construct(constructor, &mut args) {
+                Some(rgba) => Value::Color(rgba),
+                None => Value::Opaque("color"),
+            },
             Self::Opaque(kind) => {
                 args.positional.clear();
                 args.named.clear();
@@ -794,8 +805,13 @@ impl Native {
             }
             // The styles of text, such as its color, do not reach MathML.
             Self::Text => {
+                let fill = args.named("fill");
                 args.named.clear();
-                args.expect("body")?
+                let body = args.expect("body")?;
+                match fill {
+                    Some(Value::Color(rgba)) => Content::Fill(rgba, Box::new(body)),
+                    _ => body,
+                }
             }
             Self::AnyAccent => {
                 args.ignore(&["size"]);
@@ -844,6 +860,7 @@ impl Native {
             | Self::Metadata
             | Self::HtmlElem
             | Self::Opaque(_)
+            | Self::Color(_)
             | Self::Calc(_)
             | Self::Element(_) => unreachable!("handled by `call`"),
         })

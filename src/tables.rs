@@ -139,12 +139,6 @@ pub const SPACINGS: &[(&str, f64)] = &[
     ("wide", 2.0),
 ];
 
-/// The named colors.
-pub const COLORS: &[&str] = &[
-    "black", "gray", "silver", "white", "navy", "blue", "aqua", "teal", "eastern", "purple",
-    "fuchsia", "maroon", "red", "orange", "yellow", "olive", "green", "lime",
-];
-
 /// Elements that Typst writes into an equation as HTML.
 pub const HTML: &[&str] = &[
     "par",

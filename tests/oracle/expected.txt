@@ -7995,3 +7995,9 @@
 <math><mrow title="a'b&amp;c&quot;d"><mi>𝑥</mi></mrow></math>
 <math><mtext>hide(body: [x])</mtext></math>
 <math><mtext>(body: equation(block: false, body: [x]))</mtext></math>
+<math><mtext>x</mtext><mo>+</mo><mi>𝑦</mi></math>
+<math><mi>𝑎</mi><mo>+</mo><msup><mi>𝑏</mi><mn>2</mn></msup><mo>+</mo><mi>𝑐</mi></math>
+<math><msup><mi>𝑥</mi><mn>2</mn></msup></math>
+<math><mi>𝑥</mi></math>
+<math><mtext>x</mtext><mspace width="0.2222em"/><mtext>y</mtext></math>
+<math><mtext>styled</mtext><mspace width="0.2222em"/><mtable class="multiline-equation"><mtr><mtd><mtext>(</mtext></mtd></mtr><mtr><mtd><mtext><span style="white-space: pre-wrap">&#x20;&#x20;</span>child: equation(block: false, body: [x]),</mtext></mtd></mtr><mtr><mtd><mtext><span style="white-space: pre-wrap">&#x20;&#x20;</span>styles: styles(..),</mtext></mtd></mtr><mtr><mtd><mtext>)</mtext></mtd></mtr></mtable></math>

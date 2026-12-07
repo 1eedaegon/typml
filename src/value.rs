@@ -43,9 +43,11 @@ pub enum Value {
     State(Box<(String, Value)>),
     /// A regular expression, with the `regex` feature.
     Regex(crate::pattern::Regex),
-    /// A value that cannot change the MathML, such as a color. Only its
+    /// A value that cannot change the MathML, such as a stroke. Only its
     /// kind is kept.
     Opaque(&'static str),
+    /// A color, which only the extensions write.
+    Color(crate::color::Rgba),
 }
 
 impl Value {
@@ -74,6 +76,7 @@ impl Value {
             Self::State(_) => "state",
             Self::Relative(_) => "relative length",
             Self::Opaque(kind) => kind,
+            Self::Color(_) => "color",
         }
     }
 

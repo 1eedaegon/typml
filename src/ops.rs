@@ -74,7 +74,9 @@ pub fn add(a: Value, b: Value) -> Result<Value> {
         (Fraction(a), Fraction(b)) => Fraction(a + b),
         // A thickness and a paint make a stroke, and an alignment along
         // each axis makes one for both.
-        (Rel(_), Opaque("color")) | (Opaque("color"), Rel(_)) => Opaque("stroke"),
+        (Rel(_), Opaque("color") | Color(_)) | (Opaque("color") | Color(_), Rel(_)) => {
+            Opaque("stroke")
+        }
         (Align(_), Opaque("alignment")) | (Opaque("alignment"), Align(_)) => Opaque("alignment"),
         (a @ (Int(_) | Float(_) | Rel(_) | Fraction(_) | Bool(_)), b) => {
             return Err(mismatch("add", &a, "and", &b));
@@ -236,6 +238,7 @@ pub fn equal(a: &Value, b: &Value) -> bool {
                 || (a.element().is_some() && a.element() == b.element())
         }
         (Opaque(a), Opaque(b)) => a == b,
+        (Color(a), Color(b)) => a == b,
         (Regex(a), Regex(b)) => a == b,
         _ => false,
     }

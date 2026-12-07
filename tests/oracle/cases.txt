@@ -7995,3 +7995,9 @@ $frac(#html.elem("mrow", attrs: (style: "color: red"), $a$), b)$
 $#html.elem("mrow", attrs: (title: "a'b&c\"d"), $x$)$
 $#repr(hide[x])$
 $#repr(hide($x$).fields())$
+$#text(fill: red)[x] + y$
+$a + #text(fill: blue, $b^2$) + c$
+$x^#text(fill: rgb(10, 20, 30, 50%), $2$)$
+$#text(fill: luma(50%), size: 2em, $x$)$
+$#text(fill: rgb("#abc"))[x] #text(fill: cmyk(10%, 0%, 0%, 0%))[y]$
+$#repr(text(fill: red)[x].func()) #repr(text(fill: red, $x$).fields())$

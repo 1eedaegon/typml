@@ -26,6 +26,7 @@
 
 mod calc;
 mod carry;
+mod color;
 mod content;
 mod data;
 mod elem;

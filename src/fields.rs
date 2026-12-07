@@ -105,7 +105,7 @@ impl Content {
             Self::Limits { .. } => "limits",
             Self::Stretch { .. } => "stretch",
             Self::Equation { .. } => "equation",
-            Self::Styled(..) | Self::Shown(..) => "styled",
+            Self::Styled(..) | Self::Shown(..) | Self::Fill(..) => "styled",
             Self::Guarded(_, body) => body.element(),
         }
     }
@@ -327,7 +327,7 @@ impl Content {
                 set("block", Some(Value::Bool(*block)));
                 set("body", Some(content(body)));
             }
-            Self::Styled(_, body) | Self::Shown(_, body) => {
+            Self::Styled(_, body) | Self::Shown(_, body) | Self::Fill(_, body) => {
                 set("child", Some(content(body)));
                 set("styles", Some(Value::Opaque("styles")));
             }

@@ -10,7 +10,7 @@ Typst math to MathML, in Rust, without the Typst compiler.
 
 ## Why
 
-In Rust, the only other way to get Typst's MathML is the Typst compiler, and it adds 20 MB to a program. typml writes the same MathML for 0.82 MB. A static site generator can render Typst equations when it builds the site, and the page needs no script.
+In Rust, the only other way to get Typst's MathML is the Typst compiler, and it adds 20 MB to a program. typml writes the same MathML for 0.83 MB. A static site generator can render Typst equations when it builds the site, and the page needs no script.
 
 ## Use
 
@@ -33,7 +33,7 @@ let page = format!("<style>{}</style>{mathml}", typml::CSS);
 | Put `#set`, `#show` and `#let` before every equation | `Converter::new(Config { preamble, .. })` |
 | Import files, read `json`, `csv` and text files | `root` in the `Config` |
 | Import packages, such as `@preview/physica:0.9.8` | `packages` in the `Config`: directories, nothing is downloaded |
-| Draw what Typst's MathML leaves out: `overline`, `cancel`, `hide`, matrix lines, equation numbers | `extensions: true` |
+| Draw what Typst's MathML leaves out: `overline`, `cancel`, `hide`, text colors, matrix lines, equation numbers | `extensions: true` |
 | Number the equations of a page and keep `state` from one to the next | `converter.convert_in(source, display, &mut document)` with one `Document` per page |
 | Regular expressions, blind text | the `regex` and `lorem` features, off by default |
 | Convert from a shell | `cargo install typml`, then `typml --block 'x^2'` |
@@ -43,11 +43,11 @@ let page = format!("<style>{}</style>{mathml}", typml::CSS);
 
 | | typml | Typst compiler |
 | --- | --- | --- |
-| Added to a program | 0.82 MB | 20.10 MB |
+| Added to a program | 0.83 MB | 20.10 MB |
 | Clean build | 18 s | 242 s |
 | Per equation | 41 µs | 188 µs |
 | Peak memory | 4.5 MB | 31.4 MB |
-| Same MathML as `typst compile` | 7,997 of 7,997 | reference |
+| Same MathML as `typst compile` | 8,003 of 8,003 | reference |
 
 aarch64-apple-darwin, rustc 1.99.1, `opt-level = "s"`, LTO, median of 5 runs.
 

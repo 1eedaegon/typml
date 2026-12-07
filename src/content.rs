@@ -151,6 +151,9 @@ pub enum Content {
     Shown(usize, Box<Content>),
     /// Content that the show rule with this index was already applied to.
     Guarded(usize, Box<Content>),
+    /// Content in a `text` with a `fill`. Typst writes no color, so it is
+    /// its body everywhere but in the extensions.
+    Fill(crate::color::Rgba, Box<Content>),
 }
 
 /// What Typst's MathML leaves out of a table: the lines of an `augment`
@@ -288,7 +291,8 @@ impl Content {
             | Self::Styled(_, body)
             | Self::Equation { body, .. }
             | Self::Shown(_, body)
-            | Self::Guarded(_, body) => out.push(body),
+            | Self::Guarded(_, body)
+            | Self::Fill(_, body) => out.push(body),
         }
     }
 
@@ -355,7 +359,8 @@ impl Content {
             | Self::Styled(_, body)
             | Self::Equation { body, .. }
             | Self::Shown(_, body)
-            | Self::Guarded(_, body) => f(body),
+            | Self::Guarded(_, body)
+            | Self::Fill(_, body) => f(body),
         }
     }
 
@@ -406,7 +411,8 @@ impl Content {
                 Self::Styled(_, body)
                 | Self::Equation { body, .. }
                 | Self::Shown(_, body)
-                | Self::Guarded(_, body) => pending.push(body),
+                | Self::Guarded(_, body)
+                | Self::Fill(_, body) => pending.push(body),
                 _ => return None,
             }
         }

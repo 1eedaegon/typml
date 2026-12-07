@@ -77,7 +77,7 @@ impl Resolver {
     /// leaves.
     fn resolve_into_self(&mut self, content: &Content, style: Style) {
         let mut leaves = Vec::new();
-        flatten(content, style, &mut leaves);
+        flatten(content, style, self.extensions, &mut leaves);
         let mut quotes = Quotes::default();
         for (leaf, style) in collapse_spaces(leaves) {
             match leaf {
@@ -118,6 +118,11 @@ impl Resolver {
             | Content::Quote(_)
             | Content::Html { .. } => unreachable!(),
             Content::Symbol(text) => self.resolve_symbol(text, style),
+            Content::Fill(rgba, body) => {
+                let base = self.resolve_into_item(body, style);
+                let css = format!("color: {}", crate::color::css(*rgba));
+                self.push_decorated(css, base, style);
+            }
             // Contexts and updates were replaced by tags when shown.
             Content::Tag | Content::Context(_) | Content::StateUpdate { .. } => {
                 self.push(Item::Tag)
@@ -363,9 +368,10 @@ impl Resolver {
                     self.write_phrasing(child, quotes, out);
                 }
             }
-            Content::Styled(_, body) | Content::Shown(_, body) | Content::Guarded(_, body) => {
-                self.write_phrasing(body, quotes, out)
-            }
+            Content::Styled(_, body)
+            | Content::Shown(_, body)
+            | Content::Guarded(_, body)
+            | Content::Fill(_, body) => self.write_phrasing(body, quotes, out),
             Content::Text(text) | Content::Symbol(text) => {
                 quotes.text(text);
                 out.push_str(&text.replace('&', "&amp;").replace('<', "&lt;"));
@@ -921,18 +927,25 @@ impl Resolver {
 }
 
 /// Collects the leaves of content with the styles that apply to them.
-fn flatten<'a>(content: &'a Content, style: Style, leaves: &mut Vec<(&'a Content, Style)>) {
+fn flatten<'a>(
+    content: &'a Content,
+    style: Style,
+    extensions: bool,
+    leaves: &mut Vec<(&'a Content, Style)>,
+) {
     match content {
         Content::Seq(children) => {
             for child in children {
-                flatten(child, style, leaves);
+                flatten(child, style, extensions, leaves);
             }
         }
-        Content::Styled(change, body) => flatten(body, style.with(*change), leaves),
+        Content::Styled(change, body) => flatten(body, style.with(*change), extensions, leaves),
+        // Only the extensions write the color, around the body as a whole.
+        Content::Fill(_, body) if !extensions => flatten(body, style, extensions, leaves),
         // Show rules were applied before the content got here.
         // An equation in math is its body, as in Typst.
         Content::Shown(_, body) | Content::Guarded(_, body) | Content::Equation { body, .. } => {
-            flatten(body, style, leaves)
+            flatten(body, style, extensions, leaves)
         }
         leaf => leaves.push((leaf, style)),
     }

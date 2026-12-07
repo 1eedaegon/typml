@@ -32,6 +32,7 @@ pub(crate) enum Carried {
     Regex(Regex),
     State(Box<(String, Carried)>),
     Opaque(&'static str),
+    Color(crate::color::Rgba),
 }
 
 /// A key of state as the next equation gets it.
@@ -118,6 +119,7 @@ fn carry(value: Value) -> Result<Carried> {
             Carried::State(Box::new((key, carry(init)?)))
         }
         Value::Opaque(v) => Carried::Opaque(v),
+        Value::Color(v) => Carried::Color(v),
     })
 }
 
@@ -147,6 +149,7 @@ fn restore(value: &Carried) -> Value {
         Carried::Regex(v) => Value::Regex(v.clone()),
         Carried::State(state) => Value::State(Box::new((state.0.clone(), restore(&state.1)))),
         Carried::Opaque(v) => Value::Opaque(v),
+        Carried::Color(v) => Value::Color(*v),
     }
 }
 
