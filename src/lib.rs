@@ -3,7 +3,9 @@
 //! [`to_mathml`] converts the source of one equation to the `<math>` element
 //! that `typst compile --format html` writes for it, and [`convert`] returns
 //! the warnings as well. A [`Converter`] puts a preamble of `#set`, `#show`
-//! and `#let` before every equation it converts.
+//! and `#let` before every equation it converts, and with a [`Document`] the
+//! equations of a page share their numbers and `state`, as in one Typst
+//! document.
 //!
 //! ```
 //! use typml::MathDisplay;
@@ -23,6 +25,7 @@
 //! that uses either is an error that names the feature.
 
 mod calc;
+mod carry;
 mod content;
 mod data;
 mod eval;
@@ -121,25 +124,45 @@ pub struct Output {
     /// What was left out or is deprecated, in the words of the Typst
     /// compiler where it has a warning for the same thing.
     pub warnings: Vec<String>,
-    /// The number of the equation, from [`Converter::convert_numbered`],
+    /// The number of the equation, from [`Converter::convert_in`],
     /// formatted as `set math.equation(numbering: ..)` asks: `(1)` for the
     /// pattern `"(1)"`. `None` for an equation that is not numbered.
     pub number: Option<String>,
 }
 
-/// Counts the numbered equations of a document, for
-/// [`Converter::convert_numbered`]. Start a new one for each document.
-#[derive(Debug, Clone, Copy, Default, PartialEq, Eq)]
-pub struct EquationCounter {
+/// The equations of one document so far, for [`Converter::convert_in`]:
+/// how many were numbered, and the states that updates changed, which the
+/// next equation sees. Start a new one for each document.
+#[derive(Clone, Default)]
+pub struct Document {
     numbered: u64,
+    /// Whether an equation was converted, so the preamble ran once.
+    started: bool,
+    states: Vec<(String, carry::CarriedTrack)>,
 }
 
-impl EquationCounter {
+impl Document {
     /// How many equations it numbered so far.
     pub fn count(&self) -> u64 {
         self.numbered
     }
 }
+
+impl std::fmt::Debug for Document {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.debug_struct("Document")
+            .field("numbered", &self.numbered)
+            .field(
+                "states",
+                &self.states.iter().map(|(key, _)| key).collect::<Vec<_>>(),
+            )
+            .finish()
+    }
+}
+
+/// The former name of [`Document`].
+#[deprecated(since = "0.6.0", note = "renamed to `Document`")]
+pub type EquationCounter = Document;
 
 /// Settings that apply to every equation a [`Converter`] converts.
 #[derive(Debug, Clone, Default, PartialEq, Eq)]
@@ -234,25 +257,32 @@ impl Converter {
         convert_with(self, source, display, None)
     }
 
-    /// Converts the next equation of a document. When the preamble sets
-    /// `math.equation(numbering: ..)`, a block equation takes the next
-    /// number of the counter, in [`Output::number`].
+    /// Converts the next equation of a document, which sees the states
+    /// that the equations before it updated, as in one Typst document. The
+    /// preamble comes once, before the first equation.
     ///
-    /// Typst's MathML has no equation numbers, so the MathML stays Typst's
-    /// unless extensions are on: then the number is written at the end of
-    /// the line.
+    /// When the preamble sets `math.equation(numbering: ..)`, a block
+    /// equation takes the next number, in [`Output::number`]. Typst's
+    /// MathML has no equation numbers, so the MathML stays Typst's unless
+    /// extensions are on: then the number is written at the end of the line.
+    pub fn convert_in(
+        &self,
+        source: &str,
+        display: MathDisplay,
+        document: &mut Document,
+    ) -> Result<Output, Error> {
+        convert_with(self, source, display, Some(document))
+    }
+
+    /// The former name of [`Converter::convert_in`].
+    #[deprecated(since = "0.6.0", note = "renamed to `convert_in`")]
     pub fn convert_numbered(
         &self,
         source: &str,
         display: MathDisplay,
-        counter: &mut EquationCounter,
+        document: &mut Document,
     ) -> Result<Output, Error> {
-        let next = counter.numbered + 1;
-        let output = convert_with(self, source, display, Some(next))?;
-        if output.number.is_some() {
-            counter.numbered = next;
-        }
-        Ok(output)
+        self.convert_in(source, display, document)
     }
 }
 
@@ -275,13 +305,46 @@ pub fn convert(source: &str, display: MathDisplay) -> Result<Output, Error> {
     convert_with(&Converter::default(), source, display, None)
 }
 
+/// What an equation of a document starts from: the states so far, and
+/// whether the preamble already ran.
+struct Carry {
+    states: Vec<(String, carry::CarriedTrack)>,
+    started: bool,
+}
+
 /// Converts an equation. `number` is the number it takes if it is numbered.
 fn convert_with(
     converter: &Converter,
     source: &str,
     display: MathDisplay,
-    number: Option<u64>,
+    document: Option<&mut Document>,
 ) -> Result<Output, Error> {
+    let carry = document.as_ref().map(|document| Carry {
+        states: document.states.clone(),
+        started: document.started,
+    });
+    let number = document.as_ref().map(|document| document.numbered + 1);
+    let (output, states) = convert_source(converter, source, display, number, carry)?;
+    if let Some(document) = document {
+        if output.number.is_some() {
+            document.numbered += 1;
+        }
+        document.states = states.unwrap_or_default();
+        document.started = true;
+    }
+    Ok(output)
+}
+
+/// The states after an equation of a document, if it is one.
+type Converted = (Output, Option<Vec<(String, carry::CarriedTrack)>>);
+
+fn convert_source(
+    converter: &Converter,
+    source: &str,
+    display: MathDisplay,
+    number: Option<u64>,
+    carry: Option<Carry>,
+) -> Result<Converted, Error> {
     let preamble = converter.preamble.as_str();
     let block = display == MathDisplay::Block;
     let source = source.trim();
@@ -295,7 +358,7 @@ fn convert_with(
     if preamble.is_empty() && source.len() <= INLINE_LEN && !source.contains('#') {
         let root = typst_syntax::parse_math(source);
         if depth(&root) <= INLINE_DEPTH {
-            return convert_tree(converter, None, &root, block, number);
+            return convert_tree(converter, None, &root, block, number, carry);
         }
     }
 
@@ -321,7 +384,7 @@ fn convert_with(
         if depth(&root) > MAX_DEPTH || preamble.as_ref().is_some_and(|p| depth(p) > MAX_DEPTH) {
             return Err(too_deep());
         }
-        convert_tree(converter, preamble.as_ref(), &root, block, number)
+        convert_tree(converter, preamble.as_ref(), &root, block, number, carry)
     })
 }
 
@@ -337,12 +400,27 @@ fn convert_tree(
     root: &SyntaxNode,
     block: bool,
     number: Option<u64>,
-) -> Result<Output, Error> {
+    carry: Option<Carry>,
+) -> Result<Converted, Error> {
     let extensions = converter.extensions;
     let mut vm = eval::Vm::new(converter.root.as_deref(), &converter.packages);
+    let in_document = carry.is_some();
+    let started = carry.as_ref().is_some_and(|carry| carry.started);
+    if let Some(carry) = &carry {
+        vm.states = carry::thaw(&carry.states);
+    }
     let rules = match preamble {
-        Some(preamble) => eval_preamble(&mut vm, preamble)
-            .map_err(|error| Error::new(format!("in the preamble: {error}")))?,
+        Some(preamble) => {
+            eval_preamble(&mut vm, preamble)
+                .and_then(|(rules, shown)| {
+                    // In a document the preamble updates states once.
+                    if !started {
+                        vm.introspect(shown)?;
+                    }
+                    Ok(rules)
+                })
+                .map_err(|error| Error::new(format!("in the preamble: {error}")))?
+        }
         None => Vec::new(),
     };
     // Only block equations are numbered, as set by the preamble.
@@ -378,15 +456,24 @@ fn convert_tree(
     let mut warnings = vm.warnings;
     warnings.extend(resolved);
     warnings.extend(written);
-    Ok(Output {
-        mathml,
-        warnings,
-        number,
-    })
+    let states = in_document
+        .then(|| carry::freeze(std::mem::take(&mut vm.states)))
+        .transpose()?;
+    Ok((
+        Output {
+            mathml,
+            warnings,
+            number,
+        },
+        states,
+    ))
 }
 
 /// Runs the preamble for its definitions and returns its rules.
-fn eval_preamble(vm: &mut eval::Vm, preamble: &SyntaxNode) -> Result<Vec<eval::Rule>, Error> {
+fn eval_preamble(
+    vm: &mut eval::Vm,
+    preamble: &SyntaxNode,
+) -> Result<(Vec<eval::Rule>, content::Content), Error> {
     if let Some(error) = preamble.errors_and_warnings().0.into_iter().next() {
         return Err(Error::new(error.message.to_string()));
     }
@@ -409,10 +496,10 @@ fn depth(root: &SyntaxNode) -> usize {
 
 /// Runs the conversion on a new thread with a stack of the given size.
 #[cfg(not(target_family = "wasm"))]
-fn on_large_stack(
+fn on_large_stack<T: Send>(
     stack: usize,
-    convert: impl FnOnce() -> Result<Output, Error> + Send,
-) -> Result<Output, Error> {
+    convert: impl FnOnce() -> Result<T, Error> + Send,
+) -> Result<T, Error> {
     std::thread::scope(|scope| {
         let thread = std::thread::Builder::new()
             .stack_size(stack)
@@ -435,10 +522,7 @@ fn on_large_stack(
 pub const WASM_STACK_SIZE: usize = 32 * 1024 * 1024;
 
 #[cfg(target_family = "wasm")]
-fn on_large_stack(
-    stack: usize,
-    convert: impl FnOnce() -> Result<Output, Error> + Send,
-) -> Result<Output, Error> {
+fn on_large_stack<T>(stack: usize, convert: impl FnOnce() -> Result<T, Error>) -> Result<T, Error> {
     if stack > WASM_STACK_SIZE {
         return Err(Error::unsupported(
             "an equation this long on WebAssembly, where the stack cannot grow",

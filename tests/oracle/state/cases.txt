@@ -1,0 +1,30 @@
+$#context s.get()$
+$a #s.update(2) b #context s.get()$
+$#context s.get()$
+$x^(a #s.update(v => v * 3))$
+$(#context s.get())/b$
+$#s.update(1)$
+$x^#s.update(4)$
+$sqrt(#s.update(5))$
+$#context s.get() #s.update(v => v + 1) #context s.get()$
+$#push("a") #push("b") #context t.get().join(",")$
+$#context t.get().len()$
+$q + #s.update(9) q$
+$#let u = state("x", 100); #context u.get()$
+$#context state("new", 7).get()$
+$#context { let v = s.get(); $v^2$ }$
+$#s.update(v => v + 1) #s.update(v => v * 2) #context s.get()$
+$#context [#s.update(0) #context s.get()]$
+$#repr(s) #repr(s.update(1).fields()) #context s.get()$
+$a #context s.get() b$
+$#s.update(3) - a$
+$a #s.update(3) + b$
+$lr(( #context s.get() ))$
+$mat(#context s.get(), #s.update(1); 1, 2)$
+$#context s.get()$
+$x #s.update(2)^2$
+$sum_(#s.update(5) i) i$
+$#let shout = state("shout", "a"); #shout.update(x => upper(x)) #context shout.get()$
+$#let k = state("k", 1); #let k2 = state("k", 10); #k.update(v => v + 1) #context (k.get(), k2.get()).map(str).join(",")$
+$#context if s.get() > 3 [big] else [small]$
+$#for i in range(3) { s.update(v => v + i) } #context s.get()$

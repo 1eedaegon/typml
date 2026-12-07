@@ -268,10 +268,10 @@ fn numbered(preamble: &str, extensions: bool) -> Converter {
 #[test]
 fn block_equations_are_numbered_in_order_when_the_preamble_asks() {
     let converter = numbered("#set math.equation(numbering: \"(1)\")", true);
-    let mut counter = typml::EquationCounter::default();
+    let mut document = typml::Document::default();
     let mut next = |source: &str, display| {
         converter
-            .convert_numbered(source, display, &mut counter)
+            .convert_in(source, display, &mut document)
             .unwrap()
     };
     let first = next("x", MathDisplay::Block);
@@ -291,15 +291,15 @@ fn block_equations_are_numbered_in_order_when_the_preamble_asks() {
          <mtd style=\"padding: 0; text-align: right; justify-items: end\"><mtext>(1)</mtext></mtd>\
          </mtr></mtable></math>"
     );
-    assert_eq!(counter.count(), 2);
+    assert_eq!(document.count(), 2);
 }
 
 #[test]
 fn without_extensions_the_number_is_returned_and_the_mathml_is_typsts() {
     let converter = numbered("#set math.equation(numbering: \"1.a\")", false);
-    let mut counter = typml::EquationCounter::default();
+    let mut document = typml::Document::default();
     let output = converter
-        .convert_numbered("x", MathDisplay::Block, &mut counter)
+        .convert_in("x", MathDisplay::Block, &mut document)
         .unwrap();
     assert_eq!(output.number.as_deref(), Some("1"));
     assert_eq!(output.mathml, "<math display=\"block\"><mi>𝑥</mi></math>");
@@ -307,12 +307,12 @@ fn without_extensions_the_number_is_returned_and_the_mathml_is_typsts() {
 
 #[test]
 fn nothing_is_numbered_without_numbering_or_through_convert() {
-    let mut counter = typml::EquationCounter::default();
+    let mut document = typml::Document::default();
     let output = numbered("", true)
-        .convert_numbered("x", MathDisplay::Block, &mut counter)
+        .convert_in("x", MathDisplay::Block, &mut document)
         .unwrap();
     assert_eq!(output.number, None);
-    assert_eq!(counter.count(), 0);
+    assert_eq!(document.count(), 0);
     let output = numbered("#set math.equation(numbering: \"(1)\")", true)
         .convert("x", MathDisplay::Block)
         .unwrap();
@@ -323,9 +323,9 @@ fn nothing_is_numbered_without_numbering_or_through_convert() {
 #[test]
 fn numbering_can_be_a_function_and_turned_off_again() {
     let converter = numbered("#set math.equation(numbering: n => [Eq. #(n * 10)])", true);
-    let mut counter = typml::EquationCounter::default();
+    let mut document = typml::Document::default();
     let output = converter
-        .convert_numbered("x", MathDisplay::Block, &mut counter)
+        .convert_in("x", MathDisplay::Block, &mut document)
         .unwrap();
     assert_eq!(output.number.as_deref(), Some("Eq. 10"));
     let converter = numbered(
@@ -333,7 +333,7 @@ fn numbering_can_be_a_function_and_turned_off_again() {
         true,
     );
     let output = converter
-        .convert_numbered("x", MathDisplay::Block, &mut counter)
+        .convert_in("x", MathDisplay::Block, &mut document)
         .unwrap();
     assert_eq!(output.number, None);
 }
@@ -341,9 +341,9 @@ fn numbering_can_be_a_function_and_turned_off_again() {
 #[test]
 fn a_numbered_multi_line_equation_keeps_its_row_gaps() {
     let converter = numbered("#set math.equation(numbering: \"(1)\")", true);
-    let mut counter = typml::EquationCounter::default();
+    let mut document = typml::Document::default();
     let mathml = converter
-        .convert_numbered("a &= b \\ c &= d", MathDisplay::Block, &mut counter)
+        .convert_in("a &= b \\ c &= d", MathDisplay::Block, &mut document)
         .unwrap()
         .mathml;
     assert_eq!(

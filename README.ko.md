@@ -24,9 +24,10 @@ let page = format!("<style>{}</style>{mathml}", typml::CSS);
 | 하려는 것 | 방법 |
 | --- | --- |
 | 모든 수식 앞에 `#set`, `#show`, `#let` 두기 | `Converter::new(Config { preamble, .. })` |
-| 파일 가져오기 | `Config`의 `root` |
+| 파일 가져오기, `json`·`csv`·텍스트 파일 읽기 | `Config`의 `root` |
 | `@preview/physica:0.9.8` 같은 패키지 가져오기 | `Config`의 `packages`: 폴더만 읽고 내려받지 않음 |
 | Typst MathML이 빼는 것 그리기: `overline`, `cancel`, 행렬 선, 수식 번호 | `extensions: true` |
+| 한 페이지의 수식에 번호를 매기고 `state`를 다음 수식으로 넘기기 | 페이지마다 `Document` 하나로 `converter.convert_in(source, display, &mut document)` |
 | 정규식, 자리 채우기 글 | `regex`, `lorem` 기능 (기본으로 꺼짐) |
 | 터미널에서 변환 | `cargo install typml` 후 `typml --block 'x^2'` |
 | JavaScript나 Typst에서 변환 | [릴리스](https://github.com/1eedaegon/typml/releases)의 `typml-js.tgz`, `typml-typst.tar.gz` |
@@ -35,17 +36,17 @@ let page = format!("<style>{}</style>{mathml}", typml::CSS);
 
 | | typml | Typst 컴파일러 |
 | --- | --- | --- |
-| 프로그램에 더해지는 크기 | 0.73 MB | 20.10 MB |
-| 처음부터 빌드 | 20초 | 242초 |
-| 수식당 시간 | 44 µs | 188 µs |
+| 프로그램에 더해지는 크기 | 0.82 MB | 20.10 MB |
+| 처음부터 빌드 | 18초 | 242초 |
+| 수식당 시간 | 41 µs | 188 µs |
 | 최대 메모리 | 4.5 MB | 31.4 MB |
-| `typst compile`과 같은 MathML | 7,641개 중 7,641개 | 기준 |
+| `typst compile`과 같은 MathML | 7,873개 중 7,873개 | 기준 |
 
 aarch64-apple-darwin, rustc 1.99.1, `opt-level = "s"`, LTO, 5회 중앙값.
 
 ## 지원하지 않는 것
 
-내용을 들여다보는 코드(`.func()`, `.fields()`), 상태, 데이터 읽기, 레이아웃, 그리고 이것이 필요한 패키지. 레이블과 참조. 모두 오류를 돌려줍니다.
+내용을 배치하거나 크기를 재는 코드, 카운터, `state.final()`처럼 문서 전체를 묻는 코드, WebAssembly 플러그인, 그리고 이것이 필요한 패키지. 레이블과 참조. 모두 오류를 돌려줍니다.
 
 ## 라이선스
 

@@ -63,6 +63,7 @@ pub enum Native {
     Csv,
     Read,
     Eval,
+    State,
     Lower,
     Assert,
     Repr,
@@ -222,6 +223,7 @@ pub fn std(name: &str) -> Option<Value> {
         "csv" => native(Native::Csv),
         "read" => native(Native::Read),
         "eval" => native(Native::Eval),
+        "state" => native(Native::State),
         "lower" => native(Native::Lower),
         "assert" => native(Native::Assert),
         "repr" => native(Native::Repr),
@@ -383,6 +385,7 @@ impl Native {
             Self::Int => Some("integer"),
             Self::Float => Some("float"),
             Self::Regex => Some("regex"),
+            Self::State => Some("state"),
             Self::Type(kind) => Some(kind),
             _ => None,
         }
@@ -566,6 +569,18 @@ impl Native {
                 Value::None
             }
             Self::Repr => Value::Str(repr(&args.expect_value("value")?)?),
+            Self::State => {
+                let key = match args.expect_value("key")? {
+                    Value::Str(key) => key,
+                    other => {
+                        return Err(Error::new(format!(
+                            "expected string, found {}",
+                            other.kind()
+                        )));
+                    }
+                };
+                Value::State(Box::new((key, args.next().unwrap_or(Value::None))))
+            }
             Self::Regex => match args.expect_value("regex")? {
                 Value::Str(pattern) => Value::Regex(crate::pattern::Regex::new(&pattern)?),
                 other => {
@@ -807,6 +822,7 @@ impl Native {
             | Self::Csv
             | Self::Read
             | Self::Eval
+            | Self::State
             | Self::Assert
             | Self::Repr
             | Self::Absent(..)
@@ -830,6 +846,7 @@ fn type_of(value: &Value) -> Value {
         "float" => Native::Float,
         "string" => Native::Str,
         "regex" => Native::Regex,
+        "state" => Native::State,
         kind => Native::Type(kind),
     })
 }
@@ -928,6 +945,7 @@ pub fn repr(value: &Value) -> Result<String> {
         Value::Float(value) => format!("{value:?}"),
         Value::Str(text) => repr_str(text),
         Value::Regex(regex) => format!("regex({})", repr_str(regex.as_str())),
+        Value::State(state) => format!("state({}, {})", repr_str(&state.0), repr(&state.1)?),
         Value::Func(Func::Native(native)) if native.type_name().is_some() => {
             type_repr(native.type_name().expect("checked above")).into()
         }

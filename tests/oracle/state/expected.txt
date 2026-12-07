@@ -1,0 +1,30 @@
+<math><mn>1</mn></math>
+<math><mi>𝑎</mi><mi>𝑏</mi><mn>2</mn></math>
+<math><mn>2</mn></math>
+<math><msup><mi>𝑥</mi><mrow><mi>𝑎</mi></mrow></msup></math>
+<math><mfrac><mrow><mn>6</mn></mrow><mi>𝑏</mi></mfrac></math>
+<math></math>
+<math><msup><mi>𝑥</mi><mrow></mrow></msup></math>
+<math><msqrt></msqrt></math>
+<math><mn>5</mn><mn>6</mn></math>
+<math><mtext>pre,a,b</mtext></math>
+<math><mn>3</mn></math>
+<math><mn>6</mn><mo>+</mo><mn>9</mn></math>
+<math><mn>9</mn></math>
+<math><mn>7</mn></math>
+<math><msup><mi>𝑣</mi><mn>2</mn></msup></math>
+<math><mn>20</mn></math>
+<math><mn>0</mn></math>
+<math><mtext>state("x", 1)</mtext><mspace width="0.2222em"/><mtext>(key: "x")</mtext><mspace width="0.2222em"/><mn>0</mn></math>
+<math><mi>𝑎</mi><mn>0</mn><mi>𝑏</mi></math>
+<math><mo form="prefix">−</mo><mi>𝑎</mi></math>
+<math><mi>𝑎</mi><mo>+</mo><mi>𝑏</mi></math>
+<math><mrow><mo>(</mo><mrow><mn>3</mn></mrow><mo>)</mo></mrow></math>
+<math><mrow><mo>(</mo><mtable><mtr><mtd><mn>3</mn></mtd><mtd><mn>1</mn></mtd><mtd><mn>2</mn></mtd></mtr></mtable><mo>)</mo></mrow></math>
+<math><mn>1</mn></math>
+<math><mi>𝑥</mi><msup><mrow></mrow><mn>2</mn></msup></math>
+<math><msub><mo lspace="0em">∑</mo><mrow><mi>𝑖</mi></mrow></msub><mi>𝑖</mi></math>
+<math><mtext>A</mtext></math>
+<math><mtext>2,11</mtext></math>
+<math><mtext>big</mtext></math>
+<math><mn>8</mn></math>

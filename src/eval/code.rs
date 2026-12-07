@@ -130,7 +130,7 @@ impl Vm {
             }
             ast::Expr::ForLoop(for_loop) => self.eval_for(for_loop)?,
             // Nothing here depends on where in the document the equation is.
-            ast::Expr::Contextual(contextual) => self.eval(contextual.body())?,
+            ast::Expr::Contextual(contextual) => self.eval_contextual(contextual)?,
             ast::Expr::LoopBreak(_) => {
                 self.flow = Some(Flow::Break);
                 Value::None

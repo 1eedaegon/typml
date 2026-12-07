@@ -114,6 +114,10 @@ impl Resolver {
             | Content::Quote(_)
             | Content::Html { .. } => unreachable!(),
             Content::Symbol(text) => self.resolve_symbol(text, style),
+            // Contexts and updates were replaced by tags when shown.
+            Content::Tag | Content::Context(_) | Content::StateUpdate { .. } => {
+                self.push(Item::Tag)
+            }
             Content::Absent { name, spaced } => {
                 let mut props = Props::new(style, None);
                 props.spaced = *spaced;
@@ -905,8 +909,8 @@ fn collapse_spaces(leaves: Vec<(&Content, Style)>) -> Vec<(&Content, Style)> {
     let mut previous_space = 0;
     for (leaf, style) in leaves {
         match leaf {
-            // Spacing that is not weak is invisible to spaces.
-            Content::H { weak: false, .. } => {}
+            // Spacing that is not weak and tags are invisible to spaces.
+            Content::H { weak: false, .. } | Content::Tag => {}
             Content::H { weak: true, .. } | Content::Linebreak => {
                 if state == State::Space {
                     kept.remove(previous_space);

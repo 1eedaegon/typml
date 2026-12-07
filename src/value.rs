@@ -39,6 +39,8 @@ pub enum Value {
     /// A relative length from a field whose type is relative, such as the
     /// `size` of `lr`. Typst writes it with both parts: `150% + 0pt`.
     Relative(Rel),
+    /// `state(key, init)`.
+    State(Box<(String, Value)>),
     /// A regular expression, with the `regex` feature.
     Regex(crate::pattern::Regex),
     /// A value that cannot change the MathML, such as a color. Only its
@@ -69,6 +71,7 @@ impl Value {
             Self::Module(_) => "module",
             Self::Args(..) => "arguments",
             Self::Regex(_) => "regex",
+            Self::State(_) => "state",
             Self::Relative(_) => "relative length",
             Self::Opaque(kind) => kind,
         }

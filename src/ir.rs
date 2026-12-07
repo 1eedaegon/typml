@@ -469,6 +469,9 @@ pub enum Item {
     /// Explicit spacing in em and whether it is weak.
     Spacing(Rel, bool),
     Space,
+    /// Where an element that can be looked up starts or ends. It draws
+    /// nothing, is ignored for spacing, and counts as an item of its group.
+    Tag,
 }
 
 /// An item or a marker that is resolved when its group is processed.
@@ -572,6 +575,7 @@ impl Item {
         match self {
             Self::Component(comp) => comp.props.class,
             Self::Spacing(..) | Self::Space => Some(MathClass::Space),
+            Self::Tag => Some(MathClass::Special),
         }
     }
 
@@ -615,7 +619,7 @@ impl Item {
     }
 
     pub fn is_ignorant(&self) -> bool {
-        self.props().is_some_and(|props| props.ignorant)
+        matches!(self, Self::Tag) || self.props().is_some_and(|props| props.ignorant)
     }
 
     pub fn mid_stretched(&self) -> Option<bool> {

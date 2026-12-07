@@ -101,6 +101,15 @@ if [ "$(grep -c '' tests/oracle/import/cases.txt)" != "$(grep -c '' tests/oracle
   exit 1
 fi
 
+# Equations of one document that update and read states, after a preamble.
+{ cat tests/oracle/state/preamble.typ; echo; awk '{ print "#[" $0 "]"; print "" }' tests/oracle/state/cases.txt; } > "$work/state.typ"
+"$TYPST" compile --features html --format html "$work/state.typ" "$work/state.html" 2> "$work/log" || { cat "$work/log" >&2; exit 1; }
+perl -0777 -ne 'print "$1\n" while /(<math.*?<\/math>)/gs' "$work/state.html" > tests/oracle/state/expected.txt
+if [ "$(grep -c '' tests/oracle/state/cases.txt)" != "$(grep -c '' tests/oracle/state/expected.txt)" ]; then
+  echo "the equations of tests/oracle/state do not each give one equation" >&2
+  exit 1
+fi
+
 # Equations that import packages from tests/oracle/packages, which Typst finds
 # there first. Its cache is empty, so nothing comes from the network.
 mkdir -p "$work/cache"

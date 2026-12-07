@@ -123,6 +123,17 @@ pub enum Content {
         size: Option<Rel>,
     },
     Styled(StyleChange, Box<Content>),
+    /// `context ..`, by its index among the contexts of the evaluation. It
+    /// is evaluated where it is in the equation, after the updates before it.
+    Context(usize),
+    /// `state(..).update(..)`, by its index among the updates.
+    StateUpdate {
+        key: String,
+        id: usize,
+    },
+    /// Where an element that can be looked up starts or ends: nothing is
+    /// drawn, but like Typst's tags it is an item of its group.
+    Tag,
     /// An equation written in code, `$x$`. In math it is its body.
     Equation {
         block: bool,
@@ -209,6 +220,7 @@ impl Content {
     /// Appends the direct children to `out`.
     fn push_children<'a>(&'a self, out: &mut Vec<&'a Content>) {
         match self {
+            Self::Context(_) | Self::StateUpdate { .. } | Self::Tag => {}
             Self::Symbol(_)
             | Self::Text(_)
             | Self::Space
@@ -265,6 +277,7 @@ impl Content {
     /// Calls `f` on every direct child.
     pub fn for_each_child_mut(&mut self, f: &mut dyn FnMut(&mut Content)) {
         match self {
+            Self::Context(_) | Self::StateUpdate { .. } | Self::Tag => {}
             Self::Symbol(_)
             | Self::Text(_)
             | Self::Space
@@ -369,6 +382,7 @@ impl Content {
             match node {
                 Self::Text(text) | Self::Symbol(text) => out.push_str(text),
                 Self::Space => out.push(' '),
+                Self::StateUpdate { .. } | Self::Tag => {}
                 Self::Seq(children) => pending.extend(children.iter().rev()),
                 Self::Styled(_, body)
                 | Self::Equation { body, .. }

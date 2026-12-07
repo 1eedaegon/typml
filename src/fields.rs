@@ -71,6 +71,9 @@ impl Content {
     pub fn element(&self) -> &'static str {
         match self {
             Self::Seq(_) => "sequence",
+            Self::Context(_) => "context",
+            Self::StateUpdate { .. } => "state-update",
+            Self::Tag => "tag",
             Self::Symbol(_) => "symbol",
             Self::Text(_) => "text",
             Self::Space => "space",
@@ -150,13 +153,22 @@ impl Content {
                 fields.push((name, value));
             }
         };
+        if let Self::StateUpdate { key, .. } = self {
+            set("key", Some(Value::Str(key.clone())));
+        }
         match self {
             Self::Seq(children) => set(
                 "children",
                 Some(Value::Array(children.iter().map(content).collect())),
             ),
             Self::Symbol(text) | Self::Text(text) => set("text", Some(Value::Str(text.clone()))),
-            Self::Space | Self::Linebreak | Self::Align | Self::Absent { .. } => {}
+            Self::Space
+            | Self::Linebreak
+            | Self::Align
+            | Self::Absent { .. }
+            | Self::Context(_)
+            | Self::StateUpdate { .. }
+            | Self::Tag => {}
             Self::H { amount, weak } => {
                 set("amount", Some(Value::Rel(*amount)));
                 set("weak", weak.then_some(Value::Bool(true)));

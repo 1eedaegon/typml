@@ -133,6 +133,12 @@ fn preprocess(
 
     for raw in items {
         let mut item = match raw {
+            // Tags do not change the layout.
+            Raw::Item(Item::Tag) => {
+                resolved.push(Raw::Item(Item::Tag));
+                continue;
+            }
+
             // A space survives only between items that ask for it.
             Raw::Item(Item::Space) => {
                 if last.is_some() {

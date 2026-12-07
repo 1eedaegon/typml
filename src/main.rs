@@ -6,7 +6,7 @@ use std::io::{BufRead, Read, Write};
 use std::path::PathBuf;
 use std::process::ExitCode;
 
-use typml::{Config, Converter, EquationCounter, MathDisplay};
+use typml::{Config, Converter, Document, MathDisplay};
 
 const HELP: &str = "\
 Converts Typst math to MathML.
@@ -33,7 +33,8 @@ Options:
 Batch: each line of input is a JSON string, the equation, or an object
 {\"source\": \"...\", \"block\": true}. Each line of output is
 {\"mathml\": \"...\", \"warnings\": [...]} or {\"error\": \"...\"}, with
-\"number\" for a block equation the preamble numbers.
+\"number\" for a block equation the preamble numbers. The lines are the
+equations of one document: numbers and `state` carry on from line to line.
 ";
 
 struct Options {
@@ -73,10 +74,10 @@ fn run() -> Result<ExitCode, String> {
 
     let mut failed = false;
     let mut stdout = std::io::stdout().lock();
-    // The equations of a run are one document: numbered ones count on.
-    let mut counter = EquationCounter::default();
+    // The equations of a run are one document: numbers and states count on.
+    let mut document = Document::default();
     for source in &equations {
-        match converter.convert_numbered(source, options.display, &mut counter) {
+        match converter.convert_in(source, options.display, &mut document) {
             Ok(output) => {
                 for warning in &output.warnings {
                     eprintln!("warning: {warning}");
@@ -192,21 +193,19 @@ fn typst_package_directories() -> Vec<PathBuf> {
 fn batch(converter: &Converter, display: MathDisplay) -> Result<ExitCode, String> {
     let stdin = std::io::stdin().lock();
     let mut stdout = std::io::BufWriter::new(std::io::stdout().lock());
-    let mut counter = EquationCounter::default();
+    let mut document = Document::default();
     for line in stdin.lines() {
         let line = line.map_err(|error| format!("cannot read standard input: {error}"))?;
         if line.trim().is_empty() {
             continue;
         }
         let reply = match json::request(&line, display) {
-            Ok((source, display)) => {
-                match converter.convert_numbered(&source, display, &mut counter) {
-                    Ok(output) => {
-                        json::output(&output.mathml, &output.warnings, output.number.as_deref())
-                    }
-                    Err(error) => json::error(&error.to_string()),
+            Ok((source, display)) => match converter.convert_in(&source, display, &mut document) {
+                Ok(output) => {
+                    json::output(&output.mathml, &output.warnings, output.number.as_deref())
                 }
-            }
+                Err(error) => json::error(&error.to_string()),
+            },
             Err(error) => json::error(&error),
         };
         writeln!(stdout, "{reply}").map_err(|error| error.to_string())?;

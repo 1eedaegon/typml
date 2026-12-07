@@ -24,6 +24,9 @@ mod code;
 mod import;
 mod place;
 mod show;
+mod state;
+
+pub(crate) use state::{KeyState, Track};
 
 pub use show::Rule;
 
@@ -60,6 +63,14 @@ pub struct Vm {
     pub equation_numbering: Value,
     /// How many more bytes `eval` may parse, which the stack was sized for.
     eval_left: usize,
+    /// The `context` expressions, which content names by index.
+    contexts: Vec<Rc<Closure>>,
+    /// The state updates, which content names by index.
+    updates: Vec<state::Update>,
+    /// What is known of each state that was updated, by key.
+    pub states: Vec<(String, state::KeyState)>,
+    /// How many contexts are open: `get` needs one.
+    in_context: usize,
 }
 
 impl Vm {
@@ -70,6 +81,10 @@ impl Vm {
             files: Vec::new(),
             equation_numbering: Value::None,
             eval_left: crate::EVAL_LEN,
+            contexts: Vec::new(),
+            updates: Vec::new(),
+            states: Vec::new(),
+            in_context: 0,
             scopes: vec![Vec::new()],
             captured: 0,
             flow: None,
@@ -276,20 +291,25 @@ impl Vm {
     /// Evaluates a preamble: definitions stay in scope, and the set and
     /// show rules are returned to be applied to the equation. What the
     /// preamble would show in a document is dropped.
-    pub fn eval_preamble(&mut self, markup: ast::Markup) -> Result<Vec<Rule>> {
+    /// Evaluates a preamble: its rules, and the content it would show,
+    /// which is not drawn but can update states.
+    pub fn eval_preamble(&mut self, markup: ast::Markup) -> Result<(Vec<Rule>, Content)> {
         let mut rules = Vec::new();
+        let mut shown = Vec::new();
         for expr in markup.exprs() {
             match self.eval_rule(expr)? {
                 Some(rule) => rules.push(rule),
                 None => {
-                    self.eval(expr)?;
+                    if let Value::Content(content) = self.eval(expr)? {
+                        shown.push(content);
+                    }
                 }
             }
             if self.flow.is_some() {
                 break;
             }
         }
-        Ok(rules)
+        Ok((rules, Content::Seq(shown)))
     }
 
     fn scoped<T>(&mut self, f: impl FnOnce(&mut Self) -> T) -> T {

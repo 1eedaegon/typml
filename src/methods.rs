@@ -41,6 +41,10 @@ impl Vm {
         let kind = target.kind();
         let value = match target {
             Value::Array(values) => self.array_method(values, name, &mut args)?,
+            Value::State(state) => {
+                let (key, init) = *state;
+                self.state_method(key, init, name, &mut args)?
+            }
             Value::Str(text) => self.string_method(&text, name, &mut args)?,
             Value::Dict(pairs) => dict_method(pairs, name, &mut args)?,
             Value::Content(content) => match name {
@@ -113,7 +117,7 @@ impl Vm {
         Ok(value)
     }
 
-    fn apply(&mut self, function: &Func, values: Vec<Value>) -> Result<Value> {
+    pub(crate) fn apply(&mut self, function: &Func, values: Vec<Value>) -> Result<Value> {
         let args = Args {
             callee: "function".into(),
             positional: values.into(),

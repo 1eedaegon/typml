@@ -165,10 +165,19 @@ impl Vm {
 
     /// Applies the show rules that were marked in the content.
     pub fn realize(&mut self, content: Content) -> Result<Content> {
-        if self.shows.is_empty() {
+        if self.shows.is_empty() && !self.introspects() {
             return Ok(content);
         }
         self.show(content, &mut Vec::new())
+    }
+
+    /// Applies the updates and evaluates the contexts of content that is not
+    /// drawn, such as what a preamble shows.
+    pub fn introspect(&mut self, content: Content) -> Result<()> {
+        if self.introspects() {
+            self.show(content, &mut Vec::new())?;
+        }
+        Ok(())
     }
 
     /// Applies the rules in `active` to content. What a rule produces goes
@@ -195,6 +204,20 @@ impl Vm {
                 }
                 _ => break,
             }
+        }
+
+        // Typst marks where these are with tags, which group like items.
+        match content {
+            Content::Context(id) => {
+                let produced = self.run_context(id)?;
+                let shown = self.show(produced, active)?;
+                return Ok(Content::Seq(vec![Content::Tag, shown, Content::Tag]));
+            }
+            Content::StateUpdate { id, .. } => {
+                self.apply_update(id)?;
+                return Ok(Content::Seq(vec![Content::Tag, Content::Tag]));
+            }
+            _ => {}
         }
 
         // Text: the leftmost match of any rule, the innermost rule on a tie.

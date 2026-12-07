@@ -95,6 +95,8 @@ enum Node {
     Text(String),
     /// HTML that is already written, for the inside of an `mtext`.
     Raw(String),
+    /// A tag: nothing is written, but it is a node of its group.
+    Tag,
 }
 
 struct Element {
@@ -118,6 +120,7 @@ impl Node {
                 out.push_str(html);
             }
             Self::Element(element) => element.write(flow, out),
+            Self::Tag => {}
         }
     }
 
@@ -127,6 +130,7 @@ impl Node {
             Self::Text(text) => usize::from(!text.is_empty()),
             Self::Raw(_) => 1,
             Self::Element(element) => element.children.iter().map(Node::count_text).sum(),
+            Self::Tag => 0,
         }
     }
 }
@@ -462,6 +466,10 @@ fn handle_item(item: &Item, ctx: &mut Context, position: NodePosition) {
         }
         Item::Space => {
             ctx.push(mspace(css_em(SPACE_WIDTH)).pack());
+            return;
+        }
+        Item::Tag => {
+            ctx.push(Node::Tag);
             return;
         }
     };
@@ -1202,6 +1210,7 @@ fn is_space_like(item: &Item) -> bool {
                 .all(is_space_like),
             _ => false,
         },
+        Item::Tag => false,
     }
 }
 

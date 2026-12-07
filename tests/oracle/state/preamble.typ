@@ -1,0 +1,5 @@
+#let s = state("x", 1)
+#let t = state("list", ())
+#t.update(l => l + ("pre",))
+#let push(x) = t.update(l => l + (x,))
+#show "q": it => context s.get()
