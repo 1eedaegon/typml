@@ -15,7 +15,7 @@ concurrency:
   cancel-in-progress: false
 
 env:
-  TOOLCHAIN: 1.99.1
+  TOOLCHAIN: 1.100.1
 
 jobs:
   build:

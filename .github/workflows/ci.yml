@@ -16,7 +16,7 @@ concurrency:
   cancel-in-progress: ${{ github.ref != 'refs/heads/main' }}
 
 env:
-  TOOLCHAIN: 1.99.1
+  TOOLCHAIN: 1.100.1
   MSRV: "1.92"
   TYPST_VERSION: 0.15.1
   TYPST_SHA256: a6d077d0a95eed5a2eba715b2dae06be954f624ccbf85758a03f389ded33118c
