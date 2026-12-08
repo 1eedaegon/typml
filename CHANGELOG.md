@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+## 0.8.0 - 2026-12-08
+
+- feat: box, pad and move as an mpadded with the extensions (`ee6f5ea`)
+
 ## 0.7.0 - 2026-12-07
 
 - docs: the size in the opening paragraph is 0.82 MB (`7ae8de8`)
