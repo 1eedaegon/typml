@@ -78,3 +78,8 @@ select, button {
 .message.error { color: var(--error); }
 
 .bar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.35rem; color: var(--muted); font-size: 0.9rem; }
+
+.about { margin-top: 3rem; padding-top: 1.5rem; border-top: 1px solid var(--line); }
+.about h2 { margin: 1.5rem 0 0.5rem; font-size: 1.1rem; }
+.about p { margin: 0 0 0.75rem; }
+.about pre { overflow-x: auto; padding: 0.75rem; border: 1px solid var(--line); border-radius: 6px; background: var(--field); font-size: 13px; }
