@@ -2,6 +2,11 @@
 
 ## Unreleased
 
+## 0.8.1 - 2026-12-08
+
+- ci: a playground on GitHub Pages, built from the same commit (`f668e14`)
+- docs: the command line and the playground in the readmes (`2c1a2c8`)
+
 ## 0.8.0 - 2026-12-08
 
 - feat: box, pad and move as an mpadded with the extensions (`ee6f5ea`)

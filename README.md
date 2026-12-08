@@ -16,7 +16,7 @@ In Rust, the only other way to get Typst's MathML is the Typst compiler, and it 
 
 ```toml
 [dependencies]
-typml = "0.8.0"
+typml = "0.8.1"
 ```
 
 ```rust
