@@ -66,6 +66,10 @@
       <option value="">Examples…</option>
     </select>
   </div>
+  <p class="hint">Typst's own MathML export leaves some things out: <code>overline</code>, <code>cancel</code>,
+    <code>hide</code>, text colors, lines in a matrix, <code>box</code>, <code>pad</code> and <code>move</code>.
+    Without Extensions the output is exactly what <code>typst compile</code> writes, so those are dropped.
+    With Extensions typml draws them too, with MathML and CSS.</p>
   <section aria-label="Rendered">
     <div id="preview" class="preview"><noscript>The converter needs JavaScript and WebAssembly.</noscript></div>
     <p id="message" class="message" role="status"></p>

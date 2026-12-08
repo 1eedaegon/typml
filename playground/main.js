@@ -1,14 +1,25 @@
 // The playground: converts as you type, with typml compiled to WebAssembly.
 import { load } from "./typml.js";
 
+// `extensions: true` marks the examples that need the extensions to look right.
 const EXAMPLES = {
-  "Quadratic formula": "x = (-b plus.minus sqrt(b^2 - 4 a c)) / (2 a)",
-  "Sum": "sum_(i=1)^n i = (n(n+1))/2",
-  "Matrix": "mat(a, b; c, d) vec(x, y) = vec(a x + b y, c x + d y)",
-  "Cases": "f(x) = cases(x^2 &\"if\" x >= 0, -x &\"if\" x < 0)",
-  "Aligned": "(a + b)^2 &= a^2 + 2 a b + b^2 \\\n(a - b)^2 &= a^2 - 2 a b + b^2",
-  "Integral": "integral_(-oo)^oo e^(-x^2) dif x = sqrt(pi)",
-  "Attention": "op(\"Attention\")(Q, K, V) = op(\"softmax\")((Q K^T) / sqrt(d_k)) V",
+  "Quadratic formula": { source: "x = (-b plus.minus sqrt(b^2 - 4 a c)) / (2 a)" },
+  "Sum": { source: "sum_(i=1)^n i = (n(n+1))/2" },
+  "Matrix": { source: "mat(a, b; c, d) vec(x, y) = vec(a x + b y, c x + d y)" },
+  "Cases": { source: "f(x) = cases(x^2 &\"if\" x >= 0, -x &\"if\" x < 0)" },
+  "Aligned": { source: "(a + b)^2 &= a^2 + 2 a b + b^2 \\\n(a - b)^2 &= a^2 - 2 a b + b^2" },
+  "Gaussian integral": { source: "integral_(-oo)^oo e^(-x^2) dif x = sqrt(pi)" },
+  "Attention": { source: "op(\"Attention\")(Q, K, V) = op(\"softmax\")((Q K^T) / sqrt(d_k)) V" },
+  "Schrödinger equation": { source: "i planck (partial)/(partial t) Psi(bold(r), t) = hat(H) Psi(bold(r), t)" },
+  "Maxwell's equations": { source: "nabla dot bold(E) &= rho / epsilon_0 \\\nnabla times bold(B) &= mu_0 (bold(J) + epsilon_0 (partial bold(E))/(partial t))" },
+  "Einstein field equations": { source: "R_(mu nu) - 1/2 R g_(mu nu) + Lambda g_(mu nu) = (8 pi G)/c^4 T_(mu nu)" },
+  "Euler–Lagrange equation": { source: "dif/(dif t) (partial L)/(partial dot(q)_i) - (partial L)/(partial q_i) = 0" },
+  "Expectation value": { source: "lr(chevron.l psi | hat(H) | psi chevron.r) = sum_n E_n abs(c_n)^2" },
+  "Tensor indices (hide)": { source: "T^(mu #hide[$nu$])_(#hide[$mu$] nu)", extensions: true },
+  "Cancel": { source: "(cancel(x) y) / cancel(x) = y", extensions: true },
+  "Colors": { source: "#text(fill: blue)[$bold(F)$] = m #text(fill: red)[$bold(a)$]", extensions: true },
+  "Augmented matrix": { source: "mat(1, 0, 2; 0, 1, 3; augment: #2)", extensions: true },
+  "Overline": { source: "overline(z_1 z_2) = overline(z_1) dot overline(z_2)", extensions: true },
 };
 
 const $ = (id) => document.getElementById(id);
@@ -29,7 +40,7 @@ for (const name of Object.keys(EXAMPLES)) {
 // The equation and the options live in the address, so a link shows the same thing.
 function readAddress() {
   const params = new URLSearchParams(location.hash.slice(1));
-  source.value = params.get("s") ?? EXAMPLES["Quadratic formula"];
+  source.value = params.get("s") ?? EXAMPLES["Quadratic formula"].source;
   block.checked = params.get("block") !== "0";
   extensions.checked = params.get("ext") === "1";
 }
@@ -65,7 +76,9 @@ block.addEventListener("change", render);
 extensions.addEventListener("change", render);
 $("examples").addEventListener("change", (event) => {
   if (!event.target.value) return;
-  source.value = EXAMPLES[event.target.value];
+  const example = EXAMPLES[event.target.value];
+  source.value = example.source;
+  extensions.checked = Boolean(example.extensions);
   event.target.value = "";
   render();
 });
