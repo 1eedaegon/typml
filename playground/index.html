@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>typml playground</title>
+<meta name="description" content="Typst math to MathML in the browser, with typml compiled to WebAssembly.">
+<meta name="typml-version" content="dev">
+<link rel="stylesheet" href="style.css">
+<style id="typml-css"></style>
+</head>
+<body>
+<header>
+  <h1>typml <span id="version"></span></h1>
+  <p>Typst math to MathML Core, in your browser. Nothing is sent anywhere.
+    <a href="https://github.com/1eedaegon/typml">Source</a></p>
+</header>
+<main>
+  <label for="source">Typst math, without the dollar signs</label>
+  <textarea id="source" rows="6" spellcheck="false" autocapitalize="off" autocomplete="off"></textarea>
+  <div class="options">
+    <label><input type="checkbox" id="block" checked> Block (<code>$ x $</code>)</label>
+    <label><input type="checkbox" id="extensions"> Extensions</label>
+    <select id="examples" aria-label="Examples">
+      <option value="">Examples…</option>
+    </select>
+  </div>
+  <section aria-label="Rendered">
+    <div id="preview" class="preview"></div>
+    <p id="message" class="message" role="status"></p>
+  </section>
+  <section aria-label="MathML">
+    <div class="bar">
+      <span>MathML</span>
+      <button id="copy" type="button">Copy</button>
+    </div>
+    <textarea id="output" rows="8" readonly spellcheck="false"></textarea>
+  </section>
+</main>
+<script type="module" src="main.js"></script>
+</body>
+</html>
