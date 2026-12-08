@@ -2,6 +2,11 @@
 
 ## Unreleased
 
+## 0.9.0 - 2026-12-08
+
+- chore: physics and extensions examples in the playground, and what the extensions do (`a4c82f8`)
+- feat: text colors as MathML's mathcolor instead of CSS (`c34aceb`)
+
 ## 0.8.3 - 2026-12-08
 
 - docs: plain wording for what typml is (`0a9cf82`)
