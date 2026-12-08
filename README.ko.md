@@ -1,6 +1,6 @@
 # typml
 
-Typst 컴파일러 없이 Typst 수식을 MathML로 바꾸는 Rust 라이브러리입니다.
+Typst 수식을 MathML로 바꾸는 Rust 라이브러리입니다. Typst 컴파일러의 라이브러리 의존성을 걷어 내고 가볍게 다시 썼습니다. 컴파일러 크레이트 중 남긴 것은 파서와 작은 데이터 크레이트(기호, MathML 표)뿐이고, 평가, show 규칙, MathML 출력은 새로 썼습니다. 나오는 MathML은 `typst compile`과 같습니다.
 
 [English](README.md) · [플레이그라운드](https://1eedaegon.github.io/typml/): 브라우저에서 변환
 

@@ -1,4 +1,6 @@
-//! Typst math to MathML Core, without the Typst compiler.
+//! Typst to MathML Core: Typst math, rewritten lightweight from the Typst
+//! compiler. Of its crates only the parser (`typst-syntax`) and small data
+//! crates remain; the MathML is the same as `typst compile` writes.
 //!
 //! [`to_mathml`] converts the source of one equation to the `<math>` element
 //! that `typst compile --format html` writes for it, and [`convert`] returns
