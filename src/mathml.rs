@@ -548,6 +548,10 @@ fn handle_item(item: &Item, ctx: &mut Context, position: NodePosition) {
         Kind::Raw(html) => Element::new("mtext")
             .with_children(vec![Node::Raw(html.clone())])
             .pack(),
+        Kind::Colored(color, body) => Element::new("mrow")
+            .with_children(ctx.handle_into_nodes(body))
+            .with_attr("mathcolor", color.clone())
+            .pack(),
         Kind::Decorated(css, body) => {
             let mut row = Element::new("mrow").with_children(ctx.handle_into_nodes(body));
             row.decoration = Some(css.clone());

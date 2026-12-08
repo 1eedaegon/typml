@@ -441,6 +441,8 @@ pub enum Kind {
     /// An item in an `mrow` with a CSS declaration, such as the line of a
     /// cancel.
     Decorated(String, Box<Item>),
+    /// A row in a color, by MathML's `mathcolor`.
+    Colored(String, Box<Item>),
     /// A fraction on one line with a raised numerator and a lowered
     /// denominator.
     Skewed {

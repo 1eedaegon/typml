@@ -120,8 +120,9 @@ impl Resolver {
             Content::Symbol(text) => self.resolve_symbol(text, style),
             Content::Fill(rgba, body) => {
                 let base = self.resolve_into_item(body, style);
-                let css = format!("color: {}", crate::color::css(*rgba));
-                self.push_decorated(css, base, style);
+                let props = Props::new(style, base.raw_class());
+                let color = crate::color::css(*rgba);
+                self.push(Item::component(Kind::Colored(color, Box::new(base)), props));
             }
             // Contexts and updates were replaced by tags when shown.
             Content::Tag | Content::Context(_) | Content::StateUpdate { .. } => {

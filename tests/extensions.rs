@@ -372,16 +372,16 @@ fn hidden_content_keeps_its_room_as_a_phantom() {
 fn a_fill_colors_its_body() {
     assert_eq!(
         extended("#text(fill: red)[x] + y"),
-        "<math><mrow style=\"color: #ff4136\"><mtext>x</mtext></mrow><mo>+</mo><mi>𝑦</mi></math>"
+        "<math><mrow mathcolor=\"#ff4136\"><mtext>x</mtext></mrow><mo>+</mo><mi>𝑦</mi></math>"
     );
     assert_eq!(
         extended("x^#text(fill: rgb(10, 20, 30, 50%), $2$)"),
-        "<math><msup><mi>𝑥</mi><mrow style=\"color: #0a141e80\"><mn>2</mn></mrow></msup></math>"
+        "<math><msup><mi>𝑥</mi><mrow mathcolor=\"#0a141e80\"><mn>2</mn></mrow></msup></math>"
     );
     assert_eq!(
         extended("#text(fill: luma(50%), $x$) #text(fill: rgb(\"#abc\"), $y$)"),
-        "<math><mrow style=\"color: #808080\"><mi>𝑥</mi></mrow>\
-         <mrow style=\"color: #aabbcc\"><mi>𝑦</mi></mrow></math>"
+        "<math><mrow mathcolor=\"#808080\"><mi>𝑥</mi></mrow>\
+         <mrow mathcolor=\"#aabbcc\"><mi>𝑦</mi></mrow></math>"
     );
     // A color written another way is left out, as Typst leaves out all.
     assert_eq!(
