@@ -52,6 +52,13 @@ function writeAddress() {
   history.replaceState(null, "", "#" + params);
 }
 
+// An accent is a combining mark with nothing before it in its element, so as text it lands on the
+// `>` of the tag. It is shown as a character reference, which means the same to a browser.
+function readable(mathml) {
+  return mathml.replace(/(?<=>)\p{M}+/gu, (marks) =>
+    [...marks].map((c) => `&#x${c.codePointAt(0).toString(16).toUpperCase()};`).join(""));
+}
+
 let configured = null;
 function render() {
   if (configured !== extensions.checked) {
@@ -61,7 +68,7 @@ function render() {
   try {
     const { mathml, warnings } = typml.convert(source.value, { block: block.checked });
     preview.innerHTML = mathml;
-    output.value = mathml;
+    output.value = readable(mathml);
     message.textContent = warnings.join("\n");
     message.classList.remove("error");
   } catch (error) {
