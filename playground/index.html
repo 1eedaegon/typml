@@ -3,23 +3,23 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Typst to MathML converter online · typml</title>
-<meta name="description" content="Convert Typst math to MathML Core in your browser. typml is a lightweight Rust rewrite of the Typst compiler's math, keeping only its parser, and writes the same MathML as typst compile. Also a Rust crate, a CLI and a WebAssembly module.">
+<title>typml: Typst to MathML converter</title>
+<meta name="description" content="Convert Typst math to MathML Core in the browser. typml is a Rust library and command line tool that produces the same MathML as typst compile.">
 <meta name="keywords" content="Typst to MathML, Typst math, MathML Core, Typst converter, Typst equation, MathML, WebAssembly, Rust, static site math">
 <meta name="typml-version" content="dev">
 <link rel="canonical" href="https://1eedaegon.github.io/typml/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="typml">
-<meta property="og:title" content="Typst to MathML converter online · typml">
-<meta property="og:description" content="Type Typst math, get MathML Core. The same MathML as typst compile, from a 0.83 MB rewrite that runs in the browser, in Rust and on the command line.">
+<meta property="og:title" content="typml: Typst to MathML converter">
+<meta property="og:description" content="Convert Typst math to MathML Core in the browser. Same output as typst compile.">
 <meta property="og:url" content="https://1eedaegon.github.io/typml/">
 <meta property="og:image" content="https://1eedaegon.github.io/typml/og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="typml: Typst to MathML">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Typst to MathML converter online · typml">
-<meta name="twitter:description" content="Type Typst math, get MathML Core: the same MathML as typst compile, from a 0.83 MB rewrite.">
+<meta name="twitter:title" content="typml: Typst to MathML converter">
+<meta name="twitter:description" content="Convert Typst math to MathML Core in the browser. Same output as typst compile.">
 <meta name="twitter:image" content="https://1eedaegon.github.io/typml/og.png">
 <link rel="stylesheet" href="style.css">
 <style id="typml-css"></style>
@@ -29,9 +29,9 @@
   "@graph": [
     {
       "@type": "WebApplication",
-      "name": "typml playground: Typst to MathML converter",
+      "name": "typml: Typst to MathML converter",
       "url": "https://1eedaegon.github.io/typml/",
-      "description": "Converts Typst math to MathML Core in the browser with typml compiled to WebAssembly. Nothing is sent to a server.",
+      "description": "Converts Typst math to MathML Core in the browser, using typml compiled to WebAssembly.",
       "applicationCategory": "DeveloperApplication",
       "operatingSystem": "Any",
       "browserRequirements": "WebAssembly, MathML Core",
@@ -41,7 +41,7 @@
     {
       "@type": "SoftwareSourceCode",
       "name": "typml",
-      "description": "Typst to MathML Core in Rust: a lightweight rewrite of the Typst compiler's math that keeps only its parser and writes the same MathML as typst compile.",
+      "description": "Typst math to MathML Core in Rust, reimplemented on top of the Typst parser. Same output as typst compile.",
       "codeRepository": "https://github.com/1eedaegon/typml",
       "programmingLanguage": "Rust",
       "license": "https://www.apache.org/licenses/LICENSE-2.0",
@@ -54,8 +54,7 @@
 <body>
 <header>
   <h1>Typst to MathML <span id="version"></span></h1>
-  <p>Type Typst math and get MathML Core, converted in your browser by typml. Nothing is sent anywhere.
-    <a href="https://github.com/1eedaegon/typml">Source on GitHub</a></p>
+  <p>The conversion runs in your browser. <a href="https://github.com/1eedaegon/typml">Source on GitHub</a></p>
 </header>
 <main>
   <label for="source">Typst math, without the dollar signs</label>
@@ -80,28 +79,23 @@
   </section>
 
   <article class="about">
-    <h2>What typml is</h2>
+    <h2>About</h2>
     <p>typml converts <a href="https://typst.app/docs/reference/math/">Typst math</a> to
-      <a href="https://www.w3.org/TR/mathml-core/">MathML Core</a>, which Chrome, Safari and Firefox draw
-      without a script or a font to download. It is a lightweight rewrite of what the Typst compiler does
-      for an equation: of the compiler's crates it keeps only the parser and small data crates, and
-      rewrites evaluation, show rules and the MathML export. The MathML is the same as
-      <code>typst compile --format html</code> writes, checked on 8,014 equations.</p>
+      <a href="https://www.w3.org/TR/mathml-core/">MathML Core</a>. Browsers render MathML Core
+      themselves, so a page with math needs no JavaScript or web fonts. The equation part of the Typst
+      compiler is reimplemented on top of Typst's parser. On the 8,014 test equations the output is the
+      same as <code>typst compile --format html</code>.</p>
 
-    <h2>Use it in a build</h2>
-    <p>A static site generator can turn Typst equations into MathML when it builds the site, so the page
-      runs no script for math.</p>
+    <h2>Usage</h2>
+    <p>A static site generator can call typml at build time and put plain MathML in its pages.</p>
     <pre><code>cargo add typml                      # Rust: typml::to_mathml(source, MathDisplay::Block)
 cargo install typml                  # command line
 typml --block 'sum_(i=1)^n i = (n(n+1))/2'</code></pre>
-    <p>The JavaScript module and the Typst plugin come with each
-      <a href="https://github.com/1eedaegon/typml/releases">release</a>.
-      Documentation: <a href="https://docs.rs/typml">docs.rs/typml</a>,
-      <a href="https://crates.io/crates/typml">crates.io/crates/typml</a>.</p>
+    <p>Each <a href="https://github.com/1eedaegon/typml/releases">release</a> also has a JavaScript
+      module and a Typst plugin. API docs are on <a href="https://docs.rs/typml">docs.rs</a>.</p>
 
     <h2>Size</h2>
-    <p>typml adds 0.83 MB to a program; the Typst compiler adds 20.10 MB. It converts an equation in about
-      41 µs.</p>
+    <p>typml adds 0.83 MB to a binary, the Typst compiler 20.10 MB. One equation takes about 41 µs.</p>
   </article>
 </main>
 <script type="module" src="main.js"></script>
