@@ -2,6 +2,11 @@
 
 ## Unreleased
 
+## 0.8.2 - 2026-12-08
+
+- docs: typml is a lightweight rewrite that keeps only the parser of the Typst compiler (`295a52c`)
+- chore: the playground describes itself to search engines and link previews (`71fb8d5`)
+
 ## 0.8.1 - 2026-12-08
 
 - ci: a playground on GitHub Pages, built from the same commit (`f668e14`)
