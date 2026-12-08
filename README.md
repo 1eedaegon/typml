@@ -4,7 +4,7 @@
 [![docs.rs](https://docs.rs/typml/badge.svg)](https://docs.rs/typml)
 [![CI](https://github.com/1eedaegon/typml/actions/workflows/ci.yml/badge.svg)](https://github.com/1eedaegon/typml/actions/workflows/ci.yml)
 
-Typst to MathML: a converter for Typst math, rewritten lightweight in Rust from the Typst compiler. Of the compiler's crates it keeps only the parser and small data crates (symbols, MathML tables); evaluation, show rules and the MathML export are rewritten, and the MathML is the same as `typst compile` writes.
+Converts Typst math to MathML, in Rust. The equation part of the Typst compiler is reimplemented on top of Typst's parser, so the compiler itself is not a dependency. The output is the same MathML that `typst compile` writes.
 
 [한국어](README.ko.md) · [Playground](https://1eedaegon.github.io/typml/): convert in the browser
 
