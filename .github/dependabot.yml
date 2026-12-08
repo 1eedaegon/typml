@@ -1,0 +1,20 @@
+# Version updates are off (a limit of 0): Dependabot opens a pull request only to fix a security
+# advisory, with the settings below, and merge-security-fixes.yml merges it once CI passes.
+version: 2
+updates:
+  - package-ecosystem: cargo
+    directories: ["/", "/bindings/js", "/bindings/typst"]
+    schedule:
+      interval: daily
+    open-pull-requests-limit: 0
+    commit-message:
+      prefix: fix
+      include: scope
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: daily
+    open-pull-requests-limit: 0
+    commit-message:
+      prefix: ci
+      include: scope

@@ -1,0 +1,44 @@
+name: Merge security fixes
+
+# Dependabot opens pull requests only for security advisories (see dependabot.yml). Once CI passes
+# on such a pull request, it is squashed onto main under its conventional title. A merge made with
+# GITHUB_TOKEN starts no workflow, so CI is then dispatched on main, and the release follows it as
+# for any other commit: a `fix(deps)` commit publishes a patch release.
+on: pull_request
+
+permissions:
+  contents: read
+
+jobs:
+  merge:
+    name: Merge
+    if: github.actor == 'dependabot[bot]' && github.event.pull_request.user.login == 'dependabot[bot]' && github.repository == '1eedaegon/typml'
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    permissions:
+      contents: write
+      pull-requests: write
+      actions: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+      PR: ${{ github.event.pull_request.number }}
+      SHA: ${{ github.event.pull_request.head.sha }}
+      TITLE: ${{ github.event.pull_request.title }}
+    steps:
+      - name: Wait for CI on the pull request
+        run: |
+          set -eu
+          run=""
+          for _ in $(seq 1 60); do
+            run=$(gh run list --workflow ci.yml --commit "$SHA" --event pull_request --limit 1 --json databaseId --jq '.[0].databaseId // empty')
+            [ -n "$run" ] && break
+            sleep 10
+          done
+          [ -n "$run" ] || { echo "no CI run for $SHA" >&2; exit 1; }
+          gh run watch "$run" --exit-status --interval 30
+      - name: Merge, then run CI on main
+        run: |
+          set -eu
+          gh pr merge "$PR" --squash --subject "$TITLE" --delete-branch
+          gh workflow run ci.yml --ref main
