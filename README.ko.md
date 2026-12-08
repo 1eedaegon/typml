@@ -2,7 +2,7 @@
 
 Typst 컴파일러 없이 Typst 수식을 MathML로 바꾸는 Rust 라이브러리입니다.
 
-[English](README.md)
+[English](README.md) · [플레이그라운드](https://1eedaegon.github.io/typml/): 브라우저에서 변환
 
 ## 만든 이유
 
@@ -30,8 +30,19 @@ let page = format!("<style>{}</style>{mathml}", typml::CSS);
 | Typst MathML이 빼는 것 그리기: `overline`, `cancel`, `hide`, `box`, `pad`, `move`, 글자 색, 행렬 선, 수식 번호 | `extensions: true` |
 | 한 페이지의 수식에 번호를 매기고 `state`를 다음 수식으로 넘기기 | 페이지마다 `Document` 하나로 `converter.convert_in(source, display, &mut document)` |
 | 정규식, 자리 채우기 글 | `regex`, `lorem` 기능 (기본으로 꺼짐) |
-| 터미널에서 변환 | `cargo install typml` 후 `typml --block 'x^2'` |
 | JavaScript나 Typst에서 변환 | [릴리스](https://github.com/1eedaegon/typml/releases)의 `typml-js.tgz`, `typml-typst.tar.gz` |
+
+## 명령줄
+
+```sh
+cargo install typml
+typml 'a^2 + b^2 = c^2'               # 문장 안, $x$
+typml --block 'sum_(i=1)^n i'         # 블록, $ x $
+echo 'x^2' | typml                    # 표준 입력에서
+typml --batch < equations.jsonl       # 수식마다 JSON 한 줄 입력, 한 줄 출력
+```
+
+나머지 옵션 `--extensions`, `--preamble`, `--root`, `--packages`, `--css`는 `typml --help`에 있습니다.
 
 ## 성능
 

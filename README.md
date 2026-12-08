@@ -6,7 +6,7 @@
 
 Typst math to MathML, in Rust, without the Typst compiler.
 
-[한국어](README.ko.md)
+[한국어](README.ko.md) · [Playground](https://1eedaegon.github.io/typml/): convert in the browser
 
 ## Why
 
@@ -37,8 +37,19 @@ let page = format!("<style>{}</style>{mathml}", typml::CSS);
 | Draw what Typst's MathML leaves out: `overline`, `cancel`, `hide`, `box`, `pad`, `move`, text colors, matrix lines, equation numbers | `extensions: true` |
 | Number the equations of a page and keep `state` from one to the next | `converter.convert_in(source, display, &mut document)` with one `Document` per page |
 | Regular expressions, blind text | the `regex` and `lorem` features, off by default |
-| Convert from a shell | `cargo install typml`, then `typml --block 'x^2'` |
 | Convert in JavaScript or in Typst | `typml-js.tgz` and `typml-typst.tar.gz` of each [release](https://github.com/1eedaegon/typml/releases) |
+
+## Command line
+
+```sh
+cargo install typml
+typml 'a^2 + b^2 = c^2'               # inline, as $x$
+typml --block 'sum_(i=1)^n i'         # block, as $ x $
+echo 'x^2' | typml                    # from standard input
+typml --batch < equations.jsonl       # a JSON line in, a JSON line out, per equation
+```
+
+`typml --help` lists the rest: `--extensions`, `--preamble`, `--root`, `--packages` and `--css`.
 
 ## Performance
 
