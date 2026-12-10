@@ -12,6 +12,8 @@ Converts Typst math to MathML, in Rust. The equation part of the Typst compiler 
 
 In Rust, the only other way to get Typst's MathML is the Typst compiler, and it adds 20 MB to a program. typml writes the same MathML for 0.83 MB. A static site generator can render Typst equations when it builds the site, and the page needs no script.
 
+Related issue: https://github.com/typst/typst/issues/9144
+
 ## Use
 
 ```toml
